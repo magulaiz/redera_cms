@@ -1,0 +1,28 @@
+# Dependencias PHP
+/vendor/
+
+# Dependencias JavaScript
+/node_modules/
+
+# Archivos subidos por Drupal
+/web/sites/default/files/
+/web/sites/*/files/
+
+# Configuración y secretos locales
+/web/sites/default/settings.php
+/web/sites/default/settings.local.php
+.env
+.env.*
+
+# Ficheros del sistema
+.DS_Store
+Thumbs.db
+
+# Logs y temporales
+*.log
+/tmp/
+/cache/
+
+# Configuración local de DDEV
+/.ddev/.db
+/.ddev/.importdb
