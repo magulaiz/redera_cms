@@ -7,6 +7,8 @@ use Drupal\Core\Session\AccountInterface;
 use Drupal\Tests\BrowserTestBase;
 use Drupal\Tests\domain\Traits\DomainTestTrait;
 use Drupal\domain\DomainInterface;
+use Drupal\node\Entity\NodeType;
+use Drupal\node\NodeInterface;
 
 /**
  * Base test class for Domain.
@@ -30,6 +32,19 @@ abstract class DomainTestBase extends BrowserTestBase {
   protected $profile = 'standard';
 
   /**
+   * {@inheritdoc}
+   *
+   * Left to itself this defaults to whatever theme the install profile makes
+   * the default one, and several tests here assert rendered markup. Core has
+   * moved the Standard profile from Olivero to Claro to Default Admin, and the
+   * last of those overrides the table template to add a class to every header
+   * cell, which broke assertions that had held for years. Stark overrides no
+   * templates, so the markup these tests read is core's own on every supported
+   * version.
+   */
+  protected $defaultTheme = 'stark';
+
+  /**
    * The database connection.
    *
    * @var \Drupal\Core\Database\Connection
@@ -41,6 +56,11 @@ abstract class DomainTestBase extends BrowserTestBase {
    */
   protected function setUp(): void {
     parent::setUp();
+
+    // The Standard install profile no longer creates the Page and Article
+    // content types as of Drupal 11.4, so create them when missing to keep
+    // the tests working regardless of the installed core version.
+    $this->ensureContentTypes();
 
     // Set the base hostname for domains.
     /** @var \Drupal\domain\DomainStorageInterface $storage */
@@ -54,13 +74,60 @@ abstract class DomainTestBase extends BrowserTestBase {
   }
 
   /**
-   * {@inheritdoc}
+   * Ensures the Page and Article content types exist.
+   *
+   * Drupal 11.4 removed these content types from the Standard install profile.
+   * Creating them here when they are missing keeps the tests profile-agnostic
+   * and compatible with both older and newer core versions.
    */
-  protected function tearDown(): void {
-    // Sleep required to ensure that the site directory can be properly emptied.
-    // @see https://www.drupal.org/project/gitlab_templates/issues/3500566#comment-16224265
-    sleep(6);
-    parent::tearDown();
+  protected function ensureContentTypes(): void {
+    $types = [
+      'page' => 'Basic page',
+      'article' => 'Article',
+    ];
+    $module_handler = $this->container->get('module_handler');
+    foreach ($types as $type => $name) {
+      if (NodeType::load($type) !== NULL) {
+        continue;
+      }
+      $this->drupalCreateContentType(['type' => $type, 'name' => $name]);
+
+      // The domain_access and domain_source node_type_insert hooks attach their
+      // fields while the content type is being created, before its default form
+      // display exists, so the fields are not placed on the node form. The form
+      // display now exists (created with the body field), so re-confirm the
+      // fields to place them on it.
+      if ($module_handler->moduleExists('domain_access')) {
+        $this->container->get('domain_access.helper')->confirmFields('node', $type);
+      }
+      if ($module_handler->moduleExists('domain_source')) {
+        $this->container->get('domain_source.helper')->confirmFields('node', $type);
+      }
+    }
+  }
+
+  /**
+   * Creates a published node and makes it the front page.
+   *
+   * The Standard profile's own front page is not a stable target for a test
+   * that loads a domain's root: it moves with core, and on Drupal 11.5 an
+   * anonymous visitor gets a 403 there. A published node answers 200 for
+   * everyone, is page cacheable, and does not move with core.
+   *
+   * @return \Drupal\node\NodeInterface
+   *   The node serving as the front page.
+   */
+  protected function createFrontPageNode(): NodeInterface {
+    $node = $this->drupalCreateNode([
+      'type' => 'page',
+      'title' => 'Front page',
+      'status' => 1,
+    ]);
+    $this->config('system.site')
+      ->set('page.front', '/node/' . $node->id())
+      ->save();
+
+    return $node;
   }
 
   /**

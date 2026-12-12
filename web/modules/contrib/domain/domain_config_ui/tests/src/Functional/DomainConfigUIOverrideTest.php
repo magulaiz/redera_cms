@@ -67,10 +67,16 @@ class DomainConfigUIOverrideTest extends DomainConfigTestBase {
     /** @var \Drupal\domain_config\Config\DomainLanguageConfigFactoryOverrideInterface $domain_language_config_factory_override */
     $domain_language_config_factory_override = \Drupal::service('domain.language.config_factory_override');
 
+    // The overrides below are compared against a base front page this test
+    // sets itself, since install profiles disagree on what that value is. It
+    // has to differ from the front page saved as an override further down,
+    // because a value equal to the base one is not stored as an override.
+    $this->config('system.site')->set('page.front', '/user/login')->save();
+
     // Verify base configuration.
     $config = \Drupal::configFactory()->get('system.site')->getRawData();
     $this->assertEquals('Drupal', $config['name']);
-    $this->assertEquals('/node', $config['page']['front']);
+    $this->assertEquals('/user/login', $config['page']['front']);
 
     // Verify the installed domain and language overrides for
     // one_example_com (provided by domain_config_test).

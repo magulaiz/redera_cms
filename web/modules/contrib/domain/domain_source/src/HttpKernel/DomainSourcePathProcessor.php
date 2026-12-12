@@ -2,6 +2,7 @@
 
 namespace Drupal\domain_source\HttpKernel;
 
+use Drupal\Core\Cache\CacheableMetadata;
 use Drupal\Core\Config\ConfigFactoryInterface;
 use Drupal\Core\Entity\EntityTypeManagerInterface;
 use Drupal\Core\Entity\FieldableEntityInterface;
@@ -12,6 +13,7 @@ use Drupal\Core\Language\LanguageManagerInterface;
 use Drupal\Core\Path\PathMatcherInterface;
 use Drupal\Core\PathProcessor\OutboundPathProcessorInterface;
 use Drupal\Core\Render\BubbleableMetadata;
+use Drupal\Core\Routing\RouteMatchInterface;
 use Drupal\domain\DomainInterface;
 use Drupal\domain\DomainNegotiationContext;
 use Drupal\domain_source\DomainSourceHelperInterface;
@@ -28,6 +30,15 @@ class DomainSourcePathProcessor implements OutboundPathProcessorInterface {
    * @var array
    */
   protected static array $cache = [];
+
+  /**
+   * The number of processed paths the cache keeps.
+   *
+   * A page repeats the same links, which the cache serves. A long process,
+   * like a batch or a sitemap build, links thousands of entities once each:
+   * without a limit, the cache would keep all of them, entities included.
+   */
+  protected const CACHE_LIMIT = 1000;
 
   /**
    * An array of content entity types.
@@ -110,14 +121,18 @@ class DomainSourcePathProcessor implements OutboundPathProcessorInterface {
         return $path;
       }
       else {
-        $options = static::$cache[$cache_key][1];
-        return static::$cache[$cache_key][0];
+        [$path, $options, $cacheability] = static::$cache[$cache_key];
+        // The URL depends on the same entity and language as the first time.
+        if ($cacheability !== NULL) {
+          $bubbleable_metadata?->addCacheableDependency($cacheability);
+        }
+        return $path;
       }
     }
 
     // Process only if the path is allowed, skip otherwise.
     if (!$this->allowedPath($path)) {
-      static::$cache[$cache_key] = TRUE;
+      static::setCache($cache_key, TRUE);
       return $path;
     }
 
@@ -138,8 +153,9 @@ class DomainSourcePathProcessor implements OutboundPathProcessorInterface {
 
     // Check the route, if available. Entities can be configured to
     // only rewrite specific routes.
-    if (isset($options['route_name']) && !$this->allowedRoute($options['route_name'])) {
-      static::$cache[$cache_key] = TRUE;
+    $route_name = $this->getRouteName($options);
+    if ($route_name !== NULL && !$this->allowedRoute($route_name)) {
+      static::setCache($cache_key, TRUE);
       return $path;
     }
 
@@ -149,8 +165,8 @@ class DomainSourcePathProcessor implements OutboundPathProcessorInterface {
     }
     elseif (
       isset($options['route'])
-      && isset($options['route_name'])
-      && str_starts_with($options['route_name'], 'entity.')
+      && $route_name !== NULL
+      && str_starts_with($route_name, 'entity.')
     ) {
       $parameters = $options['route']->getOption('parameters');
       if (!empty($parameters)) {
@@ -179,8 +195,13 @@ class DomainSourcePathProcessor implements OutboundPathProcessorInterface {
 
     $source = NULL;
     $langcode = NULL;
+    // What the URL depends on. It is kept with the cached path, because every
+    // URL served from the cache depends on it too. A URL that points to no
+    // entity depends on nothing, so it keeps NULL.
+    $cacheability = NULL;
     // One hook for entities.
     if ($entity instanceof FieldableEntityInterface) {
+      $cacheability = new CacheableMetadata();
       // Determine the current language for translation lookup.
       if (isset($options['language'])) {
         // Use the caller-provided language if valid.
@@ -194,8 +215,8 @@ class DomainSourcePathProcessor implements OutboundPathProcessorInterface {
           ->getCurrentLanguage(LanguageInterface::TYPE_CONTENT)
           ->getId();
         // We introduced a dependency on the content language.
-        if ($bubbleable_metadata && $entity->getEntityType()->isTranslatable()) {
-          $bubbleable_metadata->addCacheContexts([
+        if ($entity->getEntityType()->isTranslatable()) {
+          $cacheability->addCacheContexts([
             'languages:' . LanguageInterface::TYPE_CONTENT,
           ]);
         }
@@ -220,6 +241,10 @@ class DomainSourcePathProcessor implements OutboundPathProcessorInterface {
       $options['entity'] = $entity;
       $options['entity_type'] = $entity->getEntityTypeId();
       $this->moduleHandler->alter('domain_source', $source, $path, $options);
+      // Bubble cache metadata: alter hooks may use any entity field
+      // to determine the source domain.
+      $cacheability->addCacheTags($entity->getCacheTags());
+      $bubbleable_metadata?->addCacheableDependency($cacheability);
     }
     // One for other, because the latter is resource-intensive.
     else {
@@ -228,12 +253,6 @@ class DomainSourcePathProcessor implements OutboundPathProcessorInterface {
         $source = $this->domainStorage()->load($target_id);
       }
       $this->moduleHandler->alter('domain_source_path', $source, $path, $options);
-    }
-
-    // Bubble cache metadata: alter hooks may use any entity field
-    // to determine the source domain.
-    if ($bubbleable_metadata && $entity instanceof FieldableEntityInterface) {
-      $bubbleable_metadata->addCacheTags($entity->getCacheTags());
     }
 
     // If a source domain is specified and does not match the active domain,
@@ -247,9 +266,51 @@ class DomainSourcePathProcessor implements OutboundPathProcessorInterface {
     }
 
     // Put the potentially modified path and options into the cache.
-    static::$cache[$cache_key] = [$path, $options];
+    static::setCache($cache_key, [$path, $options, $cacheability]);
 
     return $path;
+  }
+
+  /**
+   * Gets the name of the route the path belongs to.
+   *
+   * The URL generator passes the name the URL was built from. Most of the
+   * time, this is the route of the path. A URL built from "<current>" is the
+   * exception. Its route name stays "<current>". Its route object and its
+   * parameters are those of the page being viewed, because core's
+   * RouteProcessorCurrent copies them from the current route. So for
+   * "<current>", the name of the current route is returned instead.
+   *
+   * @param array $options
+   *   The options passed to processOutbound().
+   *
+   * @return string|null
+   *   The route name, or NULL when the URL generator passed none.
+   */
+  protected function getRouteName(array $options): ?string {
+    $route_name = $options['route_name'] ?? NULL;
+    if ($route_name === '<current>') {
+      // Without a current route, core points the URL to the front page.
+      // Keep "<current>" then: it matches no entity route.
+      return $this->getCurrentRouteMatch()->getRouteName() ?? $route_name;
+    }
+    return $route_name;
+  }
+
+  /**
+   * Gets the current route match.
+   *
+   * It is read from the container, so that the constructor of this class
+   * keeps its signature on the 3.0.x branch.
+   *
+   * @return \Drupal\Core\Routing\RouteMatchInterface
+   *   The current route match.
+   */
+  protected function getCurrentRouteMatch(): RouteMatchInterface {
+    // phpcs:disable DrupalPractice.Objects.GlobalDrupal.GlobalDrupal
+    // @phpstan-ignore globalDrupalDependencyInjection.useDependencyInjection
+    return \Drupal::routeMatch();
+    // phpcs:enable
   }
 
   /**
@@ -390,8 +451,8 @@ class DomainSourcePathProcessor implements OutboundPathProcessorInterface {
   /**
    * Gets the active domain.
    *
-   * @return \Drupal\domain\DomainInterface
-   *   The active domain.
+   * @return \Drupal\domain\DomainInterface|null
+   *   The active domain, or NULL if no domain has been negotiated.
    */
   public function getActiveDomain() {
     return $this->domainNegotiationContext->getDomain();
@@ -409,6 +470,25 @@ class DomainSourcePathProcessor implements OutboundPathProcessorInterface {
     }
 
     return $this->domainStorage;
+  }
+
+  /**
+   * Stores a processed path in the cache.
+   *
+   * When the cache is full, it keeps the most recently added half: the links
+   * a page repeats are recent ones.
+   *
+   * @param string $cache_key
+   *   The cache key.
+   * @param array|bool $value
+   *   TRUE when the path is left as it is, or its path, options and
+   *   cacheability.
+   */
+  protected static function setCache(string $cache_key, array|bool $value): void {
+    if (count(static::$cache) >= static::CACHE_LIMIT) {
+      static::$cache = array_slice(static::$cache, -intdiv(static::CACHE_LIMIT, 2), NULL, TRUE);
+    }
+    static::$cache[$cache_key] = $value;
   }
 
   /**

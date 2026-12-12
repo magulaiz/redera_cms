@@ -21,17 +21,17 @@ class DomainSourceSet extends DomainSourceActionBase {
   /**
    * {@inheritdoc}
    */
-  public function execute($entity = NULL) {
+  public function execute($object = NULL) {
     $id = $this->configuration['domain_id'];
     $valid_source = TRUE;
 
     // This is only run if Domain Access is present.
     if ($this->moduleHandler->moduleExists('domain_access')) {
-      if (!$entity->access('update')) {
+      if (!$object->access('update')) {
         $valid_source = FALSE;
       }
-      $node_domains_all = DomainAccessManager::getAllValue($entity);
-      $node_domains = DomainAccessManager::getAccessValues($entity);
+      $node_domains_all = DomainAccessManager::getAllValue($object);
+      $node_domains = DomainAccessManager::getAccessValues($object);
 
       if (!isset($node_domains[$id]) && !$node_domains_all) {
         $valid_source = FALSE;
@@ -39,16 +39,16 @@ class DomainSourceSet extends DomainSourceActionBase {
     }
 
     // Set the domain source value.
-    if ($entity instanceof ContentEntityInterface) {
+    if ($object instanceof ContentEntityInterface) {
       if ($valid_source) {
-        $entity->set(DomainSourceElementManagerInterface::DOMAIN_SOURCE_FIELD, $id);
-        $entity->save();
+        $object->set(DomainSourceElementManagerInterface::DOMAIN_SOURCE_FIELD, $id);
+        $object->save();
       }
       else {
         $this->messenger()->addWarning(
           $this->t(
             'Content @cid must be assigned to domain @did before it can be set as the source.',
-            ['@cid' => $entity->id(), '@did' => $id]
+            ['@cid' => $object->id(), '@did' => $id]
           )
         );
       }

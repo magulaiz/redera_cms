@@ -48,9 +48,19 @@ class DomainContentController extends DomainControllerBase {
    */
   public function buildList(array $options) {
     $account = $this->currentUser;
+    // The rows depend on the user's permissions and domains, and the counts
+    // on the domains and the entities.
     $build = [
       '#theme' => 'table',
       '#header' => [$this->t('Domain'), $options['column_header']],
+      '#cache' => [
+        'contexts' => ['user'],
+        'tags' => array_merge(
+          $this->entityTypeManager->getDefinition('domain')->getListCacheTags(),
+          $this->entityTypeManager->getDefinition($options['type'])->getListCacheTags(),
+          ['user:' . $account->id()],
+        ),
+      ],
     ];
     if ($account->hasPermission($options['all_permission'])) {
       $url = Url::fromRoute('view.' . $options['view_name'] . '.page_2', []);

@@ -76,7 +76,7 @@ class Drupal {
   /**
    * The current system version.
    */
-  const VERSION = '11.3.11';
+  const VERSION = '11.5.0';
 
   /**
    * Core API compatibility.
@@ -136,8 +136,6 @@ class Drupal {
 
   /**
    * Default location of gettext file on the translation server.
-   *
-   * @see locale_translation_default_translation_server()
    */
   const TRANSLATION_DEFAULT_SERVER_PATTERN = 'https://ftp.drupal.org/files/translations/%core/%project/%project-%version.%language.po';
 
@@ -361,10 +359,12 @@ class Drupal {
    * One common use case is to provide a class which contains the actual code
    * of a hook implementation, without having to create a service.
    *
-   * @param string $class
+   * @param class-string<T>|null $class
    *   (optional) A class name to instantiate.
    *
-   * @return \Drupal\Core\DependencyInjection\ClassResolverInterface|object
+   * @template T of object
+   *
+   * @return ($class is class-string<T> ? T : \Drupal\Core\DependencyInjection\ClassResolverInterface)
    *   The class resolver or if $class is provided, a class instance with a
    *   given class definition.
    *

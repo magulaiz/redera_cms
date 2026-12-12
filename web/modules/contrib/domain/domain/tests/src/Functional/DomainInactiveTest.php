@@ -3,6 +3,7 @@
 namespace Drupal\Tests\domain\Functional;
 
 use Drupal\Core\Session\AccountInterface;
+use Drupal\user\Entity\Role;
 use Drupal\user\RoleInterface;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
@@ -62,7 +63,7 @@ class DomainInactiveTest extends DomainTestBase {
     $this->assertEquals($url, $this->getUrl(), 'No redirect occurred: requested URL is allowed.');
 
     // Try to access with the proper permission.
-    user_role_grant_permissions(AccountInterface::ANONYMOUS_ROLE, ['access inactive domains']);
+    $this->grantPermissions(Role::load(AccountInterface::ANONYMOUS_ROLE), ['access inactive domains']);
     // Must flush cache because we did not resave the domain.
     drupal_flush_all_caches();
     $this->assertFalse($domain->status(), 'Tested domain is set to inactive.');
@@ -83,7 +84,9 @@ class DomainInactiveTest extends DomainTestBase {
     $this->writeSettings($settings);
 
     // Revoke the permission change.
-    user_role_revoke_permissions(RoleInterface::ANONYMOUS_ID, ['access inactive domains']);
+    $role = Role::load(RoleInterface::ANONYMOUS_ID);
+    $role->revokePermission('access inactive domains');
+    $role->save();
 
     $domain2->saveDefault();
 

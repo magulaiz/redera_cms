@@ -18,6 +18,14 @@ function domain_config_test_domain_request_alter(DomainInterface $domain) {
 }
 
 /**
+ * Implements hook_library_info_alter().
+ */
+#[LegacyHook]
+function domain_config_test_library_info_alter(array &$libraries, string $extension) {
+  \Drupal::service(DomainConfigTestHooks::class)->libraryInfoAlter($libraries, $extension);
+}
+
+/**
  * Implements hook_page_attachments_alter().
  */
 #[LegacyHook]

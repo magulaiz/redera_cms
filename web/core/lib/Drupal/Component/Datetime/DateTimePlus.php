@@ -2,8 +2,6 @@
 
 namespace Drupal\Component\Datetime;
 
-use Drupal\Component\Utility\ToStringTrait;
-
 /**
  * Wraps DateTime().
  *
@@ -37,9 +35,7 @@ use Drupal\Component\Utility\ToStringTrait;
  * @method int getTimestamp()
  * @method \DateTimeZone getTimezone()
  */
-class DateTimePlus {
-
-  use ToStringTrait;
+class DateTimePlus implements \Stringable {
 
   const FORMAT = 'Y-m-d H:i:s';
 
@@ -68,10 +64,8 @@ class DateTimePlus {
 
   /**
    * The DateTime object.
-   *
-   * @var \DateTime
    */
-  protected $dateTimeObject = NULL;
+  protected ?\DateTimeInterface $dateTimeObject = NULL;
 
   /**
    * Creates a date object from an input date object.
@@ -424,8 +418,14 @@ class DateTimePlus {
    *
    * @return string
    *   The massaged PHP format string.
+   *
+   * @deprecated in drupal:11.5.0 and is removed from drupal:12.0.0.
+   * There is no replacement.
+   *
+   * @see https://www.drupal.org/node/3619997
    */
   protected function prepareFormat($format) {
+    @trigger_error(__METHOD__ . '() is deprecated in drupal:11.5.0 and is removed from drupal:12.0.0. There is no replacement. See https://www.drupal.org/node/3619997', E_USER_DEPRECATED);
     return $format;
   }
 
@@ -568,14 +568,20 @@ class DateTimePlus {
    *   TRUE if the datetime parts contain valid values, otherwise FALSE.
    */
   public static function checkArray($array) {
-    $valid_date = FALSE;
     $valid_time = TRUE;
     // Check for a valid date using checkdate(). Only values that
     // meet that test are valid. An empty value, either a string or a 0, is not
     // a valid value.
-    if (!empty($array['year']) && !empty($array['month']) && !empty($array['day'])) {
-      $valid_date = checkdate($array['month'], $array['day'], $array['year']);
+    foreach (['year', 'month', 'day'] as $key) {
+      if (
+        empty($array[$key])
+        || filter_var($array[$key], FILTER_VALIDATE_INT) === FALSE
+      ) {
+        return FALSE;
+      }
     }
+    $valid_date = checkdate($array['month'], $array['day'], $array['year']);
+
     // Testing for valid time is reversed. Missing time is OK,
     // but incorrect values are not.
     foreach (['hour', 'minute', 'second'] as $key) {
@@ -674,6 +680,16 @@ class DateTimePlus {
    */
   public function getPhpDateTime() {
     return clone $this->dateTimeObject;
+  }
+
+  /**
+   * Returns the string representation of this object.
+   *
+   * @return string
+   *   The string representation.
+   */
+  public function __toString(): string {
+    return (string) $this->render();
   }
 
 }

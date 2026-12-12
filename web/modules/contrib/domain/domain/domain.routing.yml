@@ -50,6 +50,6 @@ domain.inline_action:
   defaults:
     _controller: 'Drupal\domain\Controller\DomainController::ajaxOperation'
   requirements:
-    _entity_access: domain.update
+    _custom_access: 'Drupal\domain\Controller\DomainController::checkOperationAccess'
     _csrf_token: 'TRUE'
     op: 'enable|disable|default'

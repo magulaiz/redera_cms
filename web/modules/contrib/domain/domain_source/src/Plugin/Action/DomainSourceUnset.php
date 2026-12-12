@@ -20,11 +20,11 @@ class DomainSourceUnset extends DomainSourceActionBase {
   /**
    * {@inheritdoc}
    */
-  public function execute($entity = NULL) {
+  public function execute($object = NULL) {
     // Remove domain source value.
-    if ($entity instanceof ContentEntityInterface) {
-      $entity->set(DomainSourceElementManagerInterface::DOMAIN_SOURCE_FIELD, NULL);
-      $entity->save();
+    if ($object instanceof ContentEntityInterface) {
+      $object->set(DomainSourceElementManagerInterface::DOMAIN_SOURCE_FIELD, NULL);
+      $object->save();
     }
     else {
       $this->messenger()->addError($this->t('Content not available.'));

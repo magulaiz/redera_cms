@@ -23,7 +23,7 @@
   Drupal.behaviors.blockFilterByText = {
     attach(context, settings) {
       const $input = $(once('block-filter-text', 'input.block-filter-text'));
-      const $table = $($input.attr('data-element'));
+      const $table = $(document.querySelectorAll($input.attr('data-element')));
       let $filterRows;
 
       /**
@@ -55,7 +55,7 @@
           Drupal.announce(
             Drupal.formatPlural(
               $table.find('tr:visible').length - 1,
-              '1 block is available in the modified list.',
+              '@count block is available in the modified list.',
               '@count blocks are available in the modified list.',
             ),
           );

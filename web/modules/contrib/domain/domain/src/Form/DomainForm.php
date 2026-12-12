@@ -9,6 +9,7 @@ use Drupal\Core\Form\FormStateInterface;
 use Drupal\Core\Messenger\MessengerInterface;
 use Drupal\domain\DomainStorageInterface;
 use Drupal\domain\DomainValidatorInterface;
+use Drupal\domain\Entity\Domain;
 use Symfony\Component\DependencyInjection\ContainerInterface;
 
 /**
@@ -95,7 +96,7 @@ class DomainForm extends EntityForm {
       '#default_value' => $source_value,
       '#attributes' => ['id' => 'edit-machine-name-source'],
     ];
-    $id = $domain->id() ?? NULL;
+    $id = $domain->id();
     $form['id'] = [
       '#type' => 'machine_name',
       '#default_value' => $id,
@@ -144,6 +145,10 @@ class DomainForm extends EntityForm {
       '#title' => $this->t('Default domain'),
       '#default_value' => $domain->isDefault(),
       '#description' => $this->t('If a URL request fails to match a domain record, the settings for this domain will be used. Only one domain can be default.'),
+      // The same rule as the Make default operation of the domain list.
+      '#access' => $domain->access('default'),
+      // The default only moves by making another domain the default.
+      '#disabled' => !$domain->isNew() && $domain->isDefault(),
     ];
     $form['validate_url'] = [
       '#type' => 'checkbox',
@@ -186,18 +191,16 @@ class DomainForm extends EntityForm {
       }
     }
 
+    // The default domain must stay active.
+    if ($entity->isDefault() && !$entity->status()) {
+      $form_state->setErrorByName('status', $this->t('The default domain cannot be inactive.'));
+    }
+
     // Validate path prefix characters. When non-ASCII domains
     // are allowed, Unicode lowercase letters are also accepted.
     $prefix = trim($form_state->getValue('path_prefix') ?? '');
-    if ($prefix !== '') {
-      $non_ascii = (bool) $this->config('domain.settings')
-        ->get('allow_non_ascii');
-      $pattern = $non_ascii
-        ? '/^[\p{L}\p{N}][\p{L}\p{N}_\-]*$/u'
-        : '/^[a-z0-9][a-z0-9_\-]*$/';
-      if (!preg_match($pattern, $prefix)) {
-        $form_state->setErrorByName('path_prefix', $this->t('The path prefix may only contain lowercase letters, numbers, hyphens, and underscores, and must start with a letter or number.'));
-      }
+    if ($prefix !== '' && !Domain::isValidPathPrefix($prefix)) {
+      $form_state->setErrorByName('path_prefix', $this->t('The path prefix may only contain lowercase letters, numbers, hyphens, and underscores, and must start with a letter or number.'));
     }
 
     // Is validate_url set?

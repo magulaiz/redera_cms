@@ -23,6 +23,7 @@ class DomainConfigUIPermissionsTest extends DomainConfigTestBase {
    */
   protected static $modules = [
     'domain_config_ui',
+    'domain_config_ui_test',
   ];
 
   /**
@@ -64,6 +65,36 @@ class DomainConfigUIPermissionsTest extends DomainConfigTestBase {
     $this->drupalGet($path2);
     $this->assertSession()->statusCodeEquals(200);
     /* $this->findNoField('domain'); */
+  }
+
+  /**
+   * The toggler does not break validation on a pure #config_target form.
+   *
+   * Regression test for #3592825. A ConfigFormBase that uses
+   * RedundantEditableConfigNamesTrait (empty getEditableConfigNames()) has the
+   * enable/remove toggler attached through the #after_build path, so the
+   * toggler element is never processed by the form builder and historically
+   * carried no #parents. On any validation error, core's
+   * FormState::getError() iterated $element['#parents'] for the toggler and
+   * emitted "Undefined array key #parents" — which BrowserTestBase escalates
+   * to a failure and which masks the real validation error. This test loads
+   * such a form, confirms the toggler is present, submits to force a
+   * validation error, and asserts the real error is shown with no PHP
+   * warning. With the explicit empty #parents on the toggler it passes;
+   * without it the run fails on the warning.
+   */
+  public function testTogglerParentsOnConfigTargetForm(): void {
+    $this->drupalLogin($this->adminUser);
+    $this->drupalGet('/admin/config/domain_config_ui_test/form4');
+    $this->assertSession()->statusCodeEquals(200);
+    // The toggler is attached via the #after_build path on this form.
+    $this->assertSession()->linkExists('Enable domain configuration');
+
+    // Submitting triggers the forced validation error, so the form error
+    // walker runs over every element including the toggler.
+    $this->submitForm(['field1' => 'whatever'], 'Save configuration');
+    $this->assertSession()->statusCodeEquals(200);
+    $this->assertSession()->pageTextContains('Field 1 is invalid (test fixture).');
   }
 
 }

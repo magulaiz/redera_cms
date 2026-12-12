@@ -27,6 +27,10 @@ class DomainAdminElementTest extends DomainTestBase {
   protected function setUp(): void {
     parent::setUp();
 
+    // Registering an account redirects to the front page, so give the site one
+    // that the new account can read.
+    $this->createFrontPageNode();
+
     // Create 5 domains.
     $this->domainCreateTestDomains(5);
   }

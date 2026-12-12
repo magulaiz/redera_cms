@@ -216,10 +216,9 @@ mymodule/config/install/
           system.site.yml
 ```
 
-Lorsqu'une nouvelle entité de domaine est créée, `installDomainOverrides()`
-appelle `ConfigInstallerInterface::installCollectionDefaultConfig()` de Drupal
-pour installer les valeurs par défaut fournies par les modules pour la collection
-de ce domaine.
+Drupal installe ces valeurs par défaut avec le reste de la configuration du
+module, pour les domaines, et leurs langues, qui existent quand le module est
+installé. Un domaine créé ou une langue ajoutée ensuite ne les reçoit pas.
 
 ## Domain Config UI
 
@@ -265,8 +264,13 @@ d'un domaine échoue, le update hook lève une `UpdateException` avec les détai
 | `domain.config_factory_override` | `DomainConfigFactoryOverride` | Surcharges de configuration par domaine seul (priorité -253) |
 | `domain.language.config_factory_override` | `DomainLanguageConfigFactoryOverride` | Surcharges de configuration domaine+langue (priorité -252) |
 | `domain.language_manager` | `DomainConfigLanguageManager` | Décore `language_manager` pour intégrer les surcharges linguistiques de domaine |
-| `domain_config.library.discovery.collector` | `DomainConfigLibraryDiscoveryCollector` | Décore la découverte de bibliothèques pour varier par domaine |
+| `domain_config.library.discovery.collector` | `DomainConfigLibraryDiscoveryCollector` | Décore le collecteur de cache de la découverte de bibliothèques pour que les définitions soient mises en cache par domaine |
 | `domain_config.config_migration` | `DomainConfigMigration` | Service de migration 2.x &rarr; 3.x |
+
+`DomainConfigServiceProvider` dirige ce décorateur vers le service avec lequel
+le cœur en cours d'exécution construit les informations de bibliothèques :
+`library.discovery.collector` jusqu'à Drupal 11.0, et `library.discovery` à
+partir de Drupal 11.1, où le cœur y a déplacé le collecteur de cache.
 
 ## Issues associées
 

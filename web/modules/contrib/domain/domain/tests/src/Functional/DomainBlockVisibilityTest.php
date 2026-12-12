@@ -5,6 +5,7 @@ namespace Drupal\Tests\domain\Functional;
 use Drupal\Core\Session\AccountInterface;
 use Drupal\Tests\block\Functional\AssertBlockAppearsTrait;
 use Drupal\Tests\block\Traits\BlockCreationTrait;
+use Drupal\user\Entity\Role;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
 
@@ -37,7 +38,7 @@ class DomainBlockVisibilityTest extends DomainTestBase {
     $block = $this->placeBlock('domain_nav_block');
 
     // Let the anon user view the block.
-    user_role_grant_permissions(AccountInterface::ANONYMOUS_ROLE, ['use domain nav block']);
+    $this->grantPermissions(Role::load(AccountInterface::ANONYMOUS_ROLE), ['use domain nav block']);
 
     // Load the homepage. All links should appear.
     foreach ($domains as $domain) {

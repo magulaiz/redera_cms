@@ -19,7 +19,7 @@ domain_config_ui.inline_action:
   requirements:
     _permission: 'administer domain config ui'
     _csrf_token: 'TRUE'
-    op: 'enable|disable'
+    op: 'enable'
 domain_config_ui.inspect:
   path: '/admin/config/domain/config_ui/inspect/{domain_id}/{config_name}'
   defaults:

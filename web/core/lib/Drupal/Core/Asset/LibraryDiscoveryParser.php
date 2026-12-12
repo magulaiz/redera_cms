@@ -2,8 +2,6 @@
 
 namespace Drupal\Core\Asset;
 
-use Drupal\Component\FileCache\FileCacheFactory;
-use Drupal\Component\FileCache\FileCacheInterface;
 use Drupal\Component\Serialization\Exception\InvalidDataTypeException;
 use Drupal\Component\Utility\NestedArray;
 use Drupal\Core\Asset\Exception\IncompleteLibraryDefinitionException;
@@ -12,11 +10,11 @@ use Drupal\Core\Asset\Exception\InvalidLibraryFileException;
 use Drupal\Core\Asset\Exception\LibraryDefinitionMissingLicenseException;
 use Drupal\Core\Extension\ExtensionPathResolver;
 use Drupal\Core\Extension\ModuleHandlerInterface;
-use Drupal\Core\Serialization\Yaml;
 use Drupal\Core\StreamWrapper\StreamWrapperManagerInterface;
 use Drupal\Core\Theme\ComponentPluginManager;
 use Drupal\Core\Theme\ActiveTheme;
 use Drupal\Core\Theme\ThemeManagerInterface;
+use Drupal\Core\Utility\YamlCacheCollector;
 use Drupal\Core\Plugin\Component;
 
 /**
@@ -24,89 +22,20 @@ use Drupal\Core\Plugin\Component;
  */
 class LibraryDiscoveryParser {
 
-  /**
-   * The module handler.
-   *
-   * @var \Drupal\Core\Extension\ModuleHandlerInterface
-   */
-  protected $moduleHandler;
-
-  /**
-   * The theme manager.
-   *
-   * @var \Drupal\Core\Theme\ThemeManagerInterface
-   */
-  protected $themeManager;
-
-  /**
-   * The app root.
-   *
-   * @var string
-   */
-  protected $root;
-
-  /**
-   * The stream wrapper manager.
-   *
-   * @var \Drupal\Core\StreamWrapper\StreamWrapperManagerInterface
-   */
-  protected $streamWrapperManager;
-
-  /**
-   * The libraries directory file finder.
-   *
-   * @var \Drupal\Core\Asset\LibrariesDirectoryFileFinder
-   */
-  protected $librariesDirectoryFileFinder;
-
-  /**
-   * The component plugin manager.
-   *
-   * @var \Drupal\Core\Theme\ComponentPluginManager
-   */
-  protected $componentPluginManager;
-
-  /**
-   * The extension path resolver.
-   *
-   * @var \Drupal\Core\Extension\ExtensionPathResolver
-   */
-  protected $extensionPathResolver;
-
-  /**
-   * The file cache.
-   *
-   * @var \Drupal\Component\FileCache\FileCacheInterface
-   */
-  protected FileCacheInterface $fileCache;
-
-  /**
-   * Constructs a new LibraryDiscoveryParser instance.
-   *
-   * @param string $root
-   *   The app root.
-   * @param \Drupal\Core\Extension\ModuleHandlerInterface $module_handler
-   *   The module handler.
-   * @param \Drupal\Core\Theme\ThemeManagerInterface $theme_manager
-   *   The theme manager.
-   * @param \Drupal\Core\StreamWrapper\StreamWrapperManagerInterface $stream_wrapper_manager
-   *   The stream wrapper manager.
-   * @param \Drupal\Core\Asset\LibrariesDirectoryFileFinder $libraries_directory_file_finder
-   *   The libraries directory file finder.
-   * @param \Drupal\Core\Extension\ExtensionPathResolver $extension_path_resolver
-   *   The extension path resolver.
-   * @param \Drupal\Core\Theme\ComponentPluginManager $component_plugin_manager
-   *   The component plugin manager.
-   */
-  public function __construct($root, ModuleHandlerInterface $module_handler, ThemeManagerInterface $theme_manager, StreamWrapperManagerInterface $stream_wrapper_manager, LibrariesDirectoryFileFinder $libraries_directory_file_finder, ExtensionPathResolver $extension_path_resolver, ComponentPluginManager $component_plugin_manager) {
-    $this->root = $root;
-    $this->moduleHandler = $module_handler;
-    $this->themeManager = $theme_manager;
-    $this->streamWrapperManager = $stream_wrapper_manager;
-    $this->librariesDirectoryFileFinder = $libraries_directory_file_finder;
-    $this->extensionPathResolver = $extension_path_resolver;
-    $this->fileCache = FileCacheFactory::get('library_parser');
-    $this->componentPluginManager = $component_plugin_manager;
+  public function __construct(
+    protected string $appRoot,
+    protected ModuleHandlerInterface $moduleHandler,
+    protected ThemeManagerInterface $themeManager,
+    protected StreamWrapperManagerInterface $streamWrapperManager,
+    protected LibrariesDirectoryFileFinder $librariesDirectoryFileFinder,
+    protected ExtensionPathResolver $extensionPathResolver,
+    protected ComponentPluginManager $componentPluginManager,
+    protected ?YamlCacheCollector $yamlCacheCollector = NULL,
+  ) {
+    if (!isset($yamlCacheCollector)) {
+      $this->yamlCacheCollector = \Drupal::service('libraries.parsing_cache');
+      @trigger_error('Calling ' . __METHOD__ . '() without the $yamlCacheCollector argument is deprecated in drupal:11.4.0 and it will be required in drupal:12.0.0. See https://www.drupal.org/node/3593451', E_USER_DEPRECATED);
+    }
   }
 
   /**
@@ -157,7 +86,7 @@ class LibraryDiscoveryParser {
       if (!isset($library['js']) && !isset($library['css']) && !isset($library['drupalSettings']) && !isset($library['dependencies'])) {
         throw new IncompleteLibraryDefinitionException(sprintf("Incomplete library definition for definition '%s' in extension '%s'", $id, $extension));
       }
-      $library += ['dependencies' => [], 'js' => [], 'css' => []];
+      $library += ['dependencies' => [], 'js' => [], 'css' => [], 'fonts' => []];
 
       if (isset($library['header']) && !is_bool($library['header'])) {
         throw new \LogicException(sprintf("The 'header' key in the library definition '%s' in extension '%s' is invalid: it must be a boolean.", $id, $extension));
@@ -188,23 +117,45 @@ class LibraryDiscoveryParser {
         ];
       }
 
-      foreach (['js', 'css'] as $type) {
+      // Default aggregate_target to FALSE if it's not set.
+      foreach (['css', 'js'] as $type) {
+        if (!isset($library['aggregate_target'][$type])) {
+          $library['aggregate_target'][$type] = FALSE;
+        }
+      }
+
+      foreach (['js', 'css', 'fonts'] as $type) {
         // Prepare (flatten) the SMACSS-categorized definitions.
         // @todo After Asset(ic) changes, retain the definitions as-is and
         //   properly resolve dependencies for all (css) libraries per category,
         //   and only once prior to rendering out an HTML page.
         if ($type == 'css' && !empty($library[$type])) {
+          assert(static::validateCssLibrary($library[$type]) !== 3, 'CSS file options must be an array. Use {} when no options are needed. See https://www.drupal.org/node/2274843.');
           assert(static::validateCssLibrary($library[$type]) < 2, 'CSS files should be specified as key/value pairs, where the values are configuration options. See https://www.drupal.org/node/2274843.');
           assert(static::validateCssLibrary($library[$type]) === 0, 'CSS must be nested under a category. See https://www.drupal.org/node/2274843.');
           foreach ($library[$type] as $category => $files) {
             $category_weight = 'CSS_' . strtoupper($category);
             assert(defined($category_weight), 'Invalid CSS category: ' . $category . '. See https://www.drupal.org/node/2274843.');
             foreach ($files as $source => $options) {
-              if (!isset($options['weight'])) {
+              if (isset($options['weight'])) {
+                @trigger_error('Setting a custom weight for CSS files is deprecated in drupal:11.5.0 and is removed in drupal:13.0.0. Use library dependencies or before/after declarations instead. See https://www.drupal.org/node/3467489', E_USER_DEPRECATED);
+                // Negative weights for CSS were previously used to put files
+                // before core libraries that set their own negative weights,
+                // but now that the core weights are removed, this can create
+                // CSS ordering bugs. Completely ignore negative weights in
+                // addition to triggering the deprecation. On the other hand,
+                // positive weights while not supported from 13.0.0 are less
+                // likely to create bugs, so continue to respect those for now.
+                if ($options['weight'] < 0) {
+                  $options['weight'] = 0;
+                }
+              }
+              else {
                 $options['weight'] = 0;
               }
               // Apply the corresponding weight defined by CSS_* constants.
               $options['weight'] += constant($category_weight);
+              $options['category'] = $category;
               $library[$type][$source] = $options;
             }
             unset($library[$type][$category]);
@@ -216,9 +167,14 @@ class LibraryDiscoveryParser {
           if (!is_array($options)) {
             $options = [];
           }
-          if ($type == 'js' && isset($options['weight']) && $options['weight'] > 0) {
-            throw new \UnexpectedValueException("The $extension/$id library defines a positive weight for '$source'. Only negative weights are allowed (but should be avoided). Instead of a positive weight, specify accurate dependencies for this library.");
+          if ($type == 'js' && isset($options['weight'])) {
+            if ($options['weight'] > 0) {
+              throw new \UnexpectedValueException("The $extension/$id library defines a positive weight for '$source'. Only negative weights are allowed (but should be avoided). Instead of a positive weight, specify accurate dependencies for this library.");
+            }
+            $options['weight'] = 0;
+            @trigger_error('Setting a custom weight for JavaScript files is deprecated in drupal:11.5.0 and is removed in drupal:13.0.0. Use library dependencies or before/after declarations instead. See https://www.drupal.org/node/3467489', E_USER_DEPRECATED);
           }
+
           // Unconditionally apply default groups for the defined asset files.
           // The library system is a dependency management system. Each library
           // properly specifies its dependencies instead of relying on a custom
@@ -349,6 +305,13 @@ class LibraryDiscoveryParser {
    *   - The root libraries directory.
    *   - A libraries directory in the selected installation profile, for
    *     example: profiles/my_install_profile/libraries.
+   * - aggregate_target: an array with css and js keys, that creates a unique
+   *   CSS or JavaScript aggregate, either for the individual library when set
+   *   to TRUE, or when set to an arbitrary string, or for any libraries where
+   *   the aggregate_target string matches. This allows the aggregate to be
+   *   loaded in isolation from other libraries on the page, improving browser
+   *   and CDN cache hit rates. The CSS and JavaScript keys function
+   *   independently so that the behavior can be set per asset type.
    * - dependencies: A list of libraries this library depends on.
    * - version: The library version. The string "VERSION" can be used to mean
    *   the current Drupal core version.
@@ -386,21 +349,16 @@ class LibraryDiscoveryParser {
     $libraries = [];
 
     $library_file = $path . '/' . $extension . '.libraries.yml';
-    $library_path = $this->root . '/' . $library_file;
+    $library_path = $this->appRoot . '/' . $library_file;
 
-    if (file_exists($library_path)) {
-      $libraries = $this->fileCache->get($library_path);
-      if ($libraries === NULL) {
-        try {
-          $libraries = Yaml::decode(file_get_contents($this->root . '/' . $library_file)) ?? [];
-          $this->fileCache->set($library_path, $libraries);
-        }
-        catch (InvalidDataTypeException $e) {
-          // Rethrow a more helpful exception to provide context.
-          throw new InvalidLibraryFileException(sprintf('Invalid library definition in %s: %s', $library_file, $e->getMessage()), 0, $e);
-        }
-      }
+    try {
+      $libraries = $this->yamlCacheCollector->get($library_path);
     }
+    catch (InvalidDataTypeException $e) {
+      // Rethrow a more helpful exception to provide context.
+      throw new InvalidLibraryFileException(sprintf('Invalid library definition in %s: %s', $library_file, $e->getMessage()), 0, $e);
+    }
+
     // Core also provides additional libraries that don't come from the YAML,
     // file nor the hook_library_info_build. They come from single-directory
     // component definitions.
@@ -530,7 +488,7 @@ class LibraryDiscoveryParser {
         // Process libraries overrides.
         if (isset($libraries_overrides["$extension/$library_name"])) {
           if (isset($library['deprecated'])) {
-            $override_message = sprintf('Theme "%s" is overriding a deprecated library.', $extension);
+            $override_message = sprintf('Theme "%s" is overriding a deprecated library.', $active_theme->getName());
             $library_deprecation = str_replace('%library_id%', "$extension/$library_name", $library['deprecated']);
             // phpcs:ignore Drupal.Semantics.FunctionTriggerError
             @trigger_error("$override_message $library_deprecation", E_USER_DEPRECATED);
@@ -655,6 +613,7 @@ class LibraryDiscoveryParser {
    *     - 0 if the library definition is valid
    *     - 1 if the library definition has improper nesting
    *     - 2 if the library definition specifies files as an array
+   *     - 3 if the library definition is missing options for a file
    */
   public static function validateCssLibrary($library) {
     $categories = [];
@@ -665,6 +624,9 @@ class LibraryDiscoveryParser {
       }
       $categories[] = $category;
       foreach ($files as $options) {
+        if ($options === NULL) {
+          return 3;
+        }
         if (!is_array($options)) {
           return 1;
         }

@@ -6,6 +6,8 @@ namespace Drupal\KernelTests\Core\Entity;
 
 use Drupal\Core\Database\Database;
 use Drupal\Core\Entity\Query\QueryException;
+use Drupal\Core\Field\FieldStorageDefinitionInterface;
+use Drupal\Core\Language\LanguageInterface;
 use Drupal\entity_test\Entity\EntityTest;
 use Drupal\entity_test\Entity\EntityTestMulRev;
 use Drupal\entity_test\EntityTestHelper;
@@ -66,6 +68,13 @@ class EntityQueryTest extends EntityKernelTestBase {
   public $figures;
 
   /**
+   * Field name for the unlimited cardinality figures field.
+   *
+   * @var string
+   */
+  public $figuresUnlimited;
+
+  /**
    * The entity_test_mulrev entity storage.
    *
    * @var \Drupal\Core\Entity\EntityStorageInterface
@@ -83,13 +92,18 @@ class EntityQueryTest extends EntityKernelTestBase {
     $this->installConfig(['language']);
 
     $figures = $this->randomMachineName();
+    $figures_unlimited = $this->randomMachineName();
     $greetings = $this->randomMachineName();
-    foreach ([$figures => 'shape', $greetings => 'text'] as $field_name => $field_type) {
+    foreach ([
+      $figures => ['shape', 2],
+      $figures_unlimited => ['shape', FieldStorageDefinitionInterface::CARDINALITY_UNLIMITED],
+      $greetings => ['text', 2],
+    ] as $field_name => [$field_type, $cardinality]) {
       $field_storage = FieldStorageConfig::create([
         'field_name' => $field_name,
         'entity_type' => 'entity_test_mulrev',
         'type' => $field_type,
-        'cardinality' => 2,
+        'cardinality' => $cardinality,
       ]);
       $field_storage->save();
       $field_storages[] = $field_storage;
@@ -169,10 +183,12 @@ class EntityQueryTest extends EntityKernelTestBase {
           $entity->getTranslation($units[$key][1])->{$units[$key][0]}[] = $units[$key][2];
         }
       }
+      $entity->{$figures_unlimited} = $entity->{$figures}->getValue();
       $entity->save();
     }
     $this->bundles = $bundles;
     $this->figures = $figures;
+    $this->figuresUnlimited = $figures_unlimited;
     $this->greetings = $greetings;
     $this->storage = $this->container->get('entity_type.manager')->getStorage('entity_test_mulrev');
   }
@@ -183,6 +199,7 @@ class EntityQueryTest extends EntityKernelTestBase {
   public function testEntityQuery(): void {
     $greetings = $this->greetings;
     $figures = $this->figures;
+    $figures_unlimited = $this->figuresUnlimited;
     $this->queryResults = $this->storage
       ->getQuery()
       ->accessCheck(FALSE)
@@ -257,6 +274,18 @@ class EntityQueryTest extends EntityKernelTestBase {
     // Unit 0 and unit 1, so bits 0 1.
     $this->assertResult(3, 7, 11, 15);
 
+    // Do the same test with an unlimited cardinality field.
+    $query = $this->storage->getQuery()->accessCheck(FALSE);
+    $group_blue = $query->andConditionGroup()->condition("$figures_unlimited.color", 'blue');
+    $group_red = $query->andConditionGroup()->condition("$figures_unlimited.color", 'red');
+    $this->queryResults = $query
+      ->condition($group_blue)
+      ->condition($group_red)
+      ->sort('revision_id')
+      ->execute();
+    // Unit 0 and unit 1, so bits 0 1.
+    $this->assertResult(3, 7, 11, 15);
+
     // Do the same test but with IN operator.
     $query = $this->storage->getQuery()->accessCheck(FALSE);
     $group_blue = $query->andConditionGroup()->condition("$figures.color", ['blue'], 'IN');
@@ -288,6 +317,28 @@ class EntityQueryTest extends EntityKernelTestBase {
       ->execute();
     // Bit 0 or 1 is on but 2 and 3 are not.
     $this->assertResult(1, 2, 3);
+
+    // Passing LanguageInterface::LANGCODE_DEFAULT as the langcode makes the
+    // query join via the 'default_langcode' column instead of a literal
+    // language code match, so the condition applies to whichever language is
+    // the entity's default.
+    $entity = EntityTestMulRev::load(1);
+    $default_name = $entity->name->value;
+    $tr_name = $entity->getTranslation('tr')->name->value;
+    $this->queryResults = $this->storage
+      ->getQuery()
+      ->accessCheck(FALSE)
+      ->condition('name.value', $default_name, '=', LanguageInterface::LANGCODE_DEFAULT)
+      ->execute();
+    $this->assertResult(1);
+    // A name that lives only in a non-default translation must not match.
+    $this->queryResults = $this->storage
+      ->getQuery()
+      ->accessCheck(FALSE)
+      ->condition('name.value', $tr_name, '=', LanguageInterface::LANGCODE_DEFAULT)
+      ->execute();
+    $this->assertResult();
+
     // Now update the 'merhaba' string to xsiemax which is not a meaningful
     // word but allows us to test revisions and string operations.
     $ids = $this->storage
@@ -692,6 +743,32 @@ class EntityQueryTest extends EntityKernelTestBase {
       ->execute();
 
     $this->assertResult(4, 6, 12, 14);
+  }
+
+  /**
+   * Tests an AND group of OR groups on a multi-value field.
+   */
+  public function testAndGroupOfOrGroupsOnMultiValueField(): void {
+    foreach ([$this->figures, $this->figuresUnlimited] as $field_name) {
+      $query = $this->storage->getQuery()->accessCheck(FALSE);
+
+      $red_or_square = $query->orConditionGroup()
+        ->condition("$field_name.color", 'red')
+        ->condition("$field_name.shape", 'square');
+      $blue_or_hexagon = $query->orConditionGroup()
+        ->condition("$field_name.color", 'blue')
+        ->condition("$field_name.shape", 'hexagon');
+      $and = $query->andConditionGroup()
+        ->condition($red_or_square)
+        ->condition($blue_or_hexagon);
+
+      $this->queryResults = $query
+        ->condition($and)
+        ->sort('revision_id')
+        ->execute();
+      // Only entities that match both OR groups should be found.
+      $this->assertResult(3, 7, 11, 15);
+    }
   }
 
   /**
@@ -1139,6 +1216,58 @@ class EntityQueryTest extends EntityKernelTestBase {
   }
 
   /**
+   * Tests that array keys cannot inject SQL.
+   */
+  public function testCaseInsensitiveInWithAssociativeArrayKeys(): void {
+    $bundle = $this->randomMachineName();
+    EntityTestHelper::createBundle($bundle, entity_type: 'entity_test_mulrev');
+
+    $field_storage = FieldStorageConfig::create([
+      'field_name' => 'field_ci',
+      'entity_type' => 'entity_test_mulrev',
+      'type' => 'string',
+      'cardinality' => 1,
+      'translatable' => FALSE,
+      'settings' => [
+        'case_sensitive' => FALSE,
+      ],
+    ]);
+    $field_storage->save();
+
+    FieldConfig::create([
+      'field_storage' => $field_storage,
+      'bundle' => $bundle,
+    ])->save();
+
+    $entity = EntityTestMulRev::create([
+      'type' => $bundle,
+      'name' => $this->randomMachineName(),
+      'langcode' => 'en',
+      'field_ci' => 'Needle',
+    ]);
+    $entity->save();
+
+    $result = $this->storage
+      ->getQuery()
+      ->accessCheck(FALSE)
+      ->condition('field_ci', [
+        "evil) OR 1=1 --" => 'needle',
+        "x'); DROP TABLE {entity_test_mulrev} --" => 'NEEDLE',
+      ], 'IN')
+      ->execute();
+    $this->assertCount(1, $result);
+    $this->assertSame([(string) $entity->getRevisionId() => (string) $entity->id()], $result);
+
+    // Verify the table still exists.
+    $second = $this->storage
+      ->getQuery()
+      ->accessCheck(FALSE)
+      ->condition('field_ci', ['needle'], 'IN')
+      ->execute();
+    $this->assertCount(1, $second);
+  }
+
+  /**
    * Tests base fields with multiple columns.
    */
   public function testBaseFieldMultipleColumns(): void {
@@ -1381,7 +1510,9 @@ class EntityQueryTest extends EntityKernelTestBase {
    * Test the entity query alter hooks are invoked.
    *
    * Hook functions in field_test.module add additional conditions to the query
-   * removing entities with specific ids.
+   * removing entities with specific ids. The alterations are also applied when
+   * the query is cast to a string, so its string representation matches the
+   * query that is executed.
    */
   public function testAlterHook(): void {
     $basicQuery = $this->storage
@@ -1393,15 +1524,18 @@ class EntityQueryTest extends EntityKernelTestBase {
 
     // Verify assumptions about the unaltered result.
     $query = clone $basicQuery;
+    // The unaltered query does not contain the condition added by the hook.
+    $this->assertDoesNotMatchRegularExpression("/<>\s*'5'/", (string) $query);
     $this->queryResults = $query->execute();
     $this->assertResult(5, 7, 13, 15);
 
     // field_test_entity_query_alter() removes the entity with id '5'.
     $query = clone $basicQuery;
-    $this->queryResults = $query
-      // Add a tag that no hook function matches.
-      ->addTag('entity_query_alter_hook_test')
-      ->execute();
+    $query->addTag('entity_query_alter_hook_test');
+    // Casting the query to a string applies the alter hooks, so the added
+    // condition is reflected even before the query is executed.
+    $this->assertMatchesRegularExpression("/<>\s*'5'/", (string) $query);
+    $this->queryResults = $query->execute();
     $this->assertResult(7, 13, 15);
 
     // field_test_entity_query_entity_test_mulrev_alter() removes the
@@ -1472,6 +1606,28 @@ class EntityQueryTest extends EntityKernelTestBase {
   }
 
   /**
+   * Tests langcode key handling for revision data table joins.
+   */
+  public function testRevisionDataTableJoinUsesConfiguredLangcodeKey(): void {
+    $entity_type_manager = $this->container->get('entity_type.manager');
+    $entity_type = $entity_type_manager->getActiveDefinition('entity_test_mulrev');
+    $keys = $entity_type->getKeys();
+    $keys['langcode'] = 'language';
+    $entity_type->set('entity_keys', $keys);
+
+    $query = $this->storage
+      ->getQuery()
+      ->accessCheck(FALSE)
+      ->condition('name.value', $this->randomMachineName(), '=', 'tr')
+      ->allRevisions();
+
+    $query_string = (string) $query;
+    $this->assertStringContainsString('entity_test_mulrev_property_revision', $query_string);
+    $this->assertMatchesRegularExpression('/"entity_test_mulrev_property_revision"\."language"\s*=\s*\'tr\'/', $query_string);
+    $this->assertDoesNotMatchRegularExpression('/"entity_test_mulrev_property_revision"\."langcode"\s*=\s*\'tr\'/', $query_string);
+  }
+
+  /**
    * Tests __toString().
    */
   public function testToString(): void {
@@ -1523,7 +1679,7 @@ class EntityQueryTest extends EntityKernelTestBase {
    */
   public function testAccessCheckSpecified(): void {
     $this->expectException(QueryException::class);
-    $this->expectExceptionMessage('Entity queries must explicitly set whether the query should be access checked or not. See Drupal\Core\Entity\Query\QueryInterface::accessCheck().');
+    $this->expectExceptionMessageIs('Entity queries must explicitly set whether the query should be access checked or not. See Drupal\Core\Entity\Query\QueryInterface::accessCheck().');
     // We are purposely testing an entity query without access check, so we need
     // to tell PHPStan to ignore this.
     // @phpstan-ignore-next-line

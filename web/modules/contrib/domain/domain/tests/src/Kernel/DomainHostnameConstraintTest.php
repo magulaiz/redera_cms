@@ -186,6 +186,100 @@ class DomainHostnameConstraintTest extends KernelTestBase {
   }
 
   /**
+   * Tests that a port must be a number from 1 to 65535.
+   */
+  public function testPortOutOfRange(): void {
+    foreach (['example.com:', 'example.com:-1', 'example.com:0', 'example.com:99999', 'example.com:+80'] as $hostname) {
+      $messages = $this->getMessagesForPropertyPath(
+        $this->validateDomain($this->createDomainEntity($hostname)),
+        'hostname'
+      );
+      $this->assertContains('The port protocol must be an integer.', $messages, $hostname);
+    }
+    $messages = $this->getMessagesForConstraint(
+      $this->validateDomain($this->createDomainEntity('example.com:65535')),
+      'DomainHostnameConstraint'
+    );
+    $this->assertEmpty($messages, 'The highest port is valid.');
+  }
+
+  /**
+   * Tests that a trailing newline never passes the character check.
+   */
+  public function testTrailingNewline(): void {
+    $messages = $this->getMessagesForPropertyPath(
+      $this->validateDomain($this->createDomainEntity("example.com\n")),
+      'hostname'
+    );
+    $this->assertContains('Only alphanumeric characters, dashes, and a colon are allowed.', $messages);
+  }
+
+  /**
+   * Tests that URL syntax is rejected when non-ASCII hostnames are allowed.
+   */
+  public function testNonAsciiRejectsUrlSyntax(): void {
+    $this->config('domain.settings')
+      ->set('allow_non_ascii', TRUE)
+      ->save();
+    foreach ([
+      'good.example.com@evil.example.org',
+      'example.com/path',
+      'with space.example.com',
+      "example.com\n",
+      'example.com?x',
+      'example.com#x',
+    ] as $hostname) {
+      $messages = $this->getMessagesForPropertyPath(
+        $this->validateDomain($this->createDomainEntity($hostname)),
+        'hostname'
+      );
+      $this->assertContains('Only alphanumeric characters, dashes, and a colon are allowed.', $messages, $hostname);
+    }
+  }
+
+  /**
+   * Tests that an uppercase path prefix is rejected in both modes.
+   */
+  public function testUppercasePathPrefix(): void {
+    foreach ([FALSE, TRUE] as $non_ascii) {
+      $this->config('domain.settings')
+        ->set('allow_non_ascii', $non_ascii)
+        ->save();
+      $domain = $this->createDomainEntity('example.com');
+      $domain->setPathPrefix('FR');
+      $this->assertNotEmpty($this->getMessagesForPropertyPath($this->validateDomain($domain), 'path_prefix'));
+      $this->assertFalse(Domain::isValidPathPrefix('FR'));
+      $this->assertFalse(Domain::isValidPathPrefix("fr\n"));
+      $this->assertTrue(Domain::isValidPathPrefix('fr'));
+    }
+    // Lowercase letters of other scripts are valid in non-ASCII mode.
+    $this->assertTrue(Domain::isValidPathPrefix("\u{00E9}t\u{00E9}"));
+
+    // A record that saved with an uppercase prefix keeps saving.
+    $domain = $this->createDomainEntity('example.com');
+    $domain->setPathPrefix('FR');
+    $domain->save();
+    $domain->set('weight', 5);
+    $domain->save();
+    $this->assertSame('FR', $this->container->get('config.storage')->read('domain.record.example_com')['path_prefix']);
+  }
+
+  /**
+   * Tests that a changed hostname is kept by later saves of the same object.
+   */
+  public function testChangedHostnameIsKept(): void {
+    $domain = $this->createDomainEntity('one.example.com');
+    $domain->save();
+    // Showing the domain reads its canonical hostname.
+    $this->assertSame('one.example.com', $domain->getCanonical());
+    $domain->setHostname('new.example.com');
+    $domain->save();
+    $domain->set('name', 'Renamed');
+    $domain->save();
+    $this->assertSame('new.example.com', $this->container->get('config.storage')->read('domain.record.one_example_com')['hostname']);
+  }
+
+  /**
    * Tests that a hostname starting with a dot is rejected.
    */
   public function testStartsWithDot(): void {

@@ -5,6 +5,7 @@ namespace Drupal\domain_alias\Plugin\Validation\Constraint;
 use Drupal\Core\Config\ConfigFactoryInterface;
 use Drupal\Core\DependencyInjection\ContainerInjectionInterface;
 use Drupal\Core\Entity\EntityTypeManagerInterface;
+use Drupal\domain\Plugin\Validation\Constraint\DomainHostnameConstraintValidator;
 use Symfony\Component\DependencyInjection\ContainerInterface;
 use Symfony\Component\Validator\Constraint;
 use Symfony\Component\Validator\ConstraintValidator;
@@ -69,7 +70,7 @@ class DomainAliasPatternConstraintValidator extends ConstraintValidator implemen
     }
     elseif ($colon_count === 1) {
       $port = substr($pattern, strpos($pattern, ':') + 1);
-      if (!is_numeric($port) && $port !== '*') {
+      if ($port !== '*' && !DomainHostnameConstraintValidator::isValidPort($port)) {
         $this->context->addViolation($constraint->invalidPortMessage);
       }
     }

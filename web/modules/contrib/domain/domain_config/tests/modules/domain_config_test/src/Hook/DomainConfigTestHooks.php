@@ -2,6 +2,7 @@
 
 namespace Drupal\domain_config_test\Hook;
 
+use Drupal\Core\Config\ConfigFactoryInterface;
 use Drupal\Core\Hook\Attribute\Hook;
 use Drupal\domain\DomainInterface;
 use Drupal\domain\DomainNegotiationContext;
@@ -13,6 +14,7 @@ class DomainConfigTestHooks {
 
   public function __construct(
     protected DomainNegotiationContext $domainNegotiationContext,
+    protected ConfigFactoryInterface $configFactory,
   ) {}
 
   /**
@@ -21,6 +23,21 @@ class DomainConfigTestHooks {
   #[Hook('domain_request_alter')]
   public function domainRequestAlter(DomainInterface $domain) {
     $domain->addProperty('config_test', 'aye');
+  }
+
+  /**
+   * Implements hook_library_info_alter().
+   *
+   * Builds a library definition out of configuration, which domain_config
+   * overrides per domain.
+   */
+  #[Hook('library_info_alter')]
+  public function libraryInfoAlter(array &$libraries, string $extension): void {
+    if ($extension === 'domain_config_test' && isset($libraries['domain_probe'])) {
+      $libraries['domain_probe']['version'] = (string) $this->configFactory
+        ->get('domain_config_test.typed')
+        ->get('name');
+    }
   }
 
   /**

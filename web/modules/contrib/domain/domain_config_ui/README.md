@@ -24,7 +24,7 @@ This behavior is covered by the *DomainConfigUIPermissionsTest* and the *DomainC
 
 ## Form usage
 
-By default, the Appearance page and the Basic Site Settings page are enabled for domain-specific forms. Administrators may inspect and expand the form list at the settings page (admin/config/domain/config-ui).
+No form is enabled for domain-specific configuration after installation. Administrators may inspect and expand the form list at the settings page (admin/config/domain/config-ui).
 
 On admin forms that contain configuration, the administrator should see a button to 'Enable / Disable domain configuration'. This button can be used to add or remove a form from domain-sensitivity.
 
@@ -63,13 +63,7 @@ The proper function of any settings is *at the administrator's own risk*. Always
 
 # Installation
 
-If some variable changes are not picked up when the page renders, you may need to add domain-sensitivity to the site's cache.
-
-To do so, clone  `default.services.yml` to `services.yml` and change the `required_cache_contexts` value to add the *domain* context:
-
-```YAML
-    required_cache_contexts: ['languages:language_interface', 'theme', 'user.permissions', 'domain']
-```
+The Domain module adds the *domain* context to the site's `required_cache_contexts` by itself, so rendered pages vary by domain without any change to `services.yml`.
 
 ## Dependencies
 

@@ -73,10 +73,19 @@ class DomainAliasStorage extends ConfigEntityStorage implements DomainAliasStora
    */
   public function loadByHostname($hostname) {
     $patterns = $this->getPatterns($hostname);
+    if ($patterns === []) {
+      return NULL;
+    }
+    // Load every candidate in one lookup, then return the first one in the
+    // order of the patterns, which is their priority.
+    $aliases = [];
+    /** @var \Drupal\domain_alias\DomainAliasInterface $alias */
+    foreach ($this->loadByProperties(['pattern' => $patterns]) as $alias) {
+      $aliases[$alias->getPattern()] ??= $alias;
+    }
     foreach ($patterns as $pattern) {
-      $alias = $this->loadByPattern($pattern);
-      if ($alias instanceof DomainAliasInterface) {
-        return $alias;
+      if (isset($aliases[$pattern])) {
+        return $aliases[$pattern];
       }
     }
     return NULL;

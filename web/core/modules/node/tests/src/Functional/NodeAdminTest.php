@@ -10,6 +10,8 @@ use Drupal\node\Entity\NodeType;
 use Drupal\node\NodeInterface;
 use Drupal\Tests\node\Traits\NodeAccessTrait;
 use Drupal\user\RoleInterface;
+use Drupal\node\NodeAccessRebuild;
+use Drupal\user\Entity\Role;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
 
@@ -69,7 +71,9 @@ class NodeAdminTest extends NodeTestBase {
     // Remove the "view own unpublished content" permission which is set
     // by default for authenticated users so we can test this permission
     // correctly.
-    user_role_revoke_permissions(RoleInterface::AUTHENTICATED_ID, ['view own unpublished content']);
+    Role::loadOverrideFree(RoleInterface::AUTHENTICATED_ID)->revokePermissions([
+      'view own unpublished content',
+    ])->save();
 
     $this->adminUser = $this->drupalCreateUser([
       'access administration pages',
@@ -258,7 +262,7 @@ class NodeAdminTest extends NodeTestBase {
   public function testContentAdminPageWithLimitedContentViewer(): void {
     \Drupal::service('module_installer')->install(['node_access_test']);
     $this->addPrivateField(NodeType::load('page'));
-    node_access_rebuild();
+    \Drupal::service(NodeAccessRebuild::class)->rebuild();
 
     $role_id = $this->drupalCreateRole([
       'access content overview',

@@ -72,6 +72,12 @@ class WorkspaceManager implements WorkspaceManagerInterface {
     if (!isset($this->activeWorkspace)) {
       $request = $this->requestStack->getCurrentRequest();
 
+      // Early middlewares can trigger alias lookups before a request is on the
+      // stack. No workspace can be negotiated yet, so don't cache the result.
+      if (!$request) {
+        return NULL;
+      }
+
       foreach ($this->negotiators as $negotiator) {
         if ($negotiator->applies($request)) {
           if ($workspace_id = $negotiator->getActiveWorkspaceId($request)) {
@@ -144,11 +150,13 @@ class WorkspaceManager implements WorkspaceManagerInterface {
    * @param \Drupal\workspaces\WorkspaceInterface|null $workspace
    *   The workspace to set as active or NULL to switch out of the currently
    *   active workspace.
+   * @param bool $is_temporary
+   *   Whether this is a temporary switch that will be automatically reverted.
    *
    * @throws \Drupal\workspaces\WorkspaceAccessException
    *   Thrown when the current user doesn't have access to view the workspace.
    */
-  protected function doSwitchWorkspace($workspace) {
+  protected function doSwitchWorkspace($workspace, bool $is_temporary = FALSE) {
     // If the current user doesn't have access to view the workspace, they
     // shouldn't be allowed to switch to it, except in CLI processes.
     if ($workspace && PHP_SAPI !== 'cli' && !$workspace->access('view')) {
@@ -158,7 +166,7 @@ class WorkspaceManager implements WorkspaceManagerInterface {
     $previous_workspace = $this->activeWorkspace ?: NULL;
     $this->activeWorkspace = $workspace ?: FALSE;
 
-    $event = new WorkspaceSwitchEvent($this->activeWorkspace ?: NULL, $previous_workspace);
+    $event = new WorkspaceSwitchEvent($this->activeWorkspace ?: NULL, $previous_workspace, $is_temporary);
     ($this->eventDispatcher)()->dispatch($event);
   }
 
@@ -179,16 +187,18 @@ class WorkspaceManager implements WorkspaceManagerInterface {
     // workspace.
     $should_switch_workspace = !$previous_active_workspace || $previous_active_workspace->id() != $workspace_id;
     if ($should_switch_workspace) {
-      $this->doSwitchWorkspace($workspace);
-    }
-    $result = $function();
-
-    // Switch back if needed.
-    if ($should_switch_workspace) {
-      $this->doSwitchWorkspace($previous_active_workspace);
+      $this->doSwitchWorkspace($workspace, TRUE);
     }
 
-    return $result;
+    try {
+      return $function();
+    }
+    finally {
+      // Switch back if needed, even when the callback throws an exception.
+      if ($should_switch_workspace) {
+        $this->doSwitchWorkspace($previous_active_workspace, TRUE);
+      }
+    }
   }
 
   /**
@@ -199,23 +209,25 @@ class WorkspaceManager implements WorkspaceManagerInterface {
 
     // Switch to Live if we're in a workspace.
     if ($previous_active_workspace) {
-      $this->doSwitchWorkspace(NULL);
-    }
-    $result = $function();
-
-    // Switch back if needed.
-    if ($previous_active_workspace) {
-      $this->doSwitchWorkspace($previous_active_workspace);
+      $this->doSwitchWorkspace(NULL, TRUE);
     }
 
-    return $result;
+    try {
+      return $function();
+    }
+    finally {
+      // Switch back if needed, even when the callback throws an exception.
+      if ($previous_active_workspace) {
+        $this->doSwitchWorkspace($previous_active_workspace, TRUE);
+      }
+    }
   }
 
   /**
    * {@inheritdoc}
    */
   public function purgeDeletedWorkspacesBatch() {
-    @trigger_error(__METHOD__ . ' is deprecated in drupal:11.3.0 and is removed from drupal:12.0.0. There is no replacement. See https://www.drupal.org/node/3553582', E_USER_DEPRECATED);
+    @trigger_error(__METHOD__ . '() is deprecated in drupal:11.3.0 and is removed from drupal:12.0.0. There is no replacement. See https://www.drupal.org/node/3553582', E_USER_DEPRECATED);
     \Drupal::service(WorkspacesHooks::class)->cron();
   }
 

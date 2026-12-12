@@ -5,6 +5,7 @@
  * Install, update and uninstall functions for the Domain Access module.
  */
 
+use Drupal\Component\Utility\DeprecationHelper;
 use Drupal\Core\Config\FileStorage;
 use Drupal\Core\Config\InstallStorage;
 use Drupal\domain_source\Hook\DomainSourceEntityHooks;
@@ -41,7 +42,14 @@ function domain_source_install() {
 
   // Use a higher weight than domain_access (20).
   // @see https://www.drupal.org/project/domain/issues/3550142
-  module_set_weight('domain_source', 30);
+  // Core 11.5 replaced module_set_weight() with the ModuleWeight service.
+  // This branch also supports Drupal 10.2, which has only the function.
+  DeprecationHelper::backwardsCompatibleCall(
+    currentVersion: \Drupal::VERSION,
+    deprecatedVersion: '11.5',
+    currentCallable: fn () => \Drupal::service('Drupal\Core\Extension\ModuleWeight')->set('domain_source', 30),
+    deprecatedCallable: fn () => module_set_weight('domain_source', 30),
+  );
 }
 
 /**
@@ -74,7 +82,14 @@ function domain_source_update_8001() {
 function domain_source_update_10001() {
   // Use a higher weight than domain_access (20).
   // @see https://www.drupal.org/project/domain/issues/3550142
-  module_set_weight('domain_source', 30);
+  // Core 11.5 replaced module_set_weight() with the ModuleWeight service.
+  // This branch also supports Drupal 10.2, which has only the function.
+  DeprecationHelper::backwardsCompatibleCall(
+    currentVersion: \Drupal::VERSION,
+    deprecatedVersion: '11.5',
+    currentCallable: fn () => \Drupal::service('Drupal\Core\Extension\ModuleWeight')->set('domain_source', 30),
+    deprecatedCallable: fn () => module_set_weight('domain_source', 30),
+  );
 }
 
 /**

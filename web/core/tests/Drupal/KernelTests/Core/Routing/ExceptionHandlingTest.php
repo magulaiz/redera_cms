@@ -106,7 +106,7 @@ class ExceptionHandlingTest extends KernelTestBase {
     $response = $kernel->handle($request)->prepare($request);
 
     $this->assertEquals(Response::HTTP_FORBIDDEN, $response->getStatusCode());
-    $this->assertEquals('text/html; charset=UTF-8', $response->headers->get('Content-type'));
+    $this->assertEquals('text/html; charset=utf-8', $response->headers->get('Content-type'));
   }
 
   /**
@@ -121,7 +121,29 @@ class ExceptionHandlingTest extends KernelTestBase {
     $response = $kernel->handle($request)->prepare($request);
 
     $this->assertEquals(Response::HTTP_NOT_FOUND, $response->getStatusCode());
-    $this->assertEquals('text/html; charset=UTF-8', $response->headers->get('Content-type'));
+    $this->assertEquals('text/html; charset=utf-8', $response->headers->get('Content-type'));
+  }
+
+  /**
+   * Tests the router context is restored after showing an HTML error page.
+   */
+  public function testRouterContextRestoredAfterErrorPage(): void {
+    /** @var \Symfony\Component\HttpKernel\HttpKernelInterface $kernel */
+    $kernel = \Drupal::getContainer()->get('http_kernel');
+
+    $request = Request::create('/not-found', 'POST');
+    $request->setFormat('html', ['text/html']);
+    $this->assertSame(Response::HTTP_NOT_FOUND, $kernel->handle($request)->getStatusCode());
+
+    // The router must reuse the shared context, not the error page's clone.
+    $this->assertSame(
+      $this->container->get('router.request_context'),
+      $this->container->get('router.no_access_checks')->getContext(),
+    );
+
+    // POST-only routes should not fall back to GET.
+    $response = $kernel->handle(Request::create('/router_test/post-only', 'POST'));
+    $this->assertSame(Response::HTTP_OK, $response->getStatusCode());
   }
 
   /**

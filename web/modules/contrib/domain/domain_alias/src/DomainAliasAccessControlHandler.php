@@ -23,28 +23,21 @@ class DomainAliasAccessControlHandler extends DomainAccessControlHandler {
     $account = $this->prepareUser($account);
     // Check the global permission.
     if ($account->hasPermission('administer domain aliases')) {
-      return AccessResult::allowed();
+      return AccessResult::allowed()->cachePerPermissions();
     }
-    // For other actions we allow admin if they can administer the parent
-    // domains.
+    // For other actions we allow users who administer the parent domain and
+    // have the permission of the operation.
+    $permissions = [
+      'view' => 'view domain aliases',
+      'create' => 'create domain aliases',
+      'update' => 'edit domain aliases',
+      'delete' => 'delete domain aliases',
+    ];
     $domain = $entity->getDomain();
-    // If this account can administer the domain, allow access to actions based
-    // on permission.
-    if (!is_null($domain) && $this->isDomainAdmin($domain, $account)) {
-      if ($operation === 'view' && $account->hasPermission('view domain aliases')) {
-        return AccessResult::allowed();
-      }
-      if ($operation === 'create' && $account->hasPermission('create domain aliases')) {
-        return AccessResult::allowed();
-      }
-      if ($operation === 'update' && $account->hasPermission('edit domain aliases')) {
-        return AccessResult::allowed();
-      }
-      if ($operation === 'delete' && $account->hasPermission('delete domain aliases')) {
-        return AccessResult::allowed();
-      }
+    if (!isset($permissions[$operation]) || !$account->hasPermission($permissions[$operation]) || $domain === NULL) {
+      return AccessResult::forbidden()->cachePerPermissions()->addCacheableDependency($entity);
     }
-    return AccessResult::forbidden();
+    return $this->checkDomainAdminAccess($domain, $account)->addCacheableDependency($entity);
   }
 
 }

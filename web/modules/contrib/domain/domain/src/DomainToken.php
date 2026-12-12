@@ -114,11 +114,13 @@ class DomainToken {
         }
         else {
           $domain = $this->domainNegotiationContext->getDomain();
+          $bubbleable_metadata->addCacheContexts(['domain']);
         }
         break;
 
       case 'current-domain':
         $domain = $this->domainNegotiationContext->getDomain();
+        $bubbleable_metadata->addCacheContexts(['domain']);
         break;
 
       case 'default-domain':
@@ -133,6 +135,15 @@ class DomainToken {
         if (isset($callbacks[$name])) {
           $replacements[$original] = call_user_func_array([$domain, $callbacks[$name]], []);
           $bubbleable_metadata->addCacheableDependency($domain);
+          // The URL is the current page's, on that domain.
+          if ($name === 'url') {
+            $bubbleable_metadata->addCacheContexts(['url']);
+          }
+          // A "variable" scheme follows the scheme of the request, and the
+          // path holds the base path of the request.
+          elseif (in_array($name, ['scheme', 'path'], TRUE)) {
+            $bubbleable_metadata->addCacheContexts(['url.site']);
+          }
         }
       }
     }

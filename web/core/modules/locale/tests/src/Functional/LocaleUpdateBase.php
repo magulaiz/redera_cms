@@ -6,8 +6,11 @@ namespace Drupal\Tests\locale\Functional;
 
 use Drupal\Core\Database\Database;
 use Drupal\Core\File\FileSystemInterface;
+use Drupal\Core\Site\Settings;
 use Drupal\Core\StreamWrapper\PublicStream;
 use Drupal\file\Entity\File;
+use Drupal\locale\LocaleDefaultOptions;
+use Drupal\locale\Model\TranslationUpdateMode;
 use Drupal\Tests\BrowserTestBase;
 
 // cspell:ignore februar januar juni marz
@@ -66,7 +69,7 @@ abstract class LocaleUpdateBase extends BrowserTestBase {
     // tests.
     $this->config('locale.settings')
       ->set('translation.import_enabled', TRUE)
-      ->set('translation.use_source', LOCALE_TRANSLATION_USE_SOURCE_LOCAL)
+      ->set('translation.use_source', TranslationUpdateMode::Local->value)
       ->save();
   }
 
@@ -79,7 +82,14 @@ abstract class LocaleUpdateBase extends BrowserTestBase {
    */
   protected function setTranslationsDirectory($path) {
     \Drupal::service('file_system')->prepareDirectory($path, FileSystemInterface::CREATE_DIRECTORY);
-    $this->config('locale.settings')->set('translation.path', $path)->save();
+    $settings['settings']['locale_translation_path'] = (object) [
+      'value' => $path,
+      'required' => TRUE,
+    ];
+    $this->writeSettings($settings);
+    $settings = Settings::getAll();
+    $settings['locale_translation_path'] = $path;
+    new Settings($settings);
   }
 
   /**
@@ -119,7 +129,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Drupal 8\\n"
 "MIME-Version: 1.0\\n"
-"Content-Type: text/plain; charset=UTF-8\\n"
+"Content-Type: text/plain; charset=utf-8\\n"
 "Content-Transfer-Encoding: 8bit\\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\\n"
 
@@ -234,7 +244,7 @@ EOF;
         'lid' => $string->getId(),
         'language' => $langcode,
         'translation' => $translation,
-        'customized' => LOCALE_NOT_CUSTOMIZED,
+        'customized' => LocaleDefaultOptions::NOT_CUSTOMIZED,
       ])->save();
     }
 
@@ -254,7 +264,7 @@ EOF;
         'lid' => $string->getId(),
         'language' => $langcode,
         'translation' => $translation,
-        'customized' => LOCALE_CUSTOMIZED,
+        'customized' => LocaleDefaultOptions::CUSTOMIZED,
       ])->save();
     }
 

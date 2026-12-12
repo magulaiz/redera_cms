@@ -41,7 +41,7 @@ class NodeRequirements {
     $grant_count = $this->entityTypeManager->getAccessControlHandler('node')->countGrants();
     $has_node_grants_implementations = $this->moduleHandler->hasImplementations('node_grants');
     if ($grant_count != 1 || $has_node_grants_implementations) {
-      $value = $this->translation->formatPlural($grant_count, 'One permission in use', '@count permissions in use', ['@count' => $grant_count]);
+      $value = $this->translation->formatPlural($grant_count, '@count permission in use', '@count permissions in use', ['@count' => $grant_count]);
     }
     else {
       $value = $this->t('Disabled');
@@ -68,15 +68,14 @@ class NodeRequirements {
       $views_storage = $this->entityTypeManager->getStorage('view');
       foreach ($views_storage->loadMultiple($active_view_ids) as $view) {
         foreach ($view->get('display') as $display_id => $display) {
-          if (array_key_exists('filters', $display['display_options'])) {
-            foreach ($display['display_options']['filters'] as $filter) {
-              if (array_key_exists('plugin_id', $filter) && $filter['plugin_id'] === 'node_status') {
-                $node_status_filter_problematic_views[$view->id()][$display_id] = [
-                  'view_label' => $view->label(),
-                  'display_name' => $display['display_title'] ?? $display_id,
-                ];
-                break;
-              }
+          $filters = $display['display_options']['filters'] ?? [];
+          foreach ($filters as $filter) {
+            if (array_key_exists('plugin_id', $filter) && $filter['plugin_id'] === 'node_status') {
+              $node_status_filter_problematic_views[$view->id()][$display_id] = [
+                'view_label' => $view->label(),
+                'display_name' => $display['display_title'] ?? $display_id,
+              ];
+              break;
             }
           }
         }

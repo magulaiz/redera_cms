@@ -4,6 +4,7 @@ namespace Drupal\Tests\domain\Functional;
 
 use Drupal\Core\Session\AccountInterface;
 use Drupal\Core\Url;
+use Drupal\user\Entity\Role;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
 
@@ -33,7 +34,7 @@ class DomainNavBlockTest extends DomainTestBase {
     $block = $this->drupalPlaceBlock('domain_nav_block');
 
     // Let the anon user view the block.
-    user_role_grant_permissions(AccountInterface::ANONYMOUS_ROLE, ['use domain nav block']);
+    $this->grantPermissions(Role::load(AccountInterface::ANONYMOUS_ROLE), ['use domain nav block']);
 
     // Load the homepage. All links should appear.
     $this->drupalGet('<front>');
@@ -58,7 +59,7 @@ class DomainNavBlockTest extends DomainTestBase {
       }
     }
     // Let the anon user view disabled domains. All links should appear.
-    user_role_grant_permissions(AccountInterface::ANONYMOUS_ROLE, ['access inactive domains']);
+    $this->grantPermissions(Role::load(AccountInterface::ANONYMOUS_ROLE), ['access inactive domains']);
 
     // Load the homepage.
     $this->drupalGet('<front>');
@@ -135,7 +136,7 @@ class DomainNavBlockTest extends DomainTestBase {
     $domains = $this->getDomains();
 
     $block = $this->drupalPlaceBlock('domain_nav_block');
-    user_role_grant_permissions(AccountInterface::ANONYMOUS_ROLE, ['use domain nav block']);
+    $this->grantPermissions(Role::load(AccountInterface::ANONYMOUS_ROLE), ['use domain nav block']);
 
     foreach ($domains as $request_domain) {
       $this->drupalGet(Url::fromRoute('<front>'), ['base_url' => trim($request_domain->getPath(), '/')]);

@@ -15,6 +15,7 @@ use Drupal\Core\Extension\ModuleHandlerInterface;
 use Drupal\Core\Form\Exception\BrokenPostRequestException;
 use Drupal\Core\Htmx\Htmx;
 use Drupal\Core\Render\Element;
+use Drupal\Core\Render\Element\FormElementBase;
 use Drupal\Core\Render\ElementInfoManagerInterface;
 use Drupal\Core\Security\TrustedCallbackInterface;
 use Drupal\Core\Theme\ThemeManagerInterface;
@@ -165,8 +166,8 @@ class FormBuilder implements FormBuilderInterface, FormValidatorInterface, FormS
     ClassResolverInterface $class_resolver,
     ElementInfoManagerInterface $element_info,
     ThemeManagerInterface $theme_manager,
-    ?CsrfTokenGenerator $csrf_token = NULL,
-    ?CallableResolver $callableResolver = NULL,
+    CsrfTokenGenerator $csrf_token,
+    CallableResolver $callableResolver,
   ) {
     $this->formValidator = $form_validator;
     $this->formSubmitter = $form_submitter;
@@ -178,10 +179,6 @@ class FormBuilder implements FormBuilderInterface, FormValidatorInterface, FormS
     $this->elementInfo = $element_info;
     $this->csrfToken = $csrf_token;
     $this->themeManager = $theme_manager;
-    if (!$callableResolver) {
-      @trigger_error(sprintf('Calling %s() without the $callableResolver param is deprecated in drupal:11.3.0 and is required in drupal:12.0.0. See https://www.drupal.org/node/3548821', __METHOD__), E_USER_DEPRECATED);
-      $callableResolver = \Drupal::service(CallableResolver::class);
-    }
     $this->callableResolver = $callableResolver;
   }
 
@@ -349,7 +346,8 @@ class FormBuilder implements FormBuilderInterface, FormValidatorInterface, FormS
     // In case the post request exceeds the configured allowed size
     // (post_max_size), the post request is potentially broken. Add some
     // protection against that and at the same time have a nice error message.
-    if ($ajax_form_request && !$request->get('form_id')) {
+    $request_form_id = $request->query->get('form_id', $request->request->get('form_id'));
+    if ($ajax_form_request && !$request_form_id) {
       throw new BrokenPostRequestException($this->getFileUploadMaxSize());
     }
 
@@ -362,7 +360,7 @@ class FormBuilder implements FormBuilderInterface, FormValidatorInterface, FormS
     // build a proper AJAX response.
     // Only do this when the form ID matches, since there is no guarantee from
     // $ajax_form_request that it's an AJAX request for this particular form.
-    if ($ajax_form_request && $form_state->isProcessingInput() && $request->get('form_id') == $form_id) {
+    if ($ajax_form_request && $form_state->isProcessingInput() && $request_form_id == $form_id) {
       throw new FormAjaxException($form, $form_state);
     }
 
@@ -454,20 +452,28 @@ class FormBuilder implements FormBuilderInterface, FormValidatorInterface, FormS
 
     $this->prepareForm($form_id, $form, $form_state);
 
-    // Caching is normally done in self::processForm(), but what needs to be
-    // cached is the $form structure before it passes through
-    // self::doBuildForm(), so we need to do it here.
-    // @todo For Drupal 8, find a way to avoid this code duplication.
-    if ($form_state->isCached()) {
-      $this->setCache($form['#build_id'], $form, $form_state);
-    }
-
     // Clear out all group associations as these might be different when
     // re-rendering the form.
     $form_state->setGroups([]);
 
+    // Retain unprocessed form, because what needs to be cached is $form
+    // structure before it passes through self::doBuildForm().
+    $unprocessed_form = $form;
+    $form = $this->doBuildForm($form_id, $form, $form_state);
+
+    // After processing the form, the form builder or a #process callback may
+    // have called $form_state->setCached() to indicate that the form and form
+    // state shall be cached. But the form may only be cached if
+    // $form_state->disableCache() is not called. Only cache $form as it was
+    // prior to self::doBuildForm(), because self::doBuildForm() must run for
+    // each request to accommodate new user input.
+    // @see self::processForm()
+    if ($form_state->isCached()) {
+      $this->setCache($form['#build_id'], $unprocessed_form, $form_state);
+    }
+
     // Return a fully built form that is ready for rendering.
-    return $this->doBuildForm($form_id, $form, $form_state);
+    return $form;
   }
 
   /**
@@ -1040,11 +1046,13 @@ class FormBuilder implements FormBuilderInterface, FormValidatorInterface, FormS
       // Provide a selector usable by JavaScript. As the ID is unique, it's not
       // possible to rely on it in JavaScript.
       $element['#attributes']['data-drupal-selector'] = Html::getId($unprocessed_id);
+      $element['#wrapper_attributes']['data-drupal-wrapper-selector'] = Html::getId($unprocessed_id);
     }
     else {
       // Provide a selector usable by JavaScript. As the ID is unique, it's not
       // possible to rely on it in JavaScript.
       $element['#attributes']['data-drupal-selector'] = Html::getId($element['#id']);
+      $element['#wrapper_attributes']['data-drupal-wrapper-selector'] = Html::getId($element['#id']);
     }
 
     // Add the aria-describedby attribute to associate the form control with its
@@ -1158,12 +1166,11 @@ class FormBuilder implements FormBuilderInterface, FormValidatorInterface, FormS
       // a response header.
       $element['#attached']['drupalSettings']['ajaxTrustedUrl'][$element['#action']] = TRUE;
 
-      // If a form contains a single textfield, and the ENTER key is pressed
-      // within it, Internet Explorer submits the form with no POST data
-      // identifying any submit button. Other browsers submit POST data as
-      // though the user clicked the first button. Therefore, to be as
-      // consistent as we can be across browsers, if no 'triggering_element' has
-      // been identified yet, default it to the first button.
+      // A form submission can contain no data identifying a submit button,
+      // for example when a form is submitted via GET, or when the ENTER key
+      // is pressed within a single textfield. If no triggering element has
+      // been identified, default it to the first button to keep form
+      // processing consistent with submissions that include button data.
       $buttons = $form_state->getButtons();
       if (!$form_state->isProgrammed() && !$form_state->getTriggeringElement() && !empty($buttons)) {
         $form_state->setTriggeringElement($buttons[0]);
@@ -1285,10 +1292,8 @@ class FormBuilder implements FormBuilderInterface, FormValidatorInterface, FormS
 
     // Set the element's #value property.
     if (!isset($element['#value']) && !array_key_exists('#value', $element)) {
-      $value_callable = $element['#value_callback'] ?? NULL;
-      if (!is_callable($value_callable)) {
-        $value_callable = '\Drupal\Core\Render\Element\FormElementBase::valueCallback';
-      }
+      $value_callable = $element['#value_callback'] ?? FormElementBase::class . '::valueCallback';
+      $value_callable = $this->callableResolver->getCallableFromDefinition($form_state->prepareCallback($value_callable));
 
       if ($process_input) {
         // Get the input for the current element. NULL values in the input need

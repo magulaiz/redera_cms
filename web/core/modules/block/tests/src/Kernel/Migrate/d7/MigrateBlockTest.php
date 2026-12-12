@@ -9,12 +9,14 @@ use Drupal\block\Hook\BlockHooks;
 use Drupal\block_content\Entity\BlockContent;
 use Drupal\Tests\migrate_drupal\Kernel\d7\MigrateDrupal7TestBase;
 use PHPUnit\Framework\Attributes\Group;
+use PHPUnit\Framework\Attributes\IgnoreDeprecations;
 use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
 
 /**
  * Tests migration of blocks to configuration entities.
  */
 #[Group('block')]
+#[IgnoreDeprecations]
 #[RunTestsInSeparateProcesses]
 class MigrateBlockTest extends MigrateDrupal7TestBase {
 
@@ -56,7 +58,7 @@ class MigrateBlockTest extends MigrateDrupal7TestBase {
       'd7_custom_block',
       'd7_block',
     ]);
-    $blockRebuild = new BlockHooks();
+    $blockRebuild = \Drupal::service(BlockHooks::class);
     $blockRebuild->rebuild();
   }
 

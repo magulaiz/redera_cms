@@ -13,7 +13,18 @@ class TypedDataNormalizer extends NormalizerBase {
   use JsonSchemaReflectionTrait;
 
   /**
-   * {@inheritdoc}
+   * Normalizes data into a set of arrays/scalars.
+   *
+   * @param object $object
+   *   Data to normalize.
+   * @param string|null $format
+   *   Format the normalization result will be encoded as.
+   * @param array<string, mixed> $context
+   *   Context options for the normalizer.
+   *
+   * @return array|string|int|float|bool|\ArrayObject<mixed, mixed>|null
+   *   \ArrayObject is used to make sure an empty object is encoded as an
+   *   object not an array.
    */
   public function doNormalize($object, $format = NULL, array $context = []): array|string|int|float|bool|\ArrayObject|NULL {
     $this->addCacheableDependency($context, $object);
@@ -29,13 +40,12 @@ class TypedDataNormalizer extends NormalizerBase {
    * {@inheritdoc}
    */
   protected function getNormalizationSchema(mixed $object, array $context = []): array {
-    assert($object instanceof TypedDataInterface);
-    $value = $object->getValue();
-    $nullable = !$object->getDataDefinition()->isRequired();
+    $nullable = $this->isNullable($object);
+    $value = $object instanceof TypedDataInterface ? $object->getValue() : NULL;
     // Match the special-cased logic in ::normalize().
     if (is_object($value) && method_exists($value, '__toString')) {
       return $nullable
-        ? ['oneOf' => ['string', 'null']]
+        ? ['oneOf' => [['type' => 'string'], ['type' => 'null']]]
         : ['type' => 'string'];
     }
     return $this->getJsonSchemaForMethod(

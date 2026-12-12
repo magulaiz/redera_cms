@@ -140,13 +140,13 @@ class UserLoginHttpTest extends BrowserTestBase {
       ->save();
 
     $response = $this->loginRequest($name, 'wrong-pass', $format);
-    $this->assertHttpResponseWithMessage($response, 400, 'Sorry, unrecognized username or password.', $format);
+    $this->assertHttpResponseWithMessage($response, 400, 'Unrecognized username or password.', $format);
 
     $response = $this->loginRequest($name, 'wrong-pass', $format);
-    $this->assertHttpResponseWithMessage($response, 400, 'Sorry, unrecognized username or password.', $format);
+    $this->assertHttpResponseWithMessage($response, 400, 'Unrecognized username or password.', $format);
 
     $response = $this->loginRequest($name, 'wrong-pass', $format);
-    $this->assertHttpResponseWithMessage($response, 400, 'Sorry, unrecognized username or password.', $format);
+    $this->assertHttpResponseWithMessage($response, 400, 'Unrecognized username or password.', $format);
 
     $response = $this->loginRequest($name, 'wrong-pass', $format);
     $this->assertHttpResponseWithMessage($response, 403, 'Too many failed login attempts from your IP address. This IP address is temporarily blocked.', $format);
@@ -178,10 +178,10 @@ class UserLoginHttpTest extends BrowserTestBase {
       ->save();
 
     $response = $this->loginRequest($name, 'garbage', $format);
-    $this->assertHttpResponseWithMessage($response, 400, 'Sorry, unrecognized username or password.', $format);
+    $this->assertHttpResponseWithMessage($response, 400, 'Unrecognized username or password.', $format);
 
     $response = $this->loginRequest('garbage', $pass, $format);
-    $this->assertHttpResponseWithMessage($response, 400, 'Sorry, unrecognized username or password.', $format);
+    $this->assertHttpResponseWithMessage($response, 400, 'Unrecognized username or password.', $format);
 
     $response = $this->loginRequest($name, $pass, $format);
     $this->assertEquals(200, $response->getStatusCode());
@@ -256,6 +256,47 @@ class UserLoginHttpTest extends BrowserTestBase {
     $this->doTestGlobalLoginFloodControl('json');
     $this->doTestPerUserLoginFloodControl('json');
     $this->doTestLogoutCsrfProtection('json');
+  }
+
+  /**
+   * Tests flood control on the password reset route.
+   */
+  public function testPasswordResetFloodControl(): void {
+    $this->config('user.flood')
+      ->set('ip_limit', 100)
+      ->set('user_limit', 3)
+      ->save();
+    $account = $this->drupalCreateUser();
+
+    // Requests within the per-user limit send an email.
+    $this->passwordRequest(['name' => $account->getAccountName()]);
+    $this->passwordRequest(['mail' => $account->getEmail()]);
+    $this->passwordRequest(['name' => $account->getAccountName()]);
+    $this->assertCount(3, $this->drupalGetMails());
+
+    // Further requests succeed without sending an email.
+    $response = $this->passwordRequest(['name' => $account->getAccountName()]);
+    $this->assertEquals(200, $response->getStatusCode());
+    $response = $this->passwordRequest(['mail' => $account->getEmail()]);
+    $this->assertEquals(200, $response->getStatusCode());
+    $this->container->get('state')->resetCache();
+    $this->assertCount(3, $this->drupalGetMails());
+
+    // Requests over the per-IP limit are rejected.
+    $this->resetFlood();
+    $this->config('user.flood')
+      ->set('ip_limit', 2)
+      ->save();
+    for ($i = 0; $i < 2; $i++) {
+      $response = $this->passwordRequest(['name' => 'drama llama']);
+      $this->assertEquals(200, $response->getStatusCode());
+    }
+    $response = $this->passwordRequest(['name' => 'drama llama']);
+    $this->assertHttpResponseWithMessage($response, 403, 'Too many password recovery requests from your IP address. It is temporarily blocked. Try again later or contact the site administrator.');
+    $response = $this->passwordRequest(['name' => $account->getAccountName()]);
+    $this->assertEquals(403, $response->getStatusCode());
+    $this->container->get('state')->resetCache();
+    $this->assertCount(3, $this->drupalGetMails());
   }
 
   /**
@@ -389,7 +430,7 @@ class UserLoginHttpTest extends BrowserTestBase {
       // Try 2 failed logins.
       for ($i = 0; $i < 2; $i++) {
         $response = $this->loginRequest($incorrect_user1->getAccountName(), $incorrect_user1->passRaw, $format);
-        $this->assertHttpResponseWithMessage($response, 400, 'Sorry, unrecognized username or password.', $format);
+        $this->assertHttpResponseWithMessage($response, 400, 'Unrecognized username or password.', $format);
       }
 
       // A successful login will reset the per-user flood control count.
@@ -400,7 +441,7 @@ class UserLoginHttpTest extends BrowserTestBase {
       // Try 3 failed logins for user 1, they will not trigger flood control.
       for ($i = 0; $i < 3; $i++) {
         $response = $this->loginRequest($incorrect_user1->getAccountName(), $incorrect_user1->passRaw, $format);
-        $this->assertHttpResponseWithMessage($response, 400, 'Sorry, unrecognized username or password.', $format);
+        $this->assertHttpResponseWithMessage($response, 400, 'Unrecognized username or password.', $format);
       }
 
       // Try one successful attempt for user 2, it should not trigger any
@@ -607,7 +648,7 @@ class UserLoginHttpTest extends BrowserTestBase {
     $resetURL = $urls[0];
     $this->drupalGet($resetURL);
     $this->submitForm([], 'Log in');
-    $this->assertSession()->pageTextContains('You have used a one-time login link. You can set your new password now.');
+    $this->assertSession()->pageTextContains('You have used a one-time login link.');
   }
 
 }

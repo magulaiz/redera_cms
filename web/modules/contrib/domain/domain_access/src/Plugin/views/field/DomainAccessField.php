@@ -48,7 +48,7 @@ class DomainAccessField extends EntityField {
     $domainA = $a['rendered']['#entity'] ?? 0;
     $domainB = $b['rendered']['#entity'] ?? 0;
     if ($domainA !== 0) {
-      return ($domainA->getWeight() > $domainB->getWeight()) ? 1 : 0;
+      return $domainA->getWeight() <=> $domainB->getWeight();
     }
     // We don't have a domain object so sort as best we can.
     return strcmp($a['rendered']['#title'], $b['rendered']['#title']);

@@ -27,13 +27,13 @@ use Drupal\Core\Extension\ThemeSettingsProvider;
  * arrays and rendering.
  *
  * @section sec_twig_theme Twig Templating Engine
- * Drupal 8 uses the templating engine Twig. Twig offers developers a fast,
- * secure, and flexible method for building templates for Drupal 8 sites. Twig
+ * Drupal uses the templating engine Twig. Twig offers developers a fast,
+ * secure, and flexible method for building templates for Drupal sites. Twig
  * also offers substantial usability improvements over PHPTemplate, and does
  * not require front-end developers to know PHP to build and manipulate Drupal
- * 8 themes.
+ * themes.
  *
- * For further information on theming in Drupal 8 see
+ * For further information on theming in Drupal see
  * https://www.drupal.org/docs/develop/theming-drupal
  *
  * For further Twig documentation see
@@ -630,9 +630,8 @@ function hook_preprocess_HOOK(&$variables): void {
  * hook called (in this case 'node__article') is available in
  * $variables['theme_hook_original'].
  *
- * Implementations of this hook must be placed in *.module or *.theme files, or
- * must otherwise make sure that the hook implementation is available at
- * any given time.
+ * Implementations of this hook must be placed in src/Hook and tagged with the
+ * #[Hook('theme_suggestions_HOOK')] attribute.
  *
  * Suggestions must begin with the value of HOOK, followed by two underscores to
  * be discoverable.
@@ -749,9 +748,8 @@ function hook_theme_suggestions_alter(array &$suggestions, array &$variables, $h
  *   - node--article is invalid
  *   - article__custom_template is invalid
  *
- * Implementations of this hook must be placed in *.module or *.theme files, or
- * must otherwise make sure that the hook implementation is available at
- * any given time.
+ * Implementations of this hook must be placed in src/Hook and tagged with the
+ * #[Hook('theme_suggestions_HOOK_alter')] attribute.
  *
  * In the following example, we provide an alternative template suggestion to
  * node templates based on the user being logged in.
@@ -789,7 +787,7 @@ function hook_theme_suggestions_HOOK_alter(array &$suggestions, array &$variable
  */
 function hook_themes_installed($theme_list): void {
   foreach ($theme_list as $theme) {
-    block_theme_initialize($theme);
+    // ...perform some action based on the $theme.
   }
 }
 
@@ -858,6 +856,8 @@ function hook_render_template($template_file, $variables): string|\Stringable {
  * @param array $info
  *   An associative array with structure identical to that of the return value
  *   of \Drupal\Core\Render\ElementInfoManagerInterface::getInfo().
+ *   This array will be serialized so it should not contain closures or
+ *   anonymous functions.
  *
  * @see \Drupal\Core\Render\ElementInfoManager
  * @see \Drupal\Core\Render\Element\ElementInterface
@@ -1321,16 +1321,16 @@ function hook_theme($existing, $type, $theme, $path): array {
  * @code
  * $theme_registry['entity_add_list'] = [
  *   'template' => 'entity-add-list',
- *   'path' => 'core/themes/claro/templates',
+ *   'path' => 'core/themes/my_theme/templates',
  *   'type' => 'theme_engine',
- *   'theme path' => 'core/themes/claro',
+ *   'theme path' => 'core/themes/my_theme',
  *   'variables' => [
  *     'bundles' => NULL,
  *   ],
  *   'preprocess functions' => [
  *     1 => 'template_preprocess_entity_add_list',
  *     2 => 'contextual_preprocess',
- *     3 => 'claro_preprocess_entity_add_list',
+ *     3 => 'my_theme_preprocess_entity_add_list',
  *   ],
  * ];
  * @endcode

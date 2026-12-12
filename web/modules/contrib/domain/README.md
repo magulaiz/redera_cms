@@ -208,7 +208,7 @@ When running tests, you normally need to be on the default domain.
 ### Code linting
 
 We use (and recommend) [PHPCBF](https://phpqa.io/projects/phpcbf.html),
-[PHP Codesniffer](https://github.com/squizlabs/PHP_CodeSniffer),
+[PHP CodeSniffer](https://github.com/squizlabs/PHP_CodeSniffer),
 and [phpstan](https://phpstan.org/) for code quality review.
 
 The following commands are run before commit:

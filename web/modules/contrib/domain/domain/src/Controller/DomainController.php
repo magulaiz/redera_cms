@@ -2,7 +2,9 @@
 
 namespace Drupal\domain\Controller;
 
+use Drupal\Core\Access\AccessResultInterface;
 use Drupal\Core\Messenger\MessengerTrait;
+use Drupal\Core\Session\AccountInterface;
 use Drupal\Core\StringTranslation\StringTranslationTrait;
 use Drupal\Core\Url;
 use Drupal\domain\DomainInterface;
@@ -15,6 +17,26 @@ class DomainController {
 
   use StringTranslationTrait;
   use MessengerTrait;
+
+  /**
+   * Checks access to an operation of the overview form.
+   *
+   * Each operation is an access operation of the domain itself, so the rule
+   * that the domain list uses to show the link also guards the route.
+   *
+   * @param \Drupal\domain\DomainInterface $domain
+   *   The domain record.
+   * @param string $op
+   *   The operation: 'default', 'enable' or 'disable'.
+   * @param \Drupal\Core\Session\AccountInterface $account
+   *   The current user.
+   *
+   * @return \Drupal\Core\Access\AccessResultInterface
+   *   The access result.
+   */
+  public function checkOperationAccess(DomainInterface $domain, string $op, AccountInterface $account): AccessResultInterface {
+    return $domain->access($op, $account, TRUE);
+  }
 
   /**
    * Handles AJAX operations from the overview form.

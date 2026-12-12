@@ -201,9 +201,9 @@ mymodule/config/install/
           system.site.yml
 ```
 
-When a new domain entity is created, `installDomainOverrides()` calls Drupal's
-`ConfigInstallerInterface::installCollectionDefaultConfig()` to install any
-module-provided defaults for that domain's collection.
+Drupal installs these defaults with the rest of the module's configuration,
+for the domains, and their languages, that exist when the module is
+installed. A domain created or a language added later does not get them.
 
 ## Domain Config UI
 
@@ -248,8 +248,13 @@ to migrate, the update hook throws an `UpdateException` with details.
 | `domain.config_factory_override` | `DomainConfigFactoryOverride` | Domain-only config overrides (priority -253) |
 | `domain.language.config_factory_override` | `DomainLanguageConfigFactoryOverride` | Domain+language config overrides (priority -252) |
 | `domain.language_manager` | `DomainConfigLanguageManager` | Decorates `language_manager` to integrate domain language overrides |
-| `domain_config.library.discovery.collector` | `DomainConfigLibraryDiscoveryCollector` | Decorates library discovery to vary by domain |
+| `domain_config.library.discovery.collector` | `DomainConfigLibraryDiscoveryCollector` | Decorates the library discovery cache collector so library definitions are cached per domain |
 | `domain_config.config_migration` | `DomainConfigMigration` | 2.x &rarr; 3.x migration service |
+
+`DomainConfigServiceProvider` points that decorator at the service the running
+core builds library info with: `library.discovery.collector` up to Drupal 11.0,
+and `library.discovery` from Drupal 11.1 on, where core moved the cache
+collector into it.
 
 ## Related issues
 

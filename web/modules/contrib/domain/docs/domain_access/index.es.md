@@ -44,19 +44,31 @@ más granular.
 - Todos los visitantes reciben un grant para el dominio activo
   (`domain_id`) y el realm global (`domain_site`).
 - Los usuarios con el permiso *view unpublished domain content* y
-  acceso al dominio también reciben el grant `domain_unpublished`.
+  acceso al dominio también reciben el grant `domain_unpublished`. El
+  permiso *publish to any domain* cuenta como acceso a todos los dominios.
 
 **Acceso de actualización y eliminación:**
 
 - Requiere el permiso *edit domain content* o *delete domain content*.
-- El usuario debe estar asignado al dominio (o tener *all affiliates*
-  marcado).
-- Con per-bundle grants, se verifican permisos por bundle como *update
-  {bundle} content on assigned domains*.
+- El usuario debe estar asignado al dominio, tener *all affiliates*
+  marcado, o tener el permiso *publish to any domain*, que vale para todos
+  los dominios.
+- Con per-bundle grants, permisos por bundle como *update {bundle} content
+  on assigned domains* conceden realms `domain_id:{bundle}` adicionales,
+  además de los grants anteriores.
 
 !!! note
     Después de cambiar la configuración de acceso, reconstruya los
     permisos en `/admin/reports/status/rebuild`.
+
+!!! warning
+    El contenido sin dominio, como el contenido creado antes de instalar
+    Domain Access o guardado por código sin el campo, recibe el dominio
+    activo cuando se escriben sus registros de acceso: reconstruir los
+    permisos en one.example.com lo pone solo en ese dominio, y desde Drush
+    en todos los dominios, si está publicado, salvo si otra traducción del
+    nodo tiene un dominio. Dé un dominio a cada nodo, o reconstruya los
+    permisos en el dominio donde ese contenido debe mostrarse.
 
 ## Permisos
 
@@ -64,7 +76,7 @@ más granular.
 
 | Permiso | Descripción |
 |---------|-------------|
-| `publish to any domain` | Publicar contenido en todos los dominios y editar el campo *all affiliates*. |
+| `publish to any domain` | Publicar contenido en todos los dominios y editar el campo *all affiliates*. Con *edit domain content*, *delete domain content* o los permisos por bundle, también permite editar o eliminar contenido en todos los dominios. |
 | `publish to any assigned domain` | Publicar contenido en los dominios asignados al usuario. |
 | `create domain content` | Crear contenido en los dominios asignados. |
 | `create {bundle} content on assigned domains` | Control de creación por bundle. |

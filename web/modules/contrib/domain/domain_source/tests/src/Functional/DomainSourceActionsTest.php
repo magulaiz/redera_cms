@@ -35,6 +35,8 @@ class DomainSourceActionsTest extends DomainTestBase {
       'access administration pages',
       'access content overview',
       'edit any article content',
+      // The domain access actions change the Domain Access field.
+      'publish to any domain',
     ];
     $admin_user = $this->drupalCreateUser($perms);
 

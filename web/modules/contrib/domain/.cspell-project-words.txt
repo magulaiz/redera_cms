@@ -5,6 +5,8 @@ belgi
 belgie
 belgië
 benl
+cloc
+codesniffer
 ddev
 dinf
 domgen
@@ -14,6 +16,7 @@ gend
 gnomovision
 hostnames
 linkit
+mglaman
 mycloud
 mydomainvar
 myexample

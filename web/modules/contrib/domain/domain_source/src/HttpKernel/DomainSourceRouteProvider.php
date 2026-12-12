@@ -4,6 +4,7 @@ namespace Drupal\domain_source\HttpKernel;
 
 use Drupal\Core\Cache\CacheBackendInterface;
 use Drupal\Core\Routing\RouteProvider;
+use Drupal\domain\DomainNegotiationContext;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\Routing\RouteCollection;
 
@@ -11,6 +12,44 @@ use Symfony\Component\Routing\RouteCollection;
  * Provides a route provider for the domain_source module.
  */
 class DomainSourceRouteProvider extends RouteProvider {
+
+  /**
+   * The domain negotiation context.
+   *
+   * @var \Drupal\domain\DomainNegotiationContext|null
+   */
+  protected ?DomainNegotiationContext $domainNegotiationContext = NULL;
+
+  /**
+   * Sets the domain negotiation context.
+   *
+   * Injected through a setter because this service inherits its arguments
+   * from router.route_provider, whose constructor signature belongs to core
+   * and changes between core versions.
+   *
+   * @param \Drupal\domain\DomainNegotiationContext $domain_negotiation_context
+   *   The domain negotiation context.
+   */
+  public function setDomainNegotiationContext(DomainNegotiationContext $domain_negotiation_context): void {
+    $this->domainNegotiationContext = $domain_negotiation_context;
+  }
+
+  /**
+   * {@inheritdoc}
+   */
+  protected function getRouteCollectionCacheId(Request $request) {
+    // Resolve the active domain here rather than once per process, because a
+    // process can serve more than one domain: cron generating a sitemap per
+    // domain switches the active domain between lookups. Path processing
+    // follows the domain active at this moment, so the cache ID has to as
+    // well, or a path resolved for one domain is stored under another one's
+    // key. Core adds its language and query parameter parts in the same
+    // place, and for the same reason.
+    if ($this->domainNegotiationContext !== NULL) {
+      $this->addExtraCacheKeyPart('domain', $this->domainNegotiationContext->getDomainId('und'));
+    }
+    return parent::getRouteCollectionCacheId($request);
+  }
 
   /**
    * {@inheritdoc}

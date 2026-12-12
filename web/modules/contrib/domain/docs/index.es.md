@@ -291,7 +291,7 @@ defecto.
 ### Linting de código
 
 Usamos (y recomendamos) [PHPCBF](https://phpqa.io/projects/phpcbf.html),
-[PHP Codesniffer](https://github.com/squizlabs/PHP_CodeSniffer) y
+[PHP CodeSniffer](https://github.com/squizlabs/PHP_CodeSniffer) y
 [phpstan](https://phpstan.org/) para la revisión de calidad del código.
 
 Los siguientes comandos se ejecutan antes de hacer commit:

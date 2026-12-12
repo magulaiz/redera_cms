@@ -4,12 +4,14 @@ declare(strict_types=1);
 
 namespace Drupal\Tests\user\Functional;
 
+use Behat\Mink\Driver\BrowserKitDriver;
 use Drupal\Core\Database\Database;
 use Drupal\Core\Test\AssertMailTrait;
 use Drupal\Core\Url;
 use Drupal\language\Entity\ConfigurableLanguage;
 use Drupal\Tests\BrowserTestBase;
 use Drupal\user\Entity\User;
+use Drupal\user\OneTimeAuthentication;
 use Drupal\user\UserInterface;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
@@ -202,18 +204,18 @@ class UserPasswordResetTest extends BrowserTestBase {
     $timeout = $this->config('user.settings')->get('password_reset_timeout');
     $bogus_timestamp = \Drupal::time()->getRequestTime() - $timeout - 60;
     $_uid = $this->account->id();
-    $this->drupalGet("user/reset/$_uid/$bogus_timestamp/" . user_pass_rehash($this->account, $bogus_timestamp));
+    $this->drupalGet("user/reset/$_uid/$bogus_timestamp/" . \Drupal::service(OneTimeAuthentication::class)->generateHmac($this->account, $bogus_timestamp));
     $this->assertSession()->pageTextContains('You have tried to use a one-time login link that has expired. Request a new one using the form below.');
-    $this->drupalGet("user/reset/$_uid/$bogus_timestamp/" . user_pass_rehash($this->account, $bogus_timestamp) . '/login');
+    $this->drupalGet("user/reset/$_uid/$bogus_timestamp/" . \Drupal::service(OneTimeAuthentication::class)->generateHmac($this->account, $bogus_timestamp) . '/login');
     $this->assertSession()->pageTextContains('You have tried to use a one-time login link that has expired. Request a new one using the form below.');
 
     // Create a user, block the account, and verify that a login link is denied.
     $timestamp = \Drupal::time()->getRequestTime() - 1;
     $blocked_account = $this->drupalCreateUser()->block();
     $blocked_account->save();
-    $this->drupalGet("user/reset/" . $blocked_account->id() . "/$timestamp/" . user_pass_rehash($blocked_account, $timestamp));
+    $this->drupalGet("user/reset/" . $blocked_account->id() . "/$timestamp/" . \Drupal::service(OneTimeAuthentication::class)->generateHmac($blocked_account, $timestamp));
     $this->assertSession()->statusCodeEquals(403);
-    $this->drupalGet("user/reset/" . $blocked_account->id() . "/$timestamp/" . user_pass_rehash($blocked_account, $timestamp) . '/login');
+    $this->drupalGet("user/reset/" . $blocked_account->id() . "/$timestamp/" . \Drupal::service(OneTimeAuthentication::class)->generateHmac($blocked_account, $timestamp) . '/login');
     $this->assertSession()->statusCodeEquals(403);
 
     // Verify a blocked user can not request a new password.
@@ -253,11 +255,11 @@ class UserPasswordResetTest extends BrowserTestBase {
     $timestamp = \Drupal::time()->getRequestTime() - 1;
     $blocked_account = $this->drupalCreateUser()->block();
     $blocked_account->save();
-    $this->drupalGet("user/reset/" . $blocked_account->id() . "/$timestamp/" . user_pass_rehash($blocked_account, $timestamp) . '/login');
+    $this->drupalGet("user/reset/" . $blocked_account->id() . "/$timestamp/" . \Drupal::service(OneTimeAuthentication::class)->generateHmac($blocked_account, $timestamp) . '/login');
     $this->assertSession()->statusCodeEquals(403);
 
     $blocked_account->delete();
-    $this->drupalGet("user/reset/" . $blocked_account->id() . "/$timestamp/" . user_pass_rehash($blocked_account, $timestamp) . '/login');
+    $this->drupalGet("user/reset/" . $blocked_account->id() . "/$timestamp/" . \Drupal::service(OneTimeAuthentication::class)->generateHmac($blocked_account, $timestamp) . '/login');
     $this->assertSession()->statusCodeEquals(403);
   }
 
@@ -400,7 +402,7 @@ class UserPasswordResetTest extends BrowserTestBase {
     // Logged in users should not be able to access the user.reset.login or the
     // user.reset.form routes.
     $timestamp = \Drupal::time()->getRequestTime() - 1;
-    $this->drupalGet("user/reset/" . $this->account->id() . "/$timestamp/" . user_pass_rehash($this->account, $timestamp) . '/login');
+    $this->drupalGet("user/reset/" . $this->account->id() . "/$timestamp/" . \Drupal::service(OneTimeAuthentication::class)->generateHmac($this->account, $timestamp) . '/login');
     $this->assertSession()->statusCodeEquals(403);
     $this->drupalGet("user/reset/" . $this->account->id());
     $this->assertSession()->statusCodeEquals(403);
@@ -658,7 +660,7 @@ class UserPasswordResetTest extends BrowserTestBase {
 
     // The password reset URL must not be valid for the second user when only
     // the user ID is changed in the URL.
-    $reset_url = user_pass_reset_url($user1);
+    $reset_url = \Drupal::service(OneTimeAuthentication::class)->generateOneTimeLoginUrl($user1)->toString();
     $attack_reset_url = str_replace("user/reset/{$user1->id()}", "user/reset/{$user2->id()}", $reset_url);
     $this->drupalGet($attack_reset_url);
     // Verify that the invalid password reset page does not show the user name.
@@ -679,6 +681,45 @@ class UserPasswordResetTest extends BrowserTestBase {
     $this->drupalGet('user/password');
     $field = $this->getSession()->getPage()->findField('name');
     $this->assertEquals('username', $field->getAttribute('autocomplete'));
+  }
+
+  /**
+   * Make sure that UID substitution is not allowed in password reset flow.
+   */
+  public function testResetUidSubstitution(): void {
+    $original_account = $this->drupalCreateUser();
+    $substitution_account = $this->drupalCreateUser();
+
+    $reset_url = \Drupal::service(OneTimeAuthentication::class)
+      ->generateOneTimeLoginUrl($original_account)
+      ->toString();
+
+    // Visit original account's valid reset link without following its redirect.
+    $driver = $this->getSession()->getDriver();
+    $this->assertInstanceOf(BrowserKitDriver::class, $driver);
+    $client = $driver->getClient();
+    $client->followRedirects(FALSE);
+    $this->maximumMetaRefreshCount = 0;
+    $this->drupalGet($reset_url);
+    $client->followRedirects();
+    $this->maximumMetaRefreshCount = NULL;
+    // The valid reset link passes its HMAC check and redirects to the form.
+    // These assertions pass without the additional check in getResetPassForm().
+    $this->assertSession()->statusCodeEquals(302);
+    $this->assertSession()->responseHeaderEquals(
+      'Location',
+      Url::fromRoute('user.reset.form', [
+        'uid' => $original_account->id(),
+      ], ['absolute' => TRUE])->toString(),
+    );
+
+    // Request the password reset form for substitution account in the same
+    // session.
+    $this->drupalGet(Url::fromRoute('user.reset.form', [
+      'uid' => $substitution_account->id(),
+    ]));
+    $this->assertSession()->statusCodeEquals(403);
+    $this->assertSession()->pageTextNotContains($substitution_account->getAccountName());
   }
 
 }

@@ -19,6 +19,8 @@ services:
   domain_source.route_provider:
     class: Drupal\domain_source\HttpKernel\DomainSourceRouteProvider
     parent: router.route_provider
+    calls:
+      - [setDomainNegotiationContext, ['@domain.negotiation_context']]
 
   Drupal\domain_source\Hook\DomainSourceEntityHooks: ~
   Drupal\domain_source\Hook\DomainSourceFormHooks: ~

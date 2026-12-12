@@ -4,17 +4,20 @@ declare(strict_types=1);
 
 namespace Drupal\Tests\Core\Asset;
 
-use Drupal\Component\FileCache\FileCacheFactory;
+use Drupal\Component\Datetime\Time;
 use Drupal\Core\Asset\Exception\IncompleteLibraryDefinitionException;
 use Drupal\Core\Asset\Exception\InvalidLibraryFileException;
 use Drupal\Core\Asset\Exception\LibraryDefinitionMissingLicenseException;
 use Drupal\Core\Asset\LibrariesDirectoryFileFinder;
 use Drupal\Core\Asset\LibraryDiscoveryParser;
+use Drupal\Core\Cache\MemoryCache\MemoryCache;
 use Drupal\Core\Extension\ExtensionPathResolver;
+use Drupal\Core\Lock\NullLockBackend;
 use Drupal\Core\StreamWrapper\StreamWrapperManagerInterface;
 use Drupal\Core\Theme\ActiveTheme;
 use Drupal\Core\Theme\ComponentPluginManager;
 use Drupal\Core\Theme\ThemeManagerInterface;
+use Drupal\Core\Utility\YamlCacheCollector;
 use Drupal\Tests\UnitTestCase;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
@@ -100,6 +103,11 @@ class LibraryDiscoveryParserTest extends UnitTestCase {
   protected $componentPluginManager;
 
   /**
+   * The YAML cache collector.
+   */
+  protected YamlCacheCollector $yamlCacheCollector;
+
+  /**
    * {@inheritdoc}
    */
   protected function setUp(): void {
@@ -120,7 +128,9 @@ class LibraryDiscoveryParserTest extends UnitTestCase {
     $this->librariesDirectoryFileFinder = $this->createMock(LibrariesDirectoryFileFinder::class);
     $this->extensionPathResolver = $this->createMock(ExtensionPathResolver::class);
     $this->componentPluginManager = $this->createMock(ComponentPluginManager::class);
-    $this->libraryDiscoveryParser = new TestLibraryDiscoveryParser($this->root, $this->moduleHandler, $this->themeManager, $this->streamWrapperManager, $this->librariesDirectoryFileFinder, $this->extensionPathResolver, $this->componentPluginManager);
+
+    $this->yamlCacheCollector = new YamlCacheCollector('library.yaml_parser', new MemoryCache(new Time()), new NullLockBackend(), new Time());
+    $this->libraryDiscoveryParser = new TestLibraryDiscoveryParser($this->root, $this->moduleHandler, $this->themeManager, $this->streamWrapperManager, $this->librariesDirectoryFileFinder, $this->extensionPathResolver, $this->componentPluginManager, $this->yamlCacheCollector);
   }
 
   /**
@@ -128,12 +138,7 @@ class LibraryDiscoveryParserTest extends UnitTestCase {
    */
   #[RunInSeparateProcess]
   public function testBuildByExtensionSimple(): void {
-    FileCacheFactory::setPrefix('testing');
-    // Use the default file cache configuration.
-    FileCacheFactory::setConfiguration([
-      'library_parser' => [],
-    ]);
-    $this->libraryDiscoveryParser = new TestLibraryDiscoveryParser($this->root, $this->moduleHandler, $this->themeManager, $this->streamWrapperManager, $this->librariesDirectoryFileFinder, $this->extensionPathResolver, $this->componentPluginManager);
+    $this->libraryDiscoveryParser = new TestLibraryDiscoveryParser($this->root, $this->moduleHandler, $this->themeManager, $this->streamWrapperManager, $this->librariesDirectoryFileFinder, $this->extensionPathResolver, $this->componentPluginManager, $this->yamlCacheCollector);
     $this->moduleHandler->expects($this->atLeastOnce())
       ->method('moduleExists')
       ->with('example_module')
@@ -158,7 +163,7 @@ class LibraryDiscoveryParserTest extends UnitTestCase {
     $this->assertEquals(\Drupal::VERSION, $library['version']);
 
     // Ensure that the expected FileCache entry exists.
-    $cache = FileCacheFactory::get('library_parser')->get($path . '/example_module.libraries.yml');
+    $cache = $this->yamlCacheCollector->get($path . '/example_module.libraries.yml');
     $this->assertArrayHasKey('example', $cache);
   }
 
@@ -265,7 +270,7 @@ class LibraryDiscoveryParserTest extends UnitTestCase {
       ->willReturn($path);
 
     $this->expectException(IncompleteLibraryDefinitionException::class);
-    $this->expectExceptionMessage("Incomplete library definition for definition 'example' in extension 'example_module_missing_information'");
+    $this->expectExceptionMessageIs("Incomplete library definition for definition 'example' in extension 'example_module_missing_information'");
     $this->libraryDiscoveryParser->buildByExtension('example_module_missing_information');
   }
 
@@ -326,47 +331,6 @@ class LibraryDiscoveryParserTest extends UnitTestCase {
     $this->assertEquals('http://example.com/css/example_external.css', $library['css'][0]['data']);
     $this->assertEquals('http://example.com/example_external.js', $library['js'][0]['data']);
     $this->assertEquals('3.14', $library['version']);
-  }
-
-  /**
-   * Ensures that CSS weights are taken into account properly.
-   *
-   * @legacy-covers ::buildByExtension
-   */
-  public function testDefaultCssWeights(): void {
-    $this->moduleHandler->expects($this->atLeastOnce())
-      ->method('moduleExists')
-      ->with('css_weights')
-      ->willReturn(TRUE);
-
-    $path = __DIR__ . '/library_test_files';
-    $path = substr($path, strlen($this->root) + 1);
-    $this->extensionPathResolver->expects($this->atLeastOnce())
-      ->method('getPath')
-      ->with('module', 'css_weights')
-      ->willReturn($path);
-
-    $libraries = $this->libraryDiscoveryParser->buildByExtension('css_weights');
-    $library = $libraries['example'];
-    $css = $library['css'];
-    $this->assertCount(10, $css);
-
-    // The following default weights are tested:
-    // - CSS_BASE: -200
-    // - CSS_LAYOUT: -100
-    // - CSS_COMPONENT: 0
-    // - CSS_STATE: 100
-    // - CSS_THEME: 200
-    $this->assertEquals(200, $css[0]['weight']);
-    $this->assertEquals(200 + 29, $css[1]['weight']);
-    $this->assertEquals(-200, $css[2]['weight']);
-    $this->assertEquals(-200 + 97, $css[3]['weight']);
-    $this->assertEquals(-100, $css[4]['weight']);
-    $this->assertEquals(-100 + 92, $css[5]['weight']);
-    $this->assertEquals(0, $css[6]['weight']);
-    $this->assertEquals(45, $css[7]['weight']);
-    $this->assertEquals(100, $css[8]['weight']);
-    $this->assertEquals(100 + 8, $css[9]['weight']);
   }
 
   /**
@@ -533,7 +497,7 @@ class LibraryDiscoveryParserTest extends UnitTestCase {
       ->willReturn($path);
 
     $this->expectException(LibraryDefinitionMissingLicenseException::class);
-    $this->expectExceptionMessage("Missing license information in library definition for definition 'no-license-info-but-remote' extension 'licenses_missing_information': it has a remote, but no license.");
+    $this->expectExceptionMessageIs("Missing license information in library definition for definition 'no-license-info-but-remote' extension 'licenses_missing_information': it has a remote, but no license.");
     $this->libraryDiscoveryParser->buildByExtension('licenses_missing_information');
   }
 
@@ -661,7 +625,7 @@ class LibraryDiscoveryParserTest extends UnitTestCase {
       ->willReturn($path);
     $this->componentPluginManager = $this->createMock(ComponentPluginManager::class);
 
-    $this->libraryDiscoveryParser = new TestLibraryDiscoveryParser($this->root, $this->moduleHandler, $this->themeManager, $this->streamWrapperManager, $this->librariesDirectoryFileFinder, $this->extensionPathResolver, $this->componentPluginManager);
+    $this->libraryDiscoveryParser = new TestLibraryDiscoveryParser($this->root, $this->moduleHandler, $this->themeManager, $this->streamWrapperManager, $this->librariesDirectoryFileFinder, $this->extensionPathResolver, $this->componentPluginManager, $this->yamlCacheCollector);
 
     $this->moduleHandler->expects($this->atLeastOnce())
       ->method('moduleExists')
@@ -684,12 +648,15 @@ class LibraryDiscoveryParserTest extends UnitTestCase {
    */
   #[IgnoreDeprecations]
   public function testLibraryOverrideDeprecated(): void {
-    $this->expectDeprecation('Theme "deprecated" is overriding a deprecated library. The "deprecated/deprecated" asset library is deprecated in drupal:X.0.0 and is removed from drupal:Y.0.0. Use another library instead. See https://www.example.com');
+    $this->expectUserDeprecationMessage('Theme "test_theme" is overriding a deprecated library. The "deprecated/deprecated" asset library is deprecated in drupal:X.0.0 and is removed from drupal:Y.0.0. Use another library instead. See https://www.example.com');
     $mock_theme_path = 'mocked_themes/kittens';
     $this->themeManager = $this->createMock(ThemeManagerInterface::class);
     $this->activeTheme = $this->getMockBuilder(ActiveTheme::class)
       ->disableOriginalConstructor()
       ->getMock();
+    $this->activeTheme->expects($this->atLeastOnce())
+      ->method('getName')
+      ->willReturn('test_theme');
     $this->activeTheme->expects($this->atLeastOnce())
       ->method('getLibrariesOverride')
       ->willReturn([
@@ -713,8 +680,8 @@ class LibraryDiscoveryParserTest extends UnitTestCase {
       ->method('getPath')
       ->with('module', 'deprecated')
       ->willReturn($path);
-    $this->componentPluginManager = $this->createMock(ComponentPluginManager::class);
-    $this->libraryDiscoveryParser = new TestLibraryDiscoveryParser($this->root, $this->moduleHandler, $this->themeManager, $this->streamWrapperManager, $this->librariesDirectoryFileFinder, $this->extensionPathResolver, $this->componentPluginManager);
+    $this->componentPluginManager = $this->createStub(ComponentPluginManager::class);
+    $this->libraryDiscoveryParser = new TestLibraryDiscoveryParser($this->root, $this->moduleHandler, $this->themeManager, $this->streamWrapperManager, $this->librariesDirectoryFileFinder, $this->extensionPathResolver, $this->componentPluginManager, $this->yamlCacheCollector);
 
     $this->moduleHandler->expects($this->atLeastOnce())
       ->method('moduleExists')
@@ -747,7 +714,7 @@ class LibraryDiscoveryParserTest extends UnitTestCase {
       ->willReturn($path);
 
     $this->expectException(\AssertionError::class);
-    $this->expectExceptionMessage($exception_message);
+    $this->expectExceptionMessageIs($exception_message);
     $this->libraryDiscoveryParser->buildByExtension($extension);
   }
 
@@ -758,7 +725,7 @@ class LibraryDiscoveryParserTest extends UnitTestCase {
     return [
       'css_bad_category' => [
         'css_bad_category',
-        'See https://www.drupal.org/node/2274843.',
+        'Invalid CSS category: bad_category. See https://www.drupal.org/node/2274843.',
       ],
       'Improper CSS nesting' => [
         'css_bad_nesting',
@@ -767,6 +734,10 @@ class LibraryDiscoveryParserTest extends UnitTestCase {
       'Improper CSS nesting array' => [
         'css_bad_nesting_array',
         'CSS files should be specified as key/value pairs, where the values are configuration options. See https://www.drupal.org/node/2274843.',
+      ],
+      'Missing CSS options' => [
+        'css_missing_options',
+        'CSS file options must be an array. Use {} when no options are needed. See https://www.drupal.org/node/2274843.',
       ],
     ];
   }

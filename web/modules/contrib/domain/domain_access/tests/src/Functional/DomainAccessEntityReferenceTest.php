@@ -41,7 +41,7 @@ class DomainAccessEntityReferenceTest extends DomainTestBase {
     $this->assertSession()->pageTextContains('Domain Access');
 
     // Visit the article field display administration page.
-    $this->drupalGet('admin/structure/types/manage/article/display');
+    $this->drupalGet('admin/structure/types/manage/article/display/default');
     $this->assertSession()->statusCodeEquals(200);
 
     // Check for a domain field.

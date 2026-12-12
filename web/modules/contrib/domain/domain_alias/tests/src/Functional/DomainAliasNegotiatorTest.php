@@ -2,6 +2,7 @@
 
 namespace Drupal\Tests\domain_alias\Functional;
 
+use Drupal\user\Entity\Role;
 use Drupal\user\RoleInterface;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
@@ -35,7 +36,7 @@ class DomainAliasNegotiatorTest extends DomainAliasTestBase {
     $this->drupalPlaceBlock('domain_server_block');
 
     // To get around block access, let the anon user view the block.
-    user_role_grant_permissions(RoleInterface::ANONYMOUS_ID, ['administer domains']);
+    $this->grantPermissions(Role::load(RoleInterface::ANONYMOUS_ID), ['administer domains']);
 
     // Set the storage handles.
     /** @var \Drupal\domain\DomainStorageInterface $domain_storage */
@@ -109,7 +110,9 @@ class DomainAliasNegotiatorTest extends DomainAliasTestBase {
     $this->drupalGet($url);
 
     // Revoke the permission change.
-    user_role_revoke_permissions(RoleInterface::ANONYMOUS_ID, ['administer domains']);
+    $role = Role::load(RoleInterface::ANONYMOUS_ID);
+    $role->revokePermission('administer domains');
+    $role->save();
   }
 
 }

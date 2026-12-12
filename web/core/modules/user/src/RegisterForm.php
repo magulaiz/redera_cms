@@ -2,7 +2,12 @@
 
 namespace Drupal\user;
 
+use Drupal\Component\Datetime\TimeInterface;
+use Drupal\Core\Entity\EntityRepositoryInterface;
+use Drupal\Core\Entity\EntityTypeBundleInfoInterface;
 use Drupal\Core\Form\FormStateInterface;
+use Drupal\Core\Language\LanguageManagerInterface;
+use Symfony\Component\DependencyInjection\ContainerInterface;
 
 /**
  * Form handler for the user register forms.
@@ -10,6 +15,50 @@ use Drupal\Core\Form\FormStateInterface;
  * @internal
  */
 class RegisterForm extends AccountForm {
+
+  /**
+   * The login finalizer.
+   */
+  protected LoginFinalizer $loginFinalizer;
+
+  /**
+   * The user notification handler.
+   */
+  protected NotificationHandler $notificationHandler;
+
+  public function __construct(
+    EntityRepositoryInterface $entity_repository,
+    LanguageManagerInterface $language_manager,
+    EntityTypeBundleInfoInterface $entity_type_bundle_info,
+    TimeInterface $time,
+    ?LoginFinalizer $loginFinalizer = NULL,
+    ?NotificationHandler $notification_handler = NULL,
+  ) {
+    parent::__construct($entity_repository, $language_manager, $entity_type_bundle_info, $time);
+    if ($loginFinalizer === NULL) {
+      @trigger_error('Calling ' . __METHOD__ . '() without the $loginFinalizer argument is deprecated in drupal:11.5.0 and it will be required from drupal:12.0.0. See https://www.drupal.org/node/3379194', E_USER_DEPRECATED);
+      $loginFinalizer = \Drupal::service(LoginFinalizer::class);
+    }
+    $this->loginFinalizer = $loginFinalizer;
+    if ($notification_handler === NULL) {
+      @trigger_error('Calling ' . __CLASS__ . ' constructor without the $notificationHandler argument is deprecated in drupal:11.5.0 and it will be required in drupal:12.0.0. See https://www.drupal.org/node/3539363', E_USER_DEPRECATED);
+    }
+    $this->notificationHandler = $notification_handler ?? \Drupal::service(NotificationHandler::class);
+  }
+
+  /**
+   * {@inheritdoc}
+   */
+  public static function create(ContainerInterface $container): static {
+    return new static(
+      $container->get(EntityRepositoryInterface::class),
+      $container->get(LanguageManagerInterface::class),
+      $container->get(EntityTypeBundleInfoInterface::class),
+      $container->get(TimeInterface::class),
+      $container->get(LoginFinalizer::class),
+      $container->get(NotificationHandler::class),
+    );
+  }
 
   /**
    * {@inheritdoc}
@@ -96,34 +145,55 @@ class RegisterForm extends AccountForm {
     $form_state->set('user', $account);
     $form_state->setValue('uid', $account->id());
 
-    $this->logger('user')->info('New user: %name %email.', ['%name' => $form_state->getValue('name'), '%email' => '<' . $form_state->getValue('mail') . '>', 'type' => $account->toLink($this->t('Edit'), 'edit-form')->toString()]);
+    $this->logger('user')
+      ->info('New user: %name %email.', [
+        '%name' => $form_state->getValue('name'),
+        '%email' => '<' . $form_state->getValue('mail') . '>',
+        'type' => $account->toLink($this->t('Edit'), 'edit-form')->toString(),
+      ]);
 
     // Add plain text password into user account to generate mail tokens.
     $account->password = $pass;
 
     // New administrative account without notification.
     if ($admin && !$notify) {
-      $this->messenger()->addStatus($this->t('Created a new user account for <a href=":url">%name</a>. No email has been sent.', [':url' => $account->toUrl()->toString(), '%name' => $account->getAccountName()]));
+      $this->messenger()
+        ->addStatus($this->t('Created a new user account for <a href=":url">%name</a>. No email has been sent.', [
+          ':url' => $account->toUrl()
+            ->toString(),
+          '%name' => $account->getAccountName(),
+        ]));
     }
     // No email verification required; log in user immediately.
     elseif (!$admin && !\Drupal::config('user.settings')->get('verify_mail') && $account->isActive()) {
-      _user_mail_notify('register_no_approval_required', $account);
-      user_login_finalize($account);
+      $this->notificationHandler->sendRegisterNoApprovalRequired($account);
+      $this->loginFinalizer->finalizeLogin($account);
       $this->messenger()->addStatus($this->t('Registration successful. You are now logged in.'));
       $form_state->setRedirect('<front>');
     }
     // No administrator approval required.
     elseif ($account->isActive() || $notify) {
       if (!$account->getEmail() && $notify) {
-        $this->messenger()->addStatus($this->t('The new user <a href=":url">%name</a> was created without an email address, so no welcome message was sent.', [':url' => $account->toUrl()->toString(), '%name' => $account->getAccountName()]));
+        $this->messenger()
+          ->addStatus($this->t('The new user <a href=":url">%name</a> was created without an email address, so no welcome message was sent.', [
+            ':url' => $account->toUrl()
+              ->toString(),
+            '%name' => $account->getAccountName(),
+          ]));
       }
       else {
-        $op = $notify ? 'register_admin_created' : 'register_no_approval_required';
-        if (_user_mail_notify($op, $account)) {
-          if ($notify) {
-            $this->messenger()->addStatus($this->t('A welcome message with further instructions has been emailed to the new user <a href=":url">%name</a>.', [':url' => $account->toUrl()->toString(), '%name' => $account->getAccountName()]));
+        if ($notify) {
+          if ($this->notificationHandler->sendRegisterAdminCreated($account)) {
+            $this->messenger()
+              ->addStatus($this->t('A welcome message with further instructions has been emailed to the new user <a href=":url">%name</a>.', [
+                ':url' => $account->toUrl()
+                  ->toString(),
+                '%name' => $account->getAccountName(),
+              ]));
           }
-          else {
+        }
+        else {
+          if ($this->notificationHandler->sendRegisterNoApprovalRequired($account)) {
             $this->messenger()->addStatus($this->t('A welcome message with further instructions has been sent to your email address.'));
             $form_state->setRedirect('<front>');
           }
@@ -132,7 +202,7 @@ class RegisterForm extends AccountForm {
     }
     // Administrator approval required.
     else {
-      _user_mail_notify('register_pending_approval', $account);
+      $this->notificationHandler->sendRegisterPendingApproval($account);
       $this->messenger()->addStatus($this->t('Thank you for applying for an account. Your account is currently pending approval by the site administrator.<br />In the meantime, a welcome message with further instructions has been sent to your email address.'));
       $form_state->setRedirect('<front>');
     }

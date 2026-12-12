@@ -2,7 +2,6 @@
 
 namespace Drupal\domain_config_ui\Form;
 
-use Drupal\Component\Utility\Html;
 use Drupal\Core\Entity\EntityTypeManagerInterface;
 use Drupal\Core\Form\FormBase;
 use Drupal\Core\Form\FormStateInterface;
@@ -72,27 +71,84 @@ class DeleteForm extends FormBase {
       $configs[$config_name] = $this->domainConfigFactoryOverride->getOverride($domain_id, $config_name)->getRawData();
     }
 
-    $config_names_str = implode(', ', $config_names_array);
+    $domain_label = $domain->label();
+    $is_single = count($config_names_array) === 1;
+
+    if ($is_single) {
+      $config_name = reset($config_names_array);
+      $help = $this->t('Delete the %config override for %domain?', [
+        '%config' => $config_name,
+        '%domain' => $domain_label,
+      ]);
+    }
+    else {
+      $help = $this->t('Select the overrides to delete for %domain.', ['%domain' => $domain_label]);
+    }
     $form['help'] = [
       '#type' => 'item',
-      '#title' => Html::escape($config_names_str),
-      '#markup' => $this->t('Are you sure you want to delete the configuration
-        override(s) %config_names for the domain %domain as well as the associated translations?',
-        ['%config_names' => $config_names_str, '%domain' => $domain->label()]),
+      '#markup' => $help,
       '#prefix' => '<p>',
       '#suffix' => '</p>',
     ];
+
+    if ($is_single) {
+      // A single override leaves nothing to choose, so skip the checkbox and
+      // just carry the name through to the submit handler.
+      $form['config_names'] = [
+        '#type' => 'value',
+        '#value' => $config_names_array,
+      ];
+    }
+    else {
+      // One checkbox per configuration name, all checked by default. The
+      // default action therefore still removes everything the trigger
+      // requested, but the user can keep individual overrides instead of
+      // deleting the whole set at once. A configuration object such as
+      // system.site can be shared by several forms, so its checkbox lets
+      // the user avoid wiping values another form set on the same object.
+      // See https://www.drupal.org/project/domain/issues/3593113
+      $options = [];
+      foreach ($config_names_array as $config_name) {
+        $options[$config_name] = $config_name;
+      }
+      $form['config_names'] = [
+        '#type' => 'checkboxes',
+        '#title' => $this->t('Configuration overrides to delete'),
+        '#description' => $this->t('Deleting an override removes all of its keys and the associated translations.'),
+        '#options' => $options,
+        '#default_value' => $config_names_array,
+      ];
+    }
+
+    // Show the stored values, open by default so the affected configuration
+    // is visible without an extra click.
     $form['review'] = [
       '#type' => 'details',
       '#title' => $this->t('Review settings'),
-      '#open' => FALSE,
+      '#open' => TRUE,
     ];
-    foreach ($config_names_array as $config_name) {
-      $form['review'][$config_name] = [
-        '#markup' => DomainConfigUIController::printArray($configs[$config_name]),
+    if ($is_single) {
+      // A single override needs no per-config grouping; the help line above
+      // already names it, so show its values directly.
+      $form['review']['values'] = [
+        '#markup' => $this->reviewValues($configs[$config_name]),
       ];
     }
-    $form['config_names'] = ['#type' => 'value', '#value' => $config_names_array];
+    else {
+      // With several configurations, give each its own collapsible section,
+      // expanded by default so every override (and every non-overridden
+      // config) is visible at a glance; the user can collapse as needed.
+      foreach ($config_names_array as $config_name) {
+        $form['review'][$config_name] = [
+          '#type' => 'details',
+          '#title' => $config_name,
+          '#open' => TRUE,
+          'values' => [
+            '#markup' => $this->reviewValues($configs[$config_name]),
+          ],
+        ];
+      }
+    }
     $form['domain_id'] = ['#type' => 'value', '#value' => $domain_id];
     $form['actions']['#type'] = 'actions';
     $form['actions']['submit'] = [
@@ -114,11 +170,42 @@ class DeleteForm extends FormBase {
   }
 
   /**
+   * Builds the review markup for one configuration's stored override.
+   *
+   * @param array $data
+   *   The raw override data for the configuration, possibly empty.
+   *
+   * @return \Drupal\Component\Render\MarkupInterface|string
+   *   A note when there is no override, otherwise the printed values.
+   */
+  protected function reviewValues(array $data) {
+    return empty($data)
+      ? $this->t('Not overridden for this domain.')
+      : DomainConfigUIController::printArray($data);
+  }
+
+  /**
+   * {@inheritdoc}
+   */
+  public function validateForm(array &$form, FormStateInterface $form_state) {
+    if (empty(array_filter($form_state->getValue('config_names')))) {
+      $form_state->setErrorByName(
+        'config_names',
+        $this->t('Select at least one configuration override to delete.')
+      );
+    }
+  }
+
+  /**
    * {@inheritdoc}
    */
   public function submitForm(array &$form, FormStateInterface $form_state) {
     $domain_id = $form_state->getValue('domain_id');
-    $config_names = $form_state->getValue('config_names');
+    // The checkboxes element returns the selected names as truthy values and
+    // the unselected ones as 0; the single-override value element returns a
+    // plain list. array_values(array_filter()) yields the kept names in both
+    // cases.
+    $config_names = array_values(array_filter($form_state->getValue('config_names')));
     $config_names_str = implode(', ', $config_names);
     $message = $this->t(
       'Overridden configuration %label for domain %domain has been deleted with all its translations.',

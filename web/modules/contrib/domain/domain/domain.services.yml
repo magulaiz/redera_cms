@@ -6,7 +6,7 @@ services:
   access_check.domain:
     class: Drupal\domain\Access\DomainAccessCheck
     tags:
-      - { name: access_check }
+      - { name: access_check, method: checkRouteAccess }
   Drupal\domain\Access\DomainAccessCheckInterface: '@access_check.domain'
   access_check.domain_route:
     class: Drupal\domain\Access\DomainRouteCheck

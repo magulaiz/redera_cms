@@ -20,12 +20,13 @@ class DomainAccessAdd extends DomainAccessActionBase {
   /**
    * {@inheritdoc}
    */
-  public function execute($entity = NULL) {
+  public function execute($object = NULL) {
     $save = FALSE;
     $values = [];
-    if ($entity) {
-      $ids = $this->configuration['domain_id'];
-      $existing_values = DomainAccessManager::getAccessValues($entity);
+    if ($object) {
+      // The configuration form stores unchecked domains as 0.
+      $ids = array_filter($this->configuration['domain_id']);
+      $existing_values = DomainAccessManager::getAccessValues($object);
       $values = $existing_values;
       foreach ($ids as $domain_id) {
         if (!isset($existing_values[$domain_id])) {
@@ -35,8 +36,8 @@ class DomainAccessAdd extends DomainAccessActionBase {
       }
     }
     if ($save) {
-      $entity->set(DomainAccessManagerInterface::DOMAIN_ACCESS_FIELD, array_keys($values));
-      $entity->save();
+      $object->set(DomainAccessManagerInterface::DOMAIN_ACCESS_FIELD, array_keys($values));
+      $object->save();
     }
   }
 

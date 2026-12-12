@@ -30,7 +30,10 @@ class EnableDomain extends ActionBase {
    * {@inheritdoc}
    */
   public function access($object, ?AccountInterface $account = NULL, $return_as_object = FALSE) {
-    $access_result = AccessResult::allowedIfHasPermission($account, 'administer domains');
+    // The domain's own access rule refuses what would break the site,
+    // like deleting or disabling the default domain.
+    $access_result = AccessResult::allowedIfHasPermission($account, 'administer domains')
+      ->andIf($object->access('enable', $account, TRUE));
     return $return_as_object ? $access_result : $access_result->isAllowed();
   }
 

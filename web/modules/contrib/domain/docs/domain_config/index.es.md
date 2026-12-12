@@ -226,11 +226,9 @@ mymodule/config/install/
           system.site.yml
 ```
 
-Cuando se crea una nueva entidad de dominio,
-`installDomainOverrides()` llama a
-`ConfigInstallerInterface::installCollectionDefaultConfig()` de Drupal
-para instalar los valores por defecto proporcionados por los módulos
-para la colección de ese dominio.
+Drupal instala estos valores por defecto con el resto de la configuración
+del módulo, para los dominios, y sus idiomas, que existen cuando se instala
+el módulo. Un dominio creado o un idioma añadido después no los recibe.
 
 ## Domain Config UI
 
@@ -281,8 +279,13 @@ algún dominio falla en la migración, el update hook lanza una
 | `domain.config_factory_override` | `DomainConfigFactoryOverride` | Sobrescrituras de configuración solo de dominio (prioridad -253) |
 | `domain.language.config_factory_override` | `DomainLanguageConfigFactoryOverride` | Sobrescrituras de configuración de dominio+idioma (prioridad -252) |
 | `domain.language_manager` | `DomainConfigLanguageManager` | Decora `language_manager` para integrar las sobrescrituras de idioma de dominio |
-| `domain_config.library.discovery.collector` | `DomainConfigLibraryDiscoveryCollector` | Decora el descubrimiento de librerías para variar por dominio |
+| `domain_config.library.discovery.collector` | `DomainConfigLibraryDiscoveryCollector` | Decora el recolector de caché del descubrimiento de librerías para que las definiciones se almacenen en caché por dominio |
 | `domain_config.config_migration` | `DomainConfigMigration` | Servicio de migración 2.x → 3.x |
+
+`DomainConfigServiceProvider` apunta ese decorador al servicio con el que el
+núcleo en ejecución construye la información de librerías:
+`library.discovery.collector` hasta Drupal 11.0, y `library.discovery` a partir
+de Drupal 11.1, donde el núcleo trasladó allí el recolector de caché.
 
 ## Issues relacionados
 

@@ -80,7 +80,7 @@
           announce(
             formatPlural(
               $categories.find('.js-layout-builder-block-link:visible').length,
-              '1 block is available in the modified list.',
+              '@count block is available in the modified list.',
               '@count blocks are available in the modified list.',
             ),
           );
@@ -445,9 +445,9 @@
     const contentPreviewPlaceholderLabel = document.createElement('div');
     contentPreviewPlaceholderLabel.className =
       'layout-builder-block__content-preview-placeholder-label js-layout-builder-content-preview-placeholder-label';
-    contentPreviewPlaceholderLabel.innerHTML = contentPreviewPlaceholderText;
+    contentPreviewPlaceholderLabel.textContent = contentPreviewPlaceholderText;
 
-    return `<div class="layout-builder-block__content-preview-placeholder-label js-layout-builder-content-preview-placeholder-label">${contentPreviewPlaceholderText}</div>`;
+    return contentPreviewPlaceholderLabel.outerHTML;
   };
 
   // Remove all contextual links outside the layout.

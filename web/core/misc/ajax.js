@@ -185,14 +185,28 @@
     if (!Drupal.AjaxError.messages) {
       Drupal.AjaxError.messages = new Drupal.Message();
     }
-    Drupal.AjaxError.messages.add(
-      Drupal.t(
-        "Oops, something went wrong. Check your browser's developer console for more details.",
-      ),
-      {
-        type: 'error',
-      },
-    );
+    let errorMessage;
+    if (xmlhttp.status >= 400) {
+      errorMessage = Drupal.t(
+        'Something went wrong (error @status). Try again later.',
+        {
+          '@status': xmlhttp.status,
+        },
+      );
+    } else if (!xmlhttp.status) {
+      // Status 0 means the request did not complete (network error, CORS
+      // block, aborted request, etc).
+      errorMessage = Drupal.t(
+        'Something went wrong (network error). Try again later.',
+      );
+    } else {
+      // Non-error status codes (e.g. 200 with invalid response body) should
+      // not display a misleading error code.
+      errorMessage = Drupal.t('Something went wrong. Try again later.');
+    }
+    Drupal.AjaxError.messages.add(errorMessage, {
+      type: 'error',
+    });
   };
 
   Drupal.AjaxError.prototype = new Error();
@@ -492,7 +506,7 @@
     this.url = this.url.replace(/\/nojs(\/|$|\?|#)/, '/ajax$1');
     // If the 'nojs' version of the URL is trusted, also trust the 'ajax'
     // version.
-    if (drupalSettings.ajaxTrustedUrl[originalUrl]) {
+    if (drupalSettings.ajaxTrustedUrl.hasOwnProperty(originalUrl)) {
       drupalSettings.ajaxTrustedUrl[this.url] = true;
     }
 
@@ -569,7 +583,10 @@
         //   #ajax) can bypass header verification. This is especially useful
         //   for Ajax with multipart forms. Because IFRAME transport is used,
         //   the response headers cannot be accessed for verification.
-        if (response !== null && !drupalSettings.ajaxTrustedUrl[ajax.url]) {
+        if (
+          response !== null &&
+          !drupalSettings.ajaxTrustedUrl.hasOwnProperty(ajax.url)
+        ) {
           if (xmlhttprequest.getResponseHeader('X-Drupal-Ajax-Token') !== '1') {
             const customMessage = Drupal.t(
               'The response failed verification so will not be processed.',
@@ -636,7 +653,7 @@
     // Bind the ajaxSubmit function to the element event.
     $(ajax.element).on(elementSettings.event, function (event) {
       if (
-        !drupalSettings.ajaxTrustedUrl[ajax.url] &&
+        !drupalSettings.ajaxTrustedUrl.hasOwnProperty(ajax.url) &&
         !Drupal.url.isLocal(ajax.url)
       ) {
         throw new Error(
@@ -1234,7 +1251,7 @@
    * @param {object} response
    *   The response from the Ajax request.
    *
-   * @deprecated in drupal:8.6.0 and is removed from drupal:12.0.0.
+   * @deprecated in drupal:8.6.0 and is removed from drupal:13.0.0.
    *   Use data with desired wrapper.
    *
    * @see https://www.drupal.org/node/2940704
@@ -1249,11 +1266,9 @@
         !(
           // We can not consider HTML comments or whitespace text as separate
           // roots, since they do not cause visual regression with effect.
-          (
-            $newContent[i].nodeName === '#comment' ||
-            ($newContent[i].nodeName === '#text' &&
-              /^(\s|\n|\r)*$/.test($newContent[i].textContent))
-          )
+          $newContent[i].nodeName === '#comment' ||
+          ($newContent[i].nodeName === '#text' &&
+            /^(\s|\n|\r)*$/.test($newContent[i].textContent))
         ),
     ).length > 1
       ? Drupal.theme('ajaxWrapperMultipleRootElements', $newContent)
@@ -1265,7 +1280,7 @@
    * @param {jQuery} $elements
    *   Response elements after parsing.
    *
-   * @deprecated in drupal:8.6.0 and is removed from drupal:12.0.0.
+   * @deprecated in drupal:8.6.0 and is removed from drupal:13.0.0.
    *   Use data with desired wrapper.
    *
    * @see https://www.drupal.org/node/2940704

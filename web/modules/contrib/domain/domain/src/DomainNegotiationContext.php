@@ -13,7 +13,7 @@ class DomainNegotiationContext {
   /**
    * The domain record returned by the lookup request.
    *
-   * @var \Drupal\domain\DomainInterface
+   * @var \Drupal\domain\DomainInterface|null
    */
   protected $domain = NULL;
 
@@ -104,8 +104,8 @@ class DomainNegotiationContext {
   /**
    * Returns the active domain.
    *
-   * @return \Drupal\domain\DomainInterface
-   *   The active domain.
+   * @return \Drupal\domain\DomainInterface|null
+   *   The active domain, or NULL if no domain has been negotiated.
    */
   public function getDomain() {
     return $this->domain;

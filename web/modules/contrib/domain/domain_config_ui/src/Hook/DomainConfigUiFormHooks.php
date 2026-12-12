@@ -102,7 +102,7 @@ class DomainConfigUiFormHooks {
    * Generates the markup for the AJAX admin action.
    *
    * @param string $op
-   *   An operation: either 'enable' or 'disable'.
+   *   An operation: either 'enable' or 'remove'.
    * @param array $config_names
    *   An array of config names.
    */
@@ -111,17 +111,7 @@ class DomainConfigUiFormHooks {
     if ($this->currentUser->hasPermission('administer domain config ui')) {
       $request = $this->requestStack->getCurrentRequest();
       $domain_id = $this->negotiator->getActiveId();
-      if ($op === 'disable') {
-        $title = new TranslatableMarkup('Disable domain configuration');
-        $params = [
-          'op' => $op,
-          'domain_id' => $domain_id,
-          'config_names' => implode(',', $config_names),
-          'destination' => $request->getRequestUri(),
-        ];
-        $route_name = 'domain_config_ui.inline_action';
-      }
-      elseif ($op === 'remove') {
+      if ($op === 'remove') {
         $title = new TranslatableMarkup('Remove domain configuration');
         $params = [
           'domain_id' => $domain_id,
@@ -152,10 +142,21 @@ class DomainConfigUiFormHooks {
               'button--primary',
               'button--small',
             ],
+            // Surface which configuration names the action covers, so the
+            // shared-config behavior (a name like system.site can be shared
+            // by several forms) is discoverable on hover.
+            'title' => new TranslatableMarkup('Affects: @names', [
+              '@names' => implode(', ', $config_names),
+            ]),
           ],
           '#prefix' => '<p>',
           '#suffix' => '</p>',
           '#weight' => -10,
+          // A display-only link, not an input: set an explicit empty
+          // #parents so core's FormState::getError() does not warn about an
+          // undefined #parents key when the form rebuilds with errors.
+          // See https://www.drupal.org/project/domain/issues/3592825.
+          '#parents' => [],
         ];
       }
     }

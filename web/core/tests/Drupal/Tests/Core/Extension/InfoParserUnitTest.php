@@ -13,6 +13,7 @@ use org\bovigo\vfs\vfsStream;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Group;
+use PHPUnit\Framework\Attributes\IgnoreDeprecations;
 
 /**
  * Tests InfoParser class and exception.
@@ -49,7 +50,7 @@ class InfoParserUnitTest extends UnitTestCase {
   public function testInfoParserNonExisting(): void {
     vfsStream::setup('modules');
     $this->expectException('\Drupal\Core\Extension\InfoParserException');
-    $this->expectExceptionMessage('Unable to parse vfs://modules/does_not_exist.info.txt as it does not exist');
+    $this->expectExceptionMessageIs('Unable to parse vfs://modules/does_not_exist.info.txt as it does not exist');
     $this->infoParser->parse(vfsStream::url('modules') . '/does_not_exist.info.txt');
   }
 
@@ -80,7 +81,7 @@ class InfoParserUnitTest extends UnitTestCase {
     }
 
     $this->expectException(InfoParserException::class);
-    $this->expectExceptionMessage("$expected_exception_message vfs://modules/fixtures/broken-duplicate.info.txt");
+    $this->expectExceptionMessageIs("$expected_exception_message vfs://modules/fixtures/broken-duplicate.info.txt");
     $this->infoParser->parse(vfsStream::url("modules/fixtures/broken-duplicate.info.txt"));
   }
 
@@ -160,7 +161,7 @@ BROKEN_INFO;
     ]);
     $filename = vfsStream::url('modules/fixtures/broken.info.txt');
     $this->expectException('\Drupal\Core\Extension\InfoParserException');
-    $this->expectExceptionMessage('Unable to parse vfs://modules/fixtures/broken.info.txt');
+    $this->expectExceptionMessageIsOrContains('Unable to parse vfs://modules/fixtures/broken.info.txt');
     $this->infoParser->parse($filename);
   }
 
@@ -216,6 +217,7 @@ VERSION_TEST;
    *
    * @legacy-covers ::parse
    */
+  #[IgnoreDeprecations]
   public function testFloatVersion(): void {
     $float_version = <<<VERSION_TEST
 core_version_requirement: '*'
@@ -230,6 +232,8 @@ VERSION_TEST;
         'float_version.info.txt' => $float_version,
       ],
     ]);
+    $this->expectUserDeprecationMessage("Using a non-string as the 'version' value in vfs://modules/fixtures/float_version.info.txt is deprecated in drupal:11.4.0 and will be a fatal error in drupal:13.0.0. Instead, wrap the version value in single quotes. See https://www.drupal.org/node/3576311");
+
     $info_values = $this->infoParser->parse(vfsStream::url('modules/fixtures/float_version.info.txt'));
     $this->assertSame('1.1', $info_values['version'], 'Floating point version should be cast to a string');
   }
@@ -402,7 +406,7 @@ UNPARSABLE_CORE_VERSION_REQUIREMENT;
       ],
     ]);
     $this->expectException(InfoParserException::class);
-    $this->expectExceptionMessage("The 'core_version_requirement' constraint (not-this-version) is not a valid value in vfs://modules/fixtures/unparsable_core_version_requirement.info.txt");
+    $this->expectExceptionMessageIs("The 'core_version_requirement' constraint (not-this-version) is not a valid value in vfs://modules/fixtures/unparsable_core_version_requirement.info.txt");
     $this->infoParser->parse(vfsStream::url('modules/fixtures/unparsable_core_version_requirement.info.txt'));
   }
 
@@ -488,7 +492,7 @@ INFO;
       ],
     ]);
     $this->expectException('\Drupal\Core\Extension\InfoParserException');
-    $this->expectExceptionMessage($exception_message);
+    $this->expectExceptionMessageIsOrContains($exception_message);
     $info_values = $this->infoParser->parse(vfsStream::url("modules/fixtures/$filename"));
     $this->assertEmpty($info_values);
   }
@@ -544,7 +548,7 @@ INFO;
     $path = vfsStream::url("modules/fixtures/$filename");
     if ($exception_message) {
       $this->expectException(InfoParserException::class);
-      $this->expectExceptionMessage(sprintf($exception_message, $path));
+      $this->expectExceptionMessageIs(sprintf($exception_message, $path));
     }
     $info_values = $this->infoParser->parse($path);
     $this->assertSame($lifecycle, $info_values[ExtensionLifecycle::LIFECYCLE_IDENTIFIER]);

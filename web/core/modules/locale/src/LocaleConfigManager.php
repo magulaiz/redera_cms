@@ -11,6 +11,7 @@ use Drupal\Core\StringTranslation\TranslatableMarkup;
 use Drupal\Core\TypedData\TraversableTypedDataInterface;
 use Drupal\Core\TypedData\TypedDataInterface;
 use Drupal\language\ConfigurableLanguageManagerInterface;
+use Symfony\Component\DependencyInjection\Attribute\Autowire;
 
 /**
  * Manages configuration supported in part by interface translation.
@@ -34,46 +35,11 @@ use Drupal\language\ConfigurableLanguageManagerInterface;
 class LocaleConfigManager {
 
   /**
-   * The storage instance for reading configuration data.
-   *
-   * @var \Drupal\Core\Config\StorageInterface
-   */
-  protected $configStorage;
-
-  /**
-   * The string storage for reading and writing translations.
-   *
-   * @var \Drupal\locale\StringStorageInterface
-   */
-  protected $localeStorage;
-
-  /**
    * Array with preloaded string translations.
    *
    * @var array
    */
   protected $translations;
-
-  /**
-   * The configuration factory.
-   *
-   * @var \Drupal\Core\Config\ConfigFactoryInterface
-   */
-  protected $configFactory;
-
-  /**
-   * The language manager.
-   *
-   * @var \Drupal\language\ConfigurableLanguageManagerInterface
-   */
-  protected $languageManager;
-
-  /**
-   * The typed config manager.
-   *
-   * @var \Drupal\Core\Config\TypedConfigManagerInterface
-   */
-  protected $typedConfigManager;
 
   /**
    * Whether or not configuration translations are being updated from locale.
@@ -84,46 +50,22 @@ class LocaleConfigManager {
    */
   protected $isUpdatingFromLocale = FALSE;
 
-  /**
-   * The locale default config storage instance.
-   *
-   * @var \Drupal\locale\LocaleDefaultConfigStorage
-   */
-  protected $defaultConfigStorage;
-
-  /**
-   * The configuration manager.
-   *
-   * @var \Drupal\Core\Config\ConfigManagerInterface
-   */
-  protected $configManager;
-
-  /**
-   * Creates a new typed configuration manager.
-   *
-   * @param \Drupal\Core\Config\StorageInterface $config_storage
-   *   The storage object to use for reading configuration data.
-   * @param \Drupal\locale\StringStorageInterface $locale_storage
-   *   The locale storage to use for reading string translations.
-   * @param \Drupal\Core\Config\ConfigFactoryInterface $config_factory
-   *   The configuration factory.
-   * @param \Drupal\Core\Config\TypedConfigManagerInterface $typed_config
-   *   The typed configuration manager.
-   * @param \Drupal\language\ConfigurableLanguageManagerInterface $language_manager
-   *   The language manager.
-   * @param \Drupal\locale\LocaleDefaultConfigStorage $default_config_storage
-   *   The locale default configuration storage.
-   * @param \Drupal\Core\Config\ConfigManagerInterface $config_manager
-   *   The configuration manager.
-   */
-  public function __construct(StorageInterface $config_storage, StringStorageInterface $locale_storage, ConfigFactoryInterface $config_factory, TypedConfigManagerInterface $typed_config, ConfigurableLanguageManagerInterface $language_manager, LocaleDefaultConfigStorage $default_config_storage, ConfigManagerInterface $config_manager) {
-    $this->configStorage = $config_storage;
-    $this->localeStorage = $locale_storage;
-    $this->configFactory = $config_factory;
-    $this->typedConfigManager = $typed_config;
-    $this->languageManager = $language_manager;
-    $this->defaultConfigStorage = $default_config_storage;
-    $this->configManager = $config_manager;
+  public function __construct(
+    #[Autowire(service: 'config.storage')]
+    protected StorageInterface $configStorage,
+    protected StringStorageInterface $localeStorage,
+    protected ConfigFactoryInterface $configFactory,
+    protected TypedConfigManagerInterface $typedConfigManager,
+    #[Autowire(service: 'language_manager')]
+    protected ConfigurableLanguageManagerInterface $languageManager,
+    protected LocaleDefaultConfigStorage $defaultConfigStorage,
+    protected ConfigManagerInterface $configManager,
+    protected ?LocaleLanguages $localeLanguages = NULL,
+  ) {
+    if ($this->localeLanguages === NULL) {
+      @trigger_error('Calling ' . __METHOD__ . '() without the $localeLanguages argument is deprecated in drupal:11.5.0 and it will be required in drupal:12.0.0. See https://www.drupal.org/project/drupal/issues/3616293', E_USER_DEPRECATED);
+      $this->localeLanguages = \Drupal::service(LocaleLanguages::class);
+    }
   }
 
   /**
@@ -227,7 +169,7 @@ class LocaleConfigManager {
         }
       }
       else {
-        if (locale_is_translatable($langcode)) {
+        if ($this->localeLanguages->isTranslatable($langcode)) {
           $value = $this->translateString($name, $langcode, $item->getUntranslatedString(), $item->getOption('context'));
         }
         else {
@@ -371,14 +313,22 @@ class LocaleConfigManager {
       if (!isset($this->translations[$name][$langcode])) {
         // Preload all translations for this configuration name and language.
         $this->translations[$name][$langcode] = [];
-        foreach ($this->localeStorage->getTranslations(['language' => $langcode, 'type' => 'configuration', 'name' => $name]) as $string) {
+        foreach ($this->localeStorage->getTranslations([
+          'language' => $langcode,
+          'type' => 'configuration',
+          'name' => $name,
+        ]) as $string) {
           $this->translations[$name][$langcode][$string->context][$string->source] = $string;
         }
       }
       if (!isset($this->translations[$name][$langcode][$context][$source])) {
         // There is no translation of the source string in this config location
         // to this language for this context.
-        if ($translation = $this->localeStorage->findTranslation(['source' => $source, 'context' => $context, 'language' => $langcode])) {
+        if ($translation = $this->localeStorage->findTranslation([
+          'source' => $source,
+          'context' => $context,
+          'language' => $langcode,
+        ])) {
           // Look for a translation of the string. It might have one, but not
           // be saved in this configuration location yet.
           // If the string has a translation for this context to this language,
@@ -603,7 +553,7 @@ class LocaleConfigManager {
             $count++;
           }
         }
-        elseif (locale_is_translatable($langcode)) {
+        elseif ($this->localeLanguages->isTranslatable($langcode)) {
           // If the language code is the active storage language, we should
           // update. If it is English, we should only update if English is also
           // translatable.
@@ -674,12 +624,12 @@ class LocaleConfigManager {
         // module is enabled later, then some configuration may not exist
         // anymore.
         if (!$config->isNew()) {
-          $typed_config = $this->typedConfigManager->createFromNameAndData($config->getName(), $config->getRawData());
           $langcode = $config->get('langcode');
-          // Only set a `langcode` if this config actually contains translatable
-          // data.
-          // @see \Drupal\Core\Config\Plugin\Validation\Constraint\LangcodeRequiredIfTranslatableValuesConstraint
-          if (!empty($this->getTranslatableData($typed_config)) && (empty($langcode) || $langcode == 'en')) {
+          $typed_config = $this->typedConfigManager->createFromNameAndData($config->getName(), $config->getRawData());
+          // Translatable simple configuration and any configuration entity
+          // should get the site language code even when they do not currently
+          // have translatable data.
+          if (($this->configManager->getEntityTypeIdByName($config->getName()) || !empty($this->getTranslatableData($typed_config))) && (empty($langcode) || $langcode == 'en')) {
             $config->set('langcode', $default_langcode)->save();
           }
         }

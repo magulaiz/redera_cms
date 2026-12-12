@@ -16,7 +16,7 @@
   <form class="domain-list" action="">
     <div class="domain-pointless-validator-class">
       <select onchange="if (this.value) location.href=this.value;">
-        <option value="#">Jump to...</option>
+        <option value="#">{{ 'Jump to...'|t }}</option>
         {%- for item in items -%}
           {%- set selected = "" -%}
           {%- if item.active == true -%}

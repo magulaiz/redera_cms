@@ -47,7 +47,7 @@ class DomainThemeHooks {
   public function preprocessHtml(array &$variables) {
     // Add class to body tag, if set.
     $config = $this->configFactory->get('domain.settings');
-    $string = $config->get('css_classes') ?? NULL;
+    $string = $config->get('css_classes');
     if (!is_null($string)) {
       // Prepare the classes properly, with one class per string.
       $classes = explode(' ', trim($string));

@@ -203,6 +203,7 @@ services:
       - '@datetime.time'
       - '@current_user'
       - '@event_dispatcher'
+      - '@Drupal\user\AccountCancellation'
   Drupal\jsonapi\Controller\EntityResource: '@jsonapi.entity_resource'
   jsonapi.file_upload:
     class: Drupal\jsonapi\Controller\FileUpload
@@ -214,12 +215,7 @@ services:
     class: Drupal\jsonapi\EventSubscriber\JsonApiRequestValidator
   jsonapi.resource_response.subscriber:
     class: Drupal\jsonapi\EventSubscriber\ResourceResponseSubscriber
-    arguments: ['@jsonapi.serializer']
-  jsonapi.resource_response_validator.subscriber:
-    class: Drupal\jsonapi\EventSubscriber\ResourceResponseValidator
-    arguments: ['@logger.channel.jsonapi', '@module_handler', '%app.root%']
-    calls:
-      - [setValidator, []]
+    autowire: true
   jsonapi.maintenance_mode_subscriber:
     class: Drupal\jsonapi\EventSubscriber\JsonapiMaintenanceModeSubscriber
     arguments: ['@maintenance_mode', '@config.factory']

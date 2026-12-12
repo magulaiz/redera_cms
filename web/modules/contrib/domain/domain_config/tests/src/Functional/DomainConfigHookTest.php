@@ -41,6 +41,7 @@ class DomainConfigHookTest extends BrowserTestBase {
   public function testHookRuns() {
     $this->drupalGet('user/login');
     $user = $this->drupalCreateUser([]);
+    // @phpstan-ignore-next-line
     $edit = ['name' => $user->getAccountName(), 'pass' => $user->passRaw];
     $this->submitForm($edit, 'Log in');
 

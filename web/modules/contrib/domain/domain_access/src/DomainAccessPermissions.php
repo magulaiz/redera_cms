@@ -68,15 +68,21 @@ class DomainAccessPermissions {
   private function nodePermissions(NodeType $type) {
     // Build standard list of node permissions for this type.
     $id = $type->id();
+    // Like core's own per-type permissions, these leave the roles that hold
+    // them when the content type is deleted.
+    $dependencies = ['config' => [$type->getConfigDependencyName()]];
     $perms = [
       "create $id content on assigned domains" => [
         'title' => $this->t('%type_name: Create new content on assigned domains', ['%type_name' => $type->label()]),
+        'dependencies' => $dependencies,
       ],
       "update $id content on assigned domains" => [
         'title' => $this->t('%type_name: Edit any content on assigned domains', ['%type_name' => $type->label()]),
+        'dependencies' => $dependencies,
       ],
       "delete $id content on assigned domains" => [
         'title' => $this->t('%type_name: Delete any content on assigned domains', ['%type_name' => $type->label()]),
+        'dependencies' => $dependencies,
       ],
     ];
 

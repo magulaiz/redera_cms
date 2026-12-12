@@ -29,3 +29,13 @@ domain_config_ui_test.form_unregistered:
     _title: 'Domain config ui test form unregistered'
   requirements:
     _permission: 'administer domain config ui'
+
+domain_config_ui_test.form4:
+  path: '/admin/config/domain_config_ui_test/form4'
+  defaults:
+    _form: '\Drupal\domain_config_ui_test\Form\Form4'
+    _title: 'Domain config ui test form 4'
+  requirements:
+    _permission: 'administer domain config ui'
+  options:
+    _admin_route: TRUE

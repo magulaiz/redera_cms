@@ -72,3 +72,37 @@ phpstan (previous major):
   rules:
     # We are only interested in PHPStan on the current version.
     - when: never
+
+# Run the tests without reporting deprecations, as every lane did up to core
+# 11.4, when the template disabled them.
+#
+# From core 11.5 a deprecation fails its test class. This branch supports
+# Drupal 10.2 too, so it keeps APIs core deprecated since, such as entity
+# annotations and the action execute() signature.
+# The 4.x branch, which requires 11.4 or later, replaces them, and it is the
+# one that will run on Drupal 12.
+#
+# @see https://project.pages.drupalcode.org/gitlab_templates/jobs/phpunit/#deprecations
+phpunit:
+  variables:
+    _RUNTESTS_EXTRA: '--suppress-deprecations'
+
+# Keep the lanes on the core versions this branch supports.
+#
+# The templates install the core version of each lane whatever the module
+# requires. When they move the current lane to Drupal 12 and the previous
+# major to Drupal 11, this branch, which supports Drupal 10 and 11 only,
+# would be tested on a core it does not support, and no longer on Drupal 10.
+# Constraints rather than fixed versions, so the lanes follow the new patch
+# and minor releases of each major.
+#
+# @see https://project.pages.drupalcode.org/gitlab_templates/info/variants/
+composer:
+  variables:
+    DRUPAL_CORE: '^11'
+    PHP_VERSION: '8.3'
+
+composer (previous major):
+  variables:
+    DRUPAL_CORE: '^10'
+    PHP_VERSION: '8.1'

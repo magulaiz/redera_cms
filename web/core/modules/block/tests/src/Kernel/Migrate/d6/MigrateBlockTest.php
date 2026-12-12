@@ -8,12 +8,14 @@ use Drupal\block\Entity\Block;
 use Drupal\block\Hook\BlockHooks;
 use Drupal\Tests\migrate_drupal\Kernel\d6\MigrateDrupal6TestBase;
 use PHPUnit\Framework\Attributes\Group;
+use PHPUnit\Framework\Attributes\IgnoreDeprecations;
 use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
 
 /**
  * Tests migration of blocks to configuration entities.
  */
 #[Group('migrate_drupal_6')]
+#[IgnoreDeprecations]
 #[RunTestsInSeparateProcesses]
 class MigrateBlockTest extends MigrateDrupal6TestBase {
 
@@ -55,7 +57,7 @@ class MigrateBlockTest extends MigrateDrupal6TestBase {
       'd6_user_role',
       'd6_block',
     ]);
-    $blockRebuild = new BlockHooks();
+    $blockRebuild = \Drupal::service(BlockHooks::class);
     $blockRebuild->rebuild();
   }
 

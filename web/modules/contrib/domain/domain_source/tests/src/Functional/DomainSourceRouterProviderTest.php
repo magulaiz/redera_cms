@@ -2,7 +2,6 @@
 
 namespace Drupal\Tests\domain_source\Functional;
 
-use Drupal\domain_source\HttpKernel\DomainSourceRouteMatcher;
 use Drupal\Tests\domain\Functional\DomainTestBase;
 use Symfony\Component\HttpFoundation\Request;
 use PHPUnit\Framework\Attributes\Group;
@@ -11,10 +10,10 @@ use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
 /**
  * Tests that route cache IDs include the domain ID.
  *
- * This test verifies the complete integration: when
- * DomainSourceRouteMatcher::getRouteProvider() injects the domain ID via
- * addExtraCacheKeyPart(), the cache ID returned by
- * DomainSourceRouteProvider::getRouteCollectionCacheId() includes it.
+ * This test verifies the complete integration: the cache ID returned by
+ * DomainSourceRouteProvider::getRouteCollectionCacheId() names the domain the
+ * negotiation context reports as active, including after the active domain
+ * changes within the same process.
  *
  * @group domain_source
  */
@@ -69,9 +68,6 @@ class DomainSourceRouterProviderTest extends DomainTestBase {
     // Set the first domain as active.
     \Drupal::service('domain.negotiator')->setActiveDomain($domain1);
 
-    // Reset and reinitialize for the first domain.
-    $this->resetRouteProviderStatic();
-
     // Get the cache ID.
     $cache_id1 = $this->getRouteCollectionCacheId($request);
 
@@ -82,11 +78,9 @@ class DomainSourceRouterProviderTest extends DomainTestBase {
       'Cache ID should contain the first domain ID.'
     );
 
-    // Now switch to the second domain.
+    // Now switch to the second domain, the way a process serving more than one
+    // domain does, and without touching the route provider.
     \Drupal::service('domain.negotiator')->setActiveDomain($domain2);
-
-    // Reset and reinitialize for the second domain.
-    $this->resetRouteProviderStatic();
 
     // Get the cache ID for the second domain.
     $cache_id2 = $this->getRouteCollectionCacheId($request);
@@ -112,9 +106,6 @@ class DomainSourceRouterProviderTest extends DomainTestBase {
     // Set the domain as active.
     \Drupal::service('domain.negotiator')->setActiveDomain($domain);
 
-    // Reset and initialize.
-    $this->resetRouteProviderStatic();
-
     // Create a request.
     $request = Request::create('/node');
 
@@ -127,24 +118,6 @@ class DomainSourceRouterProviderTest extends DomainTestBase {
       $cache_id,
       'Cache ID should have the correct format with domain information.'
     );
-  }
-
-  /**
-   * Resets the static routeProvider property in DomainSourceRouteMatcher.
-   *
-   * This method uses reflection to reset the static route provider property
-   * to NULL, forcing re-initialization of the route provider. This is necessary
-   * to ensure that domain-specific cache key parts are properly injected when
-   * switching between different active domains during testing.
-   */
-  protected function resetRouteProviderStatic(): void {
-    // Reset the static route provider to force re-initialization.
-    $reflection = new \ReflectionClass(DomainSourceRouteMatcher::class);
-    $property = $reflection->getProperty('routeProvider');
-    $property->setValue(NULL, NULL);
-    // Call getRouteProvider() which injects the domain ID.
-    $method = $reflection->getMethod('getRouteProvider');
-    $method->invoke(NULL);
   }
 
   /**

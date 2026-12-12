@@ -288,13 +288,29 @@ class DomainSourcePathAliasTest extends DomainTestBase {
     // Expected URL should use the source domain.
     $expected_url = $source_domain->getPath() . ltrim($alias_path, '/');
 
+    // Give the site a front page an anonymous visitor can read, and place the
+    // main menu itself: the Stark test theme places no blocks.
+    $this->createFrontPageNode();
+    $this->drupalPlaceBlock('system_menu_block:main');
+
     // Visit the home page to check the rendered menu.
     $this->drupalGet('<front>');
     $this->assertSession()->statusCodeEquals(200);
 
-    // Check that the menu link is present with the correct URL.
+    // Check that the menu link is present with the correct URL. On a
+    // mismatch, the message tells how the menu link was stored: a route,
+    // or an unrouted path.
     $this->assertSession()->linkExists('Rendered Test Link');
-    $this->assertSession()->linkByHrefExists($expected_url);
+    $definition = $this->container->get('plugin.manager.menu.link')
+      ->getDefinition('menu_link_content:' . $menu_link->uuid());
+    $rendered_href = $this->getSession()->getPage()->findLink('Rendered Test Link')?->getAttribute('href');
+    $this->assertSame($expected_url, $rendered_href, sprintf(
+      'Rendered href %s; stored route %s %s, url %s.',
+      var_export($rendered_href, TRUE),
+      var_export($definition['route_name'] ?? NULL, TRUE),
+      json_encode($definition['route_parameters'] ?? []),
+      var_export($definition['url'] ?? NULL, TRUE),
+    ));
 
     // Verify the specific menu link points to the source domain.
     $page = $this->getSession()->getPage();

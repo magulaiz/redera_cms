@@ -10,7 +10,9 @@ use Drupal\Core\Ajax\AlertCommand;
 use Drupal\Core\Ajax\CloseDialogCommand;
 use Drupal\Core\Ajax\HtmlCommand;
 use Drupal\Core\Url;
+use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
+use Symfony\Component\HttpFoundation\Response;
 
 /**
  * Provides content for dialog tests.
@@ -300,7 +302,7 @@ class AjaxTestController {
         ],
         'link6' => [
           'title' => 'Link 6 (entity form)',
-          'url' => Url::fromRoute('contact.form_add'),
+          'url' => Url::fromRoute('dialog_test.form_add'),
           'attributes' => [
             'class' => ['use-ajax'],
             'data-dialog-type' => 'modal',
@@ -454,6 +456,44 @@ class AjaxTestController {
   }
 
   /**
+   * Returns an empty response with the given HTTP status code.
+   *
+   * @param int $code
+   *   HTTP status code.
+   *
+   * @return \Symfony\Component\HttpFoundation\Response
+   *   The response.
+   */
+  public function httpStatus(int $code): Response {
+    return new Response('', $code);
+  }
+
+  /**
+   * Provides an Ajax link that targets a bare HTTP error response.
+   *
+   * @param int $code
+   *   HTTP status code for the Ajax request target.
+   *
+   * @return array
+   *   The Ajax link render array.
+   */
+  public function httpStatusLink(int $code): array {
+    return [
+      '#type' => 'link',
+      '#url' => Url::fromRoute('ajax_test.http_status', ['code' => $code]),
+      '#title' => 'Ajax HTTP status',
+      '#attributes' => [
+        'class' => ['use-ajax'],
+      ],
+      '#attached' => [
+        'library' => [
+          'core/drupal.ajax',
+        ],
+      ],
+    ];
+  }
+
+  /**
    * Provides an Ajax link used with different HTTP methods.
    *
    * @return array
@@ -524,6 +564,33 @@ class AjaxTestController {
   public function linkPageDialogTitle(): string {
     $title = 'Dialog link page title';
     return $title;
+  }
+
+  /**
+   * Provides a valid AJAX response for the "constructor" URL.
+   *
+   * @return \Symfony\Component\HttpFoundation\Response
+   *   The Ajax link.
+   */
+  public function constructor(): Response {
+    return new JsonResponse();
+  }
+
+  /**
+   * Provides an Ajax link to a URL that is also a JS object property.
+   *
+   * @return array
+   *   The Ajax link.
+   */
+  public function propertyLink(): array {
+    return [
+      '#markup' => '<a class="use-ajax" href="constructor" data-ajax-http-method="GET">Ajax constructor</a>',
+      '#attached' => [
+        'library' => [
+          'core/drupal.ajax',
+        ],
+      ],
+    ];
   }
 
 }

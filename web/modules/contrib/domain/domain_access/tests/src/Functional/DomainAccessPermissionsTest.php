@@ -60,19 +60,6 @@ class DomainAccessPermissionsTest extends DomainTestBase {
     parent::setUp();
     // Clear permissions for authenticated users.
     $this->config('user.role.' . RoleInterface::AUTHENTICATED_ID)->set('permissions', [])->save();
-    // Create Basic page node type.
-    if ($this->profile !== 'standard') {
-      $this->drupalCreateContentType([
-        'type' => 'page',
-        'name' => 'Basic page',
-        'display_submitted' => FALSE,
-      ]);
-      $this->drupalCreateContentType([
-        'type' => 'article',
-        'name' => 'Article',
-        'display_submitted' => FALSE,
-      ]);
-    }
     $this->accessHandler = \Drupal::entityTypeManager()->getAccessControlHandler('node');
     $this->manager = \Drupal::service('domain_access.manager');
     $this->userStorage = \Drupal::entityTypeManager()->getStorage('user');

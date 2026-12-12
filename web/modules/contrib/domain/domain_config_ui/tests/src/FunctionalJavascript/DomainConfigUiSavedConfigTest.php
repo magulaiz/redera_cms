@@ -134,13 +134,17 @@ class DomainConfigUiSavedConfigTest extends WebDriverTestBase {
     // Click the delete link.
     $delete_link->click();
 
-    // Check that the confirmation page is properly displayed.
-    $delete_confirm_message = 'Are you sure you want to delete the configuration override(s) system.site for the domain Example as well as the associated translations?';
+    // Check that the confirmation page is properly displayed. A single
+    // override is confirmed directly, without a selection checkbox.
+    $delete_confirm_message = 'Delete the system.site override for Example?';
     $this->assertTrue($assert->waitForText($delete_confirm_message));
 
     // Test the delete URL directly.
     $this->drupalGet($delete_path);
     $assert->pageTextContains($delete_confirm_message);
+
+    // No checkbox is rendered for the single override.
+    $assert->fieldNotExists('config_names[system.site]');
 
     // Confirm configuration delete.
     $delete_button = $page->findButton('Delete configuration');

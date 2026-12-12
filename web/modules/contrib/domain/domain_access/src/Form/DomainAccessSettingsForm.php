@@ -2,10 +2,13 @@
 
 namespace Drupal\domain_access\Form;
 
+use Drupal\Component\Utility\DeprecationHelper;
 use Drupal\Core\Form\ConfigFormBase;
 use Drupal\Core\Form\FormStateInterface;
 use Drupal\Core\Form\RedundantEditableConfigNamesTrait;
 use Drupal\Core\Url;
+use Drupal\node\NodeAccessRebuild;
+use Symfony\Component\DependencyInjection\ContainerInterface;
 
 /**
  * Settings for the module.
@@ -15,6 +18,29 @@ use Drupal\Core\Url;
 class DomainAccessSettingsForm extends ConfigFormBase {
 
   use RedundantEditableConfigNamesTrait;
+
+  /**
+   * The settings that change the node access records.
+   */
+  protected const GRANT_SETTINGS = ['access_fields_removal', 'per_bundle_grants'];
+
+  /**
+   * The node access rebuild service, from Drupal 11.4.
+   *
+   * @var \Drupal\node\NodeAccessRebuild|null
+   */
+  protected ?NodeAccessRebuild $nodeAccessRebuild = NULL;
+
+  /**
+   * {@inheritdoc}
+   */
+  public static function create(ContainerInterface $container) {
+    $instance = parent::create($container);
+    if ($container->has(NodeAccessRebuild::class)) {
+      $instance->nodeAccessRebuild = $container->get(NodeAccessRebuild::class);
+    }
+    return $instance;
+  }
 
   /**
    * {@inheritdoc}
@@ -71,6 +97,35 @@ class DomainAccessSettingsForm extends ConfigFormBase {
       ),
     ];
     return parent::buildForm($form, $form_state);
+  }
+
+  /**
+   * {@inheritdoc}
+   *
+   * A change of a setting that changes the node access records flags the
+   * rebuild, so core shows its "Content permissions have been changed"
+   * message until the permissions are rebuilt.
+   */
+  public function submitForm(array &$form, FormStateInterface $form_state) {
+    $config = $this->config('domain_access.settings');
+    $before = [];
+    foreach (static::GRANT_SETTINGS as $key) {
+      $before[$key] = (bool) $config->get($key);
+    }
+    parent::submitForm($form, $form_state);
+    $config = $this->config('domain_access.settings');
+    foreach (static::GRANT_SETTINGS as $key) {
+      if ((bool) $config->get($key) !== $before[$key]) {
+        // Drupal 11.4 replaced node_access_needs_rebuild() by a service.
+        DeprecationHelper::backwardsCompatibleCall(
+          \Drupal::VERSION,
+          '11.4.0',
+          fn() => $this->nodeAccessRebuild?->setNeedsRebuild(),
+          fn() => node_access_needs_rebuild(TRUE),
+        );
+        break;
+      }
+    }
   }
 
 }

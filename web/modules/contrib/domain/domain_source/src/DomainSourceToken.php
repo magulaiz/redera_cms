@@ -67,7 +67,12 @@ class DomainSourceToken {
 
       $generated_url = $url->setAbsolute()->toString(TRUE);
       $replacements[$original] = $generated_url->getGeneratedUrl();
-      $bubbleable_metadata->merge($generated_url);
+      // Bubble the generated URL's cacheability into the metadata the caller
+      // passed in. BubbleableMetadata::merge() returns a new object and
+      // leaves this one untouched, so merging here would discard everything
+      // the URL carries; reassigning its result would not help either,
+      // because the caller holds the object being modified.
+      $bubbleable_metadata->addCacheableDependency($generated_url);
     }
 
     return $replacements;

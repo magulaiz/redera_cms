@@ -42,6 +42,13 @@ abstract class TemplateProjectTestBase extends QuickStartTestBase {
   private string $webRoot;
 
   /**
+   * The project root of the test site, relative to the workspace directory.
+   *
+   * @var string
+   */
+  const string PROJECT_ROOT_RELATIVE = 'project/';
+
+  /**
    * A secondary server instance, to serve XML metadata about available updates.
    *
    * @var \Symfony\Component\Process\Process
@@ -184,7 +191,7 @@ abstract class TemplateProjectTestBase extends QuickStartTestBase {
    * {@inheritdoc}
    */
   public function installQuickStart($profile, $working_dir = NULL): void {
-    parent::installQuickStart("$profile --no-ansi", $working_dir ?: $this->webRoot);
+    parent::installQuickStart("$profile --no-ansi", $working_dir ?: self::PROJECT_ROOT_RELATIVE);
 
     // Allow package_manager to be installed, since it is hidden by default.
     // Always allow test modules to be installed in the UI and, for easier
@@ -259,7 +266,9 @@ END;
   protected function createTestProject(string $template): void {
     // Create a copy of core (including its Composer plugins, templates, and
     // metapackages) which we can modify.
-    $this->copyCodebase();
+    $finder = $this->getCodebaseFinder();
+    $finder->exclude('core/tests');
+    $this->copyCodebase($finder->getIterator());
 
     $workspace_dir = $this->getWorkspaceDirectory();
     $project_dir = $workspace_dir . '/project';
@@ -319,15 +328,15 @@ END;
     // ignores .htaccess files and everything in them, so a Composer-generated
     // .htaccess file won't cause this test to fail.
     if ($template === 'RecommendedProject') {
-      $this->assertFileDoesNotExist("$workspace_dir/project/.htaccess");
+      $this->assertFileDoesNotExist($workspace_dir . '/' . self::PROJECT_ROOT_RELATIVE . '.htaccess');
     }
 
     // Now that we know the project was created successfully, we can set the
     // web root with confidence.
-    $this->webRoot = 'project/' . $data['extra']['drupal-scaffold']['locations']['web-root'];
+    $this->webRoot = self::PROJECT_ROOT_RELATIVE . $data['extra']['drupal-scaffold']['locations']['web-root'];
 
     // Install Drupal.
-    $this->installQuickStart('standard');
+    $this->installQuickStart('minimal');
     $this->formLogin($this->adminUsername, $this->adminPassword);
 
     // When checking for updates, we need to be able to make sub-requests, but
@@ -342,7 +351,7 @@ END;
 
     // Ensure Package Manager logs Composer Stager's process output to a file
     // named for the current test.
-    $log = $this->getDrupalRoot() . '/sites/simpletest/browser_output';
+    $log = $this->root . '/sites/simpletest/browser_output';
     @mkdir($log, recursive: TRUE);
     $this->assertDirectoryIsWritable($log);
     $log .= '/' . str_replace('\\', '_', static::class) . '-' . $this->name();
@@ -357,6 +366,7 @@ END;
 
     // Install helpful modules.
     $this->installModules([
+      'automated_cron',
       'package_manager_test_api',
       'package_manager_test_event_logger',
       'package_manager_test_release_history',
@@ -427,12 +437,12 @@ END;
       $name = $package_info['name'];
 
       $requirements = $package_info['require'] ?? [];
-      // These polyfills are dependencies of some packages, but for reasons we
-      // don't understand, they are not installed in code bases built on PHP
-      // versions that are newer than the ones being polyfilled, which means we
+      // These polyfills are dependencies of some packages, but because they
+      // appear in the "replace" section of our composer.json file, we
       // won't be able to build our test project because these polyfills aren't
       // available in the local code base. Since we're guaranteed to be on PHP
-      // 8.3 or later, no package should need to polyfill older versions.
+      // 8.3 or later, no package should need to polyfill older versions. This
+      // list should be kept in sync with the replace section of composer.json.
       unset(
         $requirements['symfony/polyfill-php72'],
         $requirements['symfony/polyfill-php73'],
@@ -441,8 +451,6 @@ END;
         $requirements['symfony/polyfill-php81'],
         $requirements['symfony/polyfill-php82'],
         $requirements['symfony/polyfill-php83'],
-        // Needed for PHP 8.4 features while PHP 8.3 is the minimum.
-        $requirements['symfony/polyfill-php84'],
       );
       // If this package requires any Drupal core packages, ensure it allows
       // any version.
@@ -491,6 +499,12 @@ END;
         // scaffold files, like Drupal core.
         'extra' => $package_info['extra'] ?? [],
       ];
+
+      if ($name === 'drupal/core') {
+        $packages[$name][$version]['bin'] = [
+          'scripts/dr',
+        ];
+      }
     }
     $data = json_encode(['packages' => $packages], JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT);
     file_put_contents($workspace_dir . '/vendor.json', $data);
@@ -615,7 +629,7 @@ END;
     }
     $this->assertNotEmpty($expected_events);
 
-    $log_file = $this->getWorkspaceDirectory() . '/project/' . EventLogSubscriber::LOG_FILE_NAME;
+    $log_file = $this->getWorkspaceDirectory() . '/' . self::PROJECT_ROOT_RELATIVE . EventLogSubscriber::LOG_FILE_NAME;
     $max_wait = time() + $wait;
     do {
       $this->assertFileIsReadable($log_file);

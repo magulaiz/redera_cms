@@ -137,6 +137,22 @@ ajax_test.throw_exception:
   requirements:
     _access: 'TRUE'
 
+ajax_test.http_status:
+  path: '/ajax-test/http-status/{code}'
+  defaults:
+    _controller: '\Drupal\ajax_test\Controller\AjaxTestController::httpStatus'
+  requirements:
+    _access: 'TRUE'
+    code: '\d+'
+
+ajax_test.http_status_link:
+  path: '/ajax-test/http-status-link/{code}'
+  defaults:
+    _controller: '\Drupal\ajax_test\Controller\AjaxTestController::httpStatusLink'
+  requirements:
+    _access: 'TRUE'
+    code: '\d+'
+
 ajax_test.http_methods:
   path: '/ajax-test/http-methods'
   defaults:
@@ -166,5 +182,19 @@ ajax_test.link_page.dialog_contents:
   defaults:
     _title_callback: '\Drupal\ajax_test\Controller\AjaxTestController::linkPageDialogTitle'
     _controller: '\Drupal\ajax_test\Controller\AjaxTestController::httpMethodsDialog'
+  requirements:
+    _access: 'TRUE'
+
+ajax_test.constructor:
+  path: '/ajax-test/constructor'
+  defaults:
+    _controller: '\Drupal\ajax_test\Controller\AjaxTestController::constructor'
+  requirements:
+    _access: 'TRUE'
+
+ajax_test.property_link:
+  path: '/ajax-test/property-link'
+  defaults:
+    _controller: '\Drupal\ajax_test\Controller\AjaxTestController::propertyLink'
   requirements:
     _access: 'TRUE'

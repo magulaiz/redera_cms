@@ -211,11 +211,22 @@ class DomainConfigFactory extends ConfigFactory {
    */
   public function isConfigurationRegisteredForDomain($domain_id, $names) {
     $overridable_configurations = $this->getOverridableConfigurations();
-    $name = is_array($names) ? current($names) : $names;
-    if (isset($overridable_configurations[$name])) {
-      return in_array($domain_id, $overridable_configurations[$name]);
+    $names = is_array($names) ? $names : [$names];
+    if ($names === []) {
+      return FALSE;
     }
-    return FALSE;
+    // The set is registered for the domain only when every configuration name
+    // is registered for it. A multi-config form (for example the account
+    // settings form, which edits system.site, user.mail and user.settings)
+    // must not be reported as registered just because one shared name such as
+    // system.site happens to be registered by another form.
+    foreach ($names as $name) {
+      if (!isset($overridable_configurations[$name])
+        || !in_array($domain_id, $overridable_configurations[$name], TRUE)) {
+        return FALSE;
+      }
+    }
+    return TRUE;
   }
 
   /**

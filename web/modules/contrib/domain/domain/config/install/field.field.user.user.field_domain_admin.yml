@@ -17,8 +17,10 @@ default_value: {}
 default_value_callback: ''
 settings:
   handler: 'domain_admin'
-  target_bundles: null
-  sort:
-    field: weight
-    direction: ASC
+  handler_settings:
+    target_bundles: null
+    auto_create: false
+    sort:
+      field: weight
+      direction: ASC
 field_type: entity_reference

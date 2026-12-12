@@ -41,18 +41,30 @@ for more granular control.
 - All visitors receive a grant for the active domain (`domain_id`) and the
   global realm (`domain_site`).
 - Users with the *view unpublished domain content* permission and domain
-  access also receive the `domain_unpublished` grant.
+  access also receive the `domain_unpublished` grant. The *publish to any
+  domain* permission counts as access to every domain.
 
 **Update and delete access:**
 
 - Requires the *edit domain content* or *delete domain content* permission.
-- The user must be assigned to the domain (or have *all affiliates* checked).
+- The user must be assigned to the domain, have *all affiliates* checked, or
+  have the *publish to any domain* permission, which counts for every domain.
 - With per-bundle grants, per-bundle permissions like *update {bundle} content
-  on assigned domains* are checked instead.
+  on assigned domains* grant extra `domain_id:{bundle}` realms, in addition to
+  the grants above.
 
 !!! note
     After changing access settings, rebuild permissions at
     `/admin/reports/status/rebuild`.
+
+!!! warning
+    Content without a domain, such as content created before Domain Access
+    was installed or saved by code without the field, gets the domain that
+    is active when its access records are written: rebuilding permissions
+    on one.example.com puts it on that domain only, and from Drush on every
+    domain, when published, unless another translation of the node has a
+    domain. Give every node a domain, or rebuild permissions on the domain
+    where such content should show.
 
 ## Permissions
 
@@ -60,7 +72,7 @@ for more granular control.
 
 | Permission | Description |
 |------------|-------------|
-| `publish to any domain` | Publish content to all domains and edit the *all affiliates* field. |
+| `publish to any domain` | Publish content to all domains and edit the *all affiliates* field. With *edit domain content*, *delete domain content* or the per-bundle permissions, it also edits or deletes content on every domain. |
 | `publish to any assigned domain` | Publish content to the user's assigned domains. |
 | `create domain content` | Create content on assigned domains. |
 | `create {bundle} content on assigned domains` | Per-bundle creation control. |

@@ -57,7 +57,7 @@ class DomainAccessViewsAccess implements AccessCheckInterface {
     // Users with this permission can see any domain content lists, and it is
     // required to view all affiliates.
     if ($account->hasPermission($allPermission)) {
-      return AccessResult::allowed();
+      return AccessResult::allowed()->cachePerPermissions();
     }
 
     // Load the domain from the passed argument. In testing, this passed NULL
@@ -67,13 +67,18 @@ class DomainAccessViewsAccess implements AccessCheckInterface {
       $domain = $this->domainStorage->load($arg_0);
     }
 
-    // Domain found, check user permissions.
+    // Domain found, check user permissions. The answer reads the user's
+    // domains, so it varies per user and is invalidated when the user is
+    // saved.
     if ($domain instanceof DomainInterface) {
-      if ($this->manager->hasDomainPermissions($account, $domain, [$permission])) {
-        return AccessResult::allowed();
-      }
+      $result = $this->manager->hasDomainPermissions($account, $domain, [$permission])
+        ? AccessResult::allowed()
+        : AccessResult::forbidden();
+      return $result->cachePerUser()
+        ->addCacheableDependency($domain)
+        ->addCacheableDependency($this->userStorage->load($account->id()));
     }
-    return AccessResult::forbidden();
+    return AccessResult::forbidden()->cachePerPermissions();
   }
 
   /**

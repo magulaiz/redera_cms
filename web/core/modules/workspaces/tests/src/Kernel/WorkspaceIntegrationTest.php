@@ -8,9 +8,11 @@ use Drupal\Core\Entity\EntityStorageException;
 use Drupal\Core\Form\FormState;
 use Drupal\Core\Session\AnonymousUserSession;
 use Drupal\entity_test\Entity\EntityTestMulRevPub;
+use Drupal\entity_test\Entity\EntityTestRevPub;
 use Drupal\form_test\Form\FormTestAlterForm;
 use Drupal\KernelTests\KernelTestBase;
 use Drupal\language\Entity\ConfigurableLanguage;
+use Drupal\node\NodeAccessRebuild;
 use Drupal\Tests\field\Traits\EntityReferenceFieldCreationTrait;
 use Drupal\Tests\node\Traits\ContentTypeCreationTrait;
 use Drupal\Tests\node\Traits\NodeCreationTrait;
@@ -18,6 +20,7 @@ use Drupal\Tests\user\Traits\UserCreationTrait;
 use Drupal\views\Tests\ViewResultAssertionTrait;
 use Drupal\views\Views;
 use Drupal\workspaces\Entity\Workspace;
+use Drupal\workspaces\Event\WorkspaceSwitchEvent;
 use Drupal\workspaces\WorkspacePublishException;
 use PHPUnit\Framework\Attributes\DataProvider;
 // cspell:ignore differring
@@ -28,6 +31,7 @@ use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
  * Tests a complete publishing scenario across different workspaces.
  */
 #[Group('workspaces')]
+#[Group('#slow')]
 #[RunTestsInSeparateProcesses]
 class WorkspaceIntegrationTest extends KernelTestBase {
 
@@ -569,7 +573,7 @@ class WorkspaceIntegrationTest extends KernelTestBase {
 
     // Check that a workspace that is not at the top level can not be published.
     $this->expectException(WorkspacePublishException::class);
-    $this->expectExceptionMessage('Only top-level workspaces can be published.');
+    $this->expectExceptionMessageIs('Only top-level workspaces can be published.');
     $this->workspaces['dev']->publish();
   }
 
@@ -618,6 +622,51 @@ class WorkspaceIntegrationTest extends KernelTestBase {
     $result = $query->execute();
 
     $this->assertSame([3 => '2', 1 => '1'], $result);
+
+    // Repeat the checks for an entity type that has no data table. The
+    // workspace entity query re-adds the ID and revision ID columns as SQL
+    // expressions, and sorting on the ID key of such an entity type resolves it
+    // against the base table, which adds another column to the SELECT.
+    $this->switchToLive();
+    $storage = $this->entityTypeManager->getStorage('entity_test_revpub');
+    EntityTestRevPub::create(['name' => 'live - 1'])->save();
+    $entity = EntityTestRevPub::create(['name' => 'live - 2']);
+    $entity->save();
+
+    $this->switchToWorkspace('stage');
+    $entity->set('name', 'stage - 2');
+    $entity->save();
+
+    $query = $storage->getQuery()->accessCheck(FALSE);
+    $query->sort('id');
+    $query->pager(1);
+    $result = $query->execute();
+
+    $this->assertSame([1 => '1'], $result);
+
+    $query = $storage->getQuery()->accessCheck(FALSE);
+    $query->sort('id', 'DESC');
+    $query->pager(10);
+    $result = $query->execute();
+
+    $this->assertSame([3 => '2', 1 => '1'], $result);
+
+    // A workspace query is never a simple query, so the same sort without a
+    // pager goes through the grouped code path as well.
+    $query = $storage->getQuery()->accessCheck(FALSE);
+    $query->sort('id', 'DESC');
+    $result = $query->execute();
+
+    $this->assertSame([3 => '2', 1 => '1'], $result);
+
+    // Sorting on a field which is not an entity key is aggregated rather than
+    // selected, so it can not displace the key columns either.
+    $query = $storage->getQuery()->accessCheck(FALSE);
+    $query->sort('name', 'DESC');
+    $query->pager(10);
+    $result = $query->execute();
+
+    $this->assertSame([3 => '2', 1 => '1'], $result);
   }
 
   /**
@@ -634,7 +683,6 @@ class WorkspaceIntegrationTest extends KernelTestBase {
     // references to the same base tables.
     $this->createEntityReferenceField('node', 'page', 'field_test_node', 'Test node reference', 'node');
 
-    $this->switchToWorkspace('live');
     $node_1 = $this->createNode([
       'title' => 'live node 1',
     ]);
@@ -660,6 +708,9 @@ class WorkspaceIntegrationTest extends KernelTestBase {
     $node_2->save();
 
     $entity_test->name->value = 'stage entity_test_mulrevpub';
+    // Note: this value is essentially lost because the data for
+    // non-revisionable fields is not updated anywhere when creating pending
+    // revisions.
     $entity_test->non_rev_field->value = 'stage non-revisionable value';
     $entity_test->save();
 
@@ -689,15 +740,11 @@ class WorkspaceIntegrationTest extends KernelTestBase {
       ->condition('field_test_node.entity.uuid', $node_1->uuid());
 
     // Add conditions for a reference to a different entity type.
-    // @todo Re-enable the two conditions below when we find a way to not join
-    //   the workspace_association table for every duplicate entity base table
-    //   join.
-    // @see https://www.drupal.org/project/drupal/issues/2983639
     $query
       // Check a condition on the revision data table.
-      // ->condition('field_test_entity.entity.name', 'stage entity_test_mulrevpub')
+      ->condition('field_test_entity.entity.name', 'stage entity_test_mulrevpub')
       // Check a condition on the data table.
-      // ->condition('field_test_entity.entity.non_rev_field', 'stage non-revisionable value')
+      ->condition('field_test_entity.entity.non_rev_field', 'live non-revisionable value')
       // Check a condition on the base table.
       ->condition('field_test_entity.entity.uuid', $entity_test->uuid());
 
@@ -709,7 +756,7 @@ class WorkspaceIntegrationTest extends KernelTestBase {
    * Tests CREATE operations for unsupported entity types.
    */
   #[DataProvider('providerTestAllowedEntityCrudInNonDefaultWorkspace')]
-  public function testDisallowedEntityCreateInNonDefaultWorkspace($entity_type_id, $allowed): void {
+  public function testDisallowedEntityCreateInNonDefaultWorkspace(string $entity_type_id, bool $allowed): void {
     $this->initializeWorkspacesModule();
     /** @var \Drupal\Core\Entity\ContentEntityStorageInterface $storage */
     $storage = $this->entityTypeManager->getStorage($entity_type_id);
@@ -725,7 +772,7 @@ class WorkspaceIntegrationTest extends KernelTestBase {
 
     if (!$allowed) {
       $this->expectException(EntityStorageException::class);
-      $this->expectExceptionMessage("The \"$entity_type_id\" entity type can only be saved in the default workspace.");
+      $this->expectExceptionMessageIs("The \"$entity_type_id\" entity type can only be saved in the default workspace.");
     }
     $entity->save();
   }
@@ -734,7 +781,7 @@ class WorkspaceIntegrationTest extends KernelTestBase {
    * Tests UPDATE operations for unsupported entity types.
    */
   #[DataProvider('providerTestAllowedEntityCrudInNonDefaultWorkspace')]
-  public function testDisallowedEntityUpdateInNonDefaultWorkspace($entity_type_id, $allowed): void {
+  public function testDisallowedEntityUpdateInNonDefaultWorkspace(string $entity_type_id, bool $allowed): void {
     $this->initializeWorkspacesModule();
     /** @var \Drupal\Core\Entity\ContentEntityStorageInterface $storage */
     $storage = $this->entityTypeManager->getStorage($entity_type_id);
@@ -755,7 +802,7 @@ class WorkspaceIntegrationTest extends KernelTestBase {
 
     if (!$allowed) {
       $this->expectException(EntityStorageException::class);
-      $this->expectExceptionMessage("The \"$entity_type_id\" entity type can only be saved in the default workspace.");
+      $this->expectExceptionMessageIs("The \"$entity_type_id\" entity type can only be saved in the default workspace.");
     }
     $entity->save();
   }
@@ -764,7 +811,7 @@ class WorkspaceIntegrationTest extends KernelTestBase {
    * Tests DELETE operations for unsupported entity types.
    */
   #[DataProvider('providerTestAllowedEntityCrudInNonDefaultWorkspace')]
-  public function testDisallowedEntityDeleteInNonDefaultWorkspace($entity_type_id, $allowed): void {
+  public function testDisallowedEntityDeleteInNonDefaultWorkspace(string $entity_type_id, bool $allowed): void {
     $this->initializeWorkspacesModule();
     /** @var \Drupal\Core\Entity\ContentEntityStorageInterface $storage */
     $storage = $this->entityTypeManager->getStorage($entity_type_id);
@@ -783,7 +830,7 @@ class WorkspaceIntegrationTest extends KernelTestBase {
 
     if (!$allowed) {
       $this->expectException(EntityStorageException::class);
-      $this->expectExceptionMessage("This {$entity->getEntityType()->getSingularLabel()} can only be deleted in the Live workspace.");
+      $this->expectExceptionMessageIs("This {$entity->getEntityType()->getSingularLabel()} can only be deleted in the Live workspace.");
     }
     $entity->delete();
   }
@@ -791,7 +838,7 @@ class WorkspaceIntegrationTest extends KernelTestBase {
   /**
    * Data provider for allowed entity CRUD operations.
    */
-  public static function providerTestAllowedEntityCrudInNonDefaultWorkspace() {
+  public static function providerTestAllowedEntityCrudInNonDefaultWorkspace(): array {
     return [
       'workspace-provided non-internal entity type' => [
         'entity_type_id' => 'workspace',
@@ -845,7 +892,7 @@ class WorkspaceIntegrationTest extends KernelTestBase {
     $this->assertEquals([$live_node->getRevisionId() => $node->id()], $result);
 
     // Try the same assertions in the context of the 'stage' workspace.
-    $this->workspaceManager->executeInWorkspace('stage', function () use ($node, $storage) {
+    $this->workspaceManager->executeInWorkspace('stage', function () use ($node, $storage): void {
       $this->assertEquals('stage', $this->workspaceManager->getActiveWorkspace()->id());
 
       $stage_node = $storage->load($node->id());
@@ -861,6 +908,64 @@ class WorkspaceIntegrationTest extends KernelTestBase {
     // Check that the 'stage' workspace was not persisted by the workspace
     // manager.
     $this->assertNull($this->workspaceManager->getActiveWorkspace());
+
+    // Register an event listener to capture isTemporary values from the switch
+    // events.
+    $switch_events = [];
+    $this->container->get('event_dispatcher')->addListener(
+      WorkspaceSwitchEvent::class,
+      function (WorkspaceSwitchEvent $event) use (&$switch_events): void {
+        $switch_events[] = $event->isTemporary();
+      }
+    );
+
+    // Persistent switches should dispatch non-temporary events.
+    $this->switchToWorkspace('stage');
+    $this->assertSame([FALSE], $switch_events);
+
+    $this->workspaceManager->switchToLive();
+    $this->assertSame([FALSE, FALSE], $switch_events);
+
+    // executeInWorkspace() should dispatch temporary events (switch in + switch
+    // back).
+    $switch_events = [];
+    $this->workspaceManager->executeInWorkspace('stage', function (): void {});
+    $this->assertSame([TRUE, TRUE], $switch_events);
+
+    // executeOutsideWorkspace() should also dispatch temporary events.
+    $this->switchToWorkspace('stage');
+    $switch_events = [];
+    $this->workspaceManager->executeOutsideWorkspace(function (): void {});
+    $this->assertSame([TRUE, TRUE], $switch_events);
+
+    // A callback that throws an exception should not change the active
+    // workspace, and the switch back should still be temporary.
+    $switch_events = [];
+    try {
+      $this->workspaceManager->executeOutsideWorkspace(function (): void {
+        throw new \RuntimeException('Failed outside the workspace.');
+      });
+      $this->fail('The exception thrown by the callback was not propagated.');
+    }
+    catch (\RuntimeException $e) {
+      $this->assertSame('Failed outside the workspace.', $e->getMessage());
+    }
+    $this->assertSame('stage', $this->workspaceManager->getActiveWorkspace()?->id());
+    $this->assertSame([TRUE, TRUE], $switch_events);
+
+    $this->workspaceManager->switchToLive();
+    $switch_events = [];
+    try {
+      $this->workspaceManager->executeInWorkspace('stage', function (): void {
+        throw new \RuntimeException('Failed in the workspace.');
+      });
+      $this->fail('The exception thrown by the callback was not propagated.');
+    }
+    catch (\RuntimeException $e) {
+      $this->assertSame('Failed in the workspace.', $e->getMessage());
+    }
+    $this->assertFalse($this->workspaceManager->hasActiveWorkspace());
+    $this->assertSame([TRUE, TRUE], $switch_events);
   }
 
   /**
@@ -889,18 +994,19 @@ class WorkspaceIntegrationTest extends KernelTestBase {
       // Check that entity queries return the correct results.
       $this->assertEntityQuery($expected_values, $entity_type_id);
 
-      // Check that the 'Frontpage' view only shows published content that is
+      // Check that the 'Promoted Content' view only shows published content that is
       // also considered as the default revision in the given workspace.
-      $expected_frontpage = array_filter($expected_values, function ($expected_value) {
+      $expected_promoted_content = array_filter($expected_values, function (array $expected_value): bool {
         return $expected_value['status'] === TRUE && $expected_value['default_revision'] === TRUE;
       });
-      // The 'Frontpage' view will output nodes in reverse creation order.
-      usort($expected_frontpage, function ($a, $b) {
+      // The 'Promoted Content' view will output nodes in reverse creation order.
+      usort($expected_promoted_content, function (array $a, array $b): int|float {
         return $b['nid'] - $a['nid'];
       });
-      $view = Views::getView('frontpage');
+
+      $view = Views::getView('promoted_content');
       $view->execute();
-      $this->assertIdenticalResultset($view, $expected_frontpage, ['nid' => 'nid']);
+      $this->assertIdenticalResultset($view, $expected_promoted_content, ['nid' => 'nid']);
 
       $rendered_view = $view->render('page_1');
       $output = \Drupal::service('renderer')->renderRoot($rendered_view);
@@ -930,7 +1036,7 @@ class WorkspaceIntegrationTest extends KernelTestBase {
    */
   protected function assertEntityLoad(array $expected_values, string $entity_type_id): void {
     // Filter the expected values so we can check only the default revisions.
-    $expected_default_revisions = array_filter($expected_values, function ($expected_value) {
+    $expected_default_revisions = array_filter($expected_values, function (array $expected_value): bool {
       return $expected_value['default_revision'] === TRUE;
     });
 
@@ -1019,7 +1125,7 @@ class WorkspaceIntegrationTest extends KernelTestBase {
     $published_key = $entity_keys['published'];
 
     // Filter the expected values so we can check only the default revisions.
-    $expected_default_revisions = array_filter($expected_values, function ($expected_value) {
+    $expected_default_revisions = array_filter($expected_values, function (array $expected_value): bool {
       return $expected_value['default_revision'] === TRUE;
     });
 
@@ -1156,7 +1262,7 @@ class WorkspaceIntegrationTest extends KernelTestBase {
   public function testNodeAccessDifferringRevisionIdsOnTarget(): void {
     $this->initializeWorkspacesModule();
     \Drupal::service('module_installer')->install(['node_access_test']);
-    node_access_rebuild();
+    \Drupal::service(NodeAccessRebuild::class)->rebuild();
 
     // Edit node 1 in 'stage'.
     $this->switchToWorkspace('stage');
@@ -1185,6 +1291,28 @@ class WorkspaceIntegrationTest extends KernelTestBase {
     // Check that there are no more revisions to push after publishing.
     $this->workspaces['stage']->publish();
     $this->assertEmpty($workspace_publisher->getDifferringRevisionIdsOnTarget());
+  }
+
+  /**
+   * Tests the active workspace when there is no current request.
+   */
+  public function testActiveWorkspaceWithoutRequest(): void {
+    $this->initializeWorkspacesModule();
+
+    // Get a workspace manager that has not negotiated a workspace yet, and
+    // remove the current request, like code that runs before
+    // DrupalKernel::preHandle().
+    $this->container->set('workspaces.manager', NULL);
+    $workspace_manager = $this->container->get('workspaces.manager');
+    $request_stack = $this->container->get('request_stack');
+    $request = $request_stack->pop();
+
+    $this->assertFalse($workspace_manager->hasActiveWorkspace());
+
+    // The workspace is negotiated once a request is available.
+    $request_stack->push($request);
+    $this->container->get('session')->set('active_workspace_id', 'stage');
+    $this->assertSame('stage', $workspace_manager->getActiveWorkspace()?->id());
   }
 
   /**

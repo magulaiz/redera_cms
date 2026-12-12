@@ -45,6 +45,7 @@ plugins:
             - Domain Config UI: domain_config_ui/index.md
             - Domain Content: domain_content/index.md
             - Domain Source: domain_source/index.md
+            - Métriques du code: metrics.md
             - Modules contrib associés: contrib.md
         - locale: es
           name: Español
@@ -60,6 +61,7 @@ plugins:
             - Domain Config UI: domain_config_ui/index.md
             - Domain Content: domain_content/index.md
             - Domain Source: domain_source/index.md
+            - Métricas del código: metrics.md
             - Módulos contrib relacionados: contrib.md
 nav:
   - Presentation: index.md
@@ -72,9 +74,11 @@ nav:
   - Domain Config UI: domain_config_ui/index.md
   - Domain Content: domain_content/index.md
   - Domain Source: domain_source/index.md
+  - Codebase metrics: metrics.md
   - Related contrib modules: contrib.md
 markdown_extensions:
   - admonition
+  - tables
   - pymdownx.highlight:
       use_pygments: true
       pygments_lang_class: true

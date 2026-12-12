@@ -9,6 +9,7 @@ use Behat\Mink\Mink;
 use Behat\Mink\Session;
 use Composer\InstalledVersions;
 use Drupal\Component\FileSystem\FileSystem as DrupalFilesystem;
+use Drupal\Tests\DrupalTestCaseTrait;
 use Drupal\Tests\DrupalTestBrowser;
 use Drupal\Tests\PhpUnitCompatibilityTrait;
 use Drupal\TestTools\Extension\RequiresComposerTrait;
@@ -61,6 +62,7 @@ use Symfony\Component\Process\Process;
  */
 abstract class BuildTestBase extends TestCase {
 
+  use DrupalTestCaseTrait;
   use RequiresComposerTrait;
   use PhpUnitCompatibilityTrait;
 
@@ -597,6 +599,7 @@ abstract class BuildTestBase extends TestCase {
       ->notPath("#^{$drupal_root}sites/default/files#")
       ->notPath("#^{$drupal_root}sites/simpletest#")
       ->notPath("#^{$drupal_root}core/node_modules#")
+      ->notPath("#^{$drupal_root}core/phpstan-tmp#")
       ->notPath("#^{$drupal_root}sites/default/settings\..*php#")
       ->ignoreDotFiles(FALSE)
       ->ignoreVCS(FALSE);

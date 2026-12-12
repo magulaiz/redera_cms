@@ -6,6 +6,7 @@ namespace Drupal\Tests\views\Functional\Plugin;
 
 use Drupal\Component\Utility\Html;
 use Drupal\entity_test\Entity\EntityTest;
+use Drupal\filter\FilterFormatRepositoryInterface;
 use Drupal\Tests\system\Functional\Cache\AssertPageCacheContextsAndTagsTrait;
 use Drupal\Tests\views\Functional\ViewTestBase;
 use Drupal\views\Entity\View;
@@ -168,8 +169,8 @@ class ExposedFormTest extends ViewTestBase {
 
     $errors = $view->validate();
     $expected = [
-      'default' => ['This identifier has illegal characters.'],
-      'page_1' => ['This identifier has illegal characters.'],
+      'default' => ['This identifier has invalid characters.'],
+      'page_1' => ['This identifier has invalid characters.'],
     ];
     $this->assertEquals($expected, $errors);
 
@@ -212,6 +213,12 @@ class ExposedFormTest extends ViewTestBase {
     // Test the button is hidden when there is no exposed input.
     $this->drupalGet('test_exposed_form_buttons');
     $this->assertSession()->fieldNotExists('edit-reset');
+
+    // Verify Reset button appears with just order + sort keys.
+    $this->drupalGet('test_exposed_form_buttons', [
+      'query' => ['order' => 'id', 'sort' => 'asc'],
+    ]);
+    $this->assertSession()->buttonExists('Reset');
 
     $this->drupalGet('test_exposed_form_buttons', ['query' => ['type' => 'article']]);
     // Test that the type has been set.
@@ -384,7 +391,7 @@ class ExposedFormTest extends ViewTestBase {
     // @see https://www.drupal.org/node/535868
     $on_demand_text = 'Select any filter and click Apply to see results.';
     $display['display_options']['exposed_form']['options']['text_input_required'] = $on_demand_text;
-    $display['display_options']['exposed_form']['options']['text_input_required_format'] = filter_default_format();
+    $display['display_options']['exposed_form']['options']['text_input_required_format'] = \Drupal::service(FilterFormatRepositoryInterface::class)->getDefaultFormat()->id();
     $view->save();
 
     // Ensure that the "on demand text" is displayed when no exposed filters are
@@ -415,6 +422,18 @@ class ExposedFormTest extends ViewTestBase {
     ];
 
     $this->drupalGet('test_exposed_form_sort_items_per_page');
+    $this->assertCacheContexts($contexts);
+    $this->assertIds(range(1, 10, 1));
+
+    // Test that malformed sort_by is not causing PHP errors.
+    $this->drupalGet('test_exposed_form_sort_items_per_page', [
+      'query' => [
+        // Sort by must be a string, not an array.
+        'sort_by' => [
+          'aaa' => 'bbb',
+        ],
+      ],
+    ]);
     $this->assertCacheContexts($contexts);
     $this->assertIds(range(1, 10, 1));
 

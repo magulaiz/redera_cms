@@ -114,7 +114,7 @@ class DomainAccessContent extends AccessPluginBase implements CacheableDependenc
     if (!is_null($domains)) {
       $list = array_keys($domains);
     }
-    $list += ['all_affiliates'];
+    $list[] = 'all_affiliates';
     $route->setRequirement('_domain_access_views', implode('+', $list));
     $route->setDefault('domain_permission', $this->permission);
     $route->setDefault('domain_all_permission', $this->allPermission);
@@ -129,6 +129,8 @@ class DomainAccessContent extends AccessPluginBase implements CacheableDependenc
 
   /**
    * {@inheritdoc}
+   *
+   * Access reads the user's permissions and domains.
    */
   public function getCacheContexts() {
     return ['user'];

@@ -126,6 +126,11 @@ class DomainPathProcessor implements OutboundPathProcessorInterface {
 
     if ($bubbleable_metadata) {
       $bubbleable_metadata->addCacheableDependency($domain);
+      // Core adds url.site to absolute URLs, but not when base_url is set.
+      // A "variable" scheme follows the scheme of the request.
+      if ($domain->getRawScheme() === 'variable') {
+        $bubbleable_metadata->addCacheContexts(['url.site']);
+      }
     }
 
     return $path;
@@ -249,13 +254,23 @@ class DomainPathProcessor implements OutboundPathProcessorInterface {
    *   Returns TRUE if the destination domain is enabled.
    */
   protected function isDestinationDomainEnabled(): bool {
-    if ($this->destinationDomainEnabled === NULL) {
-      $this->destinationDomainEnabled =
-        (bool) $this->configFactory
-          ->get('domain.settings')
-          ->get('allow_destination_domain');
-    }
-    return $this->destinationDomainEnabled;
+    return $this->destinationDomainEnabled ??= static::allowsDestinationDomain($this->configFactory);
+  }
+
+  /**
+   * Checks whether "Allow domain-scoped destination redirects" is on.
+   *
+   * The one rule for both sides of the feature: the outbound links that
+   * carry destination_domain, and the request subscriber that reads it.
+   *
+   * @param \Drupal\Core\Config\ConfigFactoryInterface $config_factory
+   *   The config factory.
+   *
+   * @return bool
+   *   TRUE when destination_domain may be added and processed.
+   */
+  public static function allowsDestinationDomain(ConfigFactoryInterface $config_factory): bool {
+    return (bool) $config_factory->get('domain.settings')->get('allow_destination_domain');
   }
 
   /**

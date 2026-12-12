@@ -66,11 +66,13 @@ abstract class DomainSourceActionBase extends ConfigurableActionBase implements 
    */
   public function buildConfigurationForm(array $form, FormStateInterface $form_state) {
     $domains = $this->entityTypeManager->getStorage('domain')->loadOptionsList();
+    // One domain is the source, so offer exactly one choice: the schema,
+    // execute() and calculateDependencies() all read a single domain id.
     $form['domain_id'] = [
-      '#type' => 'checkboxes',
+      '#type' => 'radios',
       '#title' => $this->t('Domain'),
       '#options' => $domains,
-      '#default_value' => $this->configuration['id'],
+      '#default_value' => $this->configuration['domain_id'],
       '#required' => TRUE,
     ];
     return $form;

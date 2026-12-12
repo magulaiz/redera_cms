@@ -2,7 +2,9 @@
 
 namespace Drupal\domain\EventSubscriber;
 
+use Drupal\Core\Config\ConfigFactoryInterface;
 use Drupal\Core\Entity\EntityTypeManagerInterface;
+use Drupal\Core\PathProcessor\InboundPathProcessorInterface;
 use Drupal\Core\Routing\CacheableRouteProviderInterface;
 use Drupal\Core\Routing\RouteProviderInterface;
 use Drupal\Core\Routing\TrustedRedirectResponse;
@@ -11,7 +13,10 @@ use Drupal\domain\Access\DomainAccessCheckInterface;
 use Drupal\domain\DomainInterface;
 use Drupal\domain\DomainNegotiatorInterface;
 use Drupal\domain\DomainRedirectResponse;
+use Drupal\domain\HttpKernel\DomainPathProcessor;
+use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\EventDispatcher\EventSubscriberInterface;
+use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Event\RequestEvent;
 use Symfony\Component\HttpKernel\KernelEvents;
@@ -34,6 +39,12 @@ class DomainSubscriber implements EventSubscriberInterface {
     protected DomainAccessCheckInterface $accessCheck,
     protected AccountInterface $account,
     protected RouteProviderInterface $routeProvider,
+    // NULL when path prefixes are disabled, see DomainServiceProvider.
+    #[Autowire(service: 'domain.prefix_path_processor')]
+    protected ?InboundPathProcessorInterface $prefixPathProcessor = NULL,
+    // Optional, so that subclasses keep their constructor; see
+    // isDestinationDomainAllowed().
+    protected ?ConfigFactoryInterface $configFactory = NULL,
   ) {
     $this->domainStorage = $this->entityTypeManager->getStorage('domain');
   }
@@ -61,19 +72,20 @@ class DomainSubscriber implements EventSubscriberInterface {
       }
       $redirect_status = $domain->getRedirect();
       $request = $event->getRequest();
-      // If domain negotiation asked for a redirect, issue it.
+      // If domain negotiation asked for a redirect, issue it. Otherwise, a
+      // user who may not see an inactive domain goes to the default domain,
+      // unless the page is one of the paths that inactive domains keep open,
+      // like the login page. Note that Allowed, Neutral, and Failed are the
+      // options here. We insist on Allowed.
       if (
         is_null($redirect_status)
-        && $this->accessCheck instanceof DomainAccessCheckInterface
-        && $this->accessCheck->checkPath($request->getPathInfo())
+        && !$this->accessCheck->access($this->account)->isAllowed()
+        && $this->accessCheck->checkPath($this->getUnprefixedPath($request))
       ) {
-        // Else check for active domain or inactive access.
-        $access = $this->accessCheck->access($this->account);
-        // If the access check fails, reroute to the default domain.
-        // Note that Allowed, Neutral, and Failed are the options here.
-        // We insist on Allowed.
-        if (!$access->isAllowed()) {
-          $domain = $this->domainStorage->loadDefaultDomain();
+        $default = $this->domainStorage->loadDefaultDomain();
+        // Never send a domain to itself, which would loop.
+        if ($default instanceof DomainInterface && $default->id() !== $domain->id()) {
+          $domain = $default;
           $redirect_status = Response::HTTP_FOUND;
         }
       }
@@ -95,11 +107,15 @@ class DomainSubscriber implements EventSubscriberInterface {
         $event->setResponse($response);
       }
       else {
-        // Process destination_domain query parameter (Experimental).
+        // Process destination_domain query parameter (Experimental), only
+        // when "Allow domain-scoped destination redirects" is on, like the
+        // outbound links that carry it. The setting is read only for the
+        // requests that carry both parameters.
         $query = $request->query;
         if (
           ($destination_domain = $query->get('destination_domain'))
           && ($destination = $query->get('destination'))
+          && $this->isDestinationDomainAllowed()
         ) {
           $parts = parse_url($destination_domain);
           // Security check: ensure valid URL format with trusted host pattern.
@@ -122,6 +138,39 @@ class DomainSubscriber implements EventSubscriberInterface {
         }
       }
     }
+  }
+
+  /**
+   * Checks whether "Allow domain-scoped destination redirects" is on.
+   *
+   * @return bool
+   *   TRUE when destination_domain may be processed.
+   */
+  protected function isDestinationDomainAllowed(): bool {
+    // A subclass with its own constructor did not pass the service.
+    // @phpstan-ignore globalDrupalDependencyInjection.useDependencyInjection
+    $this->configFactory ??= \Drupal::configFactory();
+    return DomainPathProcessor::allowsDestinationDomain($this->configFactory);
+  }
+
+  /**
+   * Returns the request path without the domain path prefix.
+   *
+   * This subscriber runs before routing, so the request path may still carry
+   * the prefix of the active domain, like /fr/user/login. The paths that
+   * inactive domains keep open are written without it, like /user/login.
+   * Only the domain's own processor runs here: language and alias
+   * processors need the negotiation that runs after this subscriber.
+   *
+   * @param \Symfony\Component\HttpFoundation\Request $request
+   *   The request.
+   *
+   * @return string
+   *   The path without the domain path prefix.
+   */
+  protected function getUnprefixedPath(Request $request): string {
+    $path = $request->getPathInfo();
+    return $this->prefixPathProcessor?->processInbound($path, $request) ?? $path;
   }
 
   /**

@@ -17,6 +17,7 @@ use Drupal\domain_config_ui\DomainConfigUITrait;
 use Symfony\Component\DependencyInjection\ContainerInterface;
 use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\RequestStack;
+use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
 /**
  * Controller routines for AJAX callbacks for domain actions.
@@ -55,12 +56,15 @@ class DomainConfigUIController extends DomainControllerBase {
   }
 
   /**
-   * Handles AJAX operations to add/remove configuration forms.
+   * Handles the operation that adds configuration forms to a domain.
+   *
+   * Removing them goes through the delete route instead, which also deletes
+   * the stored overrides: a form taken out of the interface while its
+   * override still applies would look like it saves nothing.
    *
    * @param string $op
-   *   The operation being performed, either 'enable' to enable the
-   *   configuration, 'disable' to disable the domain configuration, or 'remove'
-   *   to disable the configuration and remove its stored data.
+   *   The operation being performed: 'enable', to enable the domain
+   *   configuration.
    * @param string $domain_id
    *   The domain id.
    * @param string $config_names
@@ -89,13 +93,6 @@ class DomainConfigUIController extends DomainControllerBase {
             $message = $this->t('Form added to domain configuration interface.');
           }
           break;
-
-        case 'remove':
-          $success = $this->domainConfigUiManager->removeConfigurationsFromDomain($domain_id, $config_names_array);
-          if ($success) {
-            $message = $this->t('Form removed from domain configuration interface.');
-          }
-          break;
       }
 
       // Set a message.
@@ -110,9 +107,12 @@ class DomainConfigUIController extends DomainControllerBase {
       $this->messenger->addError($this->t('Bad request.'));
     }
 
-    // Return to the invoking page.
-    $query = $this->requestStack->getCurrentRequest()->query;
-    return new RedirectResponse($query->get('destination'), 302);
+    // Return to the invoking page, or to the list without one.
+    $destination = $this->requestStack->getCurrentRequest()->query->get('destination');
+    if (empty($destination)) {
+      $destination = Url::fromRoute('domain_config_ui.list')->toString();
+    }
+    return new RedirectResponse($destination, 302);
   }
 
   /**
@@ -214,8 +214,14 @@ class DomainConfigUIController extends DomainControllerBase {
       return new RedirectResponse($url->toString());
     }
     $domain = $this->domainStorage->load($domain_id);
+    if ($domain === NULL) {
+      throw new NotFoundHttpException();
+    }
     $domain_collection = $this->configStorage->createCollection('domain.' . $domain->id());
     $config = $domain_collection->read($config_name);
+    if ($config === FALSE) {
+      throw new NotFoundHttpException();
+    }
     $page = [
       'help' => [
         '#type' => 'item',

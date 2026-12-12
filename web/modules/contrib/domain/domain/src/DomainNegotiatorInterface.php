@@ -98,8 +98,9 @@ interface DomainNegotiatorInterface {
    * @param bool $reset
    *   Reset the internal cache of the active domain.
    *
-   * @return \Drupal\domain\DomainInterface
-   *   The active domain object.
+   * @return \Drupal\domain\DomainInterface|null
+   *   The active domain object, or NULL if no domain
+   *   could be negotiated.
    */
   public function getActiveDomain($reset = FALSE);
 

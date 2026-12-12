@@ -4,6 +4,7 @@ namespace Drupal\Tests\domain\Functional;
 
 use Drupal\Core\Session\AccountInterface;
 use Drupal\Core\Url;
+use Drupal\user\Entity\Role;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
 
@@ -31,6 +32,10 @@ class DomainPrefixFunctionalTest extends DomainTestBase {
   protected function setUp(): void {
     parent::setUp();
 
+    // Three of these tests load a domain's root as an anonymous visitor, so
+    // give the site a front page that answers for one.
+    $this->createFrontPageNode();
+
     // Enable path prefix support and rebuild the container.
     $this->config('domain.settings')
       ->set('path_prefix', TRUE)
@@ -52,10 +57,7 @@ class DomainPrefixFunctionalTest extends DomainTestBase {
 
     // Place a block that shows the active domain.
     $this->drupalPlaceBlock('domain_server_block');
-    user_role_grant_permissions(
-      AccountInterface::ANONYMOUS_ROLE,
-      ['view domain information']
-    );
+    $this->grantPermissions(Role::load(AccountInterface::ANONYMOUS_ROLE), ['view domain information']);
 
     // Visit each domain's home page and verify negotiation.
     foreach ($domains as $domain) {
@@ -78,10 +80,7 @@ class DomainPrefixFunctionalTest extends DomainTestBase {
     $domains = $this->getDomains();
 
     $this->drupalPlaceBlock('domain_switcher_block');
-    user_role_grant_permissions(
-      AccountInterface::ANONYMOUS_ROLE,
-      ['use domain switcher block']
-    );
+    $this->grantPermissions(Role::load(AccountInterface::ANONYMOUS_ROLE), ['use domain switcher block']);
 
     // Visit the unprefixed domain's home page.
     $default = $domains['example_com'];
@@ -112,10 +111,7 @@ class DomainPrefixFunctionalTest extends DomainTestBase {
     $domains = $this->getDomains();
 
     $block = $this->drupalPlaceBlock('domain_nav_block');
-    user_role_grant_permissions(
-      AccountInterface::ANONYMOUS_ROLE,
-      ['use domain nav block']
-    );
+    $this->grantPermissions(Role::load(AccountInterface::ANONYMOUS_ROLE), ['use domain nav block']);
 
     // Test with default settings (link_label = name, link = home).
     $this->drupalGet('<front>');
@@ -215,10 +211,7 @@ class DomainPrefixFunctionalTest extends DomainTestBase {
     $domains = $this->getDomains();
 
     $block = $this->drupalPlaceBlock('domain_nav_block');
-    user_role_grant_permissions(
-      AccountInterface::ANONYMOUS_ROLE,
-      ['use domain nav block']
-    );
+    $this->grantPermissions(Role::load(AccountInterface::ANONYMOUS_ROLE), ['use domain nav block']);
 
     foreach ($domains as $current_domain) {
       $this->drupalGet(

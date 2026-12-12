@@ -2,6 +2,7 @@
 
 namespace Drupal\Tests\domain_config\Functional;
 
+use Drupal\user\Entity\Role;
 use Drupal\user\RoleInterface;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
@@ -25,7 +26,7 @@ class DomainConfigHomepageTest extends DomainConfigTestBase {
    */
   public function testDomainConfigHomepage() {
     // Let anon users see content.
-    user_role_grant_permissions(RoleInterface::ANONYMOUS_ID, ['access content']);
+    $this->grantPermissions(Role::load(RoleInterface::ANONYMOUS_ID), ['access content']);
 
     // Configure 'node' as front page.
     $site_config = $this->config('system.site');

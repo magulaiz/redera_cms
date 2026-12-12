@@ -49,6 +49,9 @@ class DomainServiceProvider extends ServiceProviderBase {
     if (!$container->getParameter('domain.path_prefix')) {
       $container->removeDefinition('domain.prefix_path_processor');
       $container->removeAlias(DomainPrefixPathProcessor::class);
+      if ($container->hasDefinition('domain.subscriber')) {
+        $container->getDefinition('domain.subscriber')->setArgument('$prefixPathProcessor', NULL);
+      }
     }
     // Overrides redirect_response_subscriber service to use our own
     // implementation.

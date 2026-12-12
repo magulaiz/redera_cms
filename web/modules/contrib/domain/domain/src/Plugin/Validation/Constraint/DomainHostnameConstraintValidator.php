@@ -60,11 +60,9 @@ class DomainHostnameConstraintValidator extends ConstraintValidator implements C
     if (substr_count($hostname, ':') > 1) {
       $this->context->addViolation($constraint->tooManyColonsMessage);
     }
-    // If a colon, make sure it is only followed by numbers.
+    // If a colon, make sure it is followed by a port number, 1 to 65535.
     elseif (substr_count($hostname, ':') === 1) {
-      $parts = explode(':', $hostname);
-      $port = (int) $parts[1];
-      if (strcmp((string) $port, $parts[1]) < 0) {
+      if (!static::isValidPort(explode(':', $hostname)[1])) {
         $this->context->addViolation($constraint->portNotNumericMessage);
       }
     }
@@ -82,11 +80,11 @@ class DomainHostnameConstraintValidator extends ConstraintValidator implements C
     // Check for valid characters, unless using non-ASCII domains.
     $config = $this->configFactory->get('domain.settings');
     $non_ascii = (bool) $config->get('allow_non_ascii');
-    if (!$non_ascii) {
-      $pattern = '/^[a-z0-9\.\-:]*$/i';
-      if (!preg_match($pattern, $hostname)) {
-        $this->context->addViolation($constraint->invalidCharactersMessage);
-      }
+    // With non-ASCII domains, letters of any script are allowed, but never
+    // the characters that end a hostname inside a URL, nor white space.
+    $pattern = $non_ascii ? '/^[^\/\\@?#\s\x00-\x1F\x7F]*$/uD' : '/^[a-z0-9\.\-:]*$/iD';
+    if (!preg_match($pattern, $hostname)) {
+      $this->context->addViolation($constraint->invalidCharactersMessage);
     }
 
     // Check for lower case.
@@ -106,6 +104,19 @@ class DomainHostnameConstraintValidator extends ConstraintValidator implements C
     foreach ($error_list as $error) {
       $this->context->addViolation((string) $error);
     }
+  }
+
+  /**
+   * Checks that a port is a number from 1 to 65535.
+   *
+   * @param string $port
+   *   The port, as written after the colon.
+   *
+   * @return bool
+   *   TRUE when the port is valid.
+   */
+  public static function isValidPort(string $port): bool {
+    return ctype_digit($port) && (int) $port >= 1 && (int) $port <= 65535;
   }
 
 }

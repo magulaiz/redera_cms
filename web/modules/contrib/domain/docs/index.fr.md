@@ -281,7 +281,7 @@ par défaut.
 
 Nous utilisons (et recommandons)
 [PHPCBF](https://phpqa.io/projects/phpcbf.html),
-[PHP Codesniffer](https://github.com/squizlabs/PHP_CodeSniffer) et
+[PHP CodeSniffer](https://github.com/squizlabs/PHP_CodeSniffer) et
 [phpstan](https://phpstan.org/) pour la revue de qualité du code.
 
 Les commandes suivantes sont exécutées avant chaque commit :

@@ -42,7 +42,7 @@ class DomainEntityReferenceTest extends DomainTestBase {
     $this->assertSession()->pageTextNotContains('Domain test field');
 
     // Visit the article field display administration page.
-    $this->drupalGet('admin/structure/types/manage/article/display');
+    $this->drupalGet('admin/structure/types/manage/article/display/default');
     $this->assertSession()->statusCodeEquals(200);
 
     // Check for a domain field.
@@ -58,7 +58,7 @@ class DomainEntityReferenceTest extends DomainTestBase {
     $this->assertSession()->pageTextContains('Domain test field');
 
     // Visit the article field display administration page.
-    $this->drupalGet('admin/structure/types/manage/article/display');
+    $this->drupalGet('admin/structure/types/manage/article/display/default');
 
     // Check the new field.
     $this->assertSession()->pageTextContains('Domain test field');

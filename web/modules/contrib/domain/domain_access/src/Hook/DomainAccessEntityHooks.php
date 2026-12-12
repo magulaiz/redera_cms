@@ -85,7 +85,7 @@ class DomainAccessEntityHooks {
       if ($entity->hasField(DomainAccessManagerInterface::DOMAIN_ACCESS_FIELD)) {
         $field = $entity->get(DomainAccessManagerInterface::DOMAIN_ACCESS_FIELD);
         $field_definition = $field->getFieldDefinition();
-        if (in_array($operation, ['default', 'register']) && $entity->isNew()
+        if ($entity->isNew()
           && $field_definition instanceof ThirdPartySettingsInterface
           && $field_definition->getThirdPartySetting('domain_access', 'add_current_domain')) {
           /** @var \Drupal\domain\DomainInterface $active_domain */

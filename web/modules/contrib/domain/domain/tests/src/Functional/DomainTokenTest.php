@@ -3,6 +3,7 @@
 namespace Drupal\Tests\domain\Functional;
 
 use Drupal\Core\Session\AccountInterface;
+use Drupal\user\Entity\Role;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
 
@@ -35,7 +36,7 @@ class DomainTokenTest extends DomainTestBase {
     $this->drupalPlaceBlock('domain_token_block');
 
     // To get around block access, let the anon user view the block.
-    user_role_grant_permissions(AccountInterface::ANONYMOUS_ROLE, ['view domain information']);
+    $this->grantPermissions(Role::load(AccountInterface::ANONYMOUS_ROLE), ['view domain information']);
 
     // Test the response of the default home page.
     /** @var \Drupal\domain\DomainInterface $domain */

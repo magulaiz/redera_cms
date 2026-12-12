@@ -43,19 +43,32 @@ realms supplémentaires comme `domain_id:{bundle}` et
   et le realm global (`domain_site`).
 - Les utilisateurs disposant de la permission *view unpublished domain
   content* et d'un accès au domaine reçoivent également le grant
-  `domain_unpublished`.
+  `domain_unpublished`. La permission *publish to any domain* compte comme
+  un accès à tous les domaines.
 
 **Accès en modification et suppression :**
 
 - Nécessite la permission *edit domain content* ou *delete domain content*.
-- L'utilisateur doit être affecté au domaine (ou avoir *all affiliates*
-  coché).
+- L'utilisateur doit être affecté au domaine, avoir *all affiliates* coché,
+  ou disposer de la permission *publish to any domain*, qui vaut pour tous
+  les domaines.
 - Avec les per-bundle grants, des permissions par bundle comme *update
-  {bundle} content on assigned domains* sont vérifiées à la place.
+  {bundle} content on assigned domains* accordent des realms
+  `domain_id:{bundle}` supplémentaires, en plus des grants ci-dessus.
 
 !!! note
     Après avoir modifié les paramètres d'accès, reconstruisez les permissions
     à `/admin/reports/status/rebuild`.
+
+!!! warning
+    Le contenu sans domaine, comme du contenu créé avant l'installation de
+    Domain Access ou enregistré par du code sans le champ, reçoit le domaine
+    actif quand ses enregistrements d'accès sont écrits : reconstruire les
+    permissions sur one.example.com le place sur ce seul domaine, et depuis
+    Drush sur tous les domaines, s'il est publié, sauf si une autre
+    traduction du nœud a un domaine. Donnez un domaine à chaque nœud, ou
+    reconstruisez les permissions sur le domaine où ce contenu doit
+    s'afficher.
 
 ## Permissions
 
@@ -63,7 +76,7 @@ realms supplémentaires comme `domain_id:{bundle}` et
 
 | Permission | Description |
 |------------|-------------|
-| `publish to any domain` | Publier du contenu sur tous les domaines et modifier le champ *all affiliates*. |
+| `publish to any domain` | Publier du contenu sur tous les domaines et modifier le champ *all affiliates*. Avec *edit domain content*, *delete domain content* ou les permissions par bundle, permet aussi de modifier ou supprimer du contenu sur tous les domaines. |
 | `publish to any assigned domain` | Publier du contenu sur les domaines assignés à l'utilisateur. |
 | `create domain content` | Créer du contenu sur les domaines assignés. |
 | `create {bundle} content on assigned domains` | Contrôle de création par bundle. |

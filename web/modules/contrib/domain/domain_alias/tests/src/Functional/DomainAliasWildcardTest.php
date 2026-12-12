@@ -2,6 +2,7 @@
 
 namespace Drupal\Tests\domain_alias\Functional;
 
+use Drupal\user\Entity\Role;
 use Drupal\user\RoleInterface;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
@@ -82,7 +83,7 @@ class DomainAliasWildcardTest extends DomainAliasTestBase {
     $this->drupalPlaceBlock('domain_switcher_block');
 
     // To get around block access, let the anon user view the block.
-    user_role_grant_permissions(RoleInterface::ANONYMOUS_ID, ['administer domains']);
+    $this->grantPermissions(Role::load(RoleInterface::ANONYMOUS_ID), ['administer domains']);
     // For a non-aliased request, the url list should be normal.
     $this->drupalGet($domain->getPath());
 

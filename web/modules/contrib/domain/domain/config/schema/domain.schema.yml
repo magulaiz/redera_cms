@@ -72,7 +72,7 @@ domain.record.*:
       label: 'Path prefix'
       constraints:
         Regex:
-          pattern: '/^([\p{L}\p{N}][\p{L}\p{N}_\-]*)?$/u'
+          pattern: '/^((?!.*\p{Lu})[\p{L}\p{N}][\p{L}\p{N}_\-]*)?$/uD'
           message: 'The path prefix may only contain lowercase letters, numbers, hyphens, and underscores, and must start with a letter or number.'
 
 action.configuration.domain_default_action:
@@ -124,3 +124,10 @@ views.access.domain:
       sequence:
         type: machine_name
         label: 'Domain'
+
+# Schema for the entity reference 'domain_admin' selection handler settings.
+# DomainAdminSelection extends DomainSelection (which extends DefaultSelection)
+# and exposes the same handler settings, so reuse the parent's mapping.
+entity_reference_selection.domain_admin:
+  type: entity_reference_selection.default
+  label: 'Domain administrator selection handler settings'

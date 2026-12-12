@@ -62,50 +62,40 @@ class DomainAccessNodeHooks {
         }
       }
     }
-    elseif ($op === 'update') {
+    elseif ($op === 'update' && $user_domain_access !== UserDomainAccess::None) {
       if ($account->hasPermission('edit domain content')) {
-        if ($user_domain_access !== UserDomainAccess::None) {
-          $grants['domain_id'][] = $active_domain_id;
-          $grants['domain_unpublished'][] = $active_domain_id;
-          if ($user_domain_access === UserDomainAccess::All
-            && $config->get('access_fields_removal')) {
-            $grants['domain_id'][] = 0;
-            $grants['domain_unpublished'][] = 0;
-          }
+        $grants['domain_id'][] = $active_domain_id;
+        $grants['domain_unpublished'][] = $active_domain_id;
+        if ($user_domain_access === UserDomainAccess::All
+          && $config->get('access_fields_removal')) {
+          $grants['domain_id'][] = 0;
+          $grants['domain_unpublished'][] = 0;
         }
-        else {
-          if ($config->get('per_bundle_grants')) {
-            foreach (array_keys(NodeType::loadMultiple()) as $type_id) {
-              if ($account->hasPermission("update {$type_id} content on assigned domains")) {
-                $grants['domain_id:' . $type_id][] = $active_domain_id;
-                $grants['domain_unpublished:' . $type_id][] = $active_domain_id;
-                break;
-              }
-            }
+      }
+      if ($config->get('per_bundle_grants')) {
+        foreach (array_keys(NodeType::loadMultiple()) as $type_id) {
+          if ($account->hasPermission("update {$type_id} content on assigned domains")) {
+            $grants['domain_id:' . $type_id][] = $active_domain_id;
+            $grants['domain_unpublished:' . $type_id][] = $active_domain_id;
           }
         }
       }
     }
-    elseif ($op === 'delete') {
+    elseif ($op === 'delete' && $user_domain_access !== UserDomainAccess::None) {
       if ($account->hasPermission('delete domain content')) {
-        if ($user_domain_access !== UserDomainAccess::None) {
-          $grants['domain_id'][] = $active_domain_id;
-          $grants['domain_unpublished'][] = $active_domain_id;
-          if ($user_domain_access === UserDomainAccess::All
-            && $config->get('access_fields_removal')) {
-            $grants['domain_id'][] = 0;
-            $grants['domain_unpublished'][] = 0;
-          }
+        $grants['domain_id'][] = $active_domain_id;
+        $grants['domain_unpublished'][] = $active_domain_id;
+        if ($user_domain_access === UserDomainAccess::All
+          && $config->get('access_fields_removal')) {
+          $grants['domain_id'][] = 0;
+          $grants['domain_unpublished'][] = 0;
         }
-        else {
-          if ($config->get('per_bundle_grants')) {
-            foreach (array_keys(NodeType::loadMultiple()) as $type_id) {
-              if ($account->hasPermission("delete {$type_id} content on assigned domains")) {
-                $grants['domain_id:' . $type_id][] = $active_domain_id;
-                $grants['domain_unpublished:' . $type_id][] = $active_domain_id;
-                break;
-              }
-            }
+      }
+      if ($config->get('per_bundle_grants')) {
+        foreach (array_keys(NodeType::loadMultiple()) as $type_id) {
+          if ($account->hasPermission("delete {$type_id} content on assigned domains")) {
+            $grants['domain_id:' . $type_id][] = $active_domain_id;
+            $grants['domain_unpublished:' . $type_id][] = $active_domain_id;
           }
         }
       }
@@ -201,16 +191,11 @@ class DomainAccessNodeHooks {
     }
 
     $type = $node->bundle();
-    $allowed = FALSE;
+    $allowed = NULL;
 
     if ($op === 'view') {
-      if ($node->isPublished()) {
-        $allowed = FALSE;
-      }
-      else {
-        if ($account->hasPermission('view unpublished domain content')) {
-          $allowed = $this->accessManager->checkEntityAccess($node, $account);
-        }
+      if (!$node->isPublished() && $account->hasPermission('view unpublished domain content')) {
+        $allowed = $this->accessManager->checkEntityAccess($node, $account);
       }
     }
     elseif ($op === 'update') {
@@ -226,14 +211,15 @@ class DomainAccessNodeHooks {
       }
     }
 
-    if ($allowed) {
-      return AccessResult::allowed()
-        ->cachePerPermissions()
-        ->cachePerUser()
-        ->addCacheableDependency($node);
+    $result = $allowed ? AccessResult::allowed() : AccessResult::neutral();
+    $result->cachePerPermissions()->addCacheableDependency($node);
+    // When the user's domains were compared with the node's, the answer
+    // varies per user, and is invalidated when the user is saved.
+    if ($allowed !== NULL) {
+      $result->cachePerUser()
+        ->addCacheableDependency($this->entityTypeManager->getStorage('user')->load($account->id()));
     }
-
-    return AccessResult::neutral()->addCacheableDependency($node);
+    return $result;
   }
 
   /**
@@ -258,9 +244,11 @@ class DomainAccessNodeHooks {
       else {
         $result = AccessResult::neutral();
       }
-      return $result
-        ->addCacheableDependency($user)
-        ->addCacheContexts(['domain', 'user.permissions']);
+      // The answer also varies per user, and is invalidated when the user is
+      // saved.
+      return $result->addCacheContexts(['domain'])
+        ->cachePerUser()
+        ->addCacheableDependency($user);
     }
     else {
       return AccessResult::neutral()->cachePerPermissions();

@@ -183,12 +183,53 @@ class AssetResolver implements AssetResolverInterface {
   /**
    * {@inheritdoc}
    */
-  public function getCssAssets(AttachedAssetsInterface $assets, $optimize, ?LanguageInterface $language = NULL) {
+  public function getFontAssets(AttachedAssetsInterface $assets, ?LanguageInterface $language = NULL): array {
     if (!$assets->getLibraries()) {
       return [];
     }
     // Get the complete list of libraries to load including dependencies.
-    $libraries_to_load = $this->getLibrariesToLoad($assets, 'css');
+    $libraries_to_load = $this->getLibrariesToLoad($assets, 'fonts');
+
+    if (!$libraries_to_load) {
+      return [];
+    }
+    if (!isset($language)) {
+      $language = $this->languageManager->getCurrentLanguage();
+    }
+    // Add the active theme name to the cache key since active themes may
+    // implement hook_library_info_alter().
+    $active_theme = $this->themeManager->getActiveTheme()->getName();
+    $cid = 'fonts:' . $active_theme . ':' . $language->getId() . Crypt::hashBase64(serialize($libraries_to_load));
+    if ($cached = $this->cache->get($cid)) {
+      return $cached->data;
+    }
+    $fonts = [];
+    foreach ($libraries_to_load as $library) {
+      [$extension, $name] = explode('/', $library, 2);
+      $definition = $this->libraryDiscovery->getLibraryByName($extension, $name);
+      foreach ($definition['fonts'] as $font) {
+        $fonts[] = $font;
+      }
+    }
+    $this->cache->set($cid, $fonts, CacheBackendInterface::CACHE_PERMANENT, ['library_info']);
+
+    return $fonts;
+  }
+
+  /**
+   * {@inheritdoc}
+   */
+  public function getCssAssets(AttachedAssetsInterface $assets, $optimize, ?LanguageInterface $language = NULL, bool $with_dependencies = TRUE) {
+    if (!$assets->getLibraries()) {
+      return [];
+    }
+    if ($with_dependencies) {
+      // Get the complete list of libraries to load including dependencies.
+      $libraries_to_load = $this->getLibrariesToLoad($assets, 'css');
+    }
+    else {
+      $libraries_to_load = $assets->getLibraries();
+    }
 
     if (!$libraries_to_load) {
       return [];
@@ -221,6 +262,17 @@ class AssetResolver implements AssetResolverInterface {
       [$extension, $name] = explode('/', $library, 2);
       $definition = $this->libraryDiscovery->getLibraryByName($extension, $name);
       foreach ($definition['css'] as $options) {
+        // Libraries are loaded based on dependencies, then their attaching
+        // order. Individual asset files are ordered how they are defined within
+        // the library itself.
+        // Re-adding an asset file will rewrite the resulting array leading to
+        // an incorrect order of asset files, i.e. the last occurrence of the
+        // particular asset will win, but the desired behavior is the opposite -
+        // the first occurrence must win.
+        // So, let's skip processing of already added asset files.
+        if (array_key_exists($options['data'], $css)) {
+          continue;
+        }
         $options += $default_options;
         // Copy the asset library license information to each file.
         $options['license'] = $definition['license'];
@@ -229,10 +281,8 @@ class AssetResolver implements AssetResolverInterface {
         if ($options['type'] === 'file' && $options['preprocess'] && str_contains($options['data'], '?')) {
           $options['preprocess'] = FALSE;
         }
-
-        // Always add a tiny value to the weight, to conserve the insertion
-        // order.
-        $options['weight'] += count($css) / 30000;
+        $options['library'] = $library;
+        $options['aggregate_target'] = $definition['aggregate_target'] ?? ['js' => FALSE, 'css' => FALSE];
 
         // CSS files are being keyed by the full path.
         $css[$options['data']] = $options;
@@ -285,7 +335,7 @@ class AssetResolver implements AssetResolverInterface {
   /**
    * {@inheritdoc}
    */
-  public function getJsAssets(AttachedAssetsInterface $assets, $optimize, ?LanguageInterface $language = NULL) {
+  public function getJsAssets(AttachedAssetsInterface $assets, $optimize, ?LanguageInterface $language = NULL, bool $with_dependencies = TRUE) {
     $asset_settings = $assets->getSettings();
     if (!$assets->getLibraries() && !$asset_settings) {
       return [[], []];
@@ -295,8 +345,13 @@ class AssetResolver implements AssetResolverInterface {
     }
     $theme_info = $this->themeManager->getActiveTheme();
 
-    // Get the complete list of libraries to load including dependencies.
-    $libraries_to_load = $this->getLibrariesToLoad($assets, 'js');
+    if ($with_dependencies) {
+      // Get the complete list of libraries to load including dependencies.
+      $libraries_to_load = $this->getLibrariesToLoad($assets, 'js');
+    }
+    else {
+      $libraries_to_load = $assets->getLibraries();
+    }
 
     // Collect all libraries that contain JS assets and are in the header.
     $header_js_libraries = [];
@@ -343,6 +398,17 @@ class AssetResolver implements AssetResolverInterface {
         [$extension, $name] = explode('/', $library, 2);
         $definition = $this->libraryDiscovery->getLibraryByName($extension, $name);
         foreach ($definition['js'] as $options) {
+          // Libraries are loaded based on dependencies, then their attaching
+          // order. Individual asset files are ordered how they are defined
+          // within the library itself.
+          // Re-adding an asset file will rewrite the resulting array leading to
+          // an incorrect order of asset files, i.e. the last occurrence of the
+          // particular asset will win, but the desired behavior is the opposite
+          // - the first occurrence must win.
+          // So, let's skip processing of already added asset files.
+          if (array_key_exists($options['data'], $javascript)) {
+            continue;
+          }
           $options += $default_options;
           // Copy the asset library license information to each file.
           $options['license'] = $definition['license'];
@@ -355,10 +421,8 @@ class AssetResolver implements AssetResolverInterface {
           // attributes are set.
           $options['preprocess'] = $options['cache'] && empty($options['attributes']) ? $options['preprocess'] : FALSE;
 
-          // Always add a tiny value to the weight, to conserve the insertion
-          // order.
-          $options['weight'] += count($javascript) / 30000;
-
+          $options['library'] = $library;
+          $options['aggregate_target'] = $definition['aggregate_target'] ?? ['js' => FALSE, 'css' => FALSE];
           // Local and external files must keep their name as the associative
           // key so the same JavaScript file is not added twice.
           $javascript[$options['data']] = $options;
@@ -428,7 +492,6 @@ class AssetResolver implements AssetResolverInterface {
       $settings_as_inline_javascript = [
         'type' => 'setting',
         'group' => JS_SETTING,
-        'weight' => 0,
         'data' => $settings,
       ];
       $settings_js_asset = ['drupalSettings' => $settings_as_inline_javascript];
@@ -475,7 +538,6 @@ class AssetResolver implements AssetResolverInterface {
     elseif ($a['group'] > $b['group']) {
       return 1;
     }
-    // Finally, order by weight.
     elseif ($a['weight'] < $b['weight']) {
       return -1;
     }

@@ -127,7 +127,7 @@ class DomainServerBlock extends DomainBlockBase {
         $value = $this->t('FALSE');
       }
       elseif ($key === 'status' || $key === 'is_default') {
-        $value = (bool) $value ? $this->t('FALSE') : $this->t('TRUE');
+        $value = (bool) $value ? $this->t('TRUE') : $this->t('FALSE');
       }
       $rows[] = [
         Html::escape($key),

@@ -6,6 +6,7 @@
  */
 
 use Drupal\Core\Hook\Attribute\LegacyRequirementsHook;
+use Drupal\Core\Site\Settings;
 use Drupal\domain\DomainInterface;
 use Drupal\domain\Hook\DomainHooks;
 
@@ -39,7 +40,17 @@ function domain_install() {
  */
 function domain_uninstall() {
   // Do a pass of purging on deleted Field API data, if any exists.
-  $limit = \Drupal::config('field.settings')->get('purge_batch_size');
+  // Drupal 11.4 deprecated `field.settings` in favour of the
+  // `field_purge_batch_size` setting, and this module's supported core
+  // versions (^10.2 || ^11) can hold the batch size in either place. Core's
+  // own readers look up `field.field_settings`, which is not a config object
+  // and so never resolves; the lookup is kept here to follow core if that name
+  // is ever corrected.
+  // @see \Drupal\field\ConfigImporterFieldPurger::initializeSandbox()
+  // @see https://www.drupal.org/node/3494023
+  $limit = \Drupal::config('field.field_settings')->get('purge_batch_size')
+    ?: \Drupal::config('field.settings')->get('purge_batch_size')
+    ?: Settings::get('field_purge_batch_size', 50);
   field_purge_batch($limit);
   \Drupal::entityTypeManager()->clearCachedDefinitions();
 }

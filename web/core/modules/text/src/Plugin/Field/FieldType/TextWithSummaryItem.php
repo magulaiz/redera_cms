@@ -10,15 +10,20 @@ use Drupal\Core\TypedData\DataDefinition;
 
 /**
  * Plugin implementation of the 'text_with_summary' field type.
+ *
+ * @deprecated in drupal:11.5.0 and is removed from drupal:12.0.0. Use
+ * \Drupal\text_with_summary\Plugin\Field\FieldType\TextWithSummaryItem instead.
+ *
+ * @see https://www.drupal.org/node/3568381
  */
 #[FieldType(
   id: "text_with_summary",
-  label: new TranslatableMarkup("Text (formatted, long, with summary)"),
+  label: new TranslatableMarkup("Long text with summary"),
   description: [
-    new TranslatableMarkup("Ideal for longer texts, like body or description with a summary"),
-    new TranslatableMarkup("Allows specifying a summary for the text"),
-    new TranslatableMarkup("Supports long text without specifying a maximum length"),
-    new TranslatableMarkup("May use more storage and be slower for searching and sorting"),
+    new TranslatableMarkup("Extends Long text"),
+    new TranslatableMarkup("Uses separate text areas (multiple rows) for input and summary"),
+    new TranslatableMarkup("Summary defaults to a trimmed value of the long text"),
+    new TranslatableMarkup("Recommended for content types that will be displayed in cards or teasers"),
   ],
   category: "formatted_text",
   default_widget: "text_textarea_with_summary",
@@ -121,9 +126,11 @@ class TextWithSummaryItem extends TextItemBase {
     if ($this->getSetting('required_summary')) {
       $manager = $this->getTypedDataManager()->getValidationConstraintManager();
       $constraints[] = $manager->create('ComplexData', [
-        'summary' => [
-          'NotNull' => [
-            'message' => $this->t('The summary field is required for @name', ['@name' => $this->getFieldDefinition()->getLabel()]),
+        'properties' => [
+          'summary' => [
+            'NotNull' => [
+              'message' => $this->t('The summary field is required for @name', ['@name' => $this->getFieldDefinition()->getLabel()]),
+            ],
           ],
         ],
       ]);

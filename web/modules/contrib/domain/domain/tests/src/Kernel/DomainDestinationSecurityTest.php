@@ -43,6 +43,35 @@ class DomainDestinationSecurityTest extends KernelTestBase {
 
     // Create some domains.
     $this->domainCreateTestDomains(2);
+    // The parameter is only processed when the setting allows it.
+    $this->config('domain.settings')->set('allow_destination_domain', TRUE)->save();
+  }
+
+  /**
+   * Tests that destination_domain is ignored while the setting is off.
+   */
+  public function testIgnoredWhenNotAllowed(): void {
+    $this->config('domain.settings')->set('allow_destination_domain', FALSE)->save();
+    $settings = Settings::getAll();
+    $settings['trusted_host_patterns'] = ['^.*\.example\.com$'];
+    new Settings($settings);
+    $domains = $this->container->get('entity_type.manager')->getStorage('domain')->loadMultiple();
+    $domain = end($domains);
+
+    // A trusted host, which the setting would accept, and an untrusted one,
+    // which it would drop the destination for: with the setting off, the
+    // request keeps both parameters as they came, and gets no response.
+    foreach ([$domain->getUrl(), 'http://attacker.com/'] as $destination_domain) {
+      $parameters = [
+        'destination_domain' => $destination_domain,
+        'destination' => 'user/login',
+      ];
+      $request = Request::create('/', 'GET', $parameters);
+      $event = new RequestEvent($this->container->get('http_kernel'), $request, HttpKernelInterface::MAIN_REQUEST);
+      $this->container->get('domain.subscriber')->onKernelRequestDomain($event);
+      $this->assertSame($parameters, $request->query->all(), $destination_domain);
+      $this->assertNull($event->getResponse(), $destination_domain);
+    }
   }
 
   /**

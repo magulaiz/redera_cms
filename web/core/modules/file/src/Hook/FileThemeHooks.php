@@ -95,7 +95,7 @@ class FileThemeHooks {
 
     $url = $this->fileUrlGenerator->generate($file->getFileUri());
 
-    $mime_type = $file->getMimeType();
+    $mime_type = $file->getMimeType() ?? 'application/octet-stream';
     $options['attributes']['type'] = $mime_type;
 
     // Use the description as the link text if available.
@@ -151,7 +151,7 @@ class FileThemeHooks {
         $descriptions[] = $this->t('Unlimited number of files can be uploaded to this field.');
       }
       else {
-        $descriptions[] = $this->formatPlural($cardinality, 'One file only.', 'Maximum @count files.');
+        $descriptions[] = $this->formatPlural($cardinality, '@count file only.', 'Maximum @count files.');
       }
     }
 
@@ -261,7 +261,7 @@ class FileThemeHooks {
       $operations_elements = [];
       foreach (Element::children($widget) as $key) {
         if (isset($widget[$key]['#type']) && $widget[$key]['#type'] == 'submit') {
-          hide($widget[$key]);
+          $widget[$key]['#printed'] = TRUE;
           $operations_elements[] = &$widget[$key];
         }
       }
@@ -269,9 +269,9 @@ class FileThemeHooks {
       // Delay rendering of the "Display" option and the weight selector, so
       // that each can be rendered later in its own column.
       if ($element['#display_field']) {
-        hide($widget['display']);
+        $widget['display']['#printed'] = TRUE;
       }
-      hide($widget['_weight']);
+      $widget['_weight']['#printed'] = TRUE;
       $widget['_weight']['#attributes']['class'] = [$weight_class];
 
       // Render everything else together in a column, without the normal
@@ -282,7 +282,9 @@ class FileThemeHooks {
 
       // Arrange the row with the rest of the rendered columns.
       if ($element['#display_field']) {
-        unset($widget['display']['#title']);
+        // Keep the checkbox's label for assistive technology. The column
+        // header already shows "Display", so the label is only hidden visually.
+        $widget['display']['#title_display'] = 'invisible';
         $row[] = [
           'data' => $widget['display'],
           'class' => ['checkbox'],
@@ -293,9 +295,10 @@ class FileThemeHooks {
       ];
 
       // Show the buttons that had previously been marked as hidden in this
-      // preprocess function. We use show() to undo the earlier hide().
+      // preprocess function. We use ['#printed'] = FALSE to undo the earlier
+      // ['#printed'] = TRUE.
       foreach (Element::children($operations_elements) as $key) {
-        show($operations_elements[$key]);
+        $operations_elements[$key]['#printed'] = FALSE;
       }
       $row[] = [
         'data' => $operations_elements,

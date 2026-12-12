@@ -89,8 +89,6 @@ class DomainSourceRouteMatcherTest extends DomainTestBase {
     // Set one_example_com as active (has /node/1 as front page).
     $negotiator = \Drupal::service('domain.negotiator');
     $negotiator->setActiveDomain($domain_one);
-    // Reset the static route provider to ensure a clean state.
-    $this->resetRouteProviderStatic();
 
     // Call routeMatch for the home page with domain_one.
     $match1 = DomainSourceRouteMatcher::routeMatch('/');
@@ -104,10 +102,10 @@ class DomainSourceRouteMatcherTest extends DomainTestBase {
     $this->assertEquals('entity.node.canonical', $route1_name,
       'Domain one_example_com should route to node page.');
 
-    // Now switch to example_com (has /node as front page).
+    // Now switch to example_com (has /node as front page), the way a process
+    // serving more than one domain does, and without touching the route
+    // provider.
     $negotiator->setActiveDomain($domain_default);
-    // Reset the static route provider to force re-initialization.
-    $this->resetRouteProviderStatic();
 
     // Call routeMatch for the home page with domain_default.
     $match2 = DomainSourceRouteMatcher::routeMatch('/');
@@ -124,15 +122,6 @@ class DomainSourceRouteMatcherTest extends DomainTestBase {
     // This proves that the cache is per-domain.
     $this->assertNotEquals($route1_name, $route2_name,
       'Different domains MUST return different cached routes.');
-  }
-
-  /**
-   * Resets the static routeProvider property in DomainSourceRouteMatcher.
-   */
-  protected function resetRouteProviderStatic(): void {
-    $reflection = new \ReflectionClass(DomainSourceRouteMatcher::class);
-    $property = $reflection->getProperty('routeProvider');
-    $property->setValue(NULL, NULL);
   }
 
 }

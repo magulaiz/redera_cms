@@ -36,14 +36,6 @@ class DomainAccessUnpublishedGrantsTest extends DomainTestBase {
     // Otherwise, it keeps a record allowing "view" access to all nodes.
     Database::getConnection()->delete('node_access')->execute();
 
-    // Ensure basic content types exist when not using standard profile.
-    if ($this->profile !== 'standard') {
-      $this->drupalCreateContentType([
-        'type' => 'page',
-        'name' => 'Basic page',
-        'display_submitted' => FALSE,
-      ]);
-    }
   }
 
   /**

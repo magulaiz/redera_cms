@@ -83,6 +83,18 @@ class DrupalSelenium2Driver extends Selenium2Driver {
   /**
    * {@inheritdoc}
    */
+  public function setDesiredCapabilities(?array $desiredCapabilities = NULL): void {
+    // Since Chrome 134, a click in a test can return before the new page starts
+    // loading, so the test still sees the old page. This restores the previous
+    // behavior.
+    // @see https://issues.chromium.org/issues/350540984
+    $desiredCapabilities['goog:chromeOptions']['args'][] = '--disable-features=DeferRendererTasksAfterInput';
+    parent::setDesiredCapabilities($desiredCapabilities);
+  }
+
+  /**
+   * {@inheritdoc}
+   */
   public function click($xpath): void {
     /** @var \Exception $not_clickable_exception */
     $not_clickable_exception = NULL;
@@ -228,6 +240,27 @@ JS);
     ];
 
     return $this->getWebDriverSession()->execute($options);
+  }
+
+  /**
+   * {@inheritdoc}
+   */
+  public function executeScript(string $script): void {
+    parent::executeScript($script);
+    $this->processJavascriptDeprecations();
+  }
+
+  /**
+   * Re-triggers within PHPUnit Javascript deprecations from the front-end.
+   */
+  public function processJavascriptDeprecations(): void {
+    $warnings = $this->evaluateScript("JSON.parse(sessionStorage.getItem('js_testing_log_test.warnings') || JSON.stringify([]))");
+    foreach ($warnings as $warning) {
+      if (str_contains($warning, '[Deprecation]')) {
+        // phpcs:ignore Drupal.Semantics.FunctionTriggerError
+        @trigger_error('Javascript Deprecation:' . preg_replace('/.*\[Deprecation\]/', '', $warning), E_USER_DEPRECATED);
+      }
+    }
   }
 
 }

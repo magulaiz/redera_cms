@@ -94,7 +94,7 @@ class ActiveDomainDefaultArgumentTest extends DomainTestBase {
    *   An array of node IDs.
    */
   protected function assertNids($domain_id, array $expected_nids = []) {
-    $result = $this->xpath("//td[contains(@class, 'views-field-nid')]");
+    $result = $this->getSession()->getPage()->findAll('xpath', "//td[contains(@class, 'views-field-nid')]");
     $actual_nids = [];
     foreach ($result as $element) {
       $actual_nids[] = $element->getText();

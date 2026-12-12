@@ -136,9 +136,9 @@ class DomainAlias extends ConfigEntityBase implements DomainAliasInterface {
    * {@inheritdoc}
    */
   public function getDomain() {
-    $storage = \Drupal::entityTypeManager()->getStorage('domain');
-    $domains = $storage->loadByProperties(['domain_id' => $this->domain_id]);
-    return count($domains) > 0 ? current($domains) : NULL;
+    // The alias keeps the machine name of its domain, not the numeric
+    // domain_id property of the domain record.
+    return \Drupal::entityTypeManager()->getStorage('domain')->load($this->domain_id);
   }
 
   /**
@@ -153,10 +153,26 @@ class DomainAlias extends ConfigEntityBase implements DomainAliasInterface {
    */
   public function postSave(EntityStorageInterface $storage, $update = TRUE) {
     parent::postSave($storage, $update);
-    // Invalidate cache tags relevant to domains.
+    // Invalidate cache tags relevant to domains. The page cache answers
+    // before a domain is negotiated, and also keeps responses without the
+    // rendered tag, like the redirect to an alias target.
     \Drupal::service('cache_tags.invalidator')->invalidateTags([
       'rendered',
       'url.site',
+      'http_response',
+    ]);
+  }
+
+  /**
+   * {@inheritdoc}
+   */
+  public static function postDelete(EntityStorageInterface $storage, array $entities) {
+    parent::postDelete($storage, $entities);
+    // Cached pages may still be served for the deleted alias.
+    \Drupal::service('cache_tags.invalidator')->invalidateTags([
+      'rendered',
+      'url.site',
+      'http_response',
     ]);
   }
 

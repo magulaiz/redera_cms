@@ -87,7 +87,20 @@ class DomainConfigOverrideEditable extends DomainConfigOverride {
       }
     }
 
-    $this->storage->write($this->name, $this->moduleOverrides);
+    // When there are no overridden values there is no override to store.
+    // Delete any existing override row instead of writing an empty record:
+    // an empty override lingers in the domain config collection and is then
+    // perpetually reported as modified by config import/export, with no diff
+    // and no way to remove it through sync.
+    // See https://www.drupal.org/project/domain/issues/3593636
+    if ($this->moduleOverrides === []) {
+      if ($this->storage->exists($this->name)) {
+        $this->storage->delete($this->name);
+      }
+    }
+    else {
+      $this->storage->write($this->name, $this->moduleOverrides);
+    }
     // Invalidate the cache tags not only when updating, but also when creating,
     // because a domain config override object uses the same cache tag as the
     // default configuration object. Hence creating a domain override is like

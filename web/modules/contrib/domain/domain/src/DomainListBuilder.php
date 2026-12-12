@@ -2,6 +2,7 @@
 
 namespace Drupal\domain;
 
+use Drupal\Core\Cache\CacheableMetadata;
 use Drupal\Core\Config\Entity\DraggableListBuilder;
 use Drupal\Core\Entity\EntityInterface;
 use Drupal\Core\Entity\EntityTypeInterface;
@@ -87,8 +88,8 @@ class DomainListBuilder extends DraggableListBuilder {
   /**
    * {@inheritdoc}
    */
-  public function getOperations(EntityInterface $entity) {
-    $operations = parent::getOperations($entity);
+  public function getOperations(EntityInterface $entity, ?CacheableMetadata $cacheability = NULL) {
+    $operations = parent::getOperations($entity, $cacheability);
     if (!($entity instanceof DomainInterface)) {
       return $operations;
     }
@@ -100,26 +101,20 @@ class DomainListBuilder extends DraggableListBuilder {
       return $operations;
     }
 
-    $super_admin = $this->currentUser->hasPermission('administer domains');
-    if ($super_admin || $this->currentUser->hasPermission('access inactive domains')) {
-      if ($entity->status() && !$default) {
-        $operations['disable'] = [
-          'title' => $this->t('Disable'),
-          'url' => $this->ensureDestination(Url::fromRoute('domain.inline_action',
-                   ['op' => 'disable', 'domain' => $id])),
-          'weight' => 50,
-        ];
-      }
-      elseif (!$default) {
-        $operations['enable'] = [
-          'title' => $this->t('Enable'),
-          'url' => $this->ensureDestination(Url::fromRoute('domain.inline_action',
-                   ['op' => 'enable', 'domain' => $id])),
-          'weight' => 40,
-        ];
-      }
+    $status_operation = $entity->status() ? 'disable' : 'enable';
+    $status_access = $entity->access($status_operation, $this->currentUser, TRUE);
+    $cacheability?->addCacheableDependency($status_access);
+    if ($status_access->isAllowed()) {
+      $operations[$status_operation] = [
+        'title' => $entity->status() ? $this->t('Disable') : $this->t('Enable'),
+        'url' => $this->ensureDestination(Url::fromRoute('domain.inline_action',
+                 ['op' => $status_operation, 'domain' => $id])),
+        'weight' => $entity->status() ? 50 : 40,
+      ];
     }
-    if (!$default && $super_admin) {
+    $default_access = $entity->access('default', $this->currentUser, TRUE);
+    $cacheability?->addCacheableDependency($default_access);
+    if (!$default && $default_access->isAllowed()) {
       $operations['default'] = [
         'title' => $this->t('Make default'),
         'url' => $this->ensureDestination(Url::fromRoute('domain.inline_action',
@@ -129,13 +124,6 @@ class DomainListBuilder extends DraggableListBuilder {
     }
     $operations += $this->moduleHandler
       ->invokeAll('domain_operations', [$entity, $this->currentUser]);
-
-    $default = $this->storage->loadDefaultDomain();
-
-    // Deleting the site default domain is not allowed.
-    if ($default instanceof DomainInterface && $id === $default->id()) {
-      unset($operations['delete']);
-    }
     return $operations;
   }
 
@@ -223,11 +211,12 @@ class DomainListBuilder extends DraggableListBuilder {
   public function submitForm(array &$form, FormStateInterface $form_state) {
     foreach ($form_state->getValue($this->entitiesKey) as $id => $value) {
       $entity = $this->entities[$id] ?? NULL;
-      if ($entity instanceof DomainInterface && $entity->get($this->weightKey) !== $value['weight']) {
+      // The form posts the weight as a string, so compare it as a number: a
+      // string never equals the saved integer, and every domain would be
+      // saved again even when nothing moved.
+      if ($entity instanceof DomainInterface && (int) $entity->get($this->weightKey) !== (int) $value['weight']) {
         // Reset weight properly.
         $entity->set($this->weightKey, $value['weight']);
-        // Do not allow accidental hostname rewrites.
-        $entity->set('hostname', $entity->getCanonical());
         $entity->save();
       }
     }

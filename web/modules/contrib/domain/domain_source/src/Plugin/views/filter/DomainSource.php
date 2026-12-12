@@ -2,6 +2,7 @@
 
 namespace Drupal\domain_source\Plugin\views\filter;
 
+use Drupal\Core\Cache\Cache;
 use Drupal\Core\Entity\EntityTypeManagerInterface;
 use Drupal\Core\Plugin\ContainerFactoryPluginInterface;
 use Drupal\domain\DomainNegotiationContext;
@@ -70,6 +71,31 @@ class DomainSource extends InOperator implements ContainerFactoryPluginInterface
     }
 
     parent::query();
+  }
+
+  /**
+   * {@inheritdoc}
+   */
+  public function getCacheContexts() {
+    $contexts = parent::getCacheContexts();
+    // "Active domain" filters on the domain of the request.
+    if (in_array('_active', (array) $this->value, TRUE)) {
+      $contexts = Cache::mergeContexts($contexts, ['domain']);
+    }
+    return $contexts;
+  }
+
+  /**
+   * {@inheritdoc}
+   */
+  public function getCacheTags() {
+    $tags = parent::getCacheTags();
+    // An exposed filter lists the domain labels.
+    if ($this->isExposed()) {
+      $list_tags = $this->domainStorage->getEntityType()->getListCacheTags();
+      $tags = Cache::mergeTags($tags, $list_tags);
+    }
+    return $tags;
   }
 
 }

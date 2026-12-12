@@ -2,6 +2,7 @@
 
 namespace Drupal\domain\Entity;
 
+use Drupal\Component\Utility\DeprecationHelper;
 use Drupal\Core\Config\ConfigValueException;
 use Drupal\Core\Config\Entity\ConfigEntityBase;
 use Drupal\Core\Entity\EntityStorageInterface;
@@ -222,18 +223,8 @@ class Domain extends ConfigEntityBase implements DomainInterface {
    */
   public function saveDefault() {
     if (!$this->isDefault()) {
-      // Swap the current default domain.
-      /** @var \Drupal\domain\DomainStorageInterface $storage */
-      $storage = \Drupal::entityTypeManager()->getStorage('domain');
-      $default = $storage->loadDefaultDomain();
-      if ($default instanceof DomainInterface) {
-        $default->set('is_default', FALSE);
-        $default->setHostname($default->getCanonical());
-        $default->save();
-      }
-      // Save the new default.
+      // Saving the new default replaces the previous one, see postSave().
       $this->set('is_default', TRUE);
-      $this->setHostname($this->getCanonical());
       $this->save();
     }
     else {
@@ -246,7 +237,6 @@ class Domain extends ConfigEntityBase implements DomainInterface {
    */
   public function enable() {
     $this->setStatus(TRUE);
-    $this->setHostname($this->getCanonical());
     $this->save();
     return $this;
   }
@@ -257,7 +247,6 @@ class Domain extends ConfigEntityBase implements DomainInterface {
   public function disable() {
     if (!$this->isDefault()) {
       $this->setStatus(FALSE);
-      $this->setHostname($this->getCanonical());
       $this->save();
     }
     else {
@@ -274,7 +263,6 @@ class Domain extends ConfigEntityBase implements DomainInterface {
     if (isset($this->{$name})) {
       // @phpstan-ignore-next-line
       $this->{$name} = $value;
-      $this->setHostname($this->getCanonical());
       $this->save();
       \Drupal::messenger()->addMessage($this->t('The @key attribute was set to @value for domain @hostname.', [
         '@key' => $name,
@@ -390,16 +378,28 @@ class Domain extends ConfigEntityBase implements DomainInterface {
     if (!($storage instanceof DomainStorageInterface)) {
       return;
     }
-    // Sets the default domain properly.
-    /** @var self $default */
-    $default = $storage->loadDefaultDomain();
-    if (is_null($default)) {
-      $this->is_default = TRUE;
+    // On a non-default environment, domain_alias replaces the hostname of
+    // every loaded domain by its environment alias, and keeps the registered
+    // hostname as the canonical one. Never save that alias: when the hostname
+    // is still the one this domain was loaded with, store the canonical one.
+    // A hostname that was changed, in the form or by code, is kept.
+    // Drupal 11.2 added getOriginal(); older cores only have the property.
+    $original = DeprecationHelper::backwardsCompatibleCall(
+      \Drupal::VERSION,
+      '11.2.0',
+      fn() => $this->getOriginal(),
+      fn() => $this->original ?? NULL,
+    );
+    if (
+      $original instanceof DomainInterface
+      && isset($this->canonical)
+      && $this->getHostname() === $original->getHostname()
+    ) {
+      $this->setHostname($this->canonical);
     }
-    elseif ($this->is_default && $default->getDomainId() !== $this->getDomainId()) {
-      // Swap the current default.
-      $default->is_default = FALSE;
-      $default->save();
+    // The first domain is always the default.
+    if (static::getOtherDefaultIds($storage, $this) === []) {
+      $this->is_default = TRUE;
     }
     // Ensures we have a proper domain_id but does not erase existing ones.
     if ($this->isNew() && is_null($this->getDomainId())) {
@@ -424,20 +424,72 @@ class Domain extends ConfigEntityBase implements DomainInterface {
    */
   protected function validatePathPrefix(): void {
     $prefix = $this->getPathPrefix();
-    if ($prefix === '') {
-      return;
-    }
-    $non_ascii = (bool) \Drupal::config('domain.settings')
-      ->get('allow_non_ascii');
-    if ($non_ascii) {
-      $pattern = '/^[\p{L}\p{N}][\p{L}\p{N}_\-]*$/u';
-    }
-    else {
-      $pattern = '/^[a-z0-9][a-z0-9_\-]*$/';
-    }
-    if (!preg_match($pattern, $prefix)) {
+    if ($prefix !== '' && !static::matchesPathPrefixPattern($prefix)) {
       throw new ConfigValueException("The path prefix ($prefix) may only contain lowercase letters, numbers, hyphens, and underscores.");
     }
+  }
+
+  /**
+   * Returns the IDs of the default domains other than the given one.
+   *
+   * A query, not a load: loading domains runs the domain load hooks, and
+   * there is usually nothing to load.
+   *
+   * @param \Drupal\Core\Entity\EntityStorageInterface $storage
+   *   The domain storage.
+   * @param \Drupal\domain\DomainInterface $domain
+   *   The domain to leave out.
+   *
+   * @return string[]
+   *   The IDs.
+   */
+  protected static function getOtherDefaultIds(EntityStorageInterface $storage, DomainInterface $domain): array {
+    $query = $storage->getQuery()
+      ->accessCheck(FALSE)
+      ->condition('is_default', TRUE);
+    if (!$domain->isNew()) {
+      $query->condition('id', $domain->id(), '<>');
+    }
+    return array_values($query->execute());
+  }
+
+  /**
+   * Checks a path prefix against the characters a save accepts.
+   *
+   * Saves keep this broader rule, so every record that saved once keeps
+   * saving. Forms and config validation use the stricter
+   * isValidPathPrefix().
+   *
+   * @param string $prefix
+   *   The path prefix, without slashes.
+   *
+   * @return bool
+   *   TRUE when the prefix matches.
+   */
+  protected static function matchesPathPrefixPattern(string $prefix): bool {
+    $non_ascii = (bool) \Drupal::config('domain.settings')->get('allow_non_ascii');
+    $pattern = $non_ascii ? '/^[\p{L}\p{N}][\p{L}\p{N}_\-]*$/u' : '/^[a-z0-9][a-z0-9_\-]*$/';
+    return (bool) preg_match($pattern, $prefix);
+  }
+
+  /**
+   * Checks the characters of a path prefix.
+   *
+   * A prefix starts with a letter or a number, then holds letters, numbers,
+   * hyphens and underscores. Letters are lowercase ASCII, or any lowercase
+   * letter when the "allow non-ASCII" setting is on. Uppercase letters never
+   * match a request, because prefixes are compared as they are written.
+   *
+   * @param string $prefix
+   *   The path prefix, without slashes.
+   *
+   * @return bool
+   *   TRUE when the prefix is valid.
+   */
+  public static function isValidPathPrefix(string $prefix): bool {
+    return static::matchesPathPrefixPattern($prefix)
+      && !str_ends_with($prefix, "\n")
+      && $prefix === mb_strtolower($prefix);
   }
 
   /**
@@ -476,9 +528,25 @@ class Domain extends ConfigEntityBase implements DomainInterface {
    */
   public function postSave(EntityStorageInterface $storage, $update = TRUE) {
     parent::postSave($storage, $update);
-    // Invalidate cache tags relevant to domains.
+    // Invalidate cache tags relevant to domains. The page cache answers
+    // before a domain is negotiated, and also keeps responses without the
+    // rendered tag, like the redirect away from an inactive domain.
     \Drupal::service('cache_tags.invalidator')
-      ->invalidateTags(['rendered', 'url.site']);
+      ->invalidateTags(['rendered', 'url.site', 'http_response']);
+    // The hostname just saved is the registered one, so a later save of this
+    // object compares with it, see preSave().
+    $this->setCanonical($this->getHostname());
+    // A new default replaces the previous one only now, once this domain
+    // passed every check and is saved, so a refused save leaves the previous
+    // default in place.
+    if ($this->isDefault() && ($previous_ids = static::getOtherDefaultIds($storage, $this)) !== []) {
+      /** @var \Drupal\domain\DomainInterface[] $previous_defaults */
+      $previous_defaults = $storage->loadMultiple($previous_ids);
+      foreach ($previous_defaults as $previous_default) {
+        $previous_default->set('is_default', FALSE);
+        $previous_default->save();
+      }
+    }
   }
 
   /**
@@ -497,9 +565,10 @@ class Domain extends ConfigEntityBase implements DomainInterface {
         $action->delete();
       }
     }
-    // Invalidate cache tags relevant to domains.
+    // Invalidate cache tags relevant to domains, and the cached responses
+    // that the page cache may still serve for the deleted domain.
     \Drupal::service('cache_tags.invalidator')
-      ->invalidateTags(['rendered', 'url.site']);
+      ->invalidateTags(['rendered', 'url.site', 'http_response']);
   }
 
   /**
