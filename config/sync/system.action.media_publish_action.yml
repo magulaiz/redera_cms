@@ -1,0 +1,13 @@
+uuid: d72abcb1-0047-43f7-9029-b56579ef133e
+langcode: es
+status: true
+dependencies:
+  module:
+    - media
+_core:
+  default_config_hash: nh83qNNrmWE-CDdHz2MdFOAk60T9mzv3R-MaKfZR2jw
+id: media_publish_action
+label: 'Publicar medio'
+type: media
+plugin: 'entity:publish_action:media'
+configuration: {  }

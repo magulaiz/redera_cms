@@ -1,0 +1,14 @@
+uuid: f54b3f82-c8dc-4691-a6c9-dfb5a59b9fa3
+langcode: es
+status: true
+dependencies:
+  module:
+    - search_help
+_core:
+  default_config_hash: RZ-bcSekNSsAbIPLW7Gmyd3uUjIOSrPvnb8RCCZYJm8
+id: help_search
+label: Ayuda
+path: help
+weight: 0
+plugin: help_search
+configuration: {  }

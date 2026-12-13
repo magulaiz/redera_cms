@@ -1,0 +1,14 @@
+_core:
+  default_config_hash: ijfbzDTN4CbE7Sr-6ubWzy_t1vH4OtU1doNCLssVz-4
+langcode: es
+uuid: 87fca2d3-deb0-440a-9902-46e04dacbcee
+name: 'Redera CMS'
+mail: admin@redera.cloud
+slogan: ''
+page:
+  403: ''
+  404: ''
+  front: /node
+weight_select_max: 100
+default_langcode: es
+mail_notification: null

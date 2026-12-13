@@ -1,0 +1,12 @@
+uuid: 4098e376-bca4-466b-8603-bab8139406fb
+langcode: es
+status: true
+dependencies: {  }
+id: cms_redera_cloud
+domain_id: 4952419
+hostname: cms.redera.cloud
+name: 'Redera CMS'
+scheme: https
+weight: 1
+is_default: true
+path_prefix: ''
