@@ -24,5 +24,6 @@ Thumbs.db
 /cache/
 
 # Configuración local de DDEV
+.ddev/*
 /.ddev/.db
 /.ddev/.importdb
