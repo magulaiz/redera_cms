@@ -1,4 +1,4 @@
-uuid: 8b2741c6-74ea-4362-984f-590cbd39e271
+uuid: c5c661ac-d115-4c26-977b-d3de9b7845d1
 langcode: es
 status: true
 dependencies:
@@ -11,7 +11,7 @@ dependencies:
     config:
       - search.page.help_search
 _core:
-  default_config_hash: 2ToeZLvlHKTeFY74gpgu1PejLoFyCECLO_gw6rAZwqw
+  default_config_hash: hkNWpK8fMp7DGNFIbav7lC1SFUOdla0HgaiGoxPoobU
 id: claro_help_search
 theme: claro
 region: help
