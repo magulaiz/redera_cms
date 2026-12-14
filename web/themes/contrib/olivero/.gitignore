@@ -1,0 +1,4 @@
+/node_modules
+/vendor
+/phpstan-tmp
+.DS_Store

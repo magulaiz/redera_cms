@@ -1,0 +1,40 @@
+################
+# GitLab CI template for Drupal contributed projects.
+#
+# See https://project.pages.drupalcode.org/gitlab_templates/
+################
+include:
+  - project: $_GITLAB_TEMPLATES_REPO
+    ref: $_GITLAB_TEMPLATES_REF
+    file:
+      - '/includes/include.drupalci.main.yml'
+      - '/includes/include.drupalci.variables.yml'
+      - '/includes/include.drupalci.workflows.yml'
+
+variables:
+  PROJECT_TYPE: 'theme'
+
+  # Olivero 2.x supports Drupal 11.4+ and Drupal 12. 11.4 is the floor because
+  # object-oriented theme hooks (which this theme relies on entirely, since
+  # olivero.theme was removed) only landed in core 11.4.0.
+  #
+  # Drupal 11 is the current stable release and Drupal 12 is "next major";
+  # both are tested.
+  OPT_IN_TEST_CURRENT: 1
+  OPT_IN_TEST_NEXT_MAJOR: 1
+  OPT_IN_TEST_PREVIOUS_MINOR: 0
+  OPT_IN_TEST_NEXT_MINOR: 0
+  OPT_IN_TEST_PREVIOUS_MAJOR: 0
+
+  # On Drupal 11, core still ships Olivero and its Nightwatch tests at
+  # core/tests/Drupal/Nightwatch/Tests/Olivero and
+  # core/modules/search/tests/src/Nightwatch/Tests/Olivero. This project's
+  # theme and its olivero_test module take precedence over core's copies, so
+  # core's tests run against our code with core-path assumptions and fail.
+  #
+  # Nightwatch's --skipgroup matches the basename of any directory under a
+  # src_folder, so this skips core's "Olivero" directories while leaving this
+  # project's tests (which sit directly in tests/src/Nightwatch/Tests) alone.
+  # It is a no-op on Drupal 12, where core has no Olivero.
+  # Do not put this project's Nightwatch tests in a subdirectory named Olivero.
+  _NIGHTWATCH_EXTRA: '--skipgroup=Olivero'

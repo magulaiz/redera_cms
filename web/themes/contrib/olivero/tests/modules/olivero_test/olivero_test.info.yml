@@ -1,0 +1,18 @@
+name: 'Olivero tests'
+type: module
+description: 'Support module for testing the Olivero theme.'
+package: Testing
+# version: VERSION
+dependencies:
+  - drupal:comment
+  - drupal:form_test
+  - drupal:image
+  - drupal:path
+  - drupal:taxonomy
+  - drupal:views
+  - drupal:js_message_test
+
+# Information added by Drupal.org packaging script on 2026-09-21
+version: '2.0.0'
+project: 'olivero'
+datestamp: 1790030635

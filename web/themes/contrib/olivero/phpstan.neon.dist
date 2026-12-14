@@ -1,0 +1,39 @@
+# Configuration file for PHPStan static code checking, see https://phpstan.org .
+# Adapted from Drupal core's phpstan.neon.dist for the Olivero contrib project.
+
+includes:
+  - .phpstan-baseline.php
+
+parameters:
+
+  tmpDir: phpstan-tmp
+
+  level: 1
+
+  checkFunctionArgumentTypes: true
+  checkInternalClassCaseSensitivity: true
+
+  parallel:
+    minimumNumberOfJobsPerProcess: 1
+
+  paths:
+    - .
+
+  excludePaths:
+    - phpstan-tmp/*
+    - vendor/*
+    - node_modules/*
+
+  ignoreErrors:
+    # new static() is a best practice in Drupal, so we cannot fix that.
+    - "#^Unsafe usage of new static#"
+
+    # Ignore common errors for now.
+    - "#Drupal calls should be avoided in classes, use dependency injection instead#"
+    - "#^Class .* extends @internal class#"
+    - identifier: missingType.iterableValue
+
+rules:
+  # The rules below can be removed when we increase level to 6.
+  - PHPStan\Rules\Functions\MissingFunctionReturnTypehintRule
+  - PHPStan\Rules\Methods\MissingMethodReturnTypehintRule
