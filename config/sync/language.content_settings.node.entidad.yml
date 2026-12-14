@@ -1,0 +1,11 @@
+uuid: 7fd828a6-6685-496d-a40a-d9da29efb2eb
+langcode: es
+status: true
+dependencies:
+  config:
+    - node.type.entidad
+id: node.entidad
+target_entity_type_id: node
+target_bundle: entidad
+default_langcode: site_default
+language_alterable: false

@@ -1,0 +1,19 @@
+uuid: 12b2ef98-8fb0-4122-a3a1-5682ada1d742
+langcode: es
+status: true
+dependencies:
+  module:
+    - node
+id: node.field_entidad_superior
+field_name: field_entidad_superior
+entity_type: node
+type: entity_reference
+settings:
+  target_type: node
+module: core
+locked: false
+cardinality: -1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false
