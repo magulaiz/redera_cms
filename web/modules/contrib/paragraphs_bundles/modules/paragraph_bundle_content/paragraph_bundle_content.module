@@ -1,0 +1,10 @@
+<?php
+
+/**
+ * @file
+ * Paragraph Bundle Content module bootstrap.
+ *
+ * V2 — all hooks live as OOP #[Hook] classes under src/Hook/.
+ */
+
+declare(strict_types=1);

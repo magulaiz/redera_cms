@@ -1,0 +1,27 @@
+uuid: 56282146-032f-4cf6-8c2f-96c06218fb7d
+langcode: es
+status: true
+dependencies:
+  module:
+    - system
+    - user
+  theme:
+    - solo
+_core:
+  default_config_hash: 8_4m4Q7_AeC2OFUGBHCSeYm2_x18skOcMbX2_W-6jmo
+id: solo_userlogin
+theme: solo
+region: popup_login_block
+weight: 0
+provider: null
+plugin: user_login_block
+settings:
+  id: user_login_block
+  label: 'Inicio de sesión'
+  label_display: '0'
+  provider: user
+visibility:
+  request_path:
+    id: request_path
+    negate: true
+    pages: /user/login

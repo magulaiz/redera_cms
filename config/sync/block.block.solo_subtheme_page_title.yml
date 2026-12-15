@@ -1,0 +1,20 @@
+uuid: 9035b0a9-beff-41fc-ad67-7681779d33a7
+langcode: es
+status: true
+dependencies:
+  theme:
+    - solo_subtheme
+_core:
+  default_config_hash: Jg8sbWAHmaNnulBIV3mIX9nhLlnTmVey6atMumOhqtU
+id: solo_subtheme_page_title
+theme: solo_subtheme
+region: page_title
+weight: -10
+provider: null
+plugin: page_title_block
+settings:
+  id: page_title_block
+  label: 'Título de la página'
+  label_display: '0'
+  provider: core
+visibility: {  }

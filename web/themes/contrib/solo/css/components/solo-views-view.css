@@ -1,0 +1,102 @@
+@layer solo.theme {
+  #views-entity-list {
+    padding-block: 0.01em;
+    padding-inline: var(--solo-px16);
+  }
+
+  .view-filters details.form-wrapper {
+    margin-inline: 0;
+  }
+
+  :where(.view-filters) :where(details).form-wrapper:hover {
+    cursor: pointer;
+  }
+
+  .views-ui-display-tab-bucket {
+    padding-block-start: 11px;
+  }
+
+  :where(form) #edit-reset {
+    margin-block: 0;
+    margin-inline: var(--solo-px12);
+  }
+
+  .views-preview-wrapper {
+    margin-block-start: 0;
+    margin-block-end: var(--solo-px8);
+    padding: var(--solo-px10);
+    border-color: var(--r-border, var(--solo-border-default));
+    margin-inline: var(--solo-px16);
+  }
+
+  .js .views-edit-view .dropbutton-wrapper .dropbutton .dropbutton-action input {
+    float: inline-end;
+  }
+
+  :where(.view-preview-form) > h2,
+  :where(.view-preview-form) > .solo-section {
+    position: static;
+    display: block;
+    clear: both;
+    width: 100%;
+  }
+
+  .views-ui-display-tab-bucket .views-display-setting {
+    padding-block-start: var(--solo-px5);
+    padding-block-end: var(--solo-px5);
+  }
+
+  :where(.views-ui-display-tab-bucket) .dropbutton-wrapper {
+    inset-block-start: var(--solo-px1);
+  }
+
+  :where(.solo-page) :where(form.views-exposed-form) .form--inline {
+    align-items: end;
+  }
+
+  :where(.solo-page) form.views-exposed-form.form--inline .form-actions {
+    flex-basis: unset;
+    flex-grow: unset;
+    width: auto;
+  }
+
+  :where(form.views-exposed-form .solo-exposed-form) > * {
+    margin-block-start: 0;
+    margin-block-end: var(--solo-px12);
+    margin-inline-start: 0;
+    margin-inline-end: var(--solo-px12);
+    padding: 0;
+  }
+
+  :where(form.views-exposed-form .solo-exposed-form) > *:last-child {
+    margin-inline-end: var(--solo-px0);
+  }
+} /* end @layer solo.theme */
+
+/* unlayered: the !important declarations of @layer solo.theme above, moved unchanged. A layered !important
+   beats every unlayered one, so they stay unlayered and the site owner's typed !important keeps winning. */
+:where(.js .views-edit-view .dropbutton-wrapper .dropbutton .dropbutton-action) > *,
+.views-display-setting,
+:where(.views-display-setting) input,
+:where(.views-display-setting) .label,
+:where(.views-display-extra-actions) a {
+  font-size: var(--solo-px14) !important;
+}
+
+.js .views-edit-view .dropbutton-wrapper .dropbutton .dropbutton-action input {
+  border: none !important;
+  margin-block: var(--solo-px2) !important;
+  margin-inline: 0 !important;
+}
+
+.views-align-left {
+  text-align: start !important;
+}
+
+.views-align-right {
+  text-align: end !important;
+}
+
+.views-align-center {
+  text-align: center !important;
+}

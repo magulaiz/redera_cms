@@ -1,0 +1,10 @@
+services:
+  Drupal\paragraph_bundle_image_grid\Hook\PbigThemeHook: {}
+
+  Drupal\paragraph_bundle_image_grid\Hook\PbigHelpHook:
+    arguments:
+      - '@paragraphs_bundles.readme_help_renderer'
+
+  Drupal\paragraph_bundle_image_grid\Hook\PbigPreprocessSectionHook:
+    arguments:
+      - '@entity_type.manager'

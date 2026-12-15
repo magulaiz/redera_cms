@@ -1,0 +1,23 @@
+uuid: 09123c1c-5ce1-43fc-ad1c-8cd1a55fd344
+langcode: es
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.pb_content_title_alignment
+    - paragraphs.paragraphs_type.image_bundle
+  module:
+    - options
+_core:
+  default_config_hash: MHEm8KqRSc8tt_OnCcwzRc0T9CY8DVcUs0oRahwLzgA
+id: paragraph.image_bundle.pb_content_title_alignment
+field_name: pb_content_title_alignment
+entity_type: paragraph
+bundle: image_bundle
+label: 'Title alignment'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: list_string

@@ -1,0 +1,16 @@
+name: 'Paragraph Bundle Block'
+type: module
+description: 'Embeds a block in a paragraph, styled from the Display tab.'
+core_version_requirement: ^11.3 || ^12
+package: 'Paragraphs Bundles'
+dependencies:
+  - drupal:block
+  - drupal:options
+  - field_group:field_group
+  - paragraphs:paragraphs
+  - paragraphs_bundles:paragraphs_bundles
+
+# Information added by Drupal.org packaging script on 2026-11-28
+version: '2.2.0'
+project: 'paragraphs_bundles'
+datestamp: 1795835404

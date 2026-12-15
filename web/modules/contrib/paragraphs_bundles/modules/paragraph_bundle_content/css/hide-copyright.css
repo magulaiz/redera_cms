@@ -1,0 +1,13 @@
+/**
+ * @file
+ * Paragraph Bundle Content.
+ *
+ * Filename:     hide-copyright.css
+ * Website:      https://www.flashwebcenter.com
+ * Developer:    Alaa Haddad https://www.alaahaddad.com
+ */
+#copyright {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+}

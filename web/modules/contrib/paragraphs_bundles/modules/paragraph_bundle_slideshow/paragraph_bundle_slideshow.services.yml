@@ -1,0 +1,6 @@
+services:
+  Drupal\paragraph_bundle_slideshow\Hook\PbsThemeHook: {}
+
+  Drupal\paragraph_bundle_slideshow\Hook\PbsHelpHook:
+    arguments:
+      - '@paragraphs_bundles.readme_help_renderer'

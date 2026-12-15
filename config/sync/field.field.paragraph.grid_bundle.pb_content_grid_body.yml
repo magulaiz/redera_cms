@@ -1,0 +1,28 @@
+uuid: 5582d77c-d76d-40ec-8e05-7c24eddff4ef
+langcode: es
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.pb_content_grid_body
+    - paragraphs.paragraphs_type.grid_bundle
+  module:
+    - entity_reference_revisions
+_core:
+  default_config_hash: j2OvBdU10jcysugjd8HRPJViXUK8qQ7tHal95zbeMF0
+id: paragraph.grid_bundle.pb_content_grid_body
+field_name: pb_content_grid_body
+entity_type: paragraph
+bundle: grid_bundle
+label: Contenido
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:paragraph'
+  handler_settings:
+    target_bundles: null
+    negate: 0
+    target_bundles_drag_drop: {  }
+field_type: entity_reference_revisions

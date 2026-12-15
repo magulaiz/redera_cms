@@ -1,0 +1,32 @@
+uuid: 489cc70b-c0f3-4ab4-80cd-ebeb284712d6
+langcode: es
+status: true
+dependencies:
+  config:
+    - system.menu.account
+  module:
+    - system
+  theme:
+    - basecore
+_core:
+  default_config_hash: KbZgFU8-_2MJXIrL9xne8erqBlgQCGVhC74js67tGlY
+id: basecore_account_menu
+theme: basecore
+region: header_top_highlighted_second
+weight: -41
+provider: null
+plugin: 'system_menu_block:account'
+settings:
+  id: 'system_menu_block:account'
+  label: 'Menú de cuenta de usuario'
+  label_display: '0'
+  provider: system
+  level: 1
+  depth: 1
+  expand_all_items: false
+visibility:
+  request_path:
+    id: request_path
+    negate: true
+    context_mapping: {  }
+    pages: "/landing-page-10\r\n/home-pages"

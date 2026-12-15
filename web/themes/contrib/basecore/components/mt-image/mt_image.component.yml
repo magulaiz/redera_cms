@@ -1,0 +1,35 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/modules/sdc/src/metadata.schema.json
+name: Image
+status: stable
+group: Base
+description: A responsive image component.
+props:
+  type: object
+  properties:
+    mt_image_media:
+      type: object
+      title: Hero Image
+      $ref: json-schema-definitions://canvas.module/image
+      description: "Select or upload an image from the Media Library."
+    mt_link_url:
+      type: string
+      title: Link URL
+      description: "Optional: Where the image should link to."
+    mt_caption:
+      type: string
+      title: Caption
+      description: "Text displayed below the image."
+    mt_size:
+      type: string
+      title: Aspect Ratio
+      enum: ['2:1', '16:9', '4:3', '1:1']
+      examples: ["16:9"]
+    mt_radius:
+      type: string
+      title: Corner Radius
+      enum: ['default', 'small', 'large', 'extra-large']
+      examples: ["default"]
+    mt_extra_classes:
+      type: string
+      title: Custom CSS Classes
+      description: Add one or more Bootstrap utility classes or custom CSS classes separated by spaces (for example, 'mb-4 text-center'). Do not include the leading dot ( . ).

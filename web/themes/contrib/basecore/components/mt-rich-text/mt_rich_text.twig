@@ -1,0 +1,61 @@
+{#
+/**
+ * @file
+ * Template for the mt-rich-text component.
+ */
+#}
+{% set styles = [] %}
+
+{% set component_id = id is not empty ? id : 'mt_rich_text-' ~ random(1000, 9999) %}
+
+{% set classes = [
+  'mt-rich-text-component',
+  mt_text_color == 'default' ? '' : mt_text_color,
+  mt_padding_top == 'default' ? '' : mt_padding_top,
+  mt_padding_bottom == 'default' ? '' : mt_padding_bottom,
+  mt_margin_top == 'default' ? '' : mt_margin_bottom,
+  mt_margin_bottom == 'default' ? '' : mt_margin_top,
+  component_id,
+  mt_extra_classes,
+] %}
+
+{% if mt_custom_icon is not empty and mt_custom_icon != 'default' %}
+  <style>
+    .{{ component_id }} ul {
+      list-style-type: var(--list-style, {{ mt_custom_icon }});
+    }
+  </style>
+{% endif %}
+
+{% if mt_awesome_icon is not empty %}
+  {% set styles = styles|merge(["--icon-content" ~ mt_awesome_icon]) %}
+{% endif %}
+
+{% if mt_awesome_icon is not empty %}
+    <style>
+    .{{ component_id }} ul {
+    list-style: none;
+    margin: 0;
+    padding-left: 0;
+  }
+  .{{ component_id }} ul li {
+    position: relative;
+    padding-left: 1.75rem;
+    margin-bottom: 0.75rem;
+  }
+  .{{ component_id }} ul li::before {
+    content: "{{ mt_awesome_icon }}";
+    font-family: "Font Awesome 6 Free";
+    font-weight: 900;
+    position: absolute;
+    left: 0;
+    top: 0.1rem;
+  }
+  </style>
+{% endif %}
+
+<div {{ attributes.addClass(classes) }} {% if styles %} style="{{ styles|join('; ') }};" {% endif %}>
+
+  {{ mt_text_content }}
+
+</div>

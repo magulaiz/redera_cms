@@ -1,0 +1,65 @@
+{#
+/**
+ * @file
+ * `grid_bundle` paragraph template (v2).
+ *
+ * v1 Twig audit (display field -> DOM target -> CSS source):
+ *
+ * | Field / vars              | DOM target              | v2 mechanism |
+ * |---------------------------|-------------------------|--------------|
+ * | pb_display_* (list)       | `.pb-ui-inner`     | entity field values |
+ * | pb_display_bg/text/border*| `.pb-ui-inner`     | dynamic CSS |
+ * | pb_display_grid_columns   | `.pb-grid__wrapper`     | `col-{n}` class |
+ * | pb_display_grid_gap       | `.pb-grid__wrapper`     | dynamic CSS |
+ * | pb_display_grid_breakpoints | breakpoint library    | lazy attach |
+ *
+ * Dynamic CSS selector: `#pb-grid-{id} > .pb-ui-inner`
+ *
+ * @see template_preprocess_paragraph()
+ * @see \Drupal\paragraphs_bundles\Hook\PbPreprocessHook
+ *
+ * @ingroup themeable
+ */
+#}
+
+{{ attach_library('paragraphs_bundles/paragraphs-bundles') }}
+{{ attach_library('paragraph_bundle_grid/paragraph-bundle-grid') }}
+{% if pb_dynamic_library %}{{ attach_library(pb_dynamic_library) }}{% endif %}
+
+{% set pb_point_value = paragraph|pb_field_value('pb_display_grid_breakpoints') %}
+{% if pb_point_value %}
+  {{ attach_library('paragraph_bundle_grid/paragraph-bundle-grid-' ~ pb_point_value) }}
+{% endif %}
+
+{% set pb_columns = paragraph|pb_field_value('pb_display_grid_columns') %}
+{% set paragraph_id = pb_paragraph_id %}
+{% set classes_inner = ['pb-ui-inner', 'pb-grid__inner']|merge(pb_display_classes)|join(' ') %}
+
+{% set classes = [
+  'paragraph',
+  'paragraphs-bundles',
+  'pb-grid',
+  'paragraph--type--' ~ paragraph.bundle|clean_class,
+  view_mode ? 'paragraph--view-mode--' ~ view_mode|clean_class,
+  not paragraph.isPublished() ? 'paragraph--unpublished',
+  'paragraph--id--' ~ paragraph.id.value,
+  paragraph_id,
+] %}
+
+{% set pb_title = content.pb_content_title|render|striptags|trim %}
+
+<div {{ attributes.addClass(classes).setAttribute('id', paragraph_id) }}>
+  <div class="{{ classes_inner }}">
+
+    <div class="pb-content__full">
+      {% if pb_title %}
+        {{ include('@paragraphs_bundles/pb-content-title.html.twig', {paragraph: paragraph, content: content}, false) }}
+      {% endif %}
+
+      <div class="pb-grid__wrapper col-{{ pb_columns }}">
+        {{ content.pb_content_grid_body }}
+      </div>
+
+    </div>
+  </div>
+</div>

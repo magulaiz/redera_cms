@@ -1,0 +1,59 @@
+# Scheme record in the shape of the apex scheme sidecar (id, name, category, mode). Palette values are copied verbatim from css/predefined/solo-indigo-pulse.css.
+id: solo-indigo-pulse
+name: "Indigo Pulse"
+category: denim_influences
+mode: mixed
+description: "Light content on white, a sky blue menu bar and a deep sky blue footer."
+brand:
+  primary: "#0f8ef4"
+  secondary: "#281e5d"
+  accent: "#332677"
+  ink_light: "#000204"
+  ink_dark: "#000204"
+categories:
+  - denim_influences
+css: css/predefined/solo-indigo-pulse.css
+dependencies:
+  - solo/theme-scheme-shared
+  - solo/theme-scheme-multi-span
+  - solo/theme-scheme-region-paint-1
+  - solo/theme-scheme-region-paint-2
+  - solo/theme-scheme-region-paint-3
+thumbnail: images/schemes/solo-indigo-pulse.webp
+palette:
+  --sc-head-tx: "#042844"
+  --sc-link-tx: "#332677"
+  --sc-link-hover-tx: "#6d5bca"
+  --sc-menu-bg: "#0f8ef4"
+  --sc-menu-tx: "#000204"
+  --sc-menu-hover-tx: "#f3f9fe"
+  --sc-menu-hover-bg: "#075796"
+  --sc-tab-hover-tx: "#f3f9fe"
+  --sc-menu-open-tx: "#f3f9fe"
+  --sc-menu-open-bg: "#075796"
+  --sc-button-bg: "#281e5d"
+  --sc-button-tx: "#f6f5fc"
+  --sc-button-hover-tx: "#281e5d"
+  --sc-button-hover-bg: "#f6f5fc"
+  --sc-main-container-bg: "#f3f9fe"
+  --sc-top-container-bg: "#e3f1fd"
+  --sc-fixed-search-block-bg: "#e3f1fd"
+  --sc-popup-login-block-inner-bg: "#f3f9fe"
+  --sc-bottom-container-bg: "#031e34"
+  --sc-footer-container-bg: "#021524"
+  --sc-footer-menu-bg: "#010c14"
+  --sc-copyright-bg: "#000204"
+  --sc-social-fill: "#91ccfa"
+  --sc-control-br: "#d9d1ff"
+  --sc-fixed-search-block-shadow: "17, 21, 26"
+  --sc-social-box-shadow: "230, 234, 238"
+page:
+  --r-border: "#b2dbfb"
+  --r-background: "#f3f9fe"
+  --r-text: "#000204"
+  --solo-accent-background: "#f3f9fe"
+  --solo-accent-text: "#042844"
+  --r-menu-background-hover: "#0f8ef4"
+  --r-menu-text-hover: "#000204"
+  --solo-tone-border-light: "#d4e8f7"
+  --solo-tone-border-dark: "#053357"

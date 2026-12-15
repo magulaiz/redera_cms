@@ -1,0 +1,97 @@
+{#
+  Mt-hero component
+#}
+
+{% set column_first_order = null %}
+{% set column_second_order = null %}
+{% set column_first_grid_classes = null %}
+{% set column_second_grid_classes = null %}
+{% set columns = null %}
+
+{# Logic for Alignment and Ordering #}
+{% if mt_hor_alignment == "image-right" %}
+  {% set column_first_order = "order-lg-1 order-2" %}
+  {% set column_second_order = "order-lg-2 text-end" %}
+{% else %}
+  {% set column_first_order = "order-lg-2 order-2" %}
+  {% set column_second_order = "order-lg-1" %}
+{% endif %}
+
+{# Logic for Layout Grid Classes - Fixed 'in' operator #}
+{% if 'two-col' in mt_layout %}
+  {% set columns = "two-columns" %}
+  {% if mt_layout == "two-col-4-8" %}{% set column_first_grid_classes = "col-lg-4" %} {% set column_second_grid_classes = "col-lg-8" %}
+  {% elseif mt_layout == "two-col-5-7" %}{% set column_first_grid_classes = "col-lg-5" %} {% set column_second_grid_classes = "col-lg-7" %}
+  {% elseif mt_layout == "two-col-6-6" %}{% set column_first_grid_classes = "col-lg-6" %} {% set column_second_grid_classes = "col-lg-6" %}
+  {% elseif mt_layout == "two-col-7-5" %}{% set column_first_grid_classes = "col-lg-7" %} {% set column_second_grid_classes = "col-lg-5" %}
+  {% elseif mt_layout == "two-col-8-4" %}{% set column_first_grid_classes = "col-lg-8" %} {% set column_second_grid_classes = "col-lg-4" %}
+  {% endif %}
+{% elseif 'one-col' in mt_layout %}
+  {% set columns = 'image-first' in mt_layout ? "one-column image-first" : "one-column text-first" %}
+  {# Extract the width number (e.g., 6, 8, 10) #}
+  {% set width_parts = mt_layout|split('-') %}
+  {% set width = width_parts[2]|split(' ')[0] %}
+  {% set col_size = (width == '6') ? 'col-lg-6' : (width == '8' ? 'col-lg-8' : 'col-lg-12') %}
+  {% set column_first_grid_classes = col_size ~ " me-auto ms-auto text-center" %}
+  {% set column_second_grid_classes = col_size ~ " me-auto ms-auto text-center" %}
+{% endif %}
+
+<div {{ attributes.addClass('mt-canvas-hero ' ~ mt_extra_classes) }}>
+  <div class="content {{ columns }} {{ mt_vertical_alignment }}">
+    <div class="container">
+      <div class="row {{ mt_vertical_alignment }}">
+        
+        <div class="{{ column_first_grid_classes }} {{ column_first_order }} hero-column-first">
+          
+          {# Fix: Check for mt_image.src instead of |render #}
+          {% if "image-first" in columns and mt_image.src %}
+            <div class="mb-4 pb-5">
+                {{ _self.render_canvas_image(mt_image) }}
+            </div>
+          {% endif %}
+          <div class="field--name-field-mt-hero-v2-title">
+            {{ mt_title }}
+          </div>
+          <div class="field--name-field-mt-hero-v2-description">
+            {{ mt_description }}
+          </div>
+          <div class="field--name-field-mt-hero-v2-note">
+            {{ mt_note }}
+          </div>
+
+          {% if mt_action_url %}
+            <div class="mt-3">
+              <a href="{{ mt_action_url }}" class="btn btn-primary">
+                {{ mt_action_title|default('Read More'|t) }}
+              </a>
+            </div>
+          {% endif %}
+
+          {# Fix: Check for mt_image.src #}
+          {% if "text-first" in columns and mt_image.src %}
+            <div class="mt-4 pt-5">
+                {{ _self.render_canvas_image(mt_image) }}
+            </div>
+          {% endif %}
+        </div>
+
+        {# Two Column: Image Side - Fix: Check for mt_image.src #}
+        {% if columns == "two-columns" and mt_image.src %}
+          <div class="{{ column_second_grid_classes }} {{ column_second_order }} hero-column-second">
+            {{ _self.render_canvas_image(mt_image) }}
+          </div>
+        {% endif %}
+
+      </div>
+    </div>
+  </div>
+</div>
+
+{% macro render_canvas_image(mt_image) %}
+  {% if mt_image.src %}
+    {% include 'canvas:image' with mt_image|merge({
+        loading: 'eager',
+    }) only %} 
+  {% endif %}
+{% endmacro %}
+

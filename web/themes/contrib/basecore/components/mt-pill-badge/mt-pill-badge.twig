@@ -1,0 +1,34 @@
+{#
+/**
+ * @file
+ * Template for the mt-pill-badge component.
+ */
+#}
+
+{% set component_id = id is not empty ? id : 'mt-pill-badge-' ~ random(1000, 9999) %}
+{% set classes = [
+  'badge',
+  mt_is_pill ? 'rounded-pill',
+  mt_variant ? 'text-bg-' ~ mt_variant,
+  mt_extra_classes,
+] %}
+
+{# Map props to Bootstrap CSS variables #}
+{% set inline_styles = {
+  '--bs-badge-padding-x': mt_padding_x,
+  '--bs-badge-padding-y': mt_padding_y,
+  '--bs-badge-font-size': mt_font_size,
+  '--bs-badge-font-weight': mt_font_weight,
+} %}
+
+{# Filter out empty values so we don't output empty variables #}
+{% set style_string = '' %}
+{% for prop, value in inline_styles %}
+  {% if value is not empty %}
+    {% set style_string = style_string ~ prop ~ ': ' ~ value ~ ';' %}
+  {% endif %}
+{% endfor %}
+
+<span id="{{ component_id }}" {{ attributes.addClass(classes).setAttribute('style', style_string|trim) }}>
+  {{ mt_text }}
+</span>

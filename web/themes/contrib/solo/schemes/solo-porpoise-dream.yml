@@ -1,0 +1,58 @@
+# Scheme record in the shape of the apex scheme sidecar (id, name, category, mode). Palette values are copied verbatim from css/predefined/solo-porpoise-dream.css.
+id: solo-porpoise-dream
+name: "Porpoise Dream"
+category: earthy_and_smokey_tones
+mode: mixed
+description: "Light content on white, a gray menu bar and a near-black footer."
+brand:
+  primary: "#757395"
+  secondary: "#1e1e24"
+  accent: "#3d3d49"
+  ink_light: "#ffffff"
+  ink_dark: "#231f24"
+categories:
+  - earthy_and_smokey_tones
+css: css/predefined/solo-porpoise-dream.css
+dependencies:
+  - solo/theme-scheme-shared
+  - solo/theme-scheme-multi-span
+  - solo/theme-scheme-region-paint-1
+  - solo/theme-scheme-region-paint-2
+  - solo/theme-scheme-region-paint-3
+thumbnail: images/schemes/solo-porpoise-dream.webp
+palette:
+  --sc-head-tx: "#9290ab"
+  --sc-link-tx: "#3d3d49"
+  --sc-link-hover-tx: "#9d91a0"
+  --sc-menu-bg: "#757395"
+  --sc-menu-tx: "#ffffff"
+  --sc-menu-hover-tx: "#f1f1f4"
+  --sc-menu-hover-bg: "#4d4c5c"
+  --sc-tab-hover-tx: "#f1f1f4"
+  --sc-menu-open-tx: "#f1f1f4"
+  --sc-menu-open-bg: "#4d4c5c"
+  --sc-button-bg: "#1e1e24"
+  --sc-button-tx: "#dedee5"
+  --sc-button-hover-tx: "#1e1e24"
+  --sc-button-hover-bg: "#dedee5"
+  --sc-main-container-bg: "linear-gradient(45deg, #e8e7ed, #ecebef)"
+  --sc-top-container-bg: "linear-gradient(45deg, #e8e7ed, #ecebef)"
+  --sc-fixed-search-block-bg: "linear-gradient(45deg, #e8e7ed, #ecebef)"
+  --sc-popup-login-block-inner-bg: "linear-gradient(45deg, #e8e7ed, #ecebef)"
+  --sc-bottom-container-bg: "linear-gradient(180deg, #131318, #1a171b)"
+  --sc-footer-container-bg: "linear-gradient(180deg, #131318, #1a171b)"
+  --sc-footer-menu-bg: "linear-gradient(180deg, #131318, #1a171b)"
+  --sc-copyright-bg: "linear-gradient(180deg, #080709, #16161b)"
+  --sc-social-fill: "#4d4c5c"
+  --sc-control-br: "#9998aa"
+  --sc-fixed-search-block-shadow: "27, 26, 34"
+  --sc-social-box-shadow: "251, 250, 252"
+page:
+  --r-border: "#c6bfc7"
+  --r-background: "#f6f5f7"
+  --r-text: "#231f24"
+  --solo-accent-background: "linear-gradient(0deg, #4d4c5c, #3d3d49)"
+  --solo-accent-background-image: "linear-gradient(0deg, #4d4c5c, #3d3d49)"
+  --solo-accent-text: "#bebdcd"
+  --r-menu-text-hover: "#f1f1f4"
+  --r-menu-background-hover: "#4d4c5c"

@@ -1,0 +1,15 @@
+  {% if page.welcome_text %}
+    <!-- Start: Welcome Text -->
+    {% if site_regions_welcome_width %}
+      {% set region_classes = 'solo-col solo-col-1 solo-welcome-text__inner' %}
+    {% else %}
+      {% set region_classes = 'solo-inner solo-col solo-col-1 solo-welcome-text__inner' %}
+    {% endif %}
+
+    <div id="solo-welcome-text"{% if enable_aria_welcome %} role="region" aria-label="{{ 'Welcome Section'|t }}"{% endif %} class="solo-outer solo-container--single solo-welcome-text{{ classes_welcome_text ? ' ' ~ classes_welcome_text }}" {{ attributes_welcome_text }}>
+      <div id="solo-welcome-text-inner" class="{{ region_classes }}">
+        {{ page.welcome_text }}
+      </div>
+    </div>
+    <!-- End: Welcome Text -->
+  {% endif %}

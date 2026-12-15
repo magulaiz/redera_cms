@@ -1,0 +1,8 @@
+services:
+  Drupal\paragraph_bundle_contact_form\Hook\PbcfThemeHook:
+    arguments:
+      - '@extension.list.module'
+
+  Drupal\paragraph_bundle_contact_form\Hook\PbcfHelpHook:
+    arguments:
+      - '@paragraphs_bundles.readme_help_renderer'

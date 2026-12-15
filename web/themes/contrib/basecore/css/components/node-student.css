@@ -1,0 +1,59 @@
+/**
+* @file
+* Visual styles for Base+'s Student content type.
+*/
+.page-node-type-mt-student .node--view-mode-full .field--name-field-mt-stdt-academic-title,
+.node--view-mode-teaser .field--name-field-mt-stdt-academic-title {
+  font-size: 1.25rem;
+  line-height: 1.20;
+  padding: 0;
+  margin: 0 0 0.625rem 0;
+}
+.page-node-type-mt-student .field--name-field-mt-stdt-academic-title,
+.node--view-mode-teaser .field--name-field-mt-stdt-academic-title {
+  color: var(--mt-color-base-light);
+  opacity: 0.7;
+  /*color: #6c6c6c;*/
+}
+.field--name-field-mt-stdt-cv .field__label,
+.field--name-field-mt-stdt-social .field__label,
+.field--name-field-mt-stdt-contact-info .field__label,
+.field--name-field-mt-stdt-publications .field__label,
+.field--name-field-mt-stdt-links .field__label,
+.field--name-field-mt-stdt-supervisor .field__label {
+  font-size: calc(((var(--mt-text-size) * var(--mt-modular-ratio)) * var(--mt-modular-ratio)) * var(--mt-modular-ratio));
+  margin-top: var(--mt-text-size);
+  line-height: 1.20;
+  padding: 0;
+  margin: 20px 0 10px 0;
+  margin-top: 20px;
+  font-weight: 700;
+  color: var(--mt-color-high-contrast);
+}
+.field--name-field-mt-stdt-social .field__items {
+  margin-top: 0.938rem;
+}
+.field--name-field-mt-stdt-social .field__item {
+  display: inline-block;
+  margin-right: 0.938rem;
+}
+.field--name-field-mt-stdt-social .fontawesome-icon > svg{
+  font-size: 2em;
+}
+.field--name-field-mt-stdt-publications .field__items,
+.field--name-field-mt-stdt-links .field__items {
+  padding-left: 2.5rem;
+}
+.field--name-field-mt-stdt-publications .field__item,
+.field--name-field-mt-stdt-links .field__item {
+  display: list-item;
+}
+.node--view-mode-teaser .field--name-field-mt-stdt-body {
+  margin-bottom: 0.938rem;
+}
+.node--view-mode-teaser .field--name-field-mt-stdt-body p:last-child {
+  padding-bottom: 0;
+}
+.node--view-mode-teaser .field--name-field-mt-stdt-academic-title {
+  margin-bottom: 10px;
+}

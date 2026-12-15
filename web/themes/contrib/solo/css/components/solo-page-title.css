@@ -1,0 +1,67 @@
+@layer solo.theme {
+  .block-page-title-block {
+    display: grid;
+  }
+
+  :where(h1).solo-page-title__text {
+    display: grid;
+    padding-block: var(--solo-px32);
+    padding-inline: 0;
+  }
+
+  :where(.block-page-title-block) > *,
+  :where(h1.solo-page-title__text) > * {
+    min-width: 0;
+  }
+
+  :where(h1).solo-page-title__text {
+    font-size: calc(2 * var(--solo-px32));
+    line-height: calc(2 * var(--solo-px38));
+  }
+
+  :where(.solo-page.pt-center) :where(h1).solo-page-title__text,
+  #solo-page-wrapper.pt-center h1.solo-page-title__text span {
+    align-items: center;
+    justify-content: center;
+  }
+
+  @media (max-width: 74.99875rem) {
+    :where(h1).solo-page-title__text {
+      font-size: calc(2 * var(--solo-px24));
+      line-height: calc(2 * var(--solo-px28));
+    }
+  }
+
+  @media (max-width: 61.99875rem) {
+    :where(h1).solo-page-title__text {
+      font-size: var(--solo-px36);
+      line-height: calc(2 * var(--solo-px22));
+      padding-block: var(--solo-px16);
+      padding-inline: 0;
+    }
+  }
+
+  @media (max-width: 47.99875rem) {
+    :where(h1).solo-page-title__text {
+      font-size: var(--solo-px24);
+      line-height: calc(2 * var(--solo-px14));
+      padding-block: var(--solo-px8);
+      padding-inline: 0;
+    }
+  }
+
+  @media (max-width: 35.99875rem) {
+    :where(h1).solo-page-title__text {
+      font-size: var(--solo-px18);
+      line-height: var(--solo-px22);
+      padding-block: var(--solo-px8);
+      padding-inline: 0;
+    }
+  }
+
+  /* The hero title takes the hero region's text color, not a heading color. */
+  /* stylelint-disable-next-line order/order -- this nested rule stays after the @media block; moving it changes which rule wins */
+  :where(.solo-page) h1.solo-page-title__text {
+    --r-heading: initial;
+  }
+} /* end @layer solo.theme */

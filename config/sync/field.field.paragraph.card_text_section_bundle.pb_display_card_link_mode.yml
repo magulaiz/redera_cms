@@ -1,0 +1,25 @@
+uuid: 41725870-103b-4f52-bd66-6897067aaa10
+langcode: es
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.pb_display_card_link_mode
+    - paragraphs.paragraphs_type.card_text_section_bundle
+  module:
+    - options
+_core:
+  default_config_hash: AWQR-ZVtcxokLCGEviPtrPp1GodbMMsC5tvxhe0z844
+id: paragraph.card_text_section_bundle.pb_display_card_link_mode
+field_name: pb_display_card_link_mode
+entity_type: paragraph
+bundle: card_text_section_bundle
+label: 'Mostrar enlace'
+description: 'Where the link shows: on the title, or as a button under the body. The button uses the link text as its label.'
+required: false
+translatable: false
+default_value:
+  -
+    value: title
+default_value_callback: ''
+settings: {  }
+field_type: list_string

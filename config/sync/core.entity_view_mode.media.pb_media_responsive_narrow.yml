@@ -1,0 +1,13 @@
+uuid: 61c2c4d7-e7a4-4007-be40-b88aed1c5365
+langcode: es
+status: true
+dependencies:
+  module:
+    - media
+_core:
+  default_config_hash: ZtxrwzdEAETcDxJQxL8fJMunQPBvqkDvODD0cL-4jck
+id: media.pb_media_responsive_narrow
+label: 'PB Media Responsive Narrow'
+description: null
+targetEntityType: media
+cache: true

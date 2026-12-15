@@ -1,0 +1,60 @@
+# Scheme record in the shape of the apex scheme sidecar (id, name, category, mode). Palette values are copied verbatim from css/predefined/solo-cotton-candy-whispers.css.
+id: solo-cotton-candy-whispers
+name: "Cotton Candy Whispers"
+category: soft_and_subtle_hues
+mode: mixed
+description: "Light content on white, a pink menu bar and a deep pink footer."
+brand:
+  primary: "#e50d4a"
+  secondary: "#8f082e"
+  accent: "#cf3165"
+  ink_light: "#ffffff"
+  ink_dark: "#380d1b"
+categories:
+  - soft_and_subtle_hues
+css: css/predefined/solo-cotton-candy-whispers.css
+dependencies:
+  - solo/theme-scheme-shared
+  - solo/theme-scheme-multi-span
+  - solo/theme-scheme-region-paint-1
+  - solo/theme-scheme-region-paint-2
+  - solo/theme-scheme-region-paint-3
+thumbnail: images/schemes/solo-cotton-candy-whispers.webp
+palette:
+  --sc-head-tx: "#f66d93"
+  --sc-link-tx: "#cf3165"
+  --sc-link-hover-tx: "#dc688e"
+  --sc-menu-bg: "#e50d4a"
+  --sc-menu-tx: "#ffffff"
+  --sc-menu-hover-tx: "#3d001f"
+  --sc-menu-hover-bg: "#ff016f"
+  --sc-tab-hover-tx: "#3d001f"
+  --sc-menu-open-tx: "#3d001f"
+  --sc-menu-open-bg: "#ff016f"
+  --sc-button-bg: "#8f082e"
+  --sc-button-tx: "#feedf2"
+  --sc-button-hover-tx: "#8f082e"
+  --sc-button-hover-bg: "#feedf2"
+  --sc-main-container-bg: "linear-gradient(45deg, #fffdfe, #fdfdfd)"
+  --sc-top-container-bg: "linear-gradient(45deg, #fffdfe, #fdfdfd)"
+  --sc-fixed-search-block-bg: "linear-gradient(45deg, #fffdfe, #fdfdfd)"
+  --sc-popup-login-block-inner-bg: "linear-gradient(45deg, #fffdfe, #fdfdfd)"
+  --sc-bottom-container-bg: "linear-gradient(180deg, #0e0105, #010000)"
+  --sc-footer-container-bg: "linear-gradient(180deg, #0e0105, #010000)"
+  --sc-footer-menu-bg: "linear-gradient(180deg, #0e0105, #010000)"
+  --sc-copyright-bg: "linear-gradient(180deg, #010000, #120008)"
+  --sc-social-fill: "#8f082e"
+  --sc-control-br: "#ffabcf"
+  --sc-fixed-search-block-shadow: "62, 4, 20"
+  --sc-social-box-shadow: "255, 253, 254"
+page:
+  --r-border: "#e592ad"
+  --r-background: "#fcf2f5"
+  --r-text: "#380d1b"
+  --solo-accent-background: "linear-gradient(0deg, #cf3165, #e50d4a)"
+  --solo-accent-background-image: "linear-gradient(0deg, #cf3165, #e50d4a)"
+  --solo-accent-text: "#ffffff"
+  --r-menu-text-hover: "#39001c"
+  --r-menu-background-hover: "#ff016f"
+  --solo-tone-border-dark: "#47001f"
+  --solo-tone-border-light: "#f8dde5"

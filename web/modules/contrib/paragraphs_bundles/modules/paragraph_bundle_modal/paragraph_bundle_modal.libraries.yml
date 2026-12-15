@@ -1,0 +1,10 @@
+paragraph-bundle-modal:
+  css:
+    theme:
+      css/paragraph-bundle-modal.css: { }
+  js:
+    js/paragraph-bundle-modal.js: { }
+  dependencies:
+    - core/drupal
+    - core/drupal.announce
+    - core/once

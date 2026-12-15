@@ -1,0 +1,23 @@
+uuid: c22d39eb-e88f-473c-84d2-e6c3ed933da9
+langcode: es
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.pb_content_title_alignment
+    - paragraphs.paragraphs_type.card_two_columns_bundle
+  module:
+    - options
+_core:
+  default_config_hash: zu27fP7vEyXsDKV99JacaU4V_q10omgBLGDlET2-Ryc
+id: paragraph.card_two_columns_bundle.pb_content_title_alignment
+field_name: pb_content_title_alignment
+entity_type: paragraph
+bundle: card_two_columns_bundle
+label: 'Title alignment'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: list_string

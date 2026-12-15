@@ -1,0 +1,67 @@
+/**
+ * @file
+ * Paragraph Bundle Carousel - 576px Breakpoint.
+ *
+ * Hybrid layout switches to vertical at this breakpoint.
+ *
+ * Filename:     paragraph-bundle-carousel-pb-576.css
+ * Website:      https://www.flashwebcenter.com
+ * Developer:    Alaa Haddad https://www.alaahaddad.com.
+ */
+@media (min-width: 36rem) {
+  .paragraphs-bundles.pb-carousel.pb__576.pb-u-hybrid-carousel .pb-carousel__wrapper {
+    width: 100%;
+  }
+}
+
+@media (max-width: 35.99875rem) {
+  .paragraphs-bundles.pb-carousel.pb__576.pb-u-hybrid-carousel.pb-has-arrows .pb-carousel__viewport {
+    padding-block: var(--pb-px48);
+  }
+
+  /* Arrows over the slides: no arrow lane in the vertical state either. */
+  .paragraphs-bundles.pb-carousel.pb__576.pb-u-hybrid-carousel.pb-has-arrows.pb-has-arrows-over .pb-carousel__viewport {
+    padding-block: 0;
+  }
+
+  .paragraphs-bundles.pb-carousel.pb__576.pb-u-hybrid-carousel .pb-carousel__slides {
+    flex-direction: column;
+    transform: translateY(0);
+  }
+
+  .paragraphs-bundles.pb-carousel.pb__576.pb-u-hybrid-carousel .pb-carousel__slide {
+    width: 100%;
+  }
+
+  .paragraphs-bundles.pb-carousel.pb__576.pb-u-hybrid-carousel .pb-carousel__options-bar {
+    top: 0;
+    bottom: 0;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0;
+    transform: translateX(-50%);
+    inset-inline-start: 50%;
+    inset-inline-end: auto;
+  }
+
+  .paragraphs-bundles.pb-carousel.pb__576.pb-u-hybrid-carousel button:not(.pb-carousel__play-pause) svg {
+    transform: rotate(90deg);
+  }
+
+  /* Arrow hover - vertical direction when hybrid switches to vertical */
+  .paragraphs-bundles.pb-carousel.pb__576.pb-u-hybrid-carousel .pb-carousel__options-bar .pb-nav__next:not(.pb-is-disabled):hover {
+    transform: translateY(4px);
+  }
+
+  .paragraphs-bundles.pb-carousel.pb__576.pb-u-hybrid-carousel .pb-carousel__options-bar .pb-nav__prev:not(.pb-is-disabled):hover {
+    transform: translateY(-4px);
+  }
+}
+
+@media (max-width: 35.99875rem) and (prefers-reduced-motion: reduce) {
+  .paragraphs-bundles.pb-carousel.pb__576.pb-u-hybrid-carousel .pb-carousel__options-bar .pb-nav__next:not(.pb-is-disabled):hover,
+  .paragraphs-bundles.pb-carousel.pb__576.pb-u-hybrid-carousel .pb-carousel__options-bar .pb-nav__prev:not(.pb-is-disabled):hover {
+    transform: none;
+  }
+}

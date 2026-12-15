@@ -1,0 +1,26 @@
+{% set grid_classes = [
+  'grid',
+  mt_vertical_height ? 'h-100',
+  mt_border_color ? 'border', mt_border_color,
+  mt_border_radius ? 'border', mt_border_radius,
+  mt_margin_top,
+  mt_margin_bottom,
+  mt_margin_left,
+  mt_margin_right,
+  mt_padding_top,
+  mt_padding_bottom,
+  mt_padding_left,
+  mt_padding_right,
+  mt_bg_color,
+  mt_extra_classes,
+] %}
+
+{% set items_align = 'align-items:' ~ mt_align_items ~ ';' %}
+{% set items_justify = 'justify-items:' ~ mt_justify_items ~ ';' %}
+
+<div {{ attributes.addClass(grid_classes) }}
+  style="--bs-gap: {{ mt_gap }}rem; {{ items_align }} {{ items_justify }}">
+  {% if mt_grid_columns %}
+    {{ mt_grid_columns }}
+  {% endif %}
+</div>

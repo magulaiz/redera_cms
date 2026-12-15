@@ -1,0 +1,13 @@
+/**
+* @file
+* Visual styles for Base+'s Department content type.
+*/
+.node--view-mode-full .field--name-field-mt-dpt-subheader-body {
+  font-size: 1.37rem;
+  color: var(--mt-color-base-light);
+  opacity: 0.7;
+  /*color: #6c6c6c;*/
+}
+.node--type-mt-department.node--view-mode-full .field:last-child {
+  margin-bottom: 1.87rem;
+}

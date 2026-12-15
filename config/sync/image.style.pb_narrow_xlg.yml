@@ -1,0 +1,23 @@
+uuid: 6027985b-946d-4e11-8c3b-74d07a36605a
+langcode: es
+status: true
+dependencies: {  }
+_core:
+  default_config_hash: SPdEE30OvWMbM7hQZpRYeqPFYge3dBRDoUFFnvt0Enw
+name: pb_narrow_xlg
+label: 'PB Narrow XLG 1400x1400'
+effects:
+  72a1057c-734e-43e9-8e51-c690852f07e5:
+    uuid: 72a1057c-734e-43e9-8e51-c690852f07e5
+    id: image_convert
+    weight: 1
+    data:
+      extension: webp
+  bbfea251-e372-43f2-ad08-48b1b4ab3bb8:
+    uuid: bbfea251-e372-43f2-ad08-48b1b4ab3bb8
+    id: image_scale_and_crop
+    weight: 2
+    data:
+      width: 1400
+      height: 1400
+      anchor: center-center

@@ -1,0 +1,231 @@
+/*
+ * Deprecated in 2.0, still supported: the old names below stay as
+ * second selectors so sub-themes and content that print them keep working.
+ *   solo-fixed-search -> solo-fixed-search-block
+ *   solo-fixed-search__close -> solo-fixed-search-block__close
+ *   solo-footer-nav -> solo-footer-menu__nav
+ *   solo-main-nav -> solo-menu-main
+ *   solo-popup-login__inner -> solo-popup-login-block__inner
+ *   solo-popup-login__open -> solo-popup-login-block__open
+ */
+
+@layer solo.schemes {
+  /* Color scheme rules. Every scheme library depends on this file.
+   Palette values live in
+   css/predefined/*.css as --sc-* tokens on :root; a site's region colors are --r-* on
+   #page-wrapper selectors, which outrank every selector here. */
+
+  :where(.solo-page) h1:not(.solo-page-title__text),
+  :where(.solo-page) h2,
+  :where(.solo-page) h3,
+  :where(.solo-page h1) a,
+  :where(.solo-page h2) a,
+  :where(.solo-page h3) a,
+  :where(.solo-page h1 a) span,
+  :where(.solo-page h2 a) span,
+  :where(.solo-page h3 a) span {
+    --r-text: var(--sc-head-tx);
+  }
+
+  /* The site name, slogan and name link are not listed here: they sit on the header
+   (or menu) region, so they inherit that region's --r-text. Setting --sc-head-tx on the
+   element itself overrode it with the color meant for light content areas. */
+
+  :where(.solo-page) a:not(.solo-menu-tree__link, .button, .solo-branding__site-name-link, .site-logo, h1 a, h2 a, h3 a) {
+    --r-text: var(--sc-link-tx);
+  }
+
+  .solo-page a:hover:not(.solo-menu-tree__link, .button, .solo-branding__site-name-link, .site-logo, h1 a, h2 a, h3 a) {
+    --r-text: var(--sc-link-hover-tx);
+  }
+
+  :where(.solo-page) .solo-popup-login-block__open,
+  :where(.solo-page) .solo-popup-login__open,
+  :where(.solo-page .solo-hamburger) button,
+  :where(.solo-page) .solo-menu-main,
+  :where(.solo-page) .solo-main-nav,
+  :where(.solo-page .solo-menu-main) ul,
+  :where(.solo-page .solo-main-nav) ul,
+  :where(.solo-page .solo-menu-main) li,
+  :where(.solo-page .solo-main-nav) li,
+  .solo-page .solo-header li.solo-menu-tree__item > a,
+  :where(.solo-page) .solo-menu-main li > a,
+  :where(.solo-page) .solo-main-nav li > a,
+  :where(.solo-page .solo-header) li.solo-menu-tree__item > button,
+  :where(.solo-page .solo-menu-main) li > button,
+  :where(.solo-page .solo-main-nav) li > button {
+    --r-background: var(--sc-menu-bg);
+    --r-text: var(--sc-menu-tx);
+  }
+
+  :where(.solo-page) .solo-popup-login-block__open:hover,
+  :where(.solo-page) .solo-popup-login__open:hover,
+  :where(.solo-page .solo-hamburger) button:hover,
+  :where(.solo-page .solo-header ul li.solo-menu-tree__item) > *:hover,
+  :where(.solo-page .solo-menu-main li) > *:hover,
+  :where(.solo-page .solo-main-nav li) > *:hover {
+    --r-text: var(--sc-menu-hover-tx);
+    --r-background: var(--sc-menu-hover-bg);
+  }
+
+  .solo-page ul.tabs.secondary li a:hover,
+  .solo-page ul.tabs.primary li a:hover {
+    --r-text: var(--sc-tab-hover-tx);
+  }
+
+  .solo-page .solo-menu--sidebar-hover .solo-menu-tree--sidebar li.solo-menu-tree__item--has-submenu:hover > a,
+  :where(.solo-page .solo-menu--sidebar-hover .solo-menu-tree--sidebar) li.solo-menu-tree__item--has-submenu:hover > button,
+  .solo-page .solo-menu--responsive-hover .solo-menu-tree--megamenu > li.solo-menu-tree__item--has-submenu:hover > a,
+  :where(.solo-page .solo-menu--responsive-hover .solo-menu-tree--megamenu) > li.solo-menu-tree__item--has-submenu:hover > button,
+  :where(.solo-page) .solo-menu--responsive-hover .solo-menu-tree--responsive:not(.solo-menu-tree--megamenu) li.solo-menu-tree__item--has-submenu:hover > a,
+  :where(.solo-page .solo-menu--responsive-hover .solo-menu-tree--responsive:not(.solo-menu-tree--megamenu)) li.solo-menu-tree__item--has-submenu:hover > button {
+    --r-text: var(--sc-menu-open-tx);
+    --r-background: var(--sc-menu-open-bg);
+  }
+
+  :where(.solo-page) a.button,
+  :where(.solo-page) :where(input).button,
+  :where(.solo-page .solo-fixed-search-block__close) button,
+  :where(.solo-page .solo-fixed-search__close) button,
+  .block-user-login-block form + .item-list ul li a {
+    --r-background: var(--sc-button-bg);
+    --r-text: var(--sc-button-tx);
+  }
+
+  .solo-page a.button:hover,
+  :where(.solo-page) :where(input).button:hover,
+  :where(.solo-page .solo-fixed-search-block__close) button:hover,
+  :where(.solo-page .solo-fixed-search__close) button:hover,
+  .block-user-login-block form + .item-list ul li a:hover {
+    --r-text: var(--sc-button-hover-tx);
+    --r-background: var(--sc-button-hover-bg);
+  }
+
+  .solo-container--main {
+    --r-background: var(--sc-main-container-bg);
+  }
+
+  .solo-container--top {
+    --r-background: var(--sc-top-container-bg);
+  }
+
+  .solo-fixed-search-block,
+  .solo-fixed-search {
+    --r-background: var(--sc-fixed-search-block-bg);
+  }
+
+  .solo-popup-login-block__inner,
+  .solo-popup-login__inner {
+    --r-background: var(--sc-popup-login-block-inner-bg);
+  }
+
+  .solo-container--bottom {
+    --r-background: var(--sc-bottom-container-bg);
+  }
+
+  .solo-container--footer {
+    --r-background: var(--sc-footer-container-bg);
+  }
+
+  .solo-footer-menu__nav,
+  .solo-footer-nav {
+    --r-background: var(--sc-footer-menu-bg);
+  }
+
+  .solo-copyright {
+    --r-background: var(--sc-copyright-bg);
+  }
+
+  :where(.solo-page) :where(a).button:where(:not([style*="--r-border:"] *)) {
+    --r-border: var(--sc-control-br);
+  }
+
+  :where(.solo-page) :where(input).button:where(:not([style*="--r-border:"] *)) {
+    --r-border: var(--sc-control-br);
+  }
+
+  #solo-fixed-search-block,
+  :where(.solo-page) .solo-primary-menu.solo-sticky {
+    --s-b: var(--sc-fixed-search-block-shadow);
+  }
+
+  :where(.solo-social a) > span {
+    --s-b: var(--sc-social-box-shadow);
+  }
+} /* end @layer solo.schemes */
+
+@layer solo.locked {
+  /* Reduced motion: end states are kept, movement is not (WCAG 2.3.3). */
+  @media (prefers-reduced-motion: reduce) {
+    :where(.solo-page .pager__item a) {
+      transition-duration: 0.01ms !important;
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+    }
+  }
+} /* end @layer solo.locked */
+
+/* ==== unlayered: answers unlayered core, contrib and Paragraphs Bundles rules; in a layer these would lose (css-layers.json) ==== */
+
+.solo-social .solo-social__link--snapchat svg,
+.solo-social .solo-social__link--threads svg,
+.solo-social .solo-social__link--whatsapp svg,
+.solo-social .solo-social__link--tiktok svg {
+  fill: var(--sc-social-fill);
+}
+
+.solo-social .solo-social__link--reddit svg {
+  fill: var(--sc-social-fill);
+}
+
+.solo-social .solo-social__link--facebook svg,
+.solo-social .solo-social__link--twitter svg,
+.solo-social .solo-social__link--bluesky svg,
+.solo-social .solo-social__link--pinterest svg,
+.solo-social .solo-social__link--linkedin svg,
+.solo-social .solo-social__link--instagram svg,
+.solo-social .solo-social__link--youtube svg,
+.solo-social .drupal svg,
+.solo-social .solo-social__link--mastodon svg,
+.solo-social .solo-social__link--telegram svg,
+.solo-social .email svg,
+.solo-social .solo-social__link--rss svg {
+  fill: var(--sc-social-fill);
+}
+
+.solo-page .pager__item a {
+  transition: background 0.3s;
+}
+
+.solo-page .pager__item a:hover {
+  color: var(--solo-accent-text);
+  background: var(--solo-accent-background);
+}
+
+header.solo-header,
+div.solo-page-title.solo-container--single,
+.solo-container--bottom,
+.solo-container--footer,
+.solo-footer-menu__nav,
+.solo-footer-nav,
+.solo-fixed-search-block,
+.solo-fixed-search,
+.solo-popup-login-block__inner,
+.solo-popup-login__inner,
+.solo-copyright,
+.solo-highlighted,
+:where(.solo-page) .breadcrumb,
+.solo-header,
+.solo-page div.solo-page-title.solo-container--single {
+  background-color: var(--r-background);
+  /* A scheme may give an area a gradient through --r-background. A gradient
+     is not a color, so background-color drops it; as an image it paints. When
+     --r-background is a plain color this declaration is invalid and the image
+     falls back to none, so color areas are unchanged. */
+  background-image: var(--r-background-image, var(--r-background));
+}
+
+.solo-page ul.tabs.secondary li a:hover,
+.solo-page ul.tabs.primary li a:hover {
+  background-color: var(--sc-tab-hover-bg, var(--r-background));
+}

@@ -1,0 +1,218 @@
+/*
+ * Deprecated in 2.0, still supported: the old names below stay as
+ * second selectors so sub-themes and content that print them keep working.
+ *   solo-fixed-search -> solo-fixed-search-block
+ *   solo-fixed-search__close -> solo-fixed-search-block__close
+ *   solo-fixed-search__inner -> solo-fixed-search-block__inner
+ *   solo-fixed-search__wrapper -> solo-fixed-search-block__wrapper
+ *   solo-footer-nav -> solo-footer-menu__nav
+ *   solo-popup-login__inner -> solo-popup-login-block__inner
+ */
+
+@layer solo.schemes {
+  /* Page wrapper
+Bleu De France #318CE7
+Natural Black #07000B, Bleu De France #318CE7 */
+  :root {
+    --sc-head-tx: #7979a5;
+    --sc-link-tx: #1a7ee0;
+    --sc-link-hover-tx: #7db7f0;
+    --sc-menu-bg: #0b0b10;
+    --sc-menu-tx: #c8c8da;
+    --sc-menu-hover-tx: #f1f1f5;
+    --sc-menu-hover-bg: #3a3a58;
+    --sc-tab-hover-tx: #f1f1f5;
+    --sc-menu-open-tx: #f1f1f5;
+    --sc-menu-open-bg: #3a3a58;
+    --sc-button-bg: #166abe;
+    --sc-button-tx: #e8f2fc;
+    --sc-button-hover-tx: #abd0f5;
+    --sc-button-hover-bg: #061e35;
+    --sc-main-container-bg: linear-gradient(45deg, #000, #12121a);
+    --sc-top-container-bg: linear-gradient(45deg, #000, #12121a);
+    --sc-fixed-search-block-bg: linear-gradient(45deg, #000, #12121a);
+    --sc-popup-login-block-inner-bg: linear-gradient(45deg, #000, #12121a);
+    --sc-bottom-container-bg: linear-gradient(45deg, #000, #12121a);
+    --sc-footer-container-bg: linear-gradient(45deg, #000, #12121a);
+    --sc-footer-menu-bg: linear-gradient(45deg, #000, #12121a);
+    --sc-copyright-bg: linear-gradient(180deg, #12121a, #030d16);
+    --sc-social-fill: #3a3a58;
+    --sc-control-br: #0d4073;
+    --sc-fixed-search-block-shadow: 190, 190, 211;
+    --sc-social-box-shadow: 128, 128, 171;
+    --sc-tab-hover-bg: #3a3a58;
+    --sc-region-rule-br: var(--solo-black);
+  }
+
+  .solo-page {
+    --r-border: #262639;
+    --r-background: #040406;
+    --r-text: #bebed3;
+    --solo-accent-background-image: linear-gradient(0deg, #000, #12121a);
+    --solo-accent-background: linear-gradient(0deg, #000, #12121a);
+    --solo-accent-text: #7979a5;
+    --r-menu-text-hover: #f1f1f5;
+    --r-menu-background-hover: #3a3a58;
+  }
+
+  :where(.solo-page) .solo-region-box__inner:where(:not([style*="--r-border:"] *)) {
+    --r-border: #34344e;
+  }
+
+  .solo-welcome-text,
+  :where(.solo-container--main) .solo-region-box--main {
+    --r-background: var(--solo-black);
+  }
+
+  header.solo-header,
+  div.solo-page-title.solo-container--single {
+    --r-background-image: linear-gradient(0deg, #000, #12121a);
+    --r-background: #000;
+  }
+
+  .solo-container--top .solo-region-box__inner--top,
+  .solo-container--bottom .solo-region-box__inner--bottom,
+  .solo-container--footer .solo-region-box__inner--footer {
+    --r-background-image: linear-gradient(0deg, #000, #12121a);
+    --r-background: #000;
+  }
+
+  :where(.solo-page) .selectify:where(:not([style*="--r-border:"] *)),
+  :where(.solo-page) .solo-select:where(:not([style*="--r-border:"] *)),
+  :where(.solo-page) .solo-radio:where(:not([style*="--r-border:"] *)),
+  :where(.solo-page) .solo-check:where(:not([style*="--r-border:"] *)),
+  :where(.solo-page) .solo-input:where(:not([style*="--r-border:"] *)),
+  :where(.solo-page) .solo-textarea:where(:not([style*="--r-border:"] *)),
+  :where(.solo-page .solo-fixed-search-block__close) button:where(:not([style*="--r-border:"] *)),
+  :where(.solo-page .solo-fixed-search__close) button:where(:not([style*="--r-border:"] *)) {
+    --r-border: #3a6492;
+  }
+
+  :where(.solo-page) :is(.selectify *:hover, .solo-select:hover, .solo-check:hover, .solo-radio:hover, .solo-input:hover, .solo-textarea:hover, .selectify *:focus, .solo-select:focus, .solo-check:focus, .solo-radio:focus, .solo-input:focus, .solo-textarea:focus) {
+    --r-border: #575785;
+  }
+
+  .solo-primary-sidebar-menu,
+  :where(.solo-inner) .solo-menu-tree--responsive,
+  :where(.solo-fixed-search-block__inner) .solo-fixed-search-block__wrapper,
+  :where(.solo-fixed-search__inner) .solo-fixed-search__wrapper,
+  :where(.solo-page .solo-outer.solo-container--animate-hover) .solo-region-box__inner.solo-region-box__inner--top,
+  :where(.solo-page .solo-outer.solo-container--animate-hover) .solo-region-box__inner.solo-region-box__inner--bottom,
+  :where(.solo-page .solo-outer.solo-container--animate-hover) .solo-region-box__inner.solo-region-box__inner--footer {
+    --s-b: 190, 190, 211;
+  }
+
+  :where(.solo-page) :is(.selectify-radio, .selectify-checkbox, .selectify-radio *, .selectify-checkbox *) {
+    --selectify-checkbox-bg: color-mix(in srgb, #575785 6%, transparent);
+    --selectify-checkbox-checked-bg: color-mix(in srgb, #575785 16%, transparent);
+    --selectify-checkbox-check-circle: #0d4073;
+    --selectify-checkbox-checked-circle: #575785;
+    --selectify-checkbox-disabled-bg: color-mix(in sRGB, currentColor 5%, transparent);
+    --selectify-checkbox-disabled-circle: color-mix(in sRGB, currentColor 22%, transparent);
+    --selectify-checkbox-border-color: #0d4073;
+    --selectify-checkbox-hover-border-color: #575785;
+    --selectify-checkbox-hover-bg: color-mix(in srgb, #575785 10%, transparent);
+    --selectify-checkbox-active-border-color: #575785;
+    --selectify-checkbox-active-bg: color-mix(in srgb, #575785 14%, transparent);
+    --selectify-checkbox-checked-border-color: #575785;
+  }
+
+  .solo-page .selectify-select,
+  :where(.solo-page .selectify-select) * {
+    --selectify-select-bg: #040406;
+    --selectify-select-hover-bg: #09090e;
+    --selectify-select-color: var(--r-text);
+    --selectify-select-border-color: var(--r-border);
+    --selectify-select-focus-border-color: #575785;
+    --selectify-select-disabled-bg: #0d0d10;
+    --selectify-select-arrow-color: #575785;
+    --selectify-dropdown-shadow: 0 10px 28px -12px color-mix(in srgb, #bebed3 22%, transparent);
+    --selectify-option-hover-bg: #0b0b10;
+    --selectify-option-active-bg: #101018;
+  }
+
+  /* Region text colors: one block per region with its heading (--r-heading), link
+   (--r-link) and link hover (--r-link-hover) colors, and button hover text where the
+   scheme sets one. Backgrounds above are the scheme's own. Every color here reaches
+   WCAG AA (4.5:1) on the grounds named in its comment. A site's region colors still win. */
+  /* Header: on #000000, #12121a. */
+  .solo-header {
+    --r-link: #1a7ee0;
+    --r-link-hover: #7db7f0;
+  }
+
+  /* Highlighted: on #040406. */
+  .solo-highlighted {
+    --r-link: #1a7ee0;
+    --r-link-hover: #7db7f0;
+  }
+
+  /* Fixed search: on #000000, #12121a. */
+  .solo-fixed-search-block,
+  .solo-fixed-search {
+    --r-link: #1a7ee0;
+    --r-link-hover: #7db7f0;
+  }
+
+  /* Popup login: on #000000, #12121a. */
+  .solo-popup-login-block__inner,
+  .solo-popup-login__inner {
+    --r-link: #1a7ee0;
+    --r-link-hover: #7db7f0;
+  }
+
+  /* Welcome text: on #040406. */
+  .solo-welcome-text {
+    --r-link: #1a7ee0;
+    --r-link-hover: #7db7f0;
+  }
+
+  /* Top: on #000000, #12121a. */
+  .solo-container--top {
+    --r-link: #1a7ee0;
+    --r-link-hover: #7db7f0;
+  }
+
+  /* Main: on #000000. */
+  .solo-container--main {
+    --r-link: #1a7ee0;
+    --r-link-hover: #7db7f0;
+  }
+
+  /* Page title: on #000000, #12121a. */
+  .solo-page-title {
+    --r-link: #1a7ee0;
+    --r-link-hover: #7db7f0;
+  }
+
+  /* Breadcrumb: on #040406. */
+  .breadcrumb {
+    --r-link: #1a7ee0;
+    --r-link-hover: #7db7f0;
+  }
+
+  /* Bottom: on #000000, #12121a. */
+  .solo-container--bottom {
+    --r-link: #1a7ee0;
+    --r-link-hover: #7db7f0;
+  }
+
+  /* Footer: on #000000, #12121a. */
+  .solo-container--footer {
+    --r-link: #1a7ee0;
+    --r-link-hover: #7db7f0;
+  }
+
+  /* Footer menu: on #000000, #12121a. */
+  .solo-footer-menu__nav,
+  .solo-footer-nav {
+    --r-link: #1a7ee0;
+    --r-link-hover: #7db7f0;
+  }
+
+  /* Copyright: on #12121a, #030d16. */
+  .solo-copyright {
+    --r-link: #1a7ee0;
+    --r-link-hover: #7db7f0;
+  }
+} /* end @layer solo.schemes */

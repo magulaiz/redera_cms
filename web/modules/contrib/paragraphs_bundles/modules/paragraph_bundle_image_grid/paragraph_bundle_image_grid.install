@@ -1,0 +1,66 @@
+<?php
+
+/**
+ * @file
+ * Install and update hooks for paragraph_bundle_image_grid.
+ */
+
+declare(strict_types=1);
+
+/**
+ * Adds the CSS Classes field to the bundle this module owns.
+ *
+ * The field lets a site put its own class on every instance of a bundle and
+ * style them all with one theme rule. New sites get it from config/optional;
+ * this is the path for sites that already have the bundle.
+ */
+function paragraph_bundle_image_grid_update_9001(): string {
+  \Drupal::moduleHandler()->loadInclude('paragraphs_bundles', 'install');
+  $done = [];
+  foreach (['image_grid_bundle'] as $bundle) {
+    if (paragraphs_bundles_pb_css_classes_wire_bundle('paragraph_bundle_image_grid', $bundle)) {
+      $done[] = $bundle;
+    }
+  }
+  return $done === []
+    ? (string) t('CSS Classes field was already present; nothing to do.')
+    : (string) t('CSS Classes field added to: @list.', ['@list' => implode(', ', $done)]);
+}
+
+/**
+ * Gives the two lightbox sections the names v2 ships.
+ *
+ * Version 1 called them Image Grid and Image Grid Section; version 2 calls
+ * them Lightbox Gallery and Lightbox Image, which says what they do. A site
+ * that renamed either one itself keeps its own name.
+ */
+function paragraph_bundle_image_grid_update_9002(): string {
+  \Drupal::moduleHandler()->loadInclude('paragraphs_bundles', 'install');
+  return paragraphs_bundles_pb_adopt_shipped_properties([
+    'paragraphs.paragraphs_type.image_grid_bundle' => 'Image Grid',
+    'paragraphs.paragraphs_type.image_grid_section_bundle' => 'Image Grid Section',
+  ], 'label');
+}
+
+/**
+ * Widens the PB Image Grid image style from 600 to 1000 pixels.
+ */
+function paragraph_bundle_image_grid_update_9003(): string {
+  // Grid tiles are often 360 to 480 pixels wide; 600 pixels left them soft on
+  // high-density screens. A site that changed the width itself keeps its own
+  // value. Saving the style flushes its old derivatives.
+  $style = \Drupal::entityTypeManager()->getStorage('image_style')->load('pb_image_grid');
+  if ($style === NULL) {
+    return (string) t('The PB Image Grid image style does not exist; nothing to do.');
+  }
+  foreach ($style->getEffects() as $effect) {
+    $config = $effect->getConfiguration();
+    if ($config['id'] === 'image_scale' && (int) ($config['data']['width'] ?? 0) === 600) {
+      $config['data']['width'] = 1000;
+      $effect->setConfiguration($config);
+      $style->save();
+      return (string) t('The PB Image Grid image style now scales to 1000 pixels.');
+    }
+  }
+  return (string) t('The PB Image Grid image style was changed on this site; it was left as it is.');
+}

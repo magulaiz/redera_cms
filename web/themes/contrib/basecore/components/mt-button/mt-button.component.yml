@@ -1,0 +1,101 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/modules/sdc/src/metadata.schema.json
+name: Button Link
+status: stable
+group: Base
+description: 'Reusable button component with size, style, and hover variants.'
+props:
+  required:
+  - mt_url_action_target 
+  - mt_size
+  - mt_style
+  - mt_hover_style
+  - mt_icon_position
+  type: object
+  properties:
+    id:
+      type: string
+      title: 'Component ID'
+      description: 'Optional: Enter a custom ID. If left blank, a random one will be generated.'
+    mt_label:
+      type: string
+      title: 'Button label'
+      default: 'Button'
+      examples: ['Button']
+    mt_url:
+      type: string
+      title: 'URL'
+      default: '#'
+    mt_url_action_target:
+      type: string
+      title: Action Target
+      enum: ['_self', '_blank']
+      meta:enum:
+        _self: Self
+        _blank: Blank
+      examples: ['_blank']
+    mt_no_wrap:
+      type: boolean
+      title: 'Prevent text wrapping'
+      examples: [false]
+    mt_size:
+      type: string
+      title: 'Button size'
+      enum: ['edge-to-edge', 'default', 'small']
+      meta:enum:
+        edge-to-edge: Full Width
+        default: Default
+        small: Small
+      examples: ['default']
+    mt_style:
+      type: string
+      title: 'Button style'
+      enum: ['solid', 'outline']
+      meta:enum:
+        solid: Solid
+        outline: Outline
+      examples: ['solid']
+    mt_hover_style:
+      type: string
+      title: 'Hover style'
+      enum: ['default', 'style-2']
+      meta:enum:
+        default: Solid
+        style-2: Outline
+      examples: ['default']
+    mt_icon_name:
+      type: string
+      title: 'Icon Name'
+      description: 'The Font Awesome icon name (e.g., fa-solid fa-chevron-right). See <a href="https://fontawesome.com/icons" target="_blank">Font Awesome Icons</a> library."'
+      examples:
+        - 'fa-solid fa-chevron-right'
+    mt_icon_size:
+      type: string
+      title: 'Size'
+      description: 'The Font Awesome size class'
+      enum:
+        - 'fa-2xs'
+        - 'fa-xs'
+        - 'fa-sm'
+        - 'fa-lg'
+        - 'fa-xl'
+        - 'fa-2xl'
+      default:
+        - 'fa-lg'
+    mt_icon_position:
+      type: string
+      title: 'Icon position'
+      enum: ['default', 'prefix', 'postfix']
+      meta:enum:
+        default: 'No Icon'
+        prefix: Prefix
+        postfix: 'Postfix'
+      examples: ['default']
+    mt_custom_styles:
+      type: string
+      title: Inline Styles
+      contentMediaType: text/html
+      description: "CSS rules added directly to the element (e.g., color: blue; margin-top: 20px;)"
+    mt_extra_classes:
+      type: string
+      title: Custom CSS Classes
+      description: Add one or more Bootstrap utility classes or custom CSS classes separated by spaces (for example, 'mb-4 text-center'). Do not include the leading dot ( . ).

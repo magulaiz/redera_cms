@@ -1,0 +1,54 @@
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.image_background_bundle.pb_content_main
+    - field.field.paragraph.image_background_bundle.pb_display_background_attachment
+    - field.field.paragraph.image_background_bundle.pb_display_background_image
+    - field.field.paragraph.image_background_bundle.pb_display_background_image_sm
+    - field.field.paragraph.image_background_bundle.pb_display_bg
+    - field.field.paragraph.image_background_bundle.pb_display_bg_opacity
+    - field.field.paragraph.image_background_bundle.pb_display_css_classes
+    - field.field.paragraph.image_background_bundle.pb_display_image_alignment
+    - field.field.paragraph.image_background_bundle.pb_display_image_breakpoint
+    - field.field.paragraph.image_background_bundle.pb_display_image_min_height
+    - field.field.paragraph.image_background_bundle.pb_display_image_repetition
+    - field.field.paragraph.image_background_bundle.pb_display_image_sizing
+    - field.field.paragraph.image_background_bundle.pb_display_padding
+    - field.field.paragraph.image_background_bundle.pb_display_svg_background
+    - field.field.paragraph.image_background_bundle.pb_display_width
+    - paragraphs.paragraphs_type.image_background_bundle
+  module:
+    - entity_reference_revisions
+    - image
+    - options
+    - paragraphs_bundles
+id: paragraph.image_background_bundle.default
+targetEntityType: paragraph
+bundle: image_background_bundle
+mode: default
+content:
+  pb_content_main:
+    type: entity_reference_revisions_entity_view
+    label: hidden
+    settings:
+      view_mode: default
+      link: ''
+    third_party_settings: {  }
+    weight: 12
+    region: content
+hidden:
+  pb_display_background_attachment: true
+  pb_display_background_image: true
+  pb_display_background_image_sm: true
+  pb_display_bg: true
+  pb_display_bg_opacity: true
+  pb_display_css_classes: true
+  pb_display_image_alignment: true
+  pb_display_image_breakpoint: true
+  pb_display_image_min_height: true
+  pb_display_image_repetition: true
+  pb_display_image_sizing: true
+  pb_display_padding: true
+  pb_display_svg_background: true
+  pb_display_width: true

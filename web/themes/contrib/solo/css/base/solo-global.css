@@ -1,0 +1,613 @@
+/*
+ * Deprecated in 2.0, still supported: the old names below stay as
+ * second selectors so sub-themes and content that print them keep working.
+ *   solo-file-button -> solo-input-file__button
+ */
+
+@layer solo.base {
+  html,
+  body {
+    min-height: 100%;
+    font-family: var(--solo-font);
+    font-size: var(--solo-px16);
+    font-weight: normal;
+    font-style: normal;
+    line-height: var(--solo-px32);
+    overflow-wrap: break-word;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  html {
+    overflow-x: hidden;
+  }
+
+  /*
+ * Headings break an unbreakable word rather than overflow the page.
+ *
+ * `overflow-wrap: break-word` is already inherited from html/body above, and
+ * it is NOT enough here. `break-word` does not reduce an element's min-content
+ * contribution, so inside a grid or flex container the track is still sized to
+ * the longest unbreakable word and the text paints outside its own box.
+ * `anywhere` does reduce it, so the track shrinks and the word wraps.
+ *
+ * Measured 2026-09-13 on sts.local, node/218, a title carrying a 60-character
+ * unbroken word: h1.page-title-text was 1502px wide with a scrollWidth of
+ * 1854px, inside a `display: grid` parent, with min-width already 0. The page
+ * scrolled 336px horizontally -- confirmed as behavior, not a computed-style
+ * reading, because window.scrollTo(9999, 0) moved it. Applying this rule to
+ * the headings alone took it to 0; `min-width: 0` changed nothing, and scoping
+ * the fix to the content region changed nothing, because the page TITLE was
+ * the overflowing element rather than the body copy.
+ *
+ * Found by apex_theme_test_kit, whose TK 03 fixture node exists for this.
+ */
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6,
+  .solo-page-title__text {
+    overflow-wrap: anywhere;
+  }
+
+  :where([dir="rtl"]) ol,
+  :where([dir="rtl"]) ul {
+    text-align: var(--solo-text-align-start);
+    direction: rtl;
+  }
+
+  :where([dir="rtl"] .solo-breadcrumb__menu li) .solo-breadcrumb__separator {
+    transform: scaleX(-1);
+    direction: rtl;
+  }
+
+  .solo-image {
+    max-width: 100%;
+    height: auto;
+  }
+
+  img {
+    max-width: 100%;
+    height: auto;
+    vertical-align: middle;
+  }
+
+  .solo-image--placeholder {
+    display: block;
+    width: 100%;
+    height: auto;
+    text-align: center;
+    font-size: 0.875rem;
+  }
+
+  /* End Var tags */
+  .solo-container::after,
+  .solo-container::before,
+  .solo-panel::after,
+  .solo-panel::before,
+  .solo-row::after,
+  .solo-row::before,
+  .solo-clear::after,
+  .solo-clear::before {
+    display: table;
+    clear: both;
+    content: "";
+  }
+
+  ::placeholder {
+    opacity: 0.7;
+    color: var(--r-text);
+    font-size: 90%;
+  }
+
+  ::-ms-input-placeholder {
+    opacity: 0.7;
+    color: var(--r-text);
+  }
+
+  /* Unordered list */
+  .solo-ul {
+    margin: 0;
+    padding: 0;
+    list-style-type: none;
+    line-height: inherit;
+  }
+
+  /* Button */
+  .button,
+  .solo-button,
+  .solo-input-file__button,
+  .solo-file-button {
+    display: inline-block;
+    overflow: hidden;
+    padding: var(--solo-px8);
+    cursor: pointer;
+    -webkit-user-select: none;
+    user-select: none;
+    text-align: center;
+    vertical-align: middle;
+    white-space: nowrap;
+    text-decoration: none;
+    text-overflow: ellipsis;
+    color: inherit;
+    border-radius: 0.25rem;
+    background-color: inherit;
+    line-height: inherit;
+    -webkit-touch-callout: none;
+  }
+
+  .form-submit,
+  [type="submit"],
+  .solo-input-file__button,
+  .solo-file-button,
+  .solo-button.button--primary,
+  .block-user-login-block form + .item-list ul li a {
+    margin-block: var(--solo-px6);
+    margin-inline: auto;
+  }
+
+  .solo-button:disabled {
+    cursor: not-allowed;
+    opacity: 0.3;
+  }
+
+  .solo-button.button--small {
+    padding: var(--solo-px8);
+    margin-block: var(--solo-px2);
+    margin-inline: auto;
+  }
+
+  /* Forms Elements */
+  :where(.form-type-date) > input {
+    max-height: 3.125rem;
+  }
+
+  .solo-check,
+  .solo-radio,
+  [type="radio"],
+  [type="checkbox"] {
+    position: relative;
+    width: var(--solo-px24);
+    height: var(--solo-px24);
+    border: var(--solo-px1) solid var(--r-border, var(--solo-border-default));
+    line-height: inherit;
+  }
+
+  textarea,
+  .solo-input,
+  .solo-textarea,
+  input[type="text"],
+  input[type="email"],
+  input[type="password"] {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    padding: var(--solo-px8);
+    border-radius: 0.25rem;
+    line-height: inherit;
+  }
+
+  select,
+  .solo-select {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    padding: var(--solo-px8);
+    padding-inline-end: var(--solo-px40);
+    border: var(--solo-px1) solid var(--r-border, var(--solo-border-default));
+    border-radius: 0.25rem;
+    background-image: var(--solo-select-arrow-icon);
+    background-repeat: no-repeat;
+    background-position: var(--select-arrow, right var(--solo-px10)) center;
+    font-family: inherit;
+    font-size: inherit;
+    line-height: inherit;
+    -webkit-appearance: none;
+    appearance: none;
+  }
+
+  /* Adjust for RTL */
+  :where([dir="rtl"]) select,
+  :where([dir="rtl"]) .solo-select {
+    --select-arrow: left var(--solo-px10);
+  }
+
+  .dropbutton-wrapper > div {
+    padding-block-start: var(--solo-px6);
+    padding-block-end: var(--solo-px6);
+    border: var(--solo-px1) solid var(--r-border, var(--solo-border-default));
+  }
+
+  :where(.dropbutton-multiple.open) .dropbutton-arrow {
+    inset-block-start: var(--solo-px20);
+  }
+
+  select[disabled] {
+    color: var(--solo-white);
+    background-color: var(--solo-dark-gray);
+  }
+
+  select.error {
+    border: solid var(--solo-px2) var(--solo-red);
+  }
+
+  select.error:focus {
+    outline-color: var(--solo-green);
+  }
+
+  select[multiple] {
+    height: auto;
+    background-image: none;
+    padding-block: var(--solo-px4);
+    padding-inline: var(--solo-px8);
+  }
+
+  :where(select[multiple]) option {
+    padding-block: var(--solo-px4);
+    padding-inline: var(--solo-px8);
+  }
+
+  ol {
+    display: block;
+  }
+
+  .form-type-number > label {
+    width: 100%;
+  }
+
+  .field-prefix,
+  .field-suffix {
+    padding-block: var(--solo-px16);
+    padding-inline: var(--solo-px8);
+    vertical-align: middle;
+  }
+
+  .solo-padding {
+    padding-block: var(--solo-px8);
+    padding-inline: var(--solo-px16);
+  }
+
+  .solo-container,
+  .solo-panel {
+    padding-block: var(--solo-px3);
+    padding-inline: var(--solo-px16);
+  }
+
+  .solo-panel {
+    margin-block-start: var(--solo-px16);
+    margin-block-end: var(--solo-px16);
+  }
+
+  .solo-small {
+    font-size: var(--solo-px13);
+    line-height: var(--solo-px16);
+  }
+
+  .solo-medium {
+    font-size: var(--solo-px16);
+    line-height: var(--solo-px18);
+  }
+
+  .solo-bar {
+    overflow: hidden;
+    width: 100%;
+  }
+
+  :where(.solo-bar) .solo-bar-item {
+    display: block;
+    float: inline-start;
+    width: auto;
+    border: none;
+    padding-block: var(--solo-px8);
+    padding-inline: var(--solo-px16);
+  }
+
+  .solo-section {
+    margin-block-start: var(--solo-px16);
+    margin-block-end: var(--solo-px16);
+  }
+
+  .solo-block {
+    display: block;
+    width: 100%;
+  }
+
+  .solo-responsive {
+    display: block;
+    overflow-x: auto;
+  }
+
+  .links.inline {
+    display: flex;
+    justify-content: end;
+    font-size: var(--solo-px14);
+  }
+} /* end @layer solo.base */
+
+/* unlayered: the !important declarations of @layer solo.base above, moved unchanged. A layered !important
+   beats every unlayered one, so they stay unlayered and the site owner's typed !important keeps winning. */
+:where(form) fieldset:not(td fieldset) {
+  border: 1px solid var(--r-border, var(--solo-border-default)) !important;
+}
+
+@layer solo.utilities {
+  /* Global Classes */
+  .solo-sticky {
+    position: sticky;
+    inset-block-start: 0;
+    inset-inline-start: 0;
+    width: 100%;
+    height: auto;
+  }
+
+  .solo-relative {
+    position: relative;
+    width: 100%;
+  }
+
+  .visuallyhidden {
+    opacity: 0;
+  }
+
+  :where(.solo-text-left) * {
+    text-align: left;
+  }
+
+  :where(.solo-text-center) * {
+    text-align: center;
+  }
+
+  :where(.solo-text-right) * {
+    text-align: right;
+  }
+
+  .solo-card {
+    box-shadow: 0 var(--solo-px1) var(--solo-px3) 0 rgb(0, 0, 0, 0.12);
+  }
+
+  .visually-hidden {
+    overflow: hidden;
+    clip: rect(1px, 1px, 1px, 1px);
+    width: 1px;
+    height: 1px;
+    white-space: nowrap;
+    border: 0;
+  }
+} /* end @layer solo.utilities */
+
+/* unlayered: the !important declarations of @layer solo.utilities above, moved unchanged. A layered !important
+   beats every unlayered one, so they stay unlayered and the site owner's typed !important keeps winning. */
+.dis-box-shadow {
+  box-shadow: none !important;
+}
+
+.dis-border {
+  border: 0 !important;
+}
+
+.dis-border-radius {
+  border-radius: 0 !important;
+}
+
+.dis-margin {
+  margin: 0 !important;
+}
+
+.dis-padding {
+  padding: 0 !important;
+}
+
+.dis-opacity {
+  animation: none !important;
+}
+
+.dis-text-transform {
+  text-transform: none !important;
+}
+
+.solo-display-none {
+  display: none !important;
+}
+
+.solo-visually-hidden {
+  position: absolute !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
+.solo-no-wrap {
+  white-space: nowrap !important;
+}
+
+.solo-break-word {
+  /* stylelint-disable-next-line declaration-property-value-keyword-no-deprecated -- break-word is not exactly overflow-wrap: anywhere; kept to preserve rendering */
+  word-break: break-word !important;
+}
+
+.solo-truncate {
+  overflow: hidden !important;
+  white-space: nowrap !important;
+  text-overflow: ellipsis !important;
+}
+
+.solo-align-left {
+  margin-right: auto !important;
+}
+
+.solo-align-center {
+  margin-inline: auto !important;
+  display: block !important;
+}
+
+.solo-align-right {
+  margin-left: auto !important;
+}
+
+.solo-overflow-hidden {
+  overflow: hidden !important;
+}
+
+.solo-overflow-auto {
+  overflow: auto !important;
+}
+
+.visually-hidden {
+  position: absolute !important;
+}
+
+@layer solo.base {
+  :where(html).gap-no,
+  :where(html).gap-no {
+    --solo-gap: var(--solo-px0);
+  }
+
+  :where(html).gap-12,
+  :where(html).gap-12 {
+    --solo-gap: var(--solo-px12);
+  }
+
+  :where(html).gap-14,
+  :where(html).gap-14 {
+    --solo-gap: var(--solo-px14);
+  }
+
+  :where(html).gap-16,
+  :where(html).gap-16 {
+    --solo-gap: var(--solo-px16);
+  }
+
+  @media (min-width: 26rem) {
+    :where(html).gap-20,
+    :where(html).gap-20 {
+      --solo-gap: var(--solo-px20);
+    }
+
+    :where(html).gap-24,
+    :where(html).gap-24 {
+      --solo-gap: var(--solo-px24);
+    }
+
+    :where(html).gap-36,
+    :where(html).gap-36 {
+      --solo-gap: var(--solo-px36);
+    }
+
+    :where(html).gap-48,
+    :where(html).gap-48 {
+      --solo-gap: var(--solo-px48);
+    }
+
+    :where(html).gap-64,
+    :where(html).gap-64 {
+      --solo-gap: var(--solo-px64);
+    }
+  }
+
+  /* stylelint-disable-next-line order/order -- this nested rule stays after the @media block; moving it changes which rule wins */
+  :where(.inline-radio-checkbox form) .form-wrapper.solo-clear::after,
+  :where(.inline-radio-checkbox form) .form-wrapper.solo-clear::before,
+  :where(.inline-radio-checkbox form) .form-wrapper .solo-clear::after,
+  :where(.inline-radio-checkbox form) .form-wrapper .solo-clear::before {
+    display: none;
+    clear: none;
+    content: none;
+  }
+
+  .inline-radio-checkbox :where(form) .form-radios,
+  .inline-radio-checkbox form .form-checkboxes {
+    gap: 1rem;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  :where(.inline-radio-checkbox) form .form-radios .form-type-radio,
+  .inline-radio-checkbox form .form-checkboxes .form-type-checkbox {
+    width: auto;
+    margin: 0;
+  }
+
+  .solo-image--placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* Responsive Iframe */
+  .responsive-embed {
+    position: relative;
+    overflow: hidden;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+  }
+
+  .responsive-embed iframe {
+    display: block;
+  }
+
+  .aspect-ratio-1-1 {
+    aspect-ratio: 1 / 1;
+  }
+
+  .aspect-ratio-4-3 {
+    aspect-ratio: 4 / 3;
+  }
+
+  .aspect-ratio-3-2 {
+    aspect-ratio: 3 / 2;
+  }
+
+  .aspect-ratio-16-9 {
+    aspect-ratio: 16 / 9;
+  }
+
+  .aspect-ratio-21-9 {
+    aspect-ratio: 21 / 9;
+  }
+
+  .aspect-ratio-9-16 {
+    aspect-ratio: 9 / 16;
+  }
+
+  /* Region cards end at their content; the page background shows below (no tall empty panel). */
+  :where(.solo-outer) > .solo-region-box__inner {
+    align-self: start;
+  }
+
+  /* Heading scale: block titles are smaller than content titles. */
+  :where(.solo-page) :where(.solo-block > .solo-block-title) {
+    font-size: var(--solo-px20);
+    font-weight: 600;
+  }
+
+  :where(.solo-page) :where(.node--view-mode-teaser .node__title) {
+    font-size: var(--solo-px28);
+  }
+
+  /* Recent-content style lists: readable line height and even gaps. */
+  :where(.solo-page) :where(.solo-block .item-list li, .solo-block .views-row) {
+    margin-block-end: var(--solo-px12);
+    line-height: 1.4;
+  }
+
+  /* Node links (Read more, comments): 24px tall targets, left, under the teaser. */
+  :where(.solo-page) :where(.node__links ul.links, .node__links ul.inline) {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    gap: var(--solo-px12);
+  }
+
+  :where(.solo-page) :where(.node__links ul.links a, .node__links ul.inline a) {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 24px;
+  }
+} /* end @layer solo.base */

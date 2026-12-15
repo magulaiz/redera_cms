@@ -1,0 +1,83 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/modules/sdc/src/metadata.schema.json
+name: Text
+status: stable
+group: Base
+description: Text.
+props:
+  type: object
+  properties:
+    id:
+      type: string
+      title: 'Component ID'
+      description: 'Optional: Enter a custom ID. If left blank, a random one will be generated.'
+    mt_heading_text:
+      type: string
+      title: Text
+      examples: ['Short, inline text']
+    mt_heading_level:
+      type: string
+      title: Heading Level
+      enum: ['h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'p', 'span', 'small']
+      examples: ["p"]
+    mt_text_strong:
+      type: boolean
+      title: 'Important text (strong)'
+      examples: [false]
+    mt_text_emphasized:
+      type: boolean
+      title: 'Emphasized text (em)'
+      examples: [false]
+    mt_text_underlined:
+      type: boolean
+      title: 'Underlined text (u)'
+      examples:
+      - false
+    mt_margin_top:
+      type: string
+      title: Margin Top
+      enum: ['mt-0', 'mt-1', 'mt-2', 'mt-3', 'mt-4', 'mt-5']
+      examples: ["mt-1"]
+    mt_margin_bottom:
+      type: string
+      title: Margin Bottom
+      enum: ['mb-0', 'mb-1', 'mb-2', 'mb-3', 'mb-4', 'mb-5']
+      examples: ["mb-3"]
+    mt_text_size_override:
+      type: string
+      title: Text Size Override (Optional)
+      description: "Force a visual size regardless of the HTML tag (e.g., make an H2 look like an H1)."
+      enum: ['default', 'fs-1', 'fs-2', 'fs-3', 'fs-4', 'fs-5', 'fs-6']
+      examples: ["default"]
+    mt_icon_name:
+      type: string
+      title: 'Icon Name'
+      description: 'The Font Awesome icon name (e.g., fa-solid fa-chevron-right). See <a href="https://fontawesome.com/icons" target="_blank">Font Awesome Icons</a> library."'
+    mt_icon_size:
+      type: string
+      title: 'Size'
+      description: 'The Font Awesome size class'
+      enum:
+        - 'fa-2xs'
+        - 'fa-xs'
+        - 'fa-sm'
+        - 'fa-lg'
+        - 'fa-xl'
+        - 'fa-2xl'
+    mt_icon_position:
+      type: string
+      title: 'Icon position'
+      enum: ['default', 'prefix', 'postfix']
+      meta:enum:
+        default: 'No Icon'
+        prefix: Prefix
+        postfix: 'Postfix'
+      examples: ['default']
+    mt_custom_styles:
+      type: string
+      title: Inline Styles
+      contentMediaType: text/html
+      description: "CSS rules added directly to the element (e.g., color: blue; margin-top: 20px;)"
+    mt_extra_classes:
+      type: string
+      title: Custom CSS Classes
+      description: Add one or more Bootstrap utility classes or custom CSS classes separated by spaces (for example, 'mb-4 text-center'). Do not include the leading dot ( . ).

@@ -1,0 +1,23 @@
+uuid: 7e1a17a7-5e68-4b41-8516-d177e03d0674
+langcode: es
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.pb_display_link_hover
+    - paragraphs.paragraphs_type.image_bundle
+  module:
+    - paragraphs_bundles
+_core:
+  default_config_hash: pUm_hkOOc0TPPnu_lK4rAdpDDexQq4ORX_qkeD4PKgs
+id: paragraph.image_bundle.pb_display_link_hover
+field_name: pb_display_link_hover
+entity_type: paragraph
+bundle: image_bundle
+label: 'Link Color Hover'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: paragraphs_bundles_rgb

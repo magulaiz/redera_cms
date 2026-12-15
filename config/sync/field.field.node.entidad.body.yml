@@ -1,0 +1,24 @@
+uuid: da919484-d27d-4658-ab29-4c6218cc9758
+langcode: es
+status: true
+dependencies:
+  config:
+    - field.storage.node.body
+    - node.type.entidad
+  module:
+    - text_with_summary
+id: node.entidad.body
+field_name: body
+entity_type: node
+bundle: entidad
+label: Cuerpo
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  display_summary: true
+  required_summary: false
+  allowed_formats: {  }
+field_type: text_with_summary

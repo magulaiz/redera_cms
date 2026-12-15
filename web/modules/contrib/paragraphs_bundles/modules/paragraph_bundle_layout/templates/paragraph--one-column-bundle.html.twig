@@ -1,0 +1,50 @@
+{#
+/**
+ * @file
+ * `one_column_bundle` paragraph template (v2).
+ *
+ * Dynamic CSS selector: `#pb-one-column-{id} > .pb-ui-inner`
+ *
+ * @see template_preprocess_paragraph()
+ * @see \Drupal\paragraphs_bundles\Hook\PbPreprocessHook
+ *
+ * @ingroup themeable
+ */
+#}
+
+{{ attach_library('paragraphs_bundles/paragraphs-bundles') }}
+{{ attach_library('paragraph_bundle_layout/paragraph-bundle-layout') }}
+{% if pb_dynamic_library %}{{ attach_library(pb_dynamic_library) }}{% endif %}
+
+{% set paragraph_id = pb_paragraph_id %}
+{% set classes_inner = ['pb-ui-inner', 'pb-one-column__inner']|merge(pb_display_classes)|join(' ') %}
+
+{% set classes = [
+  'paragraph',
+  'paragraphs-bundles',
+  'pb-layout',
+  'pb-one-column',
+  'paragraph--type--' ~ paragraph.bundle|clean_class,
+  view_mode ? 'paragraph--view-mode--' ~ view_mode|clean_class,
+  not paragraph.isPublished() ? 'paragraph--unpublished',
+  'paragraph--id--' ~ paragraph.id.value,
+  paragraph_id,
+] %}
+
+{% set pb_title = content.pb_content_title|render|striptags|trim %}
+
+<div {{ attributes.addClass(classes).setAttribute('id', paragraph_id) }}>
+  <div class="{{ classes_inner }}">
+
+    <div class="pb-content__full">
+      {% if pb_title %}
+        {{ include('@paragraphs_bundles/pb-content-title.html.twig', {paragraph: paragraph, content: content}, false) }}
+      {% endif %}
+
+      <div class="pb-one-column">
+        {{ content.pb_content_one_column }}
+      </div>
+
+    </div>
+  </div>
+</div>

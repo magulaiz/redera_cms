@@ -1,0 +1,35 @@
+/* The Solo Utilities header band: logo, name and purpose, as on the other product
+   settings pages. Colors follow the admin theme; the rule under the band is
+   the Solo Utilities palette color. */
+.solo-utilities-overview__band {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-block: 0 1.5rem;
+  padding: 1rem 1.25rem;
+  border: 1px solid color-mix(in sRGB, currentColor 15%, transparent);
+  border-block-end: 3px solid #6957b5;
+  border-radius: 0.75rem;
+}
+
+.solo-utilities-overview__logo {
+  flex: none;
+  inline-size: 2.75rem;
+  block-size: 3rem;
+  background: url("../images/logo.svg") no-repeat center / contain;
+}
+
+.solo-utilities-overview__text {
+  min-inline-size: 0;
+}
+
+.solo-utilities-overview__name {
+  margin: 0;
+  font-size: 1.375rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.solo-utilities-overview__purpose {
+  margin: 0.25rem 0 0;
+}

@@ -1,0 +1,24 @@
+uuid: bb362ef2-84ba-4261-bf35-ea6d99f58014
+langcode: es
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.pb_content_body
+    - paragraphs.paragraphs_type.simple_bundle
+  module:
+    - text
+_core:
+  default_config_hash: pqak20GJvuxIfgnuyT4PhqIlqBM92YEcShW51ExDA2w
+id: paragraph.simple_bundle.pb_content_body
+field_name: pb_content_body
+entity_type: paragraph
+bundle: simple_bundle
+label: Cuerpo
+description: ''
+required: true
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  allowed_formats: {  }
+field_type: text_long

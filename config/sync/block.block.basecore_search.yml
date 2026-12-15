@@ -1,0 +1,29 @@
+uuid: 93f05bd1-ca6f-45de-a434-385e0c1377ef
+langcode: es
+status: true
+dependencies:
+  module:
+    - search
+    - system
+  theme:
+    - basecore
+_core:
+  default_config_hash: QN-w-t54YvHY8bPdMuFdDoHQ9JNQ-8CJvbsnBXdf6gY
+id: basecore_search
+theme: basecore
+region: sidebar_second
+weight: -43
+provider: null
+plugin: search_form_block
+settings:
+  id: search_form_block
+  label: Buscar
+  label_display: visible
+  provider: search
+  page_id: null
+visibility:
+  request_path:
+    id: request_path
+    negate: false
+    context_mapping: {  }
+    pages: "/shortcodes\r\n/first-post"

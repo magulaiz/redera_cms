@@ -1,0 +1,6 @@
+services:
+  Drupal\paragraph_bundle_card\Hook\PbcardThemeHook: {}
+
+  Drupal\paragraph_bundle_card\Hook\PbcardHelpHook:
+    arguments:
+      - '@paragraphs_bundles.readme_help_renderer'

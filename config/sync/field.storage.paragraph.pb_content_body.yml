@@ -1,0 +1,21 @@
+uuid: 326621ac-190a-40e6-8d5b-b62ece60852a
+langcode: es
+status: true
+dependencies:
+  module:
+    - paragraphs
+    - text
+_core:
+  default_config_hash: 4COYGc8GIYBDp9Mi2pLLfYtKjWxH_HoaHJR1znVGqso
+id: paragraph.pb_content_body
+field_name: pb_content_body
+entity_type: paragraph
+type: text_long
+settings: {  }
+module: text
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

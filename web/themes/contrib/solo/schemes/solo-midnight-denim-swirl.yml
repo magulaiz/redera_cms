@@ -1,0 +1,60 @@
+# Scheme record in the shape of the apex scheme sidecar (id, name, category, mode). Palette values are copied verbatim from css/predefined/solo-midnight-denim-swirl.css.
+id: solo-midnight-denim-swirl
+name: "Midnight Denim Swirl"
+category: midnight_and_twilight
+mode: dark
+description: "Dark content on deep indigo, a deep indigo menu bar and a deep indigo footer."
+brand:
+  primary: "#000006"
+  secondary: "#020248"
+  accent: "#b5b5b5"
+  ink_light: "#a1a1fd"
+  ink_dark: "#e4e4fe"
+categories:
+  - midnight_and_twilight
+  - denim_influences
+css: css/predefined/solo-midnight-denim-swirl.css
+dependencies:
+  - solo/theme-scheme-shared
+  - solo/theme-scheme-region-rule
+  - solo/theme-scheme-region-paint-1
+  - solo/theme-scheme-region-paint-2
+  - solo/theme-scheme-region-paint-3
+thumbnail: images/schemes/solo-midnight-denim-swirl.webp
+palette:
+  --sc-head-tx: "#a1a1fd"
+  --sc-link-tx: "#b5b5b5"
+  --sc-link-hover-tx: "#c3c3fd"
+  --sc-menu-bg: "#000006"
+  --sc-menu-tx: "#a1a1fd"
+  --sc-menu-hover-tx: "#ffffff"
+  --sc-menu-hover-bg: "#010138"
+  --sc-tab-hover-tx: "#ffffff"
+  --sc-menu-open-tx: "#ffffff"
+  --sc-menu-open-bg: "#010138"
+  --sc-button-bg: "#020248"
+  --sc-button-tx: "#e8e8e8"
+  --sc-button-hover-tx: "#d3d3fe"
+  --sc-button-hover-bg: "#1c1c1c"
+  --sc-main-container-bg: "linear-gradient(45deg, #000006, #0b0b0b)"
+  --sc-top-container-bg: "linear-gradient(45deg, #000006, #0b0b0b)"
+  --sc-fixed-search-block-bg: "linear-gradient(45deg, #000006, #0b0b0b)"
+  --sc-popup-login-block-inner-bg: "linear-gradient(45deg, #000006, #0b0b0b)"
+  --sc-bottom-container-bg: "linear-gradient(45deg, #000006, #0b0b0b)"
+  --sc-footer-container-bg: "linear-gradient(45deg, #000006, #0b0b0b)"
+  --sc-footer-menu-bg: "linear-gradient(45deg, #000006, #0b0b0b)"
+  --sc-copyright-bg: "linear-gradient(180deg, #000006, #000000)"
+  --sc-social-fill: "#828282"
+  --sc-control-br: "#03037a"
+  --sc-fixed-search-block-shadow: "249, 249, 249"
+  --sc-social-box-shadow: "215, 215, 215"
+  --sc-region-rule-br: "var(--solo-black)"
+page:
+  --r-border: "#030369"
+  --r-background: "#000000"
+  --r-text: "#e4e4fe"
+  --solo-accent-background: "linear-gradient(0deg, #000006, #010116)"
+  --solo-accent-background-image: "linear-gradient(0deg, #000006, #010116)"
+  --solo-accent-text: "#a1a1fd"
+  --r-menu-text-hover: "#ffffff"
+  --r-menu-background-hover: "#010138"

@@ -1,0 +1,27 @@
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.pb_content_accordion_section
+    - paragraphs.paragraphs_type.accordion_bundle
+    - paragraphs.paragraphs_type.accordion_section_bundle
+  module:
+    - entity_reference_revisions
+id: paragraph.accordion_bundle.pb_content_accordion_section
+field_name: pb_content_accordion_section
+entity_type: paragraph
+bundle: accordion_bundle
+label: 'Accordion Section'
+description: ''
+required: true
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:paragraph'
+  handler_settings:
+    target_bundles:
+      accordion_section_bundle: accordion_section_bundle
+    negate: 0
+    target_bundles_drag_drop: {  }
+field_type: entity_reference_revisions

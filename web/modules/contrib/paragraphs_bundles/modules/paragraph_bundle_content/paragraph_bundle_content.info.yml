@@ -1,0 +1,27 @@
+name: 'Paragraph Bundle Content'
+type: module
+description: 'Provides a content type for full-width pages built with Paragraphs Bundles.'
+core_version_requirement: ^11.3 || ^12
+package: 'Paragraphs Bundles'
+dependencies:
+  - drupal:block
+  - drupal:block_content
+  # node.type.pb_content.yml carries third_party_settings.menu_ui and declares
+  # menu_ui in its own dependencies; core skips optional config whose
+  # dependencies are unmet *silently*, so without this the node type never
+  # installs and `drush en` still reports success.
+  - drupal:menu_ui
+  - drupal:node
+  - drupal:options
+  # core.entity_form_display.node.pb_content.default.yml uses the 'path' widget.
+  - drupal:path
+  - drupal:user
+  - entity_reference_revisions:entity_reference_revisions
+  - field_group:field_group
+  - paragraphs:paragraphs
+  - paragraphs_bundles:paragraphs_bundles
+
+# Information added by Drupal.org packaging script on 2026-11-28
+version: '2.2.0'
+project: 'paragraphs_bundles'
+datestamp: 1795835404

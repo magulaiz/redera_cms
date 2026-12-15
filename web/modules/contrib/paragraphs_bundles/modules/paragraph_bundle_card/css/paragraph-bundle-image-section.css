@@ -1,0 +1,94 @@
+/**
+ * @file
+ * Paragraph Bundle Card image section.
+ *
+ * Scoping contract: `.paragraphs-bundles.pb-card.pb-card-image-section`.
+ *
+ * Filename:     paragraph-bundle-image-section.css
+ * Website:      https://www.flashwebcenter.com
+ * Developer:    Alaa Haddad https://www.alaahaddad.com
+ */
+
+.paragraphs-bundles.pb-card.pb-card-image-section .pb-card-image-section__inner > .pb-card__image a,
+.paragraphs-bundles.pb-card.pb-card-image-section .pb-card-image-section__inner > .pb-card__image div:not(.field--name-pb-content-title) {
+  align-items: end;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.paragraphs-bundles.pb-card.pb-card-image-section .pb-card-image-section__inner > .pb-card__image {
+  position: relative;
+}
+
+.paragraphs-bundles.pb-card.pb-card-image-section .pb-card-image-section__inner > .pb-card__image .pb-card__image-title {
+  position: absolute;
+  z-index: 1000;
+  display: grid;
+  grid-auto-flow: column;
+  align-items: end;
+  justify-content: start;
+  width: 100%;
+  height: 100%;
+  margin: 0 !important;
+  padding: 0 !important;
+  inset-block-end: 0;
+  inset-inline-start: 0;
+}
+
+.paragraphs-bundles.pb-card.pb-card-image-section .pb-card-image-section__inner > .pb-card__image .pb-card__image-title > * {
+  width: 100%;
+  min-width: 0;
+}
+
+.paragraphs-bundles.pb-card.pb-card-image-section .pb-card-image-section__inner > .pb-card__image .field--name-pb-content-image {
+  z-index: -1;
+}
+
+.paragraphs-bundles.pb-card.pb-card-image-section .pb-card-image-section__inner > .pb-card__image .field--name-pb-content-title {
+  width: 100%;
+  padding: var(--pb-px12);
+}
+
+.paragraphs-bundles.pb-card.pb-card-image-section .pb-card-image-section__inner > .pb-card__image > .pb-card__image-title,
+.paragraphs-bundles.pb-card.pb-card-image-section .pb-card-image-section__inner > .pb-card__image > a > .pb-card__image-title {
+  color: var(--pb-tx);
+  background-color: var(--pb-bg);
+}
+
+.paragraphs-bundles.pb-card.pb-card-image-section .pb-card-image-section__inner > .pb-card__image:hover > .pb-card__image-title,
+.paragraphs-bundles.pb-card.pb-card-image-section .pb-card-image-section__inner > .pb-card__image:hover > a > .pb-card__image-title {
+  color: var(--pb-tx-h, var(--pb-tx));
+  background-color: var(--pb-bg-h, var(--pb-bg));
+}
+
+.paragraphs-bundles.pb-card.pb-card-image-section .pb-card-image-section__inner > .pb-card__image:hover .field--name-pb-content-title {
+  z-index: 1001;
+}
+
+.paragraphs-bundles.pb-card.pb-card-image-section .pb-card-image-section__inner .pb-image__wrapper {
+  display: block;
+  width: 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .paragraphs-bundles.pb-card.pb-card-image-section .pb-card-image-section__inner > .pb-card__image .pb-card__image-title {
+    transition: none;
+  }
+}
+
+@media (prefers-contrast: more) {
+  /* Hover/title contrast inherits dynamic CSS vars on section inner. */
+}
+
+@media (forced-colors: active) {
+  /* Image overlay title uses system color keywords via dynamic CSS. */
+}
+
+@media print {
+  .paragraphs-bundles.pb-card.pb-card-image-section .pb-card-image-section__inner > .pb-card__image .pb-card__image-title {
+    position: static;
+  }
+}

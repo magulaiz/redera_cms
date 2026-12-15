@@ -1,0 +1,22 @@
+uuid: 53956808-e4e1-437e-8a31-cacc2e4b6016
+langcode: es
+status: false
+dependencies:
+  module:
+    - system
+  theme:
+    - basecore
+_core:
+  default_config_hash: q96HyfyfzvZ_cyXVHqD1i1uBl7N1roNKCol5ESkx6yI
+id: basecore_powered
+theme: basecore
+region: footer_bottom_fourth
+weight: -8
+provider: null
+plugin: system_powered_by_block
+settings:
+  id: system_powered_by_block
+  label: 'Funciona con Drupal'
+  label_display: '0'
+  provider: system
+visibility: {  }

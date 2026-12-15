@@ -1,0 +1,93 @@
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.parallax_section_bundle.pb_display_para_anim_easing
+    - field.field.paragraph.parallax_section_bundle.pb_display_para_bg_anim_speed
+    - field.field.paragraph.parallax_section_bundle.pb_display_parallax_bg_position
+    - field.field.paragraph.parallax_section_bundle.pb_display_para_height_unit
+    - field.field.paragraph.parallax_section_bundle.pb_display_parallax_breakpoints
+    - field.field.paragraph.parallax_section_bundle.pb_display_parallax_scroll
+    - field.field.paragraph.parallax_section_bundle.pb_display_parallax_speed
+    - field.field.paragraph.parallax_section_bundle.pb_content_body
+    - field.field.paragraph.parallax_section_bundle.pb_content_image
+    - field.field.paragraph.parallax_section_bundle.pb_content_link
+    - field.field.paragraph.parallax_section_bundle.pb_display_bg
+    - field.field.paragraph.parallax_section_bundle.pb_display_bg_hover
+    - field.field.paragraph.parallax_section_bundle.pb_display_bg_opacity
+    - field.field.paragraph.parallax_section_bundle.pb_display_border
+    - field.field.paragraph.parallax_section_bundle.pb_display_border_color
+    - field.field.paragraph.parallax_section_bundle.pb_display_border_hover
+    - field.field.paragraph.parallax_section_bundle.pb_display_border_radius
+    - field.field.paragraph.parallax_section_bundle.pb_display_margin
+    - field.field.paragraph.parallax_section_bundle.pb_display_padding
+    - field.field.paragraph.parallax_section_bundle.pb_display_parallax_height
+    - field.field.paragraph.parallax_section_bundle.pb_display_shadow
+    - field.field.paragraph.parallax_section_bundle.pb_display_text
+    - field.field.paragraph.parallax_section_bundle.pb_display_text_hover
+    - field.field.paragraph.parallax_section_bundle.pb_display_width
+    - field.field.paragraph.parallax_section_bundle.pb_display_link
+    - field.field.paragraph.parallax_section_bundle.pb_display_link_hover
+    - paragraphs.paragraphs_type.parallax_section_bundle
+  module:
+    - link
+    - options
+    - paragraphs_bundles
+    - text
+id: paragraph.parallax_section_bundle.default
+targetEntityType: paragraph
+bundle: parallax_section_bundle
+mode: default
+content:
+  pb_content_body:
+    type: text_default
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 22
+    region: content
+  pb_content_image:
+    type: entity_reference_entity_view
+    label: hidden
+    settings:
+      view_mode: pb_media_parallax
+      link: false
+    third_party_settings: {  }
+    weight: 21
+    region: content
+  pb_content_link:
+    type: link
+    label: hidden
+    settings:
+      trim_length: null
+      url_only: false
+      url_plain: false
+      rel: '0'
+      target: '0'
+    third_party_settings: {  }
+    weight: 23
+    region: content
+hidden:
+  pb_display_bg: true
+  pb_display_bg_hover: true
+  pb_display_bg_opacity: true
+  pb_display_border: true
+  pb_display_border_color: true
+  pb_display_border_hover: true
+  pb_display_border_radius: true
+  pb_display_link: true
+  pb_display_link_hover: true
+  pb_display_margin: true
+  pb_display_padding: true
+  pb_display_para_anim_easing: true
+  pb_display_para_bg_anim_speed: true
+  pb_display_para_height_unit: true
+  pb_display_parallax_bg_position: true
+  pb_display_parallax_breakpoints: true
+  pb_display_parallax_height: true
+  pb_display_parallax_scroll: true
+  pb_display_parallax_speed: true
+  pb_display_shadow: true
+  pb_display_text: true
+  pb_display_text_hover: true
+  pb_display_width: true

@@ -1,0 +1,25 @@
+uuid: 82107d4f-31f4-4777-bcb9-50172607a119
+langcode: es
+status: true
+dependencies:
+  module:
+    - system
+  theme:
+    - solo
+_core:
+  default_config_hash: aNWw1Z3BbSMCtXWftEgknVywAIUpMCGSfHY1Uf-CS8I
+id: solo_branding
+theme: solo
+region: header
+weight: 1
+provider: null
+plugin: system_branding_block
+settings:
+  id: system_branding_block
+  label: 'Marca del sitio'
+  label_display: '0'
+  provider: system
+  use_site_logo: true
+  use_site_name: true
+  use_site_slogan: true
+visibility: {  }

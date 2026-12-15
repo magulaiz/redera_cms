@@ -1,0 +1,21 @@
+uuid: 99f9d6a9-79ed-46a0-a5c0-3b57da7db8d7
+langcode: es
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.pb_content_title
+    - paragraphs.paragraphs_type.card_text_section_bundle
+_core:
+  default_config_hash: O1GXhiFgXNQ4yQ12b96NAUEQGTaOX-u8fapq8zN66mk
+id: paragraph.card_text_section_bundle.pb_content_title
+field_name: pb_content_title
+entity_type: paragraph
+bundle: card_text_section_bundle
+label: Título
+description: 'Use Title tag and Title alignment to set the heading level and text alignment. None is the default for those fields; if they are unset, the bundle Twig template renders this title as H3 with left alignment.'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

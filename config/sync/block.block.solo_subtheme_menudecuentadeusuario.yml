@@ -1,0 +1,25 @@
+uuid: 0cc9d39d-e483-4cea-b284-03a052d248b0
+langcode: es
+status: true
+dependencies:
+  config:
+    - system.menu.account
+  module:
+    - system
+  theme:
+    - solo_subtheme
+id: solo_subtheme_menudecuentadeusuario
+theme: solo_subtheme
+region: fixed_search_block
+weight: -4
+provider: null
+plugin: 'system_menu_block:account'
+settings:
+  id: 'system_menu_block:account'
+  label: 'Menú de cuenta de usuario'
+  label_display: '0'
+  provider: system
+  level: 1
+  depth: null
+  expand_all_items: false
+visibility: {  }

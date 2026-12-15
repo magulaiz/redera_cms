@@ -1,0 +1,107 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/modules/sdc/src/metadata.schema.json
+name: Rich Text
+status: stable
+group: Base
+description: A rich text component.
+props:
+  type: object
+  required:
+    - mt_text_color
+    - mt_padding_top
+    - mt_padding_bottom
+    - mt_margin_top
+    - mt_margin_bottom
+  properties:
+    id:
+      type: string
+      title: 'Component ID'
+      description: 'Optional: Enter a custom ID. If left blank, a random one will be generated.'
+    mt_text_content:
+      type: string
+      title: 'Description'
+      contentMediaType: text/html
+      x-formatting-context: block
+      examples: ['<p>Longer, formatted text</p>']
+    mt_text_color:
+      type: string
+      title: Color
+      enum: ['default', 'text-primary', 'text-secondary', 'text-success', 'text-danger', 'text-dark', 'text-light']
+      meta:enum:
+        default: "Default"
+        text-primary: "Text Primary"
+        text-secondary: "Text Secondary"
+        text-success: "Text Success"
+        text-danger: "Text Danger"
+        text-dark: "Text Dark"
+        text-light: "Text Light"
+      examples: ['default']
+    mt_padding_top:
+      type: string
+      title: Padding Top
+      enum: ['default', 'pt-0', 'pt-1', 'pt-2', 'pt-3', 'pt-4', 'pt-5']
+      meta:enum:
+        default: "Default"
+        pt-0: "Padding Top 0"
+        pt-1: "Padding Top 1"
+        pt-2: "Padding Top 2"
+        pt-3: "Padding Top 3"
+        pt-4: "Padding Top 4"
+        pt-5: "Padding Top 5"
+      examples: ['default']
+    mt_padding_bottom:
+      type: string
+      title: Padding Bottom
+      enum: ['default', 'pb-0', 'pb-1', 'pb-2', 'pb-3', 'pb-4', 'pb-5']
+      meta:enum:
+        default: "Default"
+        pb-0: "Padding Bottom 0"
+        pb-1: "Padding Bottom 1"
+        pb-2: "Padding Bottom 2"
+        pb-3: "Padding Bottom 3"
+        pb-4: "Padding Bottom 4"
+        pb-5: "Padding Bottom 5"
+      examples: ['default']
+    mt_margin_top:
+      type: string
+      title: Margin Top
+      enum: ['default', 'mt-0', 'mt-1', 'mt-2', 'mt-3', 'mt-4', 'mt-5']
+      meta:enum:
+        default: "Default"
+        mt-0: "Margin Top 0"
+        mt-1: "Margin Top 1"
+        mt-2: "Margin Top 2"
+        mt-3: "Margin Top 3"
+        mt-4: "Margin Top 4"
+        mt-5: "Margin Top 5"
+      examples: ['default']
+    mt_margin_bottom:
+      type: string
+      title: Margin Bottom
+      enum: ['default', 'mb-0', 'mb-1', 'mb-2', 'mb-3', 'mb-4', 'mb-5']
+      meta:enum:
+        default: "Default"
+        mb-0: "Margin Bottom 0"
+        mb-1: "Margin Bottom 1"
+        mb-2: "Margin Bottom 2"
+        mb-3: "Margin Bottom 3"
+        mb-4: "Margin Bottom 4"
+        mb-5: "Margin Bottom 5"
+      examples: ['default']
+    mt_awesome_icon:
+      type: string
+      title: Font Awesome Icon
+      description: 'The Font Awesome icon unicode (e.g., \f061 \f063). See <a href="https://fontawesome.com/icons" target="_blank">Font Awesome Icons</a> library."'
+    mt_custom_icon:
+      type: string
+      title: Styling Lists
+      description: 'Replace list-item marker'
+      enum: ['default', 'circle', 'square', 'decimal', 'decimal-leading-zero', 'lower-roman', 'upper-roman', 'lower-greek', 'lower-latin', 'upper-latin', 'armenian', 'georgian', 'lower-alpha', 'upper-alpha', 'none']
+      examples: ['default']
+    mt_extra_classes:
+      type: string
+      title: Custom CSS Classes
+      description: Add one or more Bootstrap utility classes or custom CSS classes separated by spaces (for example, 'mb-4 text-center'). Do not include the leading dot ( . ).
+
+
+
+

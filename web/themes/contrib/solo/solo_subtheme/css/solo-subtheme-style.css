@@ -1,0 +1,101 @@
+/* Add your css code here */
+/*
+Variable Definitions:
+  --r-background: Region background color. Sets the overall background color of the region wrapper.
+  --r-text: Region text color. Sets the default text color for all paragraph and inline text within the region.
+  --r-heading: Region heading color. Specifically sets the color for headings (h1, h2, h3) within the region, allowing heading color control independently from body text.
+  --r-link: Region link color. Sets the color for anchor (<a>) links within the region in their normal (non-hover) state.
+  --r-link-hover: Region link hover color. Sets the color of links within the region when hovered or focused, providing clear interactive feedback.
+  --r-border: Region border color. Sets the border color for the region, useful for visual separation of sections.
+  --r-form-background: Form background color within the region. Sets the background color specifically for input forms (e.g., login forms, search bars) within the region, enabling clear visual separation of form areas.
+  --r-menu-text: Menu link text color within the region. Sets the text color for menu links in navigation blocks or region-based menus, ensuring consistency with your theme’s navigation design.
+  --r-menu-text-hover: Menu link hover text color within the region. Sets the hover or focus color for menu link text, aiding in clear navigation feedback for users.
+  --r-menu-background: Menu link background color within the region. Sets the background color of menu links in their normal state within the region for better menu styling control.
+  --r-menu-background-hover: Menu link background hover color within the region. Sets the background color for menu links on hover/focus, ensuring clear user interaction indication.
+  --r-button-text:  Button text color within the region. Sets the text color for buttons within the region (e.g., call-to-action buttons, form submit buttons).
+  --r-button-text-hover: Button text hover color within the region. Sets the text color for buttons when hovered/focused, providing interactive feedback.
+  --r-button-background: Button background color within the region. Sets the background color for buttons in their normal state, aligning them visually with your design system.
+  --r-button-background-hover:  Button background hover color within the region. Sets the background color for buttons on hover/focus, improving interactivity and user experience.
+*/
+
+/*
+Region names, each region wrapper has an ID that starts with solo-.
+The page wrapper also has the class .solo-page, so you can use .solo-page or #solo-page-wrapper
+#solo-page-wrapper {}
+#solo-primary-sidebar-menu {}
+#solo-fixed-search-block {}
+#solo-popup-login-block {}
+#solo-header {}
+#solo-primary-menu {}
+#solo-welcome-text {}
+
+#solo-top-container {}
+#solo-top-box-first {}
+#solo-top-box-second {}
+#solo-top-box-third {}
+
+#solo-status-messages {}
+#solo-breadcrumb {}
+#solo-page-title {}
+
+#solo-main-container {}
+#solo-sidebar-box-first {}
+#solo-sidebar-box-main {}
+#solo-sidebar-box-second {}
+
+#solo-bottom-container {}
+#solo-bottom-box-first {}
+#solo-bottom-box-second {}
+#solo-bottom-box-third {}
+#solo-bottom-box-fourth {}
+
+#solo-footer-container {}
+#solo-footer-box-first {}
+#solo-footer-box-second {}
+#solo-footer-box-third {}
+
+#solo-footer-menu {}
+#solo-copyright {}
+
+Examples:
+
+#solo-page-wrapper {
+  background-color: var(--r-background);
+  color: var(--r-text);
+  border-color: var(--r-border);
+}
+
+h1, h2, h3 {
+  color: var(--r-heading);
+}
+
+a:not(li.solo-menu-tree__item a) {
+  color: var(--r-link);
+  color: var(--r-link-hover);
+}
+
+input:not(.button) {
+  background-color: var(--r-form-background);
+}
+
+li.solo-menu-tree__item a {
+  color: var(--r-menu-text);
+  background-color: var(--r-menu-background);
+}
+
+li.solo-menu-tree__item a:hover {
+  color: var(--r-menu-text-hover);
+  background-color: var(--r-menu-background-hover);
+}
+
+button:not(li.solo-menu-tree__item button) {
+  color: var(--r-button-text);
+  background-color: var(--r-button-background);
+}
+
+button:not(li.solo-menu-tree__item button):hover {
+  color: var(--r-button-text-hover);
+  background-color: var(--r-button-background-hover);
+}
+https://docs.flashwebcenter.com/solo/color-scheme-rules
+*/

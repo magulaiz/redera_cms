@@ -1,0 +1,214 @@
+/**
+ * @file
+ * Visual styles for hero component.
+ */
+.container .mt-canvas-hero .container {
+  padding-left: 0;
+  padding-right: 0;
+}
+@media (min-width: 1200px) and (max-width: 1499px) {
+  .container .mt-canvas-hero .container {
+      padding-left: 15px;
+      padding-right: 15px;
+  }
+}
+@media (min-width: 1200px) and (max-width: 1499px) {
+  .mt-canvas-hero .order-lg-1.hero-column-first {
+    padding-left: 0;
+  }
+  .mt-canvas-hero .order-lg-2.hero-column-first {
+    padding-right: 0;
+  }
+  .mt-canvas-hero .order-lg-2.hero-column-second {
+    padding-right: 0;
+  }
+  .mt-canvas-hero .order-lg-1.hero-column-second {
+    padding-left: 0;
+  }
+}
+@media (max-width: 991px) {
+  .mt-canvas-hero .hero-column-first {
+    margin-bottom: 3rem;
+  }
+  .mt-canvas-hero .hero-column-second {
+    margin-bottom: 3rem;
+  }
+}
+@media (min-width: 992px) {
+  .mt-canvas-hero>.content.two-columns.align-items-end .hero-column-first {
+    margin-bottom: 70px;
+  }
+}
+.mt-canvas-hero>h2+.content.align-items-center {
+  padding: 0;
+  margin-top: -55px;
+}
+.mt-canvas-hero .field--name-field-mt-hero-v2-title {
+  margin-bottom: 30px;
+  font-size: 46px;
+  line-height: 1.2;
+  font-weight: 700;
+  color: var(--mt-color-high-contrast);
+}
+.mt-canvas-hero .field--name-field-mt-hero-v2-title .typed-cursor {
+  font-size: 53px;
+}
+@media (min-width: 992px) {
+  .mt-canvas-hero .field--name-field-mt-hero-v2-title.mt-typing-animation-enabled {
+      min-height: 185px;
+  }
+}
+@media (min-width: 992px) and (max-width: 1199px) {
+  .mt-canvas-hero .col-lg-6 .field--name-field-mt-hero-v2-title.mt-typing-animation-enabled {
+      min-height: 130px;
+  }
+}
+@media (min-width: 1200px) {
+  .mt-canvas-hero>.content.align-items-end.one-column {
+      padding: 40px 0 0;
+  }
+  .mt-canvas-hero>.content.align-items-end {
+      padding: 40px 0 0;
+  }
+  .banner__section .mt-canvas-hero>.content.align-items-end,
+  .hero__section .mt-canvas-hero>.content.align-items-end {
+    padding: 30px 0 0;
+  }
+  .mt-canvas-hero .field--name-field-mt-hero-v2-title {
+    font-size: 72px;
+  }
+  .mt-canvas-hero .one-column .col-lg-12 .field--name-field-mt-hero-v2-title,
+  .mt-canvas-hero .one-column .col-lg-12 .field--name-field-mt-hero-v2-description,
+  .mt-canvas-hero .one-column .col-lg-12 .field--name-field-mt-hero-v2-note {
+    max-width: 66%;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .mt-canvas-hero .field--name-field-mt-hero-v2-title.mt-typing-animation-enabled {
+    min-height: 265px;
+  }
+  .mt-canvas-hero .col-lg-6.hero-column-first.order-lg-2 {
+    padding-left: 40px;
+  }
+}
+@media (min-width: 1440px) {
+  .mt-canvas-hero .field--name-field-mt-hero-v2-title.mt-typing-animation-enabled {
+    min-height: 265px;
+  }
+  .mt-canvas-hero .col-lg-4 .field--name-field-mt-hero-v2-title.mt-typing-animation-enabled {
+    min-height: 350px;
+  }
+}
+@media (max-width: 575px) {
+  .mt-canvas-hero .field--name-field-mt-hero-v2-title {
+    font-size: 35px;
+  }
+  .mt-canvas-hero .field--name-field-mt-hero-v2-title .typed-cursor {
+    font-size: 34px;
+  }
+  .mt-canvas-hero .field--name-field-mt-hero-v2-image {
+    margin-left: -30px;
+    margin-right: -30px;
+  }
+  .mt-canvas-hero .overlay-container {
+    overflow: revert;
+  }
+  .container .mt-canvas-hero .container .field--name-field-mt-hero-v2-image {
+    margin-left: -15px;
+    margin-right: -15px;
+  }
+}
+.headings-wide-spacing-enabled .mt-canvas-hero .field--name-field-mt-hero-v2-title {
+  letter-spacing: var(--mt-headings-letter-spacing);
+  text-transform: uppercase;
+}
+.mt-canvas-hero .field--name-field-mt-hero-v2-description {
+  margin-bottom: 15px;
+}
+.mt-canvas-hero .field--name-field-mt-hero-v2-description>h1:first-child,
+.mt-canvas-hero .field--name-field-mt-hero-v2-description>h2:first-child,
+.mt-canvas-hero .field--name-field-mt-hero-v2-description>h3:first-child,
+.mt-canvas-hero .field--name-field-mt-hero-v2-description>h4:first-child,
+.mt-canvas-hero .field--name-field-mt-hero-v2-description>h5:first-child,
+.mt-canvas-hero .field--name-field-mt-hero-v2-description>h6:first-child {
+  margin-top: 0;
+  margin-bottom: 10px;
+}
+@media (min-width: 1200px) {
+  .mt-canvas-hero .field--name-field-mt-hero-v2-description {
+    margin-bottom: 25px;
+    font-size: 24px;
+    font-weight: 500;
+  }
+  .mt-canvas-hero .one-column .field--name-field-mt-hero-v2-description {
+    margin-bottom: 25px;
+  }
+}
+.mt-canvas-hero .field--name-field-mt-hero-v2-description p {
+  margin-bottom: 15px;
+  margin-top: 0;
+}
+@media (min-width: 1200px) {
+  .mt-canvas-hero .field--name-field-mt-hero-v2-description p {
+    margin-bottom: 25px;
+  }
+}
+.mt-canvas-hero .field--name-field-mt-hero-v2-description p:last-child {
+  margin-bottom: 0;
+}
+.mt-canvas-hero .field--name-field-mt-hero-v2-note {
+  font-size: 12px;
+  opacity: 0.65;
+}
+.mt-canvas-hero .one-column .field--name-field-mt-hero-v2-action {
+  margin-bottom: 10px;
+}
+@media (max-width: 575px) {
+  .mt-canvas-hero .field--name-field-mt-hero-v2-action .mt-button a {
+    display: block;
+  }
+  .mt-canvas-hero .field--name-field-mt-hero-v2-action .mt-button+.mt-button {
+    margin-left: 0;
+  }
+}
+/*override list style*/
+.mt-canvas-hero .list--fa-star li:before,
+.mt-canvas-hero .list--fa-caret-right li:before,
+.mt-canvas-hero .list--fa-plus li:before,
+.mt-canvas-hero .list--fa-square li:before,
+.mt-canvas-hero .list--fa-check li:before,
+.mt-canvas-hero .list--fa-check-circle li:before {
+  position: relative;
+  top: -1px;
+  padding-right: 10px;
+}
+.mt-canvas-hero .list--fa-star li,
+.mt-canvas-hero .list--fa-plus li,
+.mt-canvas-hero .list--fa-square li,
+.mt-canvas-hero .list--fa-caret-right li,
+.mt-canvas-hero .list--fa-check li,
+.mt-canvas-hero .list--fa-check-circle li {
+  padding-left: 0;
+  font-size: 18px;
+  font-weight: 400;
+}
+/* utility */
+.mt--image-circle .mt-canvas-hero .one-column .overlay-container img {
+  border-radius: 100%;
+  max-width: 220px;
+}
+.mt--image-circle .mt-canvas-hero .one-column.image-first .mb-4.pb-5 {
+  margin-bottom: 0 !important;
+  padding-bottom: 30px !important;
+}
+.mt--image-circle .mt-canvas-hero .one-column.image-first .field--name-field-mt-hero-v2-title {
+  margin-top: 0;
+}
+.mt-form-hero.mt-canvas-hero .one-column .col-lg-12 .field--name-field-mt-hero-v2-title {
+  font-size: 55px;
+  max-width: 100%;
+}
+.mt-form-hero.mt-canvas-hero .one-column .col-lg-12 .field--name-field-mt-hero-v2-description {
+  font-size: 18px;
+  max-width: 100%;
+}

@@ -1,0 +1,17 @@
+name: 'Paragraph Bundle Modal'
+type: module
+description: 'Provides a modal dialog paragraph type with a trigger button, nested body and footer content, and opening animations.'
+core_version_requirement: ^11.3 || ^12
+package: 'Paragraphs Bundles'
+dependencies:
+  - drupal:options
+  - drupal:text
+  - entity_reference_revisions:entity_reference_revisions
+  - field_group:field_group
+  - paragraphs:paragraphs
+  - paragraphs_bundles:paragraphs_bundles
+
+# Information added by Drupal.org packaging script on 2026-11-28
+version: '2.2.0'
+project: 'paragraphs_bundles'
+datestamp: 1795835404

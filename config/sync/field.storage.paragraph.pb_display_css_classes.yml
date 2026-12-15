@@ -1,0 +1,23 @@
+uuid: dd8c49c4-bf4f-4edb-a76b-fbf007324fcf
+langcode: es
+status: true
+dependencies:
+  module:
+    - paragraphs
+_core:
+  default_config_hash: 67kSm1AvDDq5Ojuw_CUmDumVIjyXEWbCB3TUHHE1G1s
+id: paragraph.pb_display_css_classes
+field_name: pb_display_css_classes
+entity_type: paragraph
+type: string
+settings:
+  max_length: 255
+  case_sensitive: true
+  is_ascii: false
+module: core
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

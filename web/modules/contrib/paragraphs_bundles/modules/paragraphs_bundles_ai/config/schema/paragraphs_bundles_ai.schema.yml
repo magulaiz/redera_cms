@@ -1,0 +1,118 @@
+# WITHOUT A SCHEMA ENTRY, SHIPPED CONFIG IS NOT TRANSLATABLE AT ALL, and
+# nothing says so. `locale` collects a module's config/install strings only for
+# schema elements typed `label` or `text`; config with no schema is skipped in
+# silence, and a kernel test with strict schema checking is the only thing that
+# ever complains. The briefs below shipped for one afternoon with no entry here
+# — 32 sections of English that no site could translate.
+paragraphs_bundles_ai.briefs:
+  type: config_object
+  label: 'Best-practice briefs, per section'
+  mapping:
+    briefs:
+      type: sequence
+      label: Briefs
+      # Keyed by paragraph bundle machine name. A sequence rather than a fixed
+      # mapping because a site may add a brief for a bundle this module has
+      # never heard of, which is the whole point of it being config.
+      sequence:
+        type: mapping
+        label: Brief
+        mapping:
+          category:
+            # The maintainer's own grouping, by what a person is trying to
+            # BUILD. `label` because it is one short line.
+            type: label
+            label: 'Category'
+          good_for:
+            type: label
+            label: 'What it is good for'
+          practices:
+            # `text`, NOT `label`: these are many lines, and `label` is the
+            # single-line type. Both are translatable; only `text` keeps the
+            # newlines the panel splits on.
+            type: text
+            label: 'Best practices'
+          # TWO FORMS, BECAUSE ONE FILE HAS TO STAY EASY TO EDIT BY HAND.
+          # The maintainer, 2026-09-20: "we must be flexible and easy for us so
+          # I can go in one place and update the text without any trouble."
+          #
+          #   prompt:   one example, for a section that needs only one.
+          #   prompts:  named variants, for a section that reads differently
+          #             depending on what goes inside it — a slideshow of text
+          #             is not a slideshow of images.
+          #
+          # A bundle uses whichever fits; Briefs normalises both into one list
+          # so nothing downstream has to know which was written.
+          prompt:
+            type: text
+            label: 'Example prompt'
+          prompts:
+            type: sequence
+            label: 'Example prompts, by variant'
+            sequence:
+              type: text
+              label: 'Example prompt'
+          # FEATURES SWITCHED ON BY DEFAULT, then named in the note — the
+          # maintainer, 2026-09-27: "if you dont show the user the capablities
+          # of each bundle they will never know". Display field => value, set
+          # by a person once, never chosen by the model. Strings, because a
+          # list key, a boolean and a number all arrive through a form as one.
+          features:
+            type: sequence
+            label: 'Features switched on, by display field'
+            sequence:
+              type: string
+              label: 'Value'
+
+    # WHAT GOES INSIDE AN OPEN SLOT, and it is a SEPARATE key from `briefs` on
+    # purpose. Three of these slots belong to the inner section bundles — the
+    # accordion row, the slide, the tab — which must NOT have a brief, because
+    # "has a brief" is what filters the Add dropdown and those are never chosen
+    # from a list.
+    #
+    # Only slots that accept ANY bundle appear here. Where the field itself
+    # names what it takes, the field decides and there is nothing to write
+    # down: the maintainer's rule, "if any of the parent has a child bundle,
+    # then we must use".
+    #
+    # NOT TRANSLATABLE, and that is why these are `string` rather than `label`:
+    # every value is a paragraph bundle machine name, and a translated machine
+    # name is a machine name that no longer resolves.
+    nesting:
+      type: sequence
+      label: 'What goes inside each open slot'
+      sequence:
+        type: sequence
+        label: 'The open slots on one bundle'
+        sequence:
+          type: sequence
+          label: 'Bundles that may go in one slot, best first'
+          sequence:
+            type: string
+            label: 'Paragraph bundle machine name'
+
+paragraphs_bundles_ai.presets:
+  type: config_object
+  label: 'Named looks a person can apply to a section'
+  mapping:
+    presets:
+      type: sequence
+      label: Presets
+      sequence:
+        type: mapping
+        label: Preset
+        mapping:
+          label:
+            type: label
+            label: 'What it is called'
+          values:
+            type: sequence
+            label: 'Field values'
+            sequence:
+              # Deliberately `ignore`: the keys are display field names that
+              # differ per site, and the values are whatever those fields take
+              # — a hex colour, an integer, or one of a list field's own keys.
+              # StylePresets checks each one against the real field before it
+              # is used, which is a check the schema cannot make.
+              type: ignore
+              label: Value

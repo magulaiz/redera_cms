@@ -1,0 +1,20 @@
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.pb_display_activate_looping
+    - paragraphs.paragraphs_type.carousel_bundle
+id: paragraph.carousel_bundle.pb_display_activate_looping
+field_name: pb_display_activate_looping
+entity_type: paragraph
+bundle: carousel_bundle
+label: 'Activate Looping'
+description: 'After the last slide, go back to the first, and before the first, to the last. Applies to the arrows and to autoplay.'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  on_label: 'On'
+  off_label: 'Off'
+field_type: boolean

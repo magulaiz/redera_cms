@@ -1,0 +1,10 @@
+@layer solo.utilities {
+  .solo-page .unifrakturmaguntia {
+    --solo-font-s: "UnifrakturMaguntia", cursive;
+  }
+}
+
+/* Unlayered on purpose. Font utility classes beat unlayered element rules (PB w3-modern.css headings) by class specificity, replacing the removed important flag; a layer would lose to them. */
+.solo-page .unifrakturmaguntia {
+  font-family: var(--solo-font-s);
+}

@@ -1,0 +1,22 @@
+uuid: 2e1b79c3-6c1f-4818-9ea3-1ec2f5bfa756
+langcode: es
+status: true
+dependencies:
+  module:
+    - system
+  theme:
+    - aspiration
+_core:
+  default_config_hash: fA7ObRcWFi_Z5kwoP3-ToqK4iGzyAmjjEY2JRe-iLlc
+id: aspiration_content
+theme: aspiration
+region: content
+weight: -1
+provider: null
+plugin: system_main_block
+settings:
+  id: system_main_block
+  label: 'Contenido principal de la página'
+  label_display: '0'
+  provider: system
+visibility: {  }

@@ -1,0 +1,83 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/modules/sdc/src/metadata.schema.json
+name: Icon
+status: stable
+group: Base
+description: A Font Awesome component.
+props:
+  required:
+  - mt_size
+  type: object
+  properties:
+    mt_icon_name:
+      type: string
+      title: 'Icon Name'
+      description: 'The Font Awesome icon name (e.g., fa-solid fa-house). See <a href="https://fontawesome.com/icons" target="_blank">Font Awesome Icons</a> library."'
+      examples:
+        - 'fa-solid fa-house'
+    mt_size:
+      type: string
+      title: 'Size'
+      description: 'The Font Awesome size class'
+      enum:
+        - 'fa-2xs'
+        - 'fa-xs'
+        - 'fa-sm'
+        - 'fa-lg'
+        - 'fa-xl'
+        - 'fa-2xl'
+      examples:
+        - 'fa-lg'
+    mt_padding:
+      type: string
+      title: Padding
+      enum: ['p-0', 'p-1', 'p-2', 'p-3', 'p-4', 'p-5']
+    mt_bg_color:
+      type: string
+      title: Background Color
+      enum: ['bg-transparent', 'bg-light', 'bg-dark', 'region--default-background', 'region--dark-colored-background', 'region--colored-background', 'region--accent-background', 'region--tint-background', 'region--shade-background', 'region--bright-background', 'region--pattern', 'region--dark-background']
+      meta:enum:
+        bg-transparent: Bootstrap Transparent
+        bg-light: Bootstrap Light
+        bg-dark: Bootstrap Dark
+        region--default-background: Default 
+        region--dark-colored-background: Dark Colored 
+        region--colored-background: Colored
+        region--accent-background: Accent
+        region--tint-background: Tint 
+        region--shade-background: Shade  
+        region--bright-background: Bright
+        region--pattern: Pattern 
+        region--dark-background: Dark 
+      examples: ['region--default-background']
+    mt_border_width:
+      type: string
+      title: Border Width
+      enum: ['border-1', 'border-2', 'border-3', 'border-4', 'border-5']
+      meta:enum:
+        border-1: 1
+        border-2: 2
+        border-3: 3
+        border-4: 4
+        border-5: 5
+    mt_border_color:
+      type: string
+      title: Border Color
+      enum: ['border-primary', 'border-secondary', 'border-success', 'border-danger', 'border-warning', 'border-info', 'border-light', 'border-dark', 'border-white']
+      meta:enum:
+        border-primary: Primary
+        border-secondary: Secondary
+        border-success: Success
+        border-danger: Danger
+        border-warning: Warning
+        border-info: Info
+        border-light: Light
+        border-dark: Dark
+        border-white: White
+    mt_border_radius:
+      type: string
+      title: Radius
+      enum: ['rounded-1', 'rounded-2', 'rounded-3', 'rounded-circle', 'rounded-pill']
+    mt_extra_classes:
+      type: string
+      title: Custom CSS Classes
+      description: Add one or more Bootstrap utility classes or custom CSS classes separated by spaces (for example, 'mb-4 text-center'). Do not include the leading dot ( . ).

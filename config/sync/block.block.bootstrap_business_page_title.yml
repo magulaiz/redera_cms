@@ -1,0 +1,20 @@
+uuid: b54c3e79-1259-43f8-8f7f-dc310dc0dc8a
+langcode: es
+status: true
+dependencies:
+  theme:
+    - bootstrap_business
+_core:
+  default_config_hash: DGwPfILQ8-LrN0DXZhKk3aHzYKW2BPBxlnXd6PlB48A
+id: bootstrap_business_page_title
+theme: bootstrap_business
+region: content
+weight: -15
+provider: null
+plugin: page_title_block
+settings:
+  id: page_title_block
+  label: 'Título de la página'
+  label_display: '0'
+  provider: core
+visibility: {  }

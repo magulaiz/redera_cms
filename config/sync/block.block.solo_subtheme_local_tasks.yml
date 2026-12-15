@@ -1,0 +1,22 @@
+uuid: a49e7f91-aee8-4182-bdbf-d2e486fcb32b
+langcode: es
+status: true
+dependencies:
+  theme:
+    - solo_subtheme
+_core:
+  default_config_hash: pr3QYCTcRvWFwZ4-uxct2vWlDTF_liV-1RLiNFE5a-g
+id: solo_subtheme_local_tasks
+theme: solo_subtheme
+region: content
+weight: -8
+provider: null
+plugin: local_tasks_block
+settings:
+  id: local_tasks_block
+  label: Pestañas
+  label_display: '0'
+  provider: core
+  primary: true
+  secondary: true
+visibility: {  }

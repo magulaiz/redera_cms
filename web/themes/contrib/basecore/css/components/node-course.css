@@ -1,0 +1,37 @@
+/**
+* @file
+* Visual styles for Base+'s Course content type.
+*/
+.node--view-mode-full .field--name-field-mt-crs-subheader-body {
+  font-size: 1.37rem;
+  color: var(--mt-color-base-light);
+  opacity: 0.7;
+}
+.node--type-mt-course.node--view-mode-full .field:last-child {
+  margin-bottom: 1.87rem;
+}
+.field--name-field-mt-crs-link-resources .field__label,
+.field--name-field-mt-crs-file-resources .field__label,
+.field--name-field-mt-crs-tutors .field__label {
+  font-size: calc(((var(--mt-text-size) * var(--mt-modular-ratio)) * var(--mt-modular-ratio)) * var(--mt-modular-ratio));
+  margin-top: var(--mt-text-size);
+  line-height: 1.20;
+  padding: 0;
+  margin: 20px 0 10px 0;
+  margin-top: 20px;
+  font-weight: 700;
+  color: var(--mt-color-high-contrast);
+}
+.field--name-field-mt-crs-online-enrolment .table-responsive td:nth-child(2) {
+  text-align: right;
+}
+.field--name-field-mt-crs-online-enrolment tr td:last-child {
+  font-weight: bold;
+}
+.field--name-field-mt-crs-enroll-link a {
+  min-width: 190px;
+  display: block;
+}
+view-mt-index h3 {
+  margin: 20px 0 10px 0;
+}

@@ -1,0 +1,9 @@
+{
+  "name": "morethanthemes/basecore",
+  "description": "More than Theme's Base+ theme",
+  "type": "drupal-theme",
+  "license": "GPL",
+  "support": {
+    "url": "https://morethanthemes.com"
+  }
+}

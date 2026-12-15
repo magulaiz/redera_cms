@@ -1,0 +1,53 @@
+{#
+/**
+ * @file
+ * Template for the mt-link-button component.
+ */
+#}
+{% set component_id = id is not empty ? id : 'mt-link-button-' ~ random(1000, 9999) %}
+
+{% set attributes = attributes ?: create_attribute() %}
+
+{% set classes = [
+  'mt-button',  
+  mt_size != 'default' and mt_size != 'edge-to-edge' ? 'mt-button--' ~ mt_size : null,
+  mt_style != 'solid' ? 'mt-button--' ~ mt_style : null,
+  mt_hover_style != 'default' ? 'mt-button--hover-' ~ mt_hover_style : null,
+  mt_no_wrap ? 'text-nowrap' : null,
+  'd-block',
+  mt_extra_classes,
+]%}
+
+{% set attributes = attributes.addClass(classes).setAttribute('id', component_id) %}
+
+{% if mt_custom_styles %}
+  {% set attributes = attributes.setAttribute('style', mt_custom_styles) %}
+{% endif %}
+
+{% if mt_size == 'edge-to-edge' %}
+  <div class="d-grid">
+{% endif %}
+
+<a {{ attributes }} href="{{ mt_url }}" target="{{ mt_url_action_target }}">
+  
+  {# Prefix Icon #}
+  {% if mt_icon_name and mt_icon_position == 'prefix' %}
+    <span aria-hidden="true">
+      <i class="{{ mt_icon_size }} {{ mt_icon_name }}"></i>
+    </span>
+  {% endif %}
+  
+  {{ mt_label }}
+
+  {# Postfix Icon #}
+  {% if mt_icon_name and mt_icon_position == 'postfix' %}
+    <span aria-hidden="true">
+      <i class="{{ mt_icon_size }} {{ mt_icon_name }}"></i>
+    </span>
+  {% endif %}
+
+</a>
+
+{% if mt_size == 'edge-to-edge' %}
+  </div>
+{% endif %}

@@ -1,0 +1,27 @@
+uuid: 17bcda66-5c7c-42f6-a113-927777b4a1d0
+langcode: es
+status: true
+dependencies:
+  config:
+    - system.menu.main
+  module:
+    - system
+  theme:
+    - basecore
+_core:
+  default_config_hash: HvU0ngY4kmr_1CZg_ceEd1_Ppnk3rAS2cUi9-G4V78U
+id: basecore_main_menu
+theme: basecore
+region: header
+weight: -5
+provider: null
+plugin: 'system_menu_block:main'
+settings:
+  id: 'system_menu_block:main'
+  label: 'Navegación principal'
+  label_display: '0'
+  provider: system
+  level: 1
+  depth: 1
+  expand_all_items: false
+visibility: {  }

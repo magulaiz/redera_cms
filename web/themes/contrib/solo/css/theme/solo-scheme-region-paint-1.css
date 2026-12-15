@@ -1,0 +1,8 @@
+@layer solo.schemes {
+  /* Paint these regions, gradients included. Not used by: denim-twilight. */
+  .solo-container--top,
+  .solo-container--main {
+    background-color: var(--r-background);
+    background-image: var(--r-background-image, var(--r-background)); /* a gradient in --r-background paints as an image; a plain color leaves it none */
+  }
+} /* end @layer solo.schemes */

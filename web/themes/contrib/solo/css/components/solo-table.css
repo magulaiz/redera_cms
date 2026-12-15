@@ -1,0 +1,123 @@
+/*
+ * Deprecated in 2.0, still supported: the old names below stay as
+ * second selectors so sub-themes and content that print them keep working.
+ *   solo-menu-wrapper--sticky -> solo-table__menu-wrapper--sticky
+ *   solo-table-wrapper -> solo-table__wrapper
+ */
+
+@layer solo.theme {
+  .solo-page table {
+    display: table;
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  :where(.solo-page) .solo-table__wrapper,
+  :where(.solo-page) .solo-table-wrapper {
+    border: var(--solo-px1) solid var(--r-border, var(--solo-border-default));
+  }
+
+  .solo-page table td ul {
+    margin: 0;
+  }
+
+  :where(.solo-page table td) li {
+    list-style: none;
+  }
+
+  :where(.solo-page .region-title) td {
+    text-transform: uppercase;
+  }
+
+  :where(.solo-page .region-title td) a {
+    text-transform: capitalize;
+  }
+
+  .solo-page table td,
+  .solo-page table th {
+    box-sizing: border-box;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+  }
+
+  .solo-table__wrapper,
+  .solo-table-wrapper {
+    display: flow-root;
+    max-width: 100%;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .solo-table__wrapper:not(.solo-table__menu-wrapper--sticky),
+  .solo-table-wrapper:not(.solo-menu-wrapper--sticky) {
+    overflow-x: auto;
+  }
+
+  /**
+ * Sticky tables: reachable columns beat a sticky header on small screens.
+ *
+ * A sticky table's wrapper was excluded from overflow-x: auto above, because
+ * overflow-x: auto forces overflow-y to auto, and that re-scopes the
+ * position: sticky on thead (from core's sticky-header.module.css) to the
+ * wrapper instead of the viewport - so the header stops sticking.
+ *
+ * The cost of that exclusion is worse on a phone: measured at a 305px
+ * viewport, a two-column sticky table was 461px wide inside a 239px wrapper,
+ * and html { overflow-x: hidden } then clipped the surplus. 222px of table was
+ * unreachable with no scrollbar and no way to get at it.
+ *
+ * So below the tablet breakpoint the wrapper scrolls and the header gives up
+ * stickiness; from 48rem up, where the table usually fits, the sticky header
+ * is restored and behavior is exactly as before.
+ */
+  .solo-table__wrapper.solo-table__menu-wrapper--sticky,
+  .solo-table-wrapper.solo-menu-wrapper--sticky {
+    overflow-x: auto;
+  }
+
+  @media (min-width: 48rem) {
+    .solo-table__wrapper.solo-table__menu-wrapper--sticky,
+    .solo-table-wrapper.solo-menu-wrapper--sticky {
+      overflow-x: visible;
+    }
+  }
+
+  /* stylelint-disable-next-line order/order -- this nested rule stays after the @media block; moving it changes which rule wins */
+  .solo-table__wrapper .tableresponsive-toggle-columns,
+  .solo-table-wrapper .tableresponsive-toggle-columns {
+    float: none;
+    clear: both;
+    align-items: center;
+    justify-content: flex-end;
+  }
+
+  :where(.solo-table__wrapper) .tableresponsive-toggle,
+  :where(.solo-table-wrapper) .tableresponsive-toggle {
+    display: inline-flex;
+    float: none;
+    align-items: center;
+    max-width: 100%;
+    white-space: nowrap;
+  }
+
+  :where(.solo-table__wrapper) table,
+  :where(.solo-table-wrapper) table {
+    max-width: 100%;
+    table-layout: auto;
+  }
+} /* end @layer solo.theme */
+
+/* unlayered: the !important declarations of @layer solo.theme above, moved unchanged. A layered !important
+   beats every unlayered one, so they stay unlayered and the site owner's typed !important keeps winning. */
+:where(.solo-page .region-title) td {
+  font-weight: bold !important;
+}
+
+:where(.solo-page table td) .form-type-radio,
+:where(.solo-page table td) .form-type-checkbox {
+  margin: 0 !important;
+}
+
+:where(.solo-table__wrapper) .tableresponsive-toggle,
+:where(.solo-table-wrapper) .tableresponsive-toggle {
+  margin: 0 !important;
+}

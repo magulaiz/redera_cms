@@ -1,0 +1,23 @@
+uuid: 84c2e77c-7ac9-4966-b51c-8a6acd5f91d3
+langcode: es
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.pb_display_border_color
+    - paragraphs.paragraphs_type.grid_bundle
+  module:
+    - paragraphs_bundles
+_core:
+  default_config_hash: m0SYlKv_T3-D7u5yEUc6IWlq0pkhdbCRVinFuI_kgPY
+id: paragraph.grid_bundle.pb_display_border_color
+field_name: pb_display_border_color
+entity_type: paragraph
+bundle: grid_bundle
+label: 'Border Color'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: paragraphs_bundles_rgb

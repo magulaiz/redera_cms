@@ -1,0 +1,61 @@
+# Scheme record in the shape of the apex scheme sidecar (id, name, category, mode). Palette values are copied verbatim from css/predefined/solo-deep-sea-echo.css.
+id: solo-deep-sea-echo
+name: "Deep Sea Echo"
+category: ocean_and_deep_sea
+mode: light
+description: "Light content on white, a sky blue menu bar and a white footer."
+brand:
+  primary: "#0492c2"
+  secondary: "#241571"
+  accent: "#29187f"
+  ink_light: "#002437"
+  ink_dark: "#01212c"
+categories:
+  - ocean_and_deep_sea
+css: css/predefined/solo-deep-sea-echo.css
+dependencies:
+  - solo/theme-scheme-shared
+  - solo/theme-scheme-region-rule
+  - solo/theme-scheme-control-border
+  - solo/theme-scheme-region-paint-1
+  - solo/theme-scheme-region-paint-2
+  - solo/theme-scheme-region-paint-3
+thumbnail: images/schemes/solo-deep-sea-echo.webp
+palette:
+  --sc-head-tx: "#012e3d"
+  --sc-link-tx: "#29187f"
+  --sc-link-hover-tx: "#4f35d9"
+  --sc-menu-bg: "#0492c2"
+  --sc-menu-tx: "#002437"
+  --sc-menu-hover-tx: "#404040"
+  --sc-menu-hover-bg: "#05b8f4"
+  --sc-tab-hover-tx: "#404040"
+  --sc-menu-open-tx: "#404040"
+  --sc-menu-open-bg: "#05b8f4"
+  --sc-button-bg: "#241571"
+  --sc-button-tx: "#fefdff"
+  --sc-button-hover-tx: "#241571"
+  --sc-button-hover-bg: "#fefdff"
+  --sc-main-container-bg: "linear-gradient(45deg, #ffffff, #ebfaff)"
+  --sc-top-container-bg: "linear-gradient(45deg, #ffffff, #ebfaff)"
+  --sc-fixed-search-block-bg: "linear-gradient(45deg, #ffffff, #ebfaff)"
+  --sc-popup-login-block-inner-bg: "linear-gradient(45deg, #ffffff, #ebfaff)"
+  --sc-bottom-container-bg: "linear-gradient(45deg, #ffffff, #ebfaff)"
+  --sc-footer-container-bg: "linear-gradient(45deg, #ffffff, #ebfaff)"
+  --sc-footer-menu-bg: "linear-gradient(45deg, #ffffff, #ebfaff)"
+  --sc-copyright-bg: "linear-gradient(180deg, #d8f4fe, #e5e1f9)"
+  --sc-social-fill: "#05abe3"
+  --sc-control-br: "#ccc4f4"
+  --sc-fixed-search-block-shadow: "36, 21, 113"
+  --sc-social-box-shadow: "79, 53, 217"
+  --sc-tab-hover-bg: "#05b8f4"
+  --sc-region-rule-br: "var(--solo-white)"
+page:
+  --r-border: "#53d1fb"
+  --r-background: "#f9fdff"
+  --r-text: "#01212c"
+  --solo-accent-background: "linear-gradient(to start top, #ffffff, #d8f4fe)"
+  --solo-accent-background-image: "linear-gradient(to start top, #ffffff, #d8f4fe)"
+  --solo-accent-text: "#012e3d"
+  --r-menu-text-hover: "#3e3e3e"
+  --r-menu-background-hover: "#05b8f4"

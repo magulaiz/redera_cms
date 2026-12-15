@@ -1,0 +1,27 @@
+uuid: 37fe9bd8-a211-4eeb-89fc-02a3e6505387
+langcode: es
+status: true
+dependencies:
+  config:
+    - system.menu.account
+  module:
+    - system
+  theme:
+    - solo
+_core:
+  default_config_hash: p9zWu5Y5b1mqxzlbudFVPOWGtyO0RnsDWN-OPq7faog
+id: solo_account_menu
+theme: solo
+region: header
+weight: 0
+provider: null
+plugin: 'system_menu_block:account'
+settings:
+  id: 'system_menu_block:account'
+  label: 'Menú de cuenta de usuario'
+  label_display: '0'
+  provider: system
+  level: 1
+  depth: 2
+  expand_all_items: false
+visibility: {  }

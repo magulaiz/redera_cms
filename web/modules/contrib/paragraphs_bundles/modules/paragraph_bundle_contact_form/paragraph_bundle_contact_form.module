@@ -1,0 +1,10 @@
+<?php
+
+/**
+ * @file
+ * Paragraph Bundle Contact Form module bootstrap.
+ *
+ * V2 — hooks live as OOP #[Hook] classes under src/Hook/.
+ */
+
+declare(strict_types=1);

@@ -1,0 +1,91 @@
+/**
+ * @file
+ * Paragraph Bundle Card breakpoint CSS.
+ *
+ * Scoping contract: `.paragraphs-bundles.pb-card`.
+ *
+ * Filename:     paragraph-bundle-card-pb-768.css
+ * Website:      https://www.flashwebcenter.com
+ * Developer:    Alaa Haddad https://www.alaahaddad.com
+ */
+@media (min-width: 48rem) {
+  .paragraphs-bundles.pb-card.pb-card-two-columns .pb-card-two-columns.pb-card-two-columns--l6-l6,
+  .paragraphs-bundles.pb-card.pb-card-two-columns .pb-card-two-columns.pb-card-two-columns--l4-l8,
+  .paragraphs-bundles.pb-card.pb-card-two-columns .pb-card-two-columns.pb-card-two-columns--l8-l4,
+  .paragraphs-bundles.pb-card.pb-card-two-columns .pb-card-two-columns.pb-card-two-columns--l3-l9,
+  .paragraphs-bundles.pb-card.pb-card-two-columns .pb-card-two-columns.pb-card-two-columns--l9-l3,
+  .paragraphs-bundles.pb-card.pb-card-three-columns .pb-card-three-columns.pb-card-three-columns--l4-l4-l4,
+  .paragraphs-bundles.pb-card.pb-card-three-columns .pb-card-three-columns.pb-card-three-columns--l2-l8-l2,
+  .paragraphs-bundles.pb-card.pb-card-three-columns .pb-card-three-columns.pb-card-three-columns--l2-l2-l8,
+  .paragraphs-bundles.pb-card.pb-card-three-columns .pb-card-three-columns.pb-card-three-columns--l8-l2-l2,
+  .paragraphs-bundles.pb-card.pb-card-three-columns .pb-card-three-columns.pb-card-three-columns--l3-l6-l3,
+  .paragraphs-bundles.pb-card.pb-card-three-columns .pb-card-three-columns.pb-card-three-columns--l6-l3-l3,
+  .paragraphs-bundles.pb-card.pb-card-three-columns .pb-card-three-columns.pb-card-three-columns--l3-l3-l6 {
+    grid-auto-flow: column;
+  }
+
+  .paragraphs-bundles.pb-card.pb-card-two-columns .pb-card-two-columns.pb-card-two-columns--l6-l6 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .paragraphs-bundles.pb-card.pb-card-two-columns .pb-card-two-columns.pb-card-two-columns--l4-l8 {
+    grid-template-columns: 1fr 2fr;
+  }
+
+  .paragraphs-bundles.pb-card.pb-card-two-columns .pb-card-two-columns.pb-card-two-columns--l8-l4 {
+    grid-template-columns: 2fr 1fr;
+  }
+
+  .paragraphs-bundles.pb-card.pb-card-two-columns .pb-card-two-columns.pb-card-two-columns--l3-l9 {
+    grid-template-columns: 1fr 3fr;
+  }
+
+  .paragraphs-bundles.pb-card.pb-card-two-columns .pb-card-two-columns.pb-card-two-columns--l9-l3 {
+    grid-template-columns: 3fr 1fr;
+  }
+
+  .paragraphs-bundles.pb-card.pb-card-three-columns .pb-card-three-columns.pb-card-three-columns--l4-l4-l4 {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .paragraphs-bundles.pb-card.pb-card-three-columns .pb-card-three-columns.pb-card-three-columns--l2-l8-l2 {
+    grid-template-columns: 1fr 4fr 1fr;
+  }
+
+  .paragraphs-bundles.pb-card.pb-card-three-columns .pb-card-three-columns.pb-card-three-columns--l2-l2-l8 {
+    grid-template-columns: 1fr 1fr 4fr;
+  }
+
+  .paragraphs-bundles.pb-card.pb-card-three-columns .pb-card-three-columns.pb-card-three-columns--l8-l2-l2 {
+    grid-template-columns: 4fr 1fr 1fr;
+  }
+
+  .paragraphs-bundles.pb-card.pb-card-three-columns .pb-card-three-columns.pb-card-three-columns--l3-l6-l3 {
+    grid-template-columns: 1fr 2fr 1fr;
+  }
+
+  .paragraphs-bundles.pb-card.pb-card-three-columns .pb-card-three-columns.pb-card-three-columns--l6-l3-l3 {
+    grid-template-columns: 2fr 1fr 1fr;
+  }
+
+  .paragraphs-bundles.pb-card.pb-card-three-columns .pb-card-three-columns.pb-card-three-columns--l3-l3-l6 {
+    grid-template-columns: 1fr 1fr 2fr;
+  }
+
+  .paragraphs-bundles.pb-card.pb-card-two-columns .pb-card-two-columns .paragraphs-bundles,
+  .paragraphs-bundles.pb-card.pb-card-three-columns .pb-card-three-columns .paragraphs-bundles,
+  .paragraphs-bundles.pb-card.pb-card-two-columns .pb-card-two-columns .pb-ui-inner,
+  .paragraphs-bundles.pb-card.pb-card-three-columns .pb-card-three-columns .pb-ui-inner {
+    display: flex;
+  }
+}
+
+@media (max-width: 47.99875rem) {
+  .paragraphs-bundles.pb-card.pb-card-two-columns .pb-card-two-columns.pb-u-image-top .pb-card-two-columns__right {
+    order: -1;
+  }
+
+  .paragraphs-bundles.pb-card.pb-card-two-columns .pb-card-two-columns.pb-u-image-top .pb-card-two-columns__left {
+    order: 1;
+  }
+}

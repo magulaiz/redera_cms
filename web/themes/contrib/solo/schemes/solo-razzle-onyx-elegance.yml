@@ -1,0 +1,58 @@
+# Scheme record in the shape of the apex scheme sidecar (id, name, category, mode). Palette values are copied verbatim from css/predefined/solo-razzle-onyx-elegance.css.
+id: solo-razzle-onyx-elegance
+name: "Razzle Onyx Elegance"
+category: bold_and_dramatic_colors
+mode: mixed
+description: "Light content on white, a pink menu bar and a deep violet footer."
+brand:
+  primary: "#e52b50"
+  secondary: "#e31c44"
+  accent: "#7d2aa7"
+  ink_light: "#19040b"
+  ink_dark: "#17081f"
+categories:
+  - bold_and_dramatic_colors
+css: css/predefined/solo-razzle-onyx-elegance.css
+dependencies:
+  - solo/theme-scheme-shared
+  - solo/theme-scheme-multi-span
+  - solo/theme-scheme-region-paint-1
+  - solo/theme-scheme-region-paint-2
+  - solo/theme-scheme-region-paint-3
+thumbnail: images/schemes/solo-razzle-onyx-elegance.webp
+palette:
+  --sc-head-tx: "#a952d4"
+  --sc-link-tx: "#7d2aa7"
+  --sc-link-hover-tx: "#69238c"
+  --sc-menu-bg: "#e52b50"
+  --sc-menu-tx: "#19040b"
+  --sc-menu-hover-tx: "#fff"
+  --sc-menu-hover-bg: "#ae164e"
+  --sc-tab-hover-tx: "#fff"
+  --sc-menu-open-tx: "#fff"
+  --sc-menu-open-bg: "#ae164e"
+  --sc-button-bg: "#e31c44"
+  --sc-button-tx: "#fefbfb"
+  --sc-button-hover-tx: "#d91b41"
+  --sc-button-hover-bg: "#fdf0f2"
+  --sc-main-container-bg: "linear-gradient(135deg, #faf5fd, #fef8fa)"
+  --sc-top-container-bg: "linear-gradient(180deg, #e52b50, #e3256b)"
+  --sc-fixed-search-block-bg: "linear-gradient(135deg, #faf5fd, #fef8fa)"
+  --sc-popup-login-block-inner-bg: "linear-gradient(135deg, #faf5fd, #fef8fa)"
+  --sc-bottom-container-bg: "linear-gradient(180deg, #0d0412, #17030a)"
+  --sc-footer-container-bg: "linear-gradient(180deg, #0d0412, #17030a)"
+  --sc-footer-menu-bg: "linear-gradient(180deg, #0d0412, #17030a)"
+  --sc-copyright-bg: "linear-gradient(180deg, #030104, #0f0205)"
+  --sc-social-fill: "#5f207e"
+  --sc-control-br: "#d8b1ec"
+  --sc-fixed-search-block-shadow: "24, 8, 31"
+  --sc-social-box-shadow: "224, 191, 239"
+page:
+  --r-border: "#f9d2da"
+  --r-background: "#faf5fd"
+  --r-text: "#17081f"
+  --solo-accent-background: "linear-gradient(0deg, #220b2d, #0d0412)"
+  --solo-accent-background-image: "linear-gradient(0deg, #220b2d, #0d0412)"
+  --solo-accent-text: "#ad5ad6"
+  --r-menu-text-hover: "#fff"
+  --r-menu-background-hover: "#ae164e"

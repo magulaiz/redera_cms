@@ -1,0 +1,9 @@
+  {% if page.breadcrumb and not is_front %}
+    <!-- Start: Breadcrumb -->
+    <div id="solo-breadcrumb" class="solo-outer solo-container--single breadcrumb{{ classes_breadcrumb ? ' ' ~ classes_breadcrumb }}" {{ attributes_breadcrumb }}>
+      <div id="solo-breadcrumb-inner" class="solo-inner solo-col solo-col-1 solo-fade-target solo-breadcrumb__inner">
+        {{ page.breadcrumb }}
+      </div>
+    </div>
+    <!-- End: Breadcrumb -->
+  {% endif %}

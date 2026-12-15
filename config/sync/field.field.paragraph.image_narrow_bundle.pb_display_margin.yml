@@ -1,0 +1,23 @@
+uuid: 3b351da4-5551-4633-a31f-07246f25e8cc
+langcode: es
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.pb_display_margin
+    - paragraphs.paragraphs_type.image_narrow_bundle
+  module:
+    - options
+_core:
+  default_config_hash: Ofb3rOLrmYo-sjyHw4PbBuhx28Qt-CXa92flOSOqSD4
+id: paragraph.image_narrow_bundle.pb_display_margin
+field_name: pb_display_margin
+entity_type: paragraph
+bundle: image_narrow_bundle
+label: Margin
+description: 'Incorporate pre-set custom CSS classes.'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: list_string

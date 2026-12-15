@@ -1,0 +1,27 @@
+uuid: a5d86d85-c9b8-43ad-89bf-6d63f8d0e2f0
+langcode: es
+status: true
+dependencies:
+  config:
+    - system.menu.main
+  module:
+    - system
+  theme:
+    - bootstrap_business
+_core:
+  default_config_hash: YdjN2K73iVNrcCnrTPnhVarcyyCWE3Jqby5u4NvWQKU
+id: bootstrap_business_main_menu
+theme: bootstrap_business
+region: header_first
+weight: -22
+provider: null
+plugin: 'system_menu_block:main'
+settings:
+  id: 'system_menu_block:main'
+  label: 'Navegación principal'
+  label_display: '0'
+  provider: system
+  level: 1
+  depth: 1
+  expand_all_items: false
+visibility: {  }

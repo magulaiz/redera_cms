@@ -1,0 +1,98 @@
+@layer solo.theme {
+  .cke,
+  .cke_inner,
+  .cke_top,
+  .cke_bottom,
+  .cke_contents {
+    border-radius: 0;
+    background-color: var(--r-background);
+    box-shadow: none;
+  }
+
+  .ck-editor__top,
+  .cke_top {
+    border-start-start-radius: var(--solo-px6);
+    border-start-end-radius: var(--solo-px6);
+    border-end-start-radius: 0;
+    border-end-end-radius: 0;
+  }
+
+  .ck-editor__main,
+  .cke_bottom {
+    border-start-start-radius: 0;
+    border-start-end-radius: 0;
+    border-end-start-radius: var(--solo-px6);
+    border-end-end-radius: var(--solo-px6);
+  }
+
+  :where(.text-format-wrapper) > .solo-form__element-container {
+    border-radius: var(--solo-px6);
+    font-size: var(--solo-px14);
+    margin-block: var(--solo-px8) auto;
+    margin-inline: auto;
+    padding-block: var(--solo-px8);
+    padding-inline: var(--solo-px16);
+  }
+
+  :where(.ck-rounded-corners .ck.ck-editor__top .ck-sticky-panel) .ck-toolbar,
+  :where(.ck.ck-editor__top .ck-sticky-panel) .ck-toolbar.ck-rounded-corners,
+  :where(.ck.ck-editor__main) > .ck-editor__editable.ck-rounded-corners,
+  :where(.ck-rounded-corners .ck.ck-editor__top .ck-sticky-panel) .ck-toolbar {
+    border: 0;
+  }
+
+  .filter-guidelines-item {
+    font-size: var(--solo-px13);
+  }
+
+  :where(.ck.ck-toolbar.ck-toolbar_grouping) > .ck-toolbar__items {
+    flex-wrap: wrap;
+  }
+} /* end @layer solo.theme */
+
+/* unlayered: the !important declarations of @layer solo.theme above, moved unchanged. A layered !important
+   beats every unlayered one, so they stay unlayered and the site owner's typed !important keeps winning. */
+.cke,
+.cke_inner,
+.cke_top,
+.cke_bottom,
+.cke_contents {
+  border: none !important;
+}
+
+.cke {
+  width: auto !important;
+}
+
+.ck-editor__top,
+.cke_top {
+  border: var(--solo-px1) solid var(--r-border, var(--solo-border-default)) !important;
+}
+
+.cke_contents {
+  border: var(--solo-px1) solid var(--r-border, var(--solo-border-default)) !important;
+}
+
+.ck-editor__main,
+.cke_bottom {
+  border: var(--solo-px1) solid var(--r-border, var(--solo-border-default)) !important;
+  border-block-start: none !important;
+}
+
+:where(.text-format-wrapper) > .solo-form__element-container {
+  border: var(--solo-px1) solid var(--r-border, var(--solo-border-default)) !important;
+  background-color: var(--r-background) !important;
+}
+
+.cke_top,
+.cke_bottom,
+.cke_contents,
+:where(.text-format-wrapper) > .solo-form__element-container {
+  border-color: var(--r-border, var(--solo-border-default)) !important;
+}
+
+.ck-reset_all:not(.ck-reset_all-excluded *),
+.ck.ck-reset_all {
+  color: var(--r-text) !important;
+  background-color: var(--r-background) !important;
+}

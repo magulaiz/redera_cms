@@ -1,0 +1,6 @@
+services:
+  Drupal\paragraph_bundle_link\Hook\PblThemeHook: {}
+
+  Drupal\paragraph_bundle_link\Hook\PblHelpHook:
+    arguments:
+      - '@paragraphs_bundles.readme_help_renderer'

@@ -1,0 +1,31 @@
+@layer solo.base {
+  body {
+    font-style: normal;
+  }
+}
+
+/* cinzel-700 - latin_latin-ext */
+@font-face {
+  font-family: Cinzel;
+  src: url("../font-files/cinzel/cinzel-v26-latin_latin-ext-700.woff2") format("woff2"); /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap; /* Check https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display for other options. */
+}
+
+/* cinzel-regular - latin_latin-ext */
+@font-face {
+  font-family: Cinzel;
+  src: url("../font-files/cinzel/cinzel-v26-latin_latin-ext-regular.woff2") format("woff2"); /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap; /* Check https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display for other options. */
+}
+/* cinzel-900 - latin_latin-ext */
+@font-face {
+  font-family: Cinzel;
+  src: url("../font-files/cinzel/cinzel-v26-latin_latin-ext-900.woff2") format("woff2"); /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap; /* Check https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display for other options. */
+}

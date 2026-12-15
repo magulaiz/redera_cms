@@ -1,0 +1,47 @@
+/**
+ * @file
+ * Paragraph Bundle Card text section.
+ *
+ * Scoping contract: `.paragraphs-bundles.pb-card.pb-card-text-section`.
+ *
+ * Filename:     paragraph-bundle-text-section.css
+ * Website:      https://www.flashwebcenter.com
+ * Developer:    Alaa Haddad https://www.alaahaddad.com
+ */
+
+.paragraphs-bundles.pb-card.pb-card-text-section .pb-card-text-section__inner > div,
+.paragraphs-bundles.pb-card.pb-card-text-section .pb-card-text-section__inner > a > div {
+  background-color: var(--pb-bg);
+}
+
+.paragraphs-bundles.pb-card.pb-card-text-section .pb-card-text-section__inner > div:hover,
+.paragraphs-bundles.pb-card.pb-card-text-section .pb-card-text-section__inner > a > div:hover {
+  background-color: var(--pb-bg-h, var(--pb-bg));
+}
+
+/* Link display "Button under the body": the theme's .button gives the look;
+ * PB only separates it from the body. */
+.paragraphs-bundles.pb-card.pb-card-text-section .pb-card-text-section__action {
+  margin-block: 1rem 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .paragraphs-bundles.pb-card.pb-card-text-section .pb-card-text-section__inner > div,
+  .paragraphs-bundles.pb-card.pb-card-text-section .pb-card-text-section__inner > a > div {
+    transition: none;
+  }
+}
+
+@media (prefers-contrast: more) {
+  /* Text section hover uses dynamic CSS vars on inner shell. */
+}
+
+@media (forced-colors: active) {
+  /* Forced-colors inherits from theme bridge variables. */
+}
+
+@media print {
+  .paragraphs-bundles.pb-card.pb-card-text-section .pb-card-text-section__inner > a > div:hover {
+    background-color: var(--pb-bg);
+  }
+}

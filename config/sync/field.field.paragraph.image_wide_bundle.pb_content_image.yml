@@ -1,0 +1,31 @@
+uuid: 36743d4a-c055-482f-a796-14b0b1e160cf
+langcode: es
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.pb_content_image
+    - media.type.pb_media_image
+    - paragraphs.paragraphs_type.image_wide_bundle
+_core:
+  default_config_hash: te0GhuJUobJmNXpQP7D-IbvjyBo_duERj1v6NNXEgVc
+id: paragraph.image_wide_bundle.pb_content_image
+field_name: pb_content_image
+entity_type: paragraph
+bundle: image_wide_bundle
+label: Imagen
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:media'
+  handler_settings:
+    target_bundles:
+      pb_media_image: pb_media_image
+    sort:
+      field: _none
+      direction: ASC
+    auto_create: false
+    auto_create_bundle: ''
+field_type: entity_reference

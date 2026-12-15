@@ -1,0 +1,27 @@
+uuid: 58f974b4-d7fd-40d9-b364-311fd0f33dba
+langcode: es
+status: true
+dependencies:
+  config:
+    - system.menu.footer
+  module:
+    - system
+  theme:
+    - bootstrap_business
+_core:
+  default_config_hash: ce_cc-srfizYJfu0w5FMGxbEvOQsA46Ks82IG5cwFQc
+id: bootstrap_business_footer
+theme: bootstrap_business
+region: footer
+weight: -8
+provider: null
+plugin: 'system_menu_block:footer'
+settings:
+  id: 'system_menu_block:footer'
+  label: 'Menú del pie'
+  label_display: '0'
+  provider: system
+  level: 1
+  depth: 0
+  expand_all_items: false
+visibility: {  }

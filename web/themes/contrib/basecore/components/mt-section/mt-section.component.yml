@@ -1,0 +1,136 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/modules/sdc/src/metadata.schema.json
+name: Section
+status: stable
+group: Layout
+description: 'A Bootstrap 5 section with built-in column configurations.'
+props:
+  type: object
+  required:
+    - mt_layout
+    - mt_layout_breakpoint
+    - mt_bg_color
+    - mt_container_type
+    - mt_gutter_size
+  properties:
+    mt_layout:
+      type: string
+      title: Column Layout
+      enum: ['one-col', 'two-col-6-6', 'two-col-4-8', 'two-col-8-4' , 'two-col-3-9' , 'two-col-9-3', 'three-col-4-4-4', 'three-col-6-3-3', 'three-col-3-6-3', 'three-col-2-8-2', 'three-col-3-3-6', 'four-col-3-3-3-3']
+      meta:enum:
+        one-col: "100"
+        two-col-6-6: "50-50"
+        two-col-4-8: "33-67"
+        two-col-8-4: "67-33"
+        two-col-3-9: "25-75"
+        two-col-9-3: "75-25"
+        three-col-4-4-4: "33-33-33"
+        three-col-6-3-3: "50-25-25"
+        three-col-3-6-3: "25-50-25"
+        three-col-2-8-2: "17-67-17"
+        three-col-3-3-6: "25-25-50"
+        four-col-3-3-3-3: "25-25-25-25"
+      examples: ['one-col']
+    mt_layout_breakpoint:
+      type: string
+      title: Mobile Breakpoint
+      enum: ['xl', 'lg', 'md']
+      meta:enum:
+        xl: "Extra large ≥1200px"
+        lg: "Large ≥992px"
+        md: "Medium ≥768px"
+      examples: ['md']
+      description: Select the screen width below which all columns will stack vertically (100% width). Above this breakpoint, the selected column layout is preserved.
+    mt_container_type:
+      type: string
+      title: Container Width
+      enum: ['container', 'container-fluid']
+      meta:enum:
+        container: Container
+        container-fluid: Container Fluid
+      examples: ['container']
+    mt_gutter_size:
+      type: string
+      title: Horizontal Gutter Size
+      enum: ['gx-0', 'gx-1', 'gx-2', 'gx-3', 'gx-4', 'gx-5']
+      meta:enum:
+        'gx-0': No gutters
+        'gx-1': 1
+        'gx-2': 2
+        'gx-3': 3
+        'gx-4': 4
+        'gx-5': 5
+      examples: ['gx-3']
+    mt_margin_y:
+      type: string
+      title: Vertical Margin
+      enum: ['my-0', 'my-3', 'my-5']
+      examples: ['my-0']
+    mt_padding_y:
+      type: string
+      title: Vertical Padding
+      enum: ['py-0', 'py-3', 'py-5']
+      examples: ['py-3']
+    mt_col1_order:
+      type: string
+      title: First column mobile order
+    mt_col2_order:
+      type: string
+      title: Second column mobile order
+    mt_col3_order:
+      type: string
+      title: Third column mobile order
+    mt_col4_order:
+      type: string
+      title: Forth column mobile order
+      description: Sets the display order of all columns below the selected Mobile Breakpoint. Lower values appear first. Leave order fields for unused columns empty.
+    mt_bg_color:
+      type: string
+      title: Background Color
+      enum: ['bg-transparent', 'bg-light', 'bg-dark', 'region--default-background', 'region--dark-colored-background', 'region--colored-background', 'region--accent-background', 'region--tint-background', 'region--shade-background', 'region--bright-background', 'region--pattern', 'region--dark-background']
+      meta:enum:
+        bg-transparent: Bootstrap Transparent
+        bg-light: Bootstrap Light
+        bg-dark: Bootstrap Dark
+        region--default-background: Default 
+        region--dark-colored-background: Dark Colored 
+        region--colored-background: Colored
+        region--accent-background: Accent
+        region--tint-background: Tint 
+        region--shade-background: Shade  
+        region--bright-background: Bright
+        region--pattern: Pattern 
+        region--dark-background: Dark 
+      examples: ['region--default-background']
+    border_color:
+      type: string
+      title: Border Color
+      enum: ['border-primary', 'border-secondary', 'border-success', 'border-danger', 'border-warning', 'border-info', 'border-light', 'border-dark', 'border-white']
+      meta:enum:
+        border-primary: Primary
+        border-secondary: Secondary
+        border-success: Success
+        border-danger: Danger
+        border-warning: Warning
+        border-info: Info
+        border-light: Light
+        border-dark: Dark
+        border-white: White
+    border_radius:
+      type: string
+      title: Border Radius
+      enum: ['rounded-1', 'rounded-2', 'rounded-3', 'rounded-circle', 'rounded-pill']
+    mt_extra_classes:
+      type: string
+      title: Custom CSS Classes
+      description: Add one or more Bootstrap utility classes or custom CSS classes separated by spaces (for example, 'mb-4 text-center'). Do not include the leading dot ( . ).
+    
+
+slots:
+  col_1:
+    title: Add Content
+  col_2:
+    title: Add Content
+  col_3:
+    title: Add Content
+  col_4:
+    title: Add Content

@@ -1,0 +1,59 @@
+/**
+* @file
+* Visual styles for Base+'s faculty content type.
+*/
+.page-node-type-mt-faculty .node--view-mode-full .field--name-field-mt-fclt-academic-title,
+.node--view-mode-teaser .field--name-field-mt-fclt-academic-title {
+  font-size: 1.25rem;
+  line-height: 1.20;
+  padding: 0;
+  margin: 0 0 0.625rem 0;
+}
+.page-node-type-mt-faculty .field--name-field-mt-fclt-academic-title,
+.node--view-mode-teaser .field--name-field-mt-fclt-academic-title {
+  color: var(--mt-color-base-light);
+  opacity: 0.7;
+  /*color: #6c6c6c;*/
+}
+.field--name-field-mt-fclt-cv .field__label,
+.field--name-field-mt-fclt-social .field__label,
+.field--name-field-mt-fclt-contact-info .field__label,
+.field--name-field-mt-fclt-publications .field__label,
+.field--name-field-mt-fclt-links .field__label,
+.field--name-field-mt-crs-link-resources .field__label {
+  font-size: calc(((var(--mt-text-size) * var(--mt-modular-ratio)) * var(--mt-modular-ratio)) * var(--mt-modular-ratio));
+  margin-top: var(--mt-text-size);
+  line-height: 1.20;
+  padding: 0;
+  margin: 20px 0 10px 0;
+  margin-top: 20px;
+  font-weight: 700;
+  color: var(--mt-color-high-contrast);
+}
+.field--name-field-mt-fclt-social .field__items {
+  margin-top: 0.938rem;
+}
+.field--name-field-mt-fclt-social .field__item {
+  display: inline-block;
+  margin-right: 0.938rem;
+}
+.field--name-field-mt-fclt-social .fontawesome-icon > svg{
+  font-size: 2em;
+}
+.field--name-field-mt-fclt-publications .field__items,
+.field--name-field-mt-fclt-links .field__items {
+  padding-left: 2.5rem;
+}
+.field--name-field-mt-fclt-publications .field__item,
+.field--name-field-mt-fclt-links .field__item {
+  display: list-item;
+}
+.node--view-mode-teaser .field--name-field-mt-fclt-body {
+  margin-bottom: 0.938rem;
+}
+.node--view-mode-teaser .field--name-field-mt-fclt-body p:last-child {
+  padding-bottom: 0;
+}
+.node--view-mode-teaser .field--name-field-mt-fclt-academic-title {
+  margin-bottom: 10px;
+}

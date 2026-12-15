@@ -1,0 +1,124 @@
+/**
+ * @file
+ * Paragraph Bundle Content - APEX Theme layout overrides.
+ *
+ * Mirrors Solo pb_content behaviour using APEX region markup
+ * (#main-container, .apex-main__inner, .apex-main__slot-inner--content).
+ */
+.page-node-type-pb-content #main-container.apex-main {
+  width: 100%;
+  margin-inline: auto;
+}
+
+.page-node-type-pb-content #main-container-inner.apex-main__inner {
+  gap: 0;
+  padding: 0;
+  margin-block: 0;
+  margin-inline: auto;
+  max-inline-size: none;
+}
+
+.page-node-type-pb-content {
+  :is(
+    /* Blocks, titles, and nav inside the content slot. Core's contextual-links
+       wrapper (div.contextual) is a direct child of every <nav> block: sized
+       here it spread over the menu and swallowed its clicks when logged in. */
+    .apex-main__slot-inner--content :is(
+      .region > nav > :not(.contextual),
+      .pb-slideshow__title,
+      .pb-content__title,
+      /* The kicker and lede print beside the title (G1/G2) and follow the same node width. */
+      .pb-content__kicker,
+      .pb-content__lede,
+      .region > .apex-block:not(.block-system-main-block)
+    ),
+
+    /* Non-paragraph fields in the full node view */
+    .node--view-mode-full > .node__content > *:not(.paragraphs-bundles, .contextual),
+
+    /* A link section placed straight on the page has no inner wrapper of its own */
+    .node--view-mode-full > .node__content > .paragraphs-bundles.pb-link-section,
+
+    /* Bundle content wrappers, except ones that must span full width */
+    .node--view-mode-full .pb-content__full:not(
+      .pb-width-own
+    )
+  ) {
+    width: 100%;
+    max-width: var(--pb-content-width);
+    margin-inline: auto;
+  }
+}
+
+.page-node-type-pb-content .pb-content,
+.page-node-type-pb-content .pb-content > div {
+  margin-block: 0;
+  margin-inline: auto;
+  padding: 0;
+}
+
+.page-node-type-pb-content div.pb-content section.pb-ui-block > article.node > div,
+.page-node-type-pb-content div.pb-content section.pb-ui-block > article.node > header {
+  margin: 0;
+}
+
+.page-node-type-pb-content .node__header,
+.page-node-type-pb-content .node__content {
+  margin-block-end: 0;
+}
+
+.page-node-type-pb-content .paragraphs-bundles .field--type-entity-reference > div {
+  width: 100%;
+}
+
+.page-node-type-pb-content #main-container-inner.apex-main__inner,
+.page-node-type-pb-content #main-container-inner #main-middle .apex-main__slot-inner {
+  width: 100% !important;
+  padding: 0 !important;
+  gap: 0 !important;
+  margin-block: 0 !important;
+  margin-inline: auto !important;
+}
+
+.page-node-type-pb-content .node__content .paragraphs-bundles .pb-u-image-full {
+  margin-inline: calc(50% - 50vw);
+}
+
+.page-node-type-pb-content .node__content .paragraphs-bundles .paragraphs-bundles .pb-u-image-full,
+.page-node-type-pb-content .node__content .paragraphs-bundles .paragraphs-bundles .paragraphs-bundles .pb-u-image-full {
+  margin-block: 0;
+  margin-inline: auto;
+  width: 100%;
+  max-width: 100%;
+}
+
+.page-node-type-pb-content .node__content .paragraphs-bundles .paragraphs-bundles .pb-u-image-full,
+.page-node-type-pb-content .node__content .paragraphs-bundles .paragraphs-bundles .pb-u-image-full div,
+.page-node-type-pb-content .node__content .paragraphs-bundles .paragraphs-bundles .pb-u-image-full div img {
+  width: 100%;
+}
+
+.page-node-type-pb-content #apex-page .apex-container__inner {
+  border: 0;
+  border-radius: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  /* APEX pb_content layout; no motion hooks. */
+}
+
+@media (prefers-contrast: more) {
+  /* APEX pb_content layout. */
+}
+
+@media (forced-colors: active) {
+  /* APEX pb_content layout. */
+}
+
+@media print {
+  .page-node-type-pb-content .node__content .paragraphs-bundles .pb-u-image-full {
+    margin-inline: auto;
+    width: 100%;
+    max-width: 100%;
+  }
+}

@@ -1,0 +1,32 @@
+langcode: en
+status: true
+dependencies:
+  module:
+    - options
+    - paragraphs
+id: paragraph.pb_display_2c_icn_pos
+field_name: pb_display_2c_icn_pos
+entity_type: paragraph
+type: list_string
+settings:
+  allowed_values:
+    -
+      value: edge_top
+      label: Edge top
+    -
+      value: edge
+      label: Edge center
+    -
+      value: inside_center
+      label: Inside center
+    -
+      value: toolbar
+      label: 'Toolbar above the columns'
+  allowed_values_function: ''
+module: options
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

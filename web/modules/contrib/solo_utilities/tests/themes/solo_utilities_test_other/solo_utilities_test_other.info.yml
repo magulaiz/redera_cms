@@ -1,0 +1,10 @@
+name: 'Solo Utilities test other theme'
+type: theme
+description: 'A theme outside the Solo hierarchy, for solo_utilities tests only.'
+core_version_requirement: ^10 || ^11 || ^12
+base theme: stark
+
+# Information added by Drupal.org packaging script on 2026-12-14
+version: '2.0.0'
+project: 'solo_utilities'
+datestamp: 1797212615

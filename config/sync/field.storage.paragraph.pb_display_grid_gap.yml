@@ -1,0 +1,22 @@
+uuid: 21cae955-4ed4-4bb7-aa3c-ff9e7a804de1
+langcode: es
+status: true
+dependencies:
+  module:
+    - paragraphs
+_core:
+  default_config_hash: K1ZxLxyjjX_m7IO_BhyB3w9EFDLK6rOmRLiR4ANN_Nk
+id: paragraph.pb_display_grid_gap
+field_name: pb_display_grid_gap
+entity_type: paragraph
+type: integer
+settings:
+  unsigned: false
+  size: normal
+module: core
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

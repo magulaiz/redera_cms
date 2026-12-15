@@ -1,0 +1,46 @@
+@layer solo.base {
+  body {
+    font-style: normal;
+  }
+}
+
+/* kanit-regular - latin_latin-ext */
+@font-face {
+  font-family: Kanit;
+  src: url("../font-files/kanit/kanit-v17-latin_latin-ext-regular.woff2") format("woff2"); /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap; /* Check https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display for other options. */
+}
+/* kanit-italic - latin_latin-ext */
+@font-face {
+  font-family: Kanit;
+  src: url("../font-files/kanit/kanit-v17-latin_latin-ext-italic.woff2") format("woff2"); /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap; /* Check https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display for other options. */
+}
+/* kanit-700 - latin_latin-ext */
+@font-face {
+  font-family: Kanit;
+  src: url("../font-files/kanit/kanit-v17-latin_latin-ext-700.woff2") format("woff2"); /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap; /* Check https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display for other options. */
+}
+/* kanit-800 - latin_latin-ext */
+@font-face {
+  font-family: Kanit;
+  src: url("../font-files/kanit/kanit-v17-latin_latin-ext-800.woff2") format("woff2"); /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap; /* Check https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display for other options. */
+}
+/* kanit-900 - latin_latin-ext */
+@font-face {
+  font-family: Kanit;
+  src: url("../font-files/kanit/kanit-v17-latin_latin-ext-900.woff2") format("woff2"); /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap; /* Check https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display for other options. */
+}

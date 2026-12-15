@@ -1,0 +1,10 @@
+name: 'Solo Utilities test sub-theme'
+type: theme
+description: 'Sub-theme of the Solo fixture, for solo_utilities tests only.'
+core_version_requirement: ^10 || ^11 || ^12
+base theme: solo
+
+# Information added by Drupal.org packaging script on 2026-12-14
+version: '2.0.0'
+project: 'solo_utilities'
+datestamp: 1797212615

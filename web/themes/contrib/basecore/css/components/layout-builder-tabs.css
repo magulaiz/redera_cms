@@ -1,0 +1,83 @@
+/**
+ * @file
+ * Visual styles for Base+'s layout builder tabs.
+ */
+
+/* Reset tabs style */
+.layout--tabs .tabs a:hover,
+.layout--tabs .tabs a.is-active {
+  background-color: inherit;
+}
+.layout--tabs .tabs > li {
+  margin-right: 0;
+}
+.layout--tabs .tabs a:focus {
+  background-color: inherit;
+}
+
+/* Layout builder tabs style */
+.layout--tabs ul.layout-tabs {
+  display: flex;
+  justify-content: center;
+}
+.layout--tabs ul li.tabs__tab {
+  min-width: 15.625rem;
+  flex-grow: 1;
+}
+.layout--tabs a.nav-link {
+  padding-top: 1.063rem;
+  padding-bottom: 0.938rem;
+}
+@media (max-width: 991px) {
+  .layout--tabs ul.layout-tabs {
+    flex-direction: column;
+  }
+}
+.layout--tabs .tabs__tab > a.nav-link {
+  width: 100%;
+  display: block !important;
+  text-align: center;
+  border-bottom-style: solid;
+  border-bottom-width: 0.063rem;
+}
+.layout--tabs .tabs__tab > a.nav-link:hover,
+.layout--tabs .tabs__tab > a.nav-link:active {
+  border-bottom-color: var(--mt-color-secondary) !important;
+}
+.layout--tabs .tabs__tab > a.nav-link .label {
+  font-size: 1.125rem;
+  font-weight: 500;
+  color: rgba(var(--mt-color-default-contrast-value), 0.65);
+}
+.layout--tabs .tabs__tab > a.nav-link .label:hover,
+.layout--tabs .tabs__tab > a:is(.is-active) .label {
+  color: var(--mt-color-default-contrast);
+}
+.layout--tabs .tabs__tab > a:is(.is-active).nav-link {
+  border-bottom-color: var(--mt-color-secondary) !important;
+}
+.layout--tabs .tabs__tab > a:not(.is-active).nav-link {
+  border-bottom-color: var(--mt-color-secondary-light) !important;
+}
+.layout--tabs .tab-content {
+  padding: 3.25rem 0;
+}
+.layout--tabs .tab-content .more-link {
+  text-align: center;
+}
+/* Apply icons */
+.layout--tabs ul.tabs li > a::before {   
+  font: var(--fa-font-solid);
+  padding-right: 1.5rem;
+  font-size: 24px;
+  content: "\f00c";
+}
+.layout--tabs ul.tabs li:nth-child(1) > a:before {
+  content: "\f007";
+}
+.layout--tabs ul.tabs li:nth-child(2) > a::before {   
+  content: "\f1ea";
+}
+.layout--tabs ul.tabs li:nth-child(3) > a::before {   
+  content: "\f6e3";
+}

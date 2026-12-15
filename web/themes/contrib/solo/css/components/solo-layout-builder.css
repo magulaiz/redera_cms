@@ -1,0 +1,310 @@
+#drupal-off-canvas form div,
+#drupal-off-canvas form fieldset {
+  margin-inline-start: 0 !important;
+  margin-inline-end: 0 !important;
+}
+
+#drupal-off-canvas input,
+#drupal-off-canvas select,
+#drupal-off-canvas button,
+#drupal-off-canvas textarea {
+  width: auto !important;
+}
+
+#drupal-off-canvas .item-list li {
+  padding: 0;
+}
+
+#drupal-off-canvas .cke_top {
+  padding: 0 !important;
+}
+
+#drupal-off-canvas details,
+#drupal-off-canvas summary,
+#drupal-off-canvas .details-wrapper {
+  display: inline-block;
+  box-sizing: border-box;
+  width: 100%;
+}
+
+#drupal-off-canvas .details-wrapper ul,
+#drupal-off-canvas .details-wrapper ul li,
+#drupal-off-canvas .details-wrapper ul li a {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+}
+
+#drupal-off-canvas .details-wrapper ul li a {
+  font-size: var(--solo-px14);
+  line-height: var(--solo-px24);
+}
+
+.layout-builder-block .solo-left.field__item {
+  float: none !important;
+  padding: 0 !important;
+}
+
+#drupal-off-canvas .form-item {
+  margin-block-start: var(--solo-px10);
+  margin-block-end: var(--solo-px10);
+}
+
+#drupal-off-canvas input[type="checkbox"],
+#drupal-off-canvas input[type="radio"] {
+  position: relative;
+}
+
+#drupal-off-canvas .form-type-radio label,
+#drupal-off-canvas .form-type-checkbox label {
+  display: inline-block;
+  height: var(--solo-px24);
+}
+
+#drupal-off-canvas .inline-block-create-button,
+#drupal-off-canvas .inline-block-list__item {
+  background: #113e5f;
+}
+
+#drupal-off-canvas a:hover,
+.layout-builder-revert-overrides a:hover,
+.node-layout-builder-form a:hover,
+#layout-builder a:hover {
+  opacity: 1 !important;
+}
+
+/* Layout Form */
+.layout-builder-revert-overrides .form-actions a.button,
+.layout-builder-revert-overrides .form-actions input,
+.node-layout-builder-form .form-actions input.form-submit {
+  display: inline-block;
+  clear: none;
+  margin-inline-start: 0;
+  margin-inline-end: var(--solo-px20);
+  text-align: center;
+  border-radius: var(--solo-px5);
+  padding-block: var(--solo-px8);
+  padding-inline: var(--solo-px16);
+  margin-block: 0;
+}
+
+.node-layout-builder-form {
+  margin-block: 0 !important;
+  margin-inline: auto !important;
+  padding: 0 !important;
+  font-size: 90%;
+}
+
+.node-layout-builder-form .form-actions #edit-discard-changes + #edit-preview-toggle {
+  margin-inline-end: var(--solo-px16);
+  padding: var(--solo-px8);
+  border: 1px solid var(--solo-green);
+  border-radius: 999px;
+}
+
+.node-layout-builder-form .messages {
+  margin-inline-start: var(--solo-px10);
+  padding-inline-start: calc(2 * var(--solo-px16)) !important;
+}
+
+.node-layout-builder-form .vertical-tabs__panes {
+  margin: var(--solo-px20);
+}
+
+.layout-builder__region {
+  background-color: #dcedf9;
+}
+
+.layout-builder-block {
+  clear: both;
+  background-color: transparent;
+  padding-block: var(--solo-px5);
+  padding-inline: var(--solo-px16);
+}
+
+.node-layout-builder-form .vertical-tabs {
+  background-color: transparent;
+}
+
+/* Layout Builder body */
+.node__content .layout--onecol-section,
+.node__content .layout--twocol-section,
+.node__content .layout--threecol-section,
+.node__content .layout--fourcol-section {
+  clear: both;
+  content: "";
+  border-radius: var(--solo-px5);
+}
+
+.layout-builder {
+  margin: var(--solo-px10);
+  padding-block: var(--solo-px10);
+  padding-inline: var(--solo-px15);
+  border: 1px solid rgb(55, 170, 220);
+  border-radius: var(--solo-px5);
+}
+
+.layout-builder__region {
+  border-radius: var(--solo-px5);
+  outline: 1px dashed rgb(55, 170, 220);
+}
+
+.layout-builder__link--configure,
+.layout-builder__link--remove {
+  display: inline-block;
+  clear: none;
+  width: auto;
+  height: auto;
+  margin-inline-start: 0;
+  margin-inline-end: var(--solo-px10);
+  text-align: center;
+  text-indent: unset;
+  font-size: var(--solo-px14);
+  padding-block: var(--solo-px8);
+  padding-inline: var(--solo-px16);
+}
+
+.layout-builder__link--remove,
+.layout-builder__link--configure {
+  border-radius: var(--solo-px5);
+}
+
+.layout-builder__add-block,
+.layout-builder__link--add,
+.layout-builder__add-section {
+  transition: all 0.2s ease;
+  border-radius: var(--solo-px5);
+}
+
+.layout-builder__link--add::before {
+  display: inline-flex;
+  width: var(--solo-px16);
+  height: var(--solo-px20);
+  margin-inline-start: 0;
+  margin-inline-end: var(--solo-px4);
+  content: "";
+  vertical-align: middle;
+  background-color: transparent;
+  background-image: url(../../images/icons/plus-circle.svg);
+  background-repeat: no-repeat;
+  background-size: var(--solo-px16) var(--solo-px16);
+}
+
+.layout-builder__add-section {
+  margin-block-end: var(--solo-px16);
+  padding: 0;
+  border: none;
+  outline: none;
+}
+
+.layout-builder__add-block {
+  display: inline-block;
+  margin: var(--solo-px10) !important;
+  padding: 0;
+}
+
+.layout-builder__link--add {
+  display: block;
+  width: 100%;
+  text-align: var(--solo-text-align-start);
+  padding-block: var(--solo-px10);
+  padding-inline: var(--solo-px20);
+}
+
+.layout-builder__add-block > a {
+  padding-block: var(--solo-px8) !important;
+  padding-inline: var(--solo-px24) !important;
+  font-size: var(--solo-px14);
+}
+
+.layout-builder__link--remove:hover {
+  background-image: none;
+}
+
+.layout-builder__link--configure {
+  margin-block-start: 0;
+  margin-block-end: var(--solo-px20);
+  color: #0b3e6f;
+}
+
+.layout-builder__section .comment-comment-form {
+  padding: 0 !important;
+}
+
+.layout-builder__section h2 {
+  margin: 0 !important;
+}
+
+.layout-builder .field > img {
+  width: 100%;
+  margin-block-start: var(--solo-px10);
+}
+
+.layout-builder__add-block.is-layout-builder-highlighted,
+.layout-builder__add-section.is-layout-builder-highlighted,
+.layout-builder__layout.is-layout-builder-highlighted::before,
+.layout-builder__layout.is-layout-builder-highlighted,
+.layout-builder-block.is-layout-builder-highlighted {
+  border: var(--solo-px2) solid #a2ceef;
+}
+
+.ui-dialog.ui-dialog-off-canvas .ui-dialog-titlebar {
+  color: #eaf4fb;
+  background: #040f17;
+}
+
+/* Button Colors */
+#solo-page-wrapper .layout-builder__link--add {
+  --r-text: var(--solo-white);
+
+  background: rgb(55, 170, 220);
+  background: -moz-linear-gradient(top, rgb(55, 170, 220) 0%, rgb(46, 147, 190) 100%);
+  background: -webkit-linear-gradient(top, rgb(55, 170, 220) 0%, rgb(46, 147, 190) 100%);
+  background: linear-gradient(to bottom, rgb(55, 170, 220) 0%, rgb(46, 147, 190) 100%);
+}
+
+#solo-page-wrapper .layout-builder__link--remove:hover,
+#solo-page-wrapper .layout-builder__link--remove,
+#solo-page-wrapper .layout-builder-revert-overrides .form-actions input,
+#solo-page-wrapper .node-layout-builder-form .form-actions input:nth-child(2) {
+  --r-text: var(--solo-white);
+
+  background: rgb(213, 71, 43);
+  background: -moz-linear-gradient(top, rgb(213, 71, 43) 0%, rgb(158, 46, 37) 100%);
+  background: -webkit-linear-gradient(top, rgb(213, 71, 43) 0%, rgb(158, 46, 37) 100%);
+  background: linear-gradient(to bottom, rgb(213, 71, 43) 0%, rgb(158, 46, 37) 100%);
+}
+
+#solo-page-wrapper .layout-builder__link--configure,
+#solo-page-wrapper .layout-builder-revert-overrides .form-actions a.button,
+#solo-page-wrapper .node-layout-builder-form .form-actions input:nth-child(1) {
+  --r-text: var(--solo-white);
+
+  background: rgb(75, 187, 34);
+  background: -moz-linear-gradient(top, rgb(75, 187, 34) 0%, rgb(52, 130, 24) 100%);
+  background: -webkit-linear-gradient(top, rgb(75, 187, 34) 0%, rgb(52, 130, 24) 100%);
+  background: linear-gradient(to bottom, rgb(75, 187, 34) 0%, rgb(52, 130, 24) 100%);
+}
+
+#solo-page-wrapper .node-layout-builder-form .form-actions input:nth-child(3) {
+  --r-text: var(--solo-white);
+
+  background: rgb(107, 129, 205);
+  background: -moz-linear-gradient(top, rgb(107, 129, 205) 0%, rgb(64, 84, 160) 100%);
+  background: -webkit-linear-gradient(top, rgb(107, 129, 205) 0%, rgb(64, 84, 160) 100%);
+  background: linear-gradient(to bottom, rgb(107, 129, 205) 0%, rgb(64, 84, 160) 100%);
+}
+
+#solo-page-wrapper .layout-builder__link--add:hover,
+#solo-page-wrapper .layout-builder__link--remove:hover,
+#solo-page-wrapper .layout-builder__link--configure:hover,
+#solo-page-wrapper .node-layout-builder-form .form-actions input:hover,
+#solo-page-wrapper .layout-builder-revert-overrides .form-actions a.button:hover,
+#solo-page-wrapper .layout-builder-revert-overrides .form-actions input:hover {
+  color: var(--solo-white) !important;
+  border-radius: 0;
+  background: #45484d;
+  background: -moz-linear-gradient(-45deg, #45484d 0%, #000 100%);
+  background: -webkit-linear-gradient(-45deg, #45484d 0%, #000 100%);
+  background: linear-gradient(135deg, #45484d 0%, #000 100%);
+}

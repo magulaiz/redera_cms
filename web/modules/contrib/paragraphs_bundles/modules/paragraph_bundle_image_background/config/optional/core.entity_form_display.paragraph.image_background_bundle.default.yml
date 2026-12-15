@@ -1,0 +1,301 @@
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.image_background_bundle.pb_content_main
+    - field.field.paragraph.image_background_bundle.pb_display_background_attachment
+    - field.field.paragraph.image_background_bundle.pb_display_background_image
+    - field.field.paragraph.image_background_bundle.pb_display_background_image_sm
+    - field.field.paragraph.image_background_bundle.pb_display_bg
+    - field.field.paragraph.image_background_bundle.pb_display_bg_opacity
+    - field.field.paragraph.image_background_bundle.pb_display_css_classes
+    - field.field.paragraph.image_background_bundle.pb_display_image_alignment
+    - field.field.paragraph.image_background_bundle.pb_display_image_breakpoint
+    - field.field.paragraph.image_background_bundle.pb_display_image_min_height
+    - field.field.paragraph.image_background_bundle.pb_display_image_repetition
+    - field.field.paragraph.image_background_bundle.pb_display_image_sizing
+    - field.field.paragraph.image_background_bundle.pb_display_link
+    - field.field.paragraph.image_background_bundle.pb_display_link_hover
+    - field.field.paragraph.image_background_bundle.pb_display_padding
+    - field.field.paragraph.image_background_bundle.pb_display_svg_background
+    - field.field.paragraph.image_background_bundle.pb_display_width
+    - image.style.thumbnail
+    - paragraphs.paragraphs_type.image_background_bundle
+  module:
+    - field_group
+    - image
+    - paragraphs
+    - paragraphs_bundles
+third_party_settings:
+  field_group:
+    group_pb_tabs_wrapper:
+      children:
+        - group_pb_tab_content
+        - group_pb_tab_display
+      label: 'Tabs Wrapper'
+      region: content
+      parent_name: ''
+      weight: 0
+      format_type: tabs
+      format_settings:
+        classes: pb__tabs-wrapper
+        show_empty_fields: false
+        id: ''
+        direction: horizontal
+        width_breakpoint: 992
+    group_pb_tab_content:
+      children:
+        - pb_content_main
+      label: Content
+      region: content
+      parent_name: group_pb_tabs_wrapper
+      weight: 5
+      format_type: tab
+      format_settings:
+        classes: pb__tab-content
+        show_empty_fields: false
+        id: ''
+        formatter: closed
+        description: ''
+        required_fields: true
+    group_pb_tab_display:
+      children:
+        - group_pb_display_colors
+        - group_pb_display_spacing
+        - group_pb_display_size
+        - group_pb_display_extra
+        - group_pb_display_advanced
+      label: Display
+      region: content
+      parent_name: group_pb_tabs_wrapper
+      weight: 6
+      format_type: tab
+      format_settings:
+        classes: pb__tab-display
+        show_empty_fields: false
+        id: ''
+        formatter: closed
+        description: ''
+        required_fields: true
+    group_pb_display_colors:
+      children:
+        - pb_display_bg_opacity
+        - pb_display_bg
+        - pb_display_link
+        - pb_display_link_hover
+      label: Colors
+      region: content
+      parent_name: group_pb_tab_display
+      weight: 10
+      format_type: details
+      format_settings:
+        classes: pb__display-colors
+        show_empty_fields: false
+        id: ''
+        label_as_html: false
+        open: true
+        description: ''
+        required_fields: true
+    group_pb_display_spacing:
+      children:
+        - pb_display_padding
+      label: Spacing
+      region: content
+      parent_name: group_pb_tab_display
+      weight: 30
+      format_type: details
+      format_settings:
+        classes: pb__display-spacing
+        show_empty_fields: false
+        id: ''
+        label_as_html: false
+        open: false
+        description: ''
+        required_fields: true
+    group_pb_display_size:
+      children:
+        - pb_display_width
+      label: 'Size & effects'
+      region: content
+      parent_name: group_pb_tab_display
+      weight: 40
+      format_type: details
+      format_settings:
+        classes: pb__display-size
+        show_empty_fields: false
+        id: ''
+        label_as_html: false
+        open: false
+        description: ''
+        required_fields: true
+    group_pb_display_extra:
+      children:
+        - pb_display_image_alignment
+        - pb_display_image_sizing
+        - pb_display_image_min_height
+        - pb_display_background_attachment
+        - pb_display_image_repetition
+        - pb_display_image_breakpoint
+        - pb_display_background_image
+        - pb_display_svg_background
+        - pb_display_background_image_sm
+      label: Additional
+      region: content
+      parent_name: group_pb_tab_display
+      weight: 50
+      format_type: details
+      format_settings:
+        classes: pb__display-extra
+        show_empty_fields: false
+        id: ''
+        label_as_html: false
+        open: false
+        description: ''
+        required_fields: true
+    group_pb_display_advanced:
+      children:
+        - pb_display_css_classes
+      label: Advanced
+      region: content
+      parent_name: group_pb_tab_display
+      weight: 60
+      format_type: details
+      format_settings:
+        classes: pb__display-advanced
+        show_empty_fields: false
+        id: ''
+        label_as_html: false
+        open: false
+        description: ''
+        required_fields: true
+id: paragraph.image_background_bundle.default
+targetEntityType: paragraph
+bundle: image_background_bundle
+mode: default
+content:
+  pb_content_main:
+    type: paragraphs
+    weight: 2
+    region: content
+    settings:
+      title: Paragraph
+      title_plural: Paragraphs
+      edit_mode: closed
+      closed_mode: summary
+      autocollapse: all
+      closed_mode_threshold: 0
+      add_mode: modal
+      form_display_mode: default
+      default_paragraph_type: _none
+      features:
+        add_above: add_above
+        collapse_edit_all: collapse_edit_all
+        convert: convert
+        duplicate: duplicate
+    third_party_settings: {  }
+  pb_display_background_attachment:
+    type: options_select
+    weight: 5
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  pb_display_background_image:
+    type: image_image
+    weight: 1
+    region: content
+    settings:
+      progress_indicator: throbber
+      preview_image_style: thumbnail
+    third_party_settings: {  }
+  pb_display_svg_background:
+    type: pb_svg_picker
+    weight: 1
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  pb_display_background_image_sm:
+    type: image_image
+    weight: 2
+    region: content
+    settings:
+      progress_indicator: throbber
+      preview_image_style: thumbnail
+    third_party_settings: {  }
+  pb_display_bg:
+    type: color_text_widget
+    weight: 17
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  pb_display_bg_opacity:
+    type: range_number_widget
+    weight: 16
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  pb_display_css_classes:
+    type: string_textfield
+    weight: 60
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  pb_display_link:
+    type: color_text_widget
+    weight: 18
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  pb_display_link_hover:
+    type: color_text_widget
+    weight: 19
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  pb_display_image_alignment:
+    type: options_select
+    weight: 3
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  pb_display_image_breakpoint:
+    type: options_select
+    weight: 12
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  pb_display_image_min_height:
+    type: number
+    weight: 11
+    region: content
+    settings:
+      placeholder: ''
+    third_party_settings: {  }
+  pb_display_image_repetition:
+    type: options_select
+    weight: 6
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  pb_display_image_sizing:
+    type: options_select
+    weight: 4
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  pb_display_padding:
+    type: options_select
+    weight: 28
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  pb_display_width:
+    type: options_select
+    weight: 29
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+hidden:
+  created: true
+  status: true

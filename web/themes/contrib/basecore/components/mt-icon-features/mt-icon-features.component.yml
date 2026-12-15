@@ -1,0 +1,52 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/modules/sdc/src/metadata.schema.json
+name: Icon Feature
+status: stable
+group: Components
+description: A component that displays an icon.
+props:
+  type: object
+  properties:
+    mt_icon_name:
+      type: string
+      title: 'Icon Name'
+      description: 'The Font Awesome icon name (e.g., fa-solid fa-house). See <a href="https://fontawesome.com/icons" target="_blank">Font Awesome Icons</a> library."'
+      examples:
+        - 'fa-solid fa-house'
+    mt_tile_size:
+      type: string
+      title: 'Icon Size'
+      enum: ['mt-tile-default', 'mt-tile-small']
+      meta:enum:
+        mt-tile-default: Default
+        mt-tile-small: Small
+      examples: ['mt-tile-default']
+    mt_title:
+      type: string
+      title: Title
+      examples:
+        - "Nemore facilisi  mediocrem at duo"
+    mt_body:
+      type: string
+      title: Body
+      contentMediaType: text/html
+      x-formatting-context: block
+      examples: ['Phosfluorescently e-enable adaptive synergy for strategic quality vectors. Continually transform fully tested']
+    mt_url:
+      type: string
+      title: 'URL'
+      default: '#'
+    mt_link_text:
+      type: string
+      title: Link Text
+    mt_url_action_target:
+      type: string
+      title: Action Target
+      enum: ['_self', '_blank']
+      meta:enum:
+        _self: Self
+        _blank: Blank
+      examples: ['_blank']
+    mt_extra_classes:
+      type: string
+      title: Custom CSS Classes
+      description: Add one or more Bootstrap utility classes or custom CSS classes separated by spaces (for example, 'mb-4 text-center'). Do not include the leading dot ( . ).

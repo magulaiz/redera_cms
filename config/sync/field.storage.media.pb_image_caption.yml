@@ -1,0 +1,23 @@
+uuid: 89d56087-b4e4-4d3e-871e-9f49df7b2286
+langcode: es
+status: true
+dependencies:
+  module:
+    - media
+_core:
+  default_config_hash: CYDRTPsJIx4MBW6f_xa4uPUpVP5_yxP4cKFx_PKXDDk
+id: media.pb_image_caption
+field_name: pb_image_caption
+entity_type: media
+type: string
+settings:
+  max_length: 255
+  case_sensitive: false
+  is_ascii: false
+module: core
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

@@ -1,0 +1,44 @@
+uuid: 6f863f46-1236-46d5-b362-6d332a39fdc2
+langcode: es
+status: true
+dependencies:
+  module:
+    - options
+    - paragraphs
+_core:
+  default_config_hash: BdmgyYePTb-wNbApOFfC1V6HtrjnBT-EAJoz7ImJSRs
+id: paragraph.pb_content_title_tag
+field_name: pb_content_title_tag
+entity_type: paragraph
+type: list_string
+settings:
+  allowed_values:
+    -
+      value: h1
+      label: H1
+    -
+      value: h2
+      label: H2
+    -
+      value: h3
+      label: H3
+    -
+      value: h4
+      label: H4
+    -
+      value: h5
+      label: H5
+    -
+      value: h6
+      label: H6
+    -
+      value: div
+      label: Div
+  allowed_values_function: ''
+module: options
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

@@ -1,0 +1,9 @@
+paragraph-bundle-image-background:
+  css:
+    theme:
+      css/paragraph-bundle-image-background.css: { }
+  js:
+    js/paragraph-bundle-image-background.js: { }
+  dependencies:
+    - core/drupal
+    - core/once

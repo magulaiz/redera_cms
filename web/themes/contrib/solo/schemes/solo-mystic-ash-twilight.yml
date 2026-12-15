@@ -1,0 +1,61 @@
+# Scheme record in the shape of the apex scheme sidecar (id, name, category, mode). Palette values are copied verbatim from css/predefined/solo-mystic-ash-twilight.css.
+id: solo-mystic-ash-twilight
+name: "Mystic Ash Twilight"
+category: midnight_and_twilight
+mode: mixed
+description: "Light content on white, a charcoal menu bar and a white footer."
+brand:
+  primary: "#403f52"
+  secondary: "#322c2d"
+  accent: "#3b3435"
+  ink_light: "#e8e7ed"
+  ink_dark: "#22212c"
+categories:
+  - midnight_and_twilight
+css: css/predefined/solo-mystic-ash-twilight.css
+dependencies:
+  - solo/theme-scheme-shared
+  - solo/theme-scheme-region-rule
+  - solo/theme-scheme-control-border
+  - solo/theme-scheme-region-paint-1
+  - solo/theme-scheme-region-paint-2
+  - solo/theme-scheme-region-paint-3
+thumbnail: images/schemes/solo-mystic-ash-twilight.webp
+palette:
+  --sc-head-tx: "#292935"
+  --sc-link-tx: "#3b3435"
+  --sc-link-hover-tx: "#292425"
+  --sc-menu-bg: "#403f52"
+  --sc-menu-tx: "#e8e7ed"
+  --sc-menu-hover-tx: "#171717"
+  --sc-menu-hover-bg: "#7f7d9c"
+  --sc-tab-hover-tx: "#171717"
+  --sc-menu-open-tx: "#171717"
+  --sc-menu-open-bg: "#7f7d9c"
+  --sc-button-bg: "#322c2d"
+  --sc-button-tx: "#e3e0e0"
+  --sc-button-hover-tx: "#322c2d"
+  --sc-button-hover-bg: "#e3e0e0"
+  --sc-main-container-bg: "linear-gradient(45deg, #ffffff, #d5d4de)"
+  --sc-top-container-bg: "linear-gradient(45deg, #ffffff, #d5d4de)"
+  --sc-fixed-search-block-bg: "linear-gradient(45deg, #ffffff, #d5d4de)"
+  --sc-popup-login-block-inner-bg: "linear-gradient(45deg, #ffffff, #d5d4de)"
+  --sc-bottom-container-bg: "linear-gradient(45deg, #ffffff, #d5d4de)"
+  --sc-footer-container-bg: "linear-gradient(45deg, #ffffff, #d5d4de)"
+  --sc-footer-menu-bg: "linear-gradient(45deg, #ffffff, #d5d4de)"
+  --sc-copyright-bg: "linear-gradient(180deg, #e3e0e0, #b8b7c8)"
+  --sc-social-fill: "#47465c"
+  --sc-control-br: "#cbc5c5"
+  --sc-fixed-search-block-shadow: "23, 20, 20"
+  --sc-social-box-shadow: "164, 151, 153"
+  --sc-tab-hover-bg: "#7f7d9c"
+  --sc-region-rule-br: "var(--solo-white)"
+page:
+  --r-border: "#9c9ab2"
+  --r-background: "#f1f1f4"
+  --r-text: "#22212c"
+  --solo-accent-background: "linear-gradient(to start top, #ffffff, #d5d4de)"
+  --solo-accent-background-image: "linear-gradient(to start top, #ffffff, #d5d4de)"
+  --solo-accent-text: "#292935"
+  --r-menu-text-hover: "#141414"
+  --r-menu-background-hover: "#7f7d9c"

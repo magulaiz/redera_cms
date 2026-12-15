@@ -1,0 +1,34 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/modules/sdc/src/metadata.schema.json
+name: Logo Link
+status: stable
+group: Components
+description: A component that displays a linked logo image with an optional title.
+props:
+  type: object
+  required:
+    - mt_size
+  properties:
+    mt_image_media:
+      type: object
+      title: Hero Image
+      $ref: json-schema-definitions://canvas.module/image
+      description: "Select or upload an image from the Media Library."
+    mt_link_url:
+      type: string
+      title: Link URL
+      description: The URL where the logo should redirect (e.g., /home).
+    mt_size:
+      type: string
+      title: Logo size
+      description: 'The logo size'
+      enum: ['extra-small', 'small', 'default', 'large']
+      meta:enum:
+        default: "Default"
+        large: "large"
+        small: "Small"
+        extra-small: "Extra small"
+      examples: ['default']
+    mt_extra_classes:
+      type: string
+      title: Custom CSS Classes
+      description: Add one or more Bootstrap utility classes or custom CSS classes separated by spaces (for example, 'mb-4 text-center'). Do not include the leading dot ( . ).

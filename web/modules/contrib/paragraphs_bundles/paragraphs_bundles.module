@@ -1,0 +1,17 @@
+<?php
+
+/**
+ * @file
+ * Paragraphs Bundles bootstrap.
+ *
+ * Hooks live as OOP `#[Hook]` attribute classes under `src/Hook/`.
+ * The `.install` file holds update hooks (procedural is required there
+ * by Drupal's update.php contract).
+ *
+ * @license SPDX-License-Identifier: GPL-2.0-or-later
+ */
+
+declare(strict_types=1);
+
+// Display tab helpers — shared with bundle sub-module update hooks.
+require_once __DIR__ . '/paragraphs_bundles.display.inc';

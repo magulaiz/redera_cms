@@ -1,0 +1,16 @@
+langcode: en
+status: true
+dependencies:
+  module:
+    - menu_ui
+third_party_settings:
+  menu_ui:
+    available_menus: {  }
+    parent: ''
+name: 'PB Content'
+type: pb_content
+description: 'Full-width landing pages built from paragraph bundles. Works with Solo and APEX themes; sidebars are hidden by default.'
+help: 'Build the page by adding paragraph bundles to the Paragraph field. Each bundle is a self-contained, reusable content block.'
+new_revision: true
+preview_mode: 1
+display_submitted: false

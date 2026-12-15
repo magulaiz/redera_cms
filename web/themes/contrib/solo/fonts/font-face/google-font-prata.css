@@ -1,0 +1,14 @@
+@layer solo.base {
+  body {
+    font-style: normal;
+  }
+}
+
+/* prata-regular - latin */
+@font-face {
+  font-family: Prata;
+  src: url("../font-files/prata/prata-v22-latin-regular.woff2") format("woff2"); /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap; /* Check https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display for other options. */
+}

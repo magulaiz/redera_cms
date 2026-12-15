@@ -1,0 +1,13 @@
+uuid: df4fb226-1574-4e9e-9b5f-0cd347a60348
+langcode: es
+status: true
+dependencies:
+  module:
+    - media
+_core:
+  default_config_hash: 17WC28p1ExSs0kPqt935HqMb1v5icOYVRty4nL7rsjk
+id: media.pb_media_original_picture
+label: 'PB Media Original Picture'
+description: null
+targetEntityType: media
+cache: true

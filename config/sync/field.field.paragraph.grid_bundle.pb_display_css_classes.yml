@@ -1,0 +1,21 @@
+uuid: 36f25cec-8142-42d3-bba2-4c6f2119619b
+langcode: es
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.pb_display_css_classes
+    - paragraphs.paragraphs_type.grid_bundle
+_core:
+  default_config_hash: 73sOjOIJeJXNlr305Xxj5zIx3avsxFtIBr5G6EOOFpg
+id: paragraph.grid_bundle.pb_display_css_classes
+field_name: pb_display_css_classes
+entity_type: paragraph
+bundle: grid_bundle
+label: 'Clases CSS'
+description: "Extra classes for this paragraph's outer element, separated by spaces. They are added to the classes it already has, never replacing them. Put the same class on every Grid and one rule in your theme styles them all."
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

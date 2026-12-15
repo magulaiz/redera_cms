@@ -1,0 +1,11 @@
+{
+    "name": "drupal/paragraph_bundle_block_content",
+    "description": "Embed custom block content inside a paragraph.",
+    "type": "drupal-module",
+    "license": "GPL-2.0-or-later",
+    "require": {
+        "php": ">=8.3",
+        "drupal/core": "^11.3 || ^12",
+        "drupal/paragraphs_bundles": "*"
+    }
+}

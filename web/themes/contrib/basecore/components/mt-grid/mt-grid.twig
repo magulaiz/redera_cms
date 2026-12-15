@@ -1,0 +1,36 @@
+{#
+/**
+ * @file
+ * Template for the mt-grid component.
+ */
+#}
+
+{% set grid_classes = [
+  'grid',
+  'mt_grid',
+  border_color ? 'border', border_color,
+  border_radius ? 'border', border_radius,
+  mt_margin_top,
+  mt_margin_bottom,
+  mt_margin_left,
+  mt_margin_right,
+  mt_padding_top,
+  mt_padding_bottom,
+  mt_padding_left,
+  mt_padding_right,
+  mt_extra_classes,
+] %}
+
+{% set items_align = 'align-items:' ~ align_items ~ ';' %}
+{% set items_justify = 'justify-items:' ~ justify_items ~ ';' %}
+
+<div {{ attributes.addClass(grid_classes) }} 
+     style="
+      --xl-cols: {{ mt_xl_cols }};
+      --lg-cols: {{ mt_lg_cols }};
+      --md-cols: {{ mt_md_cols }};
+      --bs-gap: {{ mt_gap }}rem; {{ items_align }} {{ items_justify }}">
+  {% if mt_grid_content %}
+    {{ mt_grid_content }}
+  {% endif %}
+</div>

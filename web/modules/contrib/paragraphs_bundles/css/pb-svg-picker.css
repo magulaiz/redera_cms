@@ -1,0 +1,253 @@
+/**
+ * @file
+ * SVG picker widget (admin form): a compact dropdown.
+ *
+ * This file fixes the layout only and sets no color, so the admin theme's colors
+ * apply. Borders and outlines use currentColor; the panel's background is read
+ * from the admin theme by the script. Admin themes style form elements heavily,
+ * so the doubled class and !important keep their spacing out of the layout.
+ */
+
+.pb-svg-picker--enhanced.pb-svg-picker--enhanced {
+  position: relative !important;
+}
+
+.pb-svg-picker--enhanced.pb-svg-picker--enhanced [hidden] {
+  display: none !important;
+}
+
+.pb-svg-picker--enhanced.pb-svg-picker--enhanced .pb-svg-picker__trigger {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 0.5rem !important;
+  min-width: 14rem !important;
+  min-height: 2rem !important;
+  margin: 0 !important;
+  padding: 0.25rem 0.75rem !important;
+  cursor: pointer !important;
+  text-align: start !important;
+}
+
+.pb-svg-picker--enhanced.pb-svg-picker--enhanced .pb-svg-picker__panel {
+  position: absolute !important;
+  z-index: 100 !important;
+  overflow: hidden auto !important;
+  box-sizing: border-box !important;
+  width: min(32rem, 90vw) !important;
+  max-height: 20rem !important;
+  margin: 0.25rem 0 0 !important;
+  padding: 0 0.5rem 0.5rem !important;
+  animation: pb-svg-picker-open 140ms ease-out !important;
+  border: 1px solid currentColor !important;
+  border-radius: 4px !important;
+  scrollbar-gutter: stable !important;
+  inset-inline-start: 0 !important;
+}
+
+.pb-svg-picker--enhanced.pb-svg-picker--enhanced .pb-svg-picker__panel--closing {
+  animation: pb-svg-picker-close 120ms ease-in forwards !important;
+}
+
+@keyframes pb-svg-picker-open {
+  from {
+    transform: translateY(-4px);
+    opacity: 0;
+  }
+}
+
+@keyframes pb-svg-picker-close {
+  to {
+    transform: translateY(-4px);
+    opacity: 0;
+  }
+}
+
+@keyframes pb-svg-picker-tip {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pb-svg-picker--enhanced.pb-svg-picker--enhanced .pb-svg-picker__panel,
+  .pb-svg-picker--enhanced.pb-svg-picker--enhanced .pb-svg-picker__tip {
+    animation: none !important;
+  }
+}
+
+/* Row one: count, search, clear. It never wraps. */
+.pb-svg-picker--enhanced.pb-svg-picker--enhanced .pb-svg-picker__search {
+  position: sticky !important;
+  z-index: 2 !important;
+  top: 0 !important;
+  display: flex !important;
+  flex-wrap: nowrap !important;
+  align-items: center !important;
+  margin: 0 !important;
+  padding: 0.5rem 0 !important;
+  background: inherit !important;
+  gap: 0.5rem !important;
+}
+
+.pb-svg-picker--enhanced.pb-svg-picker--enhanced .pb-svg-picker__count {
+  flex: 0 0 auto !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  white-space: nowrap !important;
+  font-size: 0.8125rem !important;
+  line-height: 1.2 !important;
+  font-variant-numeric: tabular-nums !important;
+}
+
+.pb-svg-picker--enhanced.pb-svg-picker--enhanced .pb-svg-picker__search-input {
+  flex: 1 1 auto !important;
+  box-sizing: border-box !important;
+  width: auto !important;
+  min-width: 0 !important;
+  height: 2rem !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 0.5rem !important;
+  font-size: 0.8125rem !important;
+  line-height: 1.2 !important;
+}
+
+.pb-svg-picker--enhanced.pb-svg-picker--enhanced .pb-svg-picker__clear {
+  flex: 0 0 auto !important;
+  box-sizing: border-box !important;
+  height: 2rem !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 0.625rem !important;
+  cursor: pointer !important;
+  font-size: 0.8125rem !important;
+  line-height: 1 !important;
+}
+
+.pb-svg-picker--enhanced.pb-svg-picker--enhanced .pb-svg-picker__clear:disabled {
+  cursor: default !important;
+}
+
+/* Row two: the field description. */
+.pb-svg-picker--enhanced.pb-svg-picker--enhanced .pb-svg-picker__description {
+  max-width: none !important;
+  margin: 0 0 0.5rem !important;
+  padding: 0 !important;
+  font-size: 0.75rem !important;
+  line-height: 1.35 !important;
+}
+
+.pb-svg-picker--enhanced.pb-svg-picker--enhanced .pb-svg-picker__empty {
+  margin: 0 0 0.5rem !important;
+  padding: 0 !important;
+  font-size: 0.8125rem !important;
+}
+
+.pb-svg-picker--enhanced.pb-svg-picker--enhanced .pb-svg-picker__theme {
+  margin: 0 0 0.5rem !important;
+  padding: 0 !important;
+}
+
+.pb-svg-picker--enhanced.pb-svg-picker--enhanced .pb-svg-picker__theme-title {
+  margin: 0 0 0.25rem !important;
+  padding: 0 !important;
+  font-size: 0.75rem !important;
+  line-height: 1.2 !important;
+}
+
+/* Then the icons: 32 by 32, with a 2px margin on every side. */
+.pb-svg-picker--enhanced.pb-svg-picker--enhanced .pb-svg-picker__grid {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+/* The radio stays for keyboard and screen readers but is not seen. */
+.pb-svg-picker--enhanced.pb-svg-picker--enhanced .pb-svg-picker__item {
+  position: relative !important;
+  display: block !important;
+  flex: 0 0 32px !important;
+  width: 32px !important;
+  min-width: 0 !important;
+  height: 32px !important;
+  min-height: 0 !important;
+  margin: 2px !important;
+  padding: 0 !important;
+}
+
+.pb-svg-picker--enhanced.pb-svg-picker--enhanced .pb-svg-picker__item input[type="radio"] {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  opacity: 0 !important;
+}
+
+.pb-svg-picker--enhanced.pb-svg-picker--enhanced .pb-svg-picker__item label {
+  display: block !important;
+  width: 32px !important;
+  height: 32px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  cursor: pointer !important;
+  line-height: 0 !important;
+}
+
+.pb-svg-picker--enhanced.pb-svg-picker--enhanced .pb-svg-picker__item label::before,
+.pb-svg-picker--enhanced.pb-svg-picker--enhanced .pb-svg-picker__item label::after {
+  content: none !important;
+}
+
+.pb-svg-picker--enhanced.pb-svg-picker--enhanced .pb-svg-picker__tile {
+  display: block !important;
+  width: 32px !important;
+  height: 32px !important;
+}
+
+.pb-svg-picker--enhanced.pb-svg-picker--enhanced .pb-svg-picker__item img,
+.pb-svg-picker--enhanced.pb-svg-picker--enhanced .pb-svg-picker__none-icon {
+  display: block !important;
+  width: 32px !important;
+  max-width: none !important;
+  height: 32px !important;
+  margin: 0 !important;
+  object-fit: contain !important;
+}
+
+.pb-svg-picker--enhanced.pb-svg-picker--enhanced .pb-svg-picker__trigger img {
+  width: 24px !important;
+  height: 24px !important;
+  object-fit: contain !important;
+}
+
+.pb-svg-picker--enhanced.pb-svg-picker--enhanced .pb-svg-picker__item label:hover {
+  outline: 1px solid currentColor !important;
+}
+
+.pb-svg-picker--enhanced.pb-svg-picker--enhanced .pb-svg-picker__item input:checked + label {
+  outline: 2px solid currentColor !important;
+}
+
+.pb-svg-picker--enhanced.pb-svg-picker--enhanced .pb-svg-picker__item input:focus-visible + label {
+  outline: 2px dashed currentColor !important;
+  outline-offset: 1px !important;
+}
+
+/* The icon name on hover or keyboard focus. */
+.pb-svg-picker--enhanced.pb-svg-picker--enhanced .pb-svg-picker__tip {
+  position: absolute !important;
+  z-index: 3 !important;
+  margin: 0 !important;
+  padding: 0.125rem 0.375rem !important;
+  animation: pb-svg-picker-tip 100ms ease-out !important;
+  white-space: nowrap !important;
+  pointer-events: none !important;
+  border: 1px solid currentColor !important;
+  border-radius: 2px !important;
+  background: inherit !important;
+  font-size: 0.75rem !important;
+  line-height: 1.3 !important;
+}

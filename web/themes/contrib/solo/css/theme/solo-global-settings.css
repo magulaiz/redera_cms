@@ -1,0 +1,143 @@
+/*
+ * Deprecated in 2.0, still supported: the old names below stay as
+ * second selectors so sub-themes and content that print them keep working.
+ *   solo-fixed-search__inner -> solo-fixed-search-block__inner
+ *   solo-local-task--core -> solo-menu-local-task--core
+ *   solo-local-task__icon -> solo-menu-local-task__icon
+ *   solo-popup-login__open -> solo-popup-login-block__open
+ *   solo-search-button-open -> solo-fixed-search-block__open
+ *   solo-sidebar-button-close -> solo-menu-primary-sidebar__close
+ *   solo-sidebar-button-open -> solo-menu-primary-sidebar__open
+ */
+
+@layer solo.theme {
+  :where(html.fs-14 .solo-page ul.primary > li.solo-menu-local-task--core) .solo-menu-local-task__icon,
+  :where(html.fs-14 .solo-page ul.primary > li.solo-local-task--core) .solo-local-task__icon,
+  :where(html.fs-12 .solo-page ul.primary > li.solo-menu-local-task--core) .solo-menu-local-task__icon,
+  :where(html.fs-12 .solo-page ul.primary > li.solo-local-task--core) .solo-local-task__icon {
+    width: 16px;
+  }
+
+  :where(html.fs-12) .solo-search-block-form .form-type-search::before {
+    inset-block-start: 13px;
+    inset-inline-start: 2px;
+  }
+
+  :where(html.fs-14) .solo-search-block-form .form-type-search::before {
+    inset-block-start: 16px;
+    inset-inline-start: 5px;
+  }
+
+  @media (min-width: 26rem) {
+    :where(html.fs-18) .solo-search-block-form .form-type-search::before {
+      inset-block-start: 25px;
+      inset-inline-start: 7px;
+    }
+
+    :where(html.fs-20) .solo-search-block-form .form-type-search::before {
+      inset-block-start: 28px;
+      inset-inline-start: 8px;
+    }
+  }
+
+  /* stylelint-disable-next-line order/order -- this nested rule stays after the @media block; moving it changes which rule wins */
+  :where(html.fs-12 .solo-fixed-search-block__inner) .solo-search-block-form .form-type-search::before,
+  :where(html.fs-12 .solo-fixed-search__inner) .solo-search-block-form .form-type-search::before {
+    inset-block-start: 16px;
+  }
+
+  :where(html.fs-14 .solo-fixed-search-block__inner) .solo-search-block-form .form-type-search::before,
+  :where(html.fs-14 .solo-fixed-search__inner) .solo-search-block-form .form-type-search::before {
+    inset-block-start: 20px;
+  }
+
+  @media (min-width: 26rem) {
+    :where(html.fs-18 .solo-fixed-search-block__inner) .solo-search-block-form .form-type-search::before,
+    :where(html.fs-18 .solo-fixed-search__inner) .solo-search-block-form .form-type-search::before {
+      inset-block-start: 30px;
+    }
+
+    :where(html.fs-20 .solo-fixed-search-block__inner) .solo-search-block-form .form-type-search::before,
+    :where(html.fs-20 .solo-fixed-search__inner) .solo-search-block-form .form-type-search::before {
+      inset-block-start: 34px;
+    }
+  }
+} /* end @layer solo.theme */
+
+/* unlayered: the !important declarations of @layer solo.theme above, moved unchanged. A layered !important
+   beats every unlayered one, so they stay unlayered and the site owner's typed !important keeps winning. */
+html.fs-14 #solo-menu-primary-sidebar__close button span,
+html.fs-14 #solo-sidebar-button-close button span,
+html.fs-14 #solo-fixed-search-block__open button span,
+html.fs-14 #solo-search-button-open button span,
+html.fs-12 #solo-menu-primary-sidebar__close button span,
+html.fs-12 #solo-sidebar-button-close button span,
+html.fs-12 #solo-fixed-search-block__open button span,
+html.fs-12 #solo-search-button-open button span {
+  padding-block-start: var(--solo-px10) !important;
+  padding-block-end: var(--solo-px10) !important;
+}
+
+html.fs-14 #solo-menu-primary-sidebar__open button span,
+html.fs-14 #solo-sidebar-button-open button span,
+html.fs-12 #solo-menu-primary-sidebar__open button span,
+html.fs-12 #solo-sidebar-button-open button span {
+  padding-block-start: var(--solo-px6) !important;
+  padding-block-end: var(--solo-px6) !important;
+}
+
+html.fs-12 .solo-inner .solo-popup-login-block__open > button,
+html.fs-12 .solo-inner .solo-popup-login__open > button,
+html.fs-12 .solo-inner .solo-menu-tree__menubar--account li a {
+  padding: 0.688rem !important;
+}
+
+html.fs-14 .solo-inner .solo-popup-login-block__open > button,
+html.fs-14 .solo-inner .solo-popup-login__open > button,
+html.fs-14 .solo-inner .solo-menu-tree__menubar--account li a {
+  padding: 0.688rem !important;
+}
+
+@media (min-width: 26rem) {
+  html.fs-18 #solo-menu-primary-sidebar__close button span,
+  html.fs-18 #solo-sidebar-button-close button span,
+  html.fs-18 #solo-fixed-search-block__open button span,
+  html.fs-18 #solo-search-button-open button span {
+    padding-block-start: var(--solo-px10) !important;
+    padding-block-end: var(--solo-px10) !important;
+  }
+
+  html.fs-18 #solo-menu-primary-sidebar__open button span,
+  html.fs-18 #solo-sidebar-button-open button span {
+    padding-block-start: var(--solo-px6) !important;
+    padding-block-end: var(--solo-px6) !important;
+  }
+
+  html.fs-18 .solo-inner .solo-popup-login-block__open > button,
+  html.fs-18 .solo-inner .solo-popup-login__open > button,
+  html.fs-18 .solo-inner .solo-menu-tree__menubar--account li a {
+    padding: 0.688rem !important;
+  }
+
+  html.fs-20 #solo-menu-primary-sidebar__close button span,
+  html.fs-20 #solo-sidebar-button-close button span,
+  html.fs-20 #solo-fixed-search-block__open button span,
+  html.fs-20 #solo-search-button-open button span {
+    padding-block-start: var(--solo-px12) !important;
+    padding-block-end: var(--solo-px12) !important;
+  }
+
+  html.fs-20 #solo-menu-primary-sidebar__open button span,
+  html.fs-20 #solo-sidebar-button-open button span {
+    padding-block-start: var(--solo-px8) !important;
+    padding-block-end: var(--solo-px8) !important;
+  }
+}
+
+@media (min-width: 26rem) {
+  html.fs-20 .solo-inner .solo-popup-login-block__open > button,
+  html.fs-20 .solo-inner .solo-popup-login__open > button,
+  html.fs-20 .solo-inner .solo-menu-tree__menubar--account li a {
+    padding: 0.813rem !important;
+  }
+}

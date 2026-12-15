@@ -1,0 +1,21 @@
+uuid: 296cb6ae-e483-42ec-acfa-af20bb7104b8
+langcode: es
+status: true
+dependencies:
+  module:
+    - node
+    - paragraphs_bundles
+_core:
+  default_config_hash: iErdJ52d_FaF-ExYMl-Ujk0e-UKxNKCxTDHekzQO_tE
+id: node.pb_display_content_bg_opacity
+field_name: pb_display_content_bg_opacity
+entity_type: node
+type: paragraphs_bundles_range
+settings: {  }
+module: paragraphs_bundles
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

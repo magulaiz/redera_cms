@@ -1,0 +1,108 @@
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.carousel_bundle.pb_content_carousel_body
+    - field.field.paragraph.carousel_bundle.pb_content_body
+    - field.field.paragraph.carousel_bundle.pb_content_kicker
+    - field.field.paragraph.carousel_bundle.pb_content_title
+    - field.field.paragraph.carousel_bundle.pb_content_title_alignment
+    - field.field.paragraph.carousel_bundle.pb_content_title_tag
+    - field.field.paragraph.carousel_bundle.pb_display_activate_looping
+    - field.field.paragraph.carousel_bundle.pb_display_bg
+    - field.field.paragraph.carousel_bundle.pb_display_bg_hover
+    - field.field.paragraph.carousel_bundle.pb_display_bg_opacity
+    - field.field.paragraph.carousel_bundle.pb_display_big_screen
+    - field.field.paragraph.carousel_bundle.pb_display_border
+    - field.field.paragraph.carousel_bundle.pb_display_border_color
+    - field.field.paragraph.carousel_bundle.pb_display_border_hover
+    - field.field.paragraph.carousel_bundle.pb_display_border_radius
+    - field.field.paragraph.carousel_bundle.pb_display_carousel_arrows_over
+    - field.field.paragraph.carousel_bundle.pb_display_carousel_breakpoints
+    - field.field.paragraph.carousel_bundle.pb_display_carousel_play_stop
+    - field.field.paragraph.carousel_bundle.pb_display_css_classes
+    - field.field.paragraph.carousel_bundle.pb_display_custom_slide_width
+    - field.field.paragraph.carousel_bundle.pb_display_link
+    - field.field.paragraph.carousel_bundle.pb_display_link_hover
+    - field.field.paragraph.carousel_bundle.pb_display_margin
+    - field.field.paragraph.carousel_bundle.pb_display_navigation
+    - field.field.paragraph.carousel_bundle.pb_display_padding
+    - field.field.paragraph.carousel_bundle.pb_display_shadow
+    - field.field.paragraph.carousel_bundle.pb_display_slide_gap
+    - field.field.paragraph.carousel_bundle.pb_display_small_screen
+    - field.field.paragraph.carousel_bundle.pb_display_text
+    - field.field.paragraph.carousel_bundle.pb_display_text_hover
+    - field.field.paragraph.carousel_bundle.pb_display_vertical_carousel
+    - field.field.paragraph.carousel_bundle.pb_display_width
+    - paragraphs.paragraphs_type.carousel_bundle
+  module:
+    - entity_reference_revisions
+    - options
+    - paragraphs_bundles
+    - text
+id: paragraph.carousel_bundle.default
+targetEntityType: paragraph
+bundle: carousel_bundle
+mode: default
+content:
+  pb_content_body:
+    type: text_default
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 21
+    region: content
+  pb_content_kicker:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 20
+    region: content
+  pb_content_carousel_body:
+    type: entity_reference_revisions_entity_view
+    label: hidden
+    settings:
+      view_mode: default
+      link: ''
+    third_party_settings: {  }
+    weight: 23
+    region: content
+  pb_content_title:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 22
+    region: content
+hidden:
+  pb_content_title_alignment: true
+  pb_content_title_tag: true
+  pb_display_activate_looping: true
+  pb_display_bg: true
+  pb_display_bg_hover: true
+  pb_display_bg_opacity: true
+  pb_display_big_screen: true
+  pb_display_border: true
+  pb_display_border_color: true
+  pb_display_border_hover: true
+  pb_display_border_radius: true
+  pb_display_carousel_arrows_over: true
+  pb_display_carousel_breakpoints: true
+  pb_display_carousel_play_stop: true
+  pb_display_css_classes: true
+  pb_display_custom_slide_width: true
+  pb_display_link: true
+  pb_display_link_hover: true
+  pb_display_margin: true
+  pb_display_navigation: true
+  pb_display_padding: true
+  pb_display_shadow: true
+  pb_display_slide_gap: true
+  pb_display_small_screen: true
+  pb_display_text: true
+  pb_display_text_hover: true
+  pb_display_vertical_carousel: true
+  pb_display_width: true

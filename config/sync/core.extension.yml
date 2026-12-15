@@ -2,6 +2,7 @@ _core:
   default_config_hash: 4GIX5Esnc_umpXUBj4IIocRX7Mt5fPhm4AgXfE3E56E
 module:
   announcements_feed: 0
+  asset_injector: 0
   automated_cron: 0
   big_pipe: 0
   block: 0
@@ -17,7 +18,10 @@ module:
   domain_alias: 0
   dynamic_page_cache: 0
   editor: 0
+  entity_reference_revisions: 0
+  eva: 0
   field: 0
+  field_group: 0
   field_ui: 0
   file: 0
   filter: 0
@@ -38,6 +42,11 @@ module:
   node: 0
   options: 0
   page_cache: 0
+  paragraph_bundle_card: 0
+  paragraph_bundle_content: 0
+  paragraph_bundle_grid: 0
+  paragraph_bundle_image: 0
+  paragraphs_bundles: 0
   path: 0
   path_alias: 0
   responsive_image: 0
@@ -46,6 +55,7 @@ module:
   search_node: 0
   search_user: 0
   shortcut: 0
+  solo_utilities: 0
   system: 0
   taxonomy: 0
   text: 0
@@ -54,9 +64,21 @@ module:
   user: 0
   views_ui: 0
   views: 10
+  paragraphs: 11
   standard: 1000
 theme:
   olivero: 0
   claro: 0
   gin: 0
+  aspiration: 0
+  bootstrap5: 0
+  stable9: 0
+  solo: 0
+  solo_subtheme: 0
+  stark: 0
+  bootstrap_barrio: 0
+  bootstrap_barrio_subtheme: 0
+  starterkit_theme: 0
+  basecore: 0
+  bootstrap_business: 0
 profile: standard

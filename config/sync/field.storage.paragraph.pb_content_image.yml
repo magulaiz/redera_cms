@@ -1,0 +1,22 @@
+uuid: 5e8d9f30-1933-425e-9a6e-a206751bbafe
+langcode: es
+status: true
+dependencies:
+  module:
+    - media
+    - paragraphs
+_core:
+  default_config_hash: FXPMLnCjLvUq7UgTaLsNrKMvXurxjn6WQuyLR7MB4Cc
+id: paragraph.pb_content_image
+field_name: pb_content_image
+entity_type: paragraph
+type: entity_reference
+settings:
+  target_type: media
+module: core
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

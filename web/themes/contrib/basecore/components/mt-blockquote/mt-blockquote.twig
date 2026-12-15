@@ -1,0 +1,25 @@
+{# 
+  mt-blockquote template
+#}
+{% set classes = [
+  mt_extra_classes,
+] %}
+<div{{ attributes.addClass(classes) }}>
+  <blockquote>
+    <p>
+      {{ mt_quote_text }}
+    </p>
+  </blockquote>
+  <div>
+    <h4>
+      {{ mt_citation_name }}
+    </h4>
+    {% if mt_citation_link %}
+      <a href="{{ mt_citation_link }}" target="_blank">
+        {{ mt_citation_text }}
+      </a>
+    {% else %}
+      <span>{{ mt_citation_text }}</span>
+    {% endif %}
+  </div>
+</div>

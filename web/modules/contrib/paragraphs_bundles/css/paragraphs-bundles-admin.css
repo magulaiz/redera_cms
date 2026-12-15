@@ -1,0 +1,433 @@
+/**
+ * @file
+ * Paragraphs Bundles.
+ *
+ * Filename:     paragraphs-bundles-admin.css
+ * Website:      https://www.flashwebcenter.com
+ * Developer:    Alaa Haddad https://www.alaahaddad.com.
+ */
+.pb__tab-display .form-radios {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.pb__tab-display .form-radios > * {
+  width: auto;
+  margin-inline-end: 20px;
+}
+
+.pb__tab-display .form-select {
+  box-sizing: border-box;
+  width: 100%;
+}
+
+.paragraphs-add-dialog .paragraphs-add-dialog-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  align-items: center;
+  justify-content: center;
+  max-width: 900px;
+  margin-block: 0;
+  margin-inline: auto;
+  gap: 0.5rem;
+}
+
+.paragraphs-add-dialog .paragraphs-add-dialog-list > {
+  min-width: 0;
+}
+
+.paragraphs-add-dialog .paragraphs-add-dialog-list li {
+  border-radius: 0.5rem;
+  box-shadow: inset 0 0 10px rgb(0, 0, 0, 0.5);
+}
+
+.paragraphs-add-dialog .paragraphs-add-dialog-list li input {
+  display: flex;
+  flex-basis: 100%;
+  flex-grow: 1;
+  align-items: center;
+  justify-content: center;
+  padding-block: 0.5rem !important;
+  padding-inline: 1rem !important;
+}
+
+.pb__tabs-wrapper .horizontal-tabs .pb__tab-display {
+  box-sizing: border-box;
+  width: auto;
+  min-width: initial;
+  max-width: 1000px;
+  margin-block: 0;
+  margin-inline: auto;
+}
+
+.paragraphs-tabs-wrapper .paragraph-top .paragraphs-actions > input {
+  color: #fff;
+  background-color: #007bff; /* Level 1 */
+}
+
+.paragraphs-tabs-wrapper .paragraphs-tabs-wrapper .paragraph-top .paragraphs-actions > input {
+  color: #fff;
+  background-color: #28a745; /* Level 2 */
+}
+
+.paragraphs-tabs-wrapper .paragraphs-tabs-wrapper .paragraphs-tabs-wrapper .paragraph-top .paragraphs-actions > input {
+  color: #333;
+  background-color: #ffc107; /* Level 3 */
+}
+
+.paragraphs-tabs-wrapper .paragraphs-tabs-wrapper .paragraphs-tabs-wrapper .paragraphs-tabs-wrapper .paragraph-top .paragraphs-actions > input {
+  color: #333;
+  background-color: #fd7e14; /* Level 4 */
+}
+
+.paragraphs-tabs-wrapper .paragraphs-tabs-wrapper .paragraphs-tabs-wrapper .paragraphs-tabs-wrapper .paragraphs-tabs-wrapper .paragraph-top .paragraphs-actions > input {
+  color: #fff;
+  background-color: #dc3545; /* Level 5 */
+}
+
+.paragraphs-tabs-wrapper .paragraphs-tabs-wrapper .paragraphs-tabs-wrapper .paragraphs-tabs-wrapper .paragraphs-tabs-wrapper .paragraphs-tabs-wrapper .paragraph-top .paragraphs-actions > input {
+  color: #fff;
+  background-color: #6f42c1; /* Level 6 */
+}
+
+.field--name-pb-content-title input {
+  inline-size: 100%;
+}
+
+.horizontal-tabs-panes .claro-details.horizontal-tabs-pane {
+  min-width: calc(100% - 2rem);
+}
+
+.horizontal-tabs-panes .pb__tab-display .claro-details {
+  width: auto;
+}
+
+.pb__tab-display .pb__display-size > .details-wrapper > .field--name-pb-display-image-min-height input {
+  width: calc(100% - 40px);
+}
+
+/* ==========================================================================
+   Display tab - nested field groups; flex layout inside each section.
+   Color + hover pairs stay adjacent via form display field order.
+   ========================================================================== */
+
+/* Each group is a compact card with an icon, the same look as the W3CSS
+   Paragraphs Display tab (owner, 2026-11-02); the icons are set further down. */
+.pb__tab-display > .details-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem !important;
+  padding: 0.75rem !important;
+}
+
+.pb__tab-display > .details-wrapper > [class*="pb__display-"] {
+  overflow: hidden !important;
+  flex: 0 0 100%;
+  box-sizing: border-box;
+  margin: 0 !important;
+  border: 1px solid color-mix(in sRGB, currentColor 25%, transparent) !important;
+  border-inline-start: 3px solid #003ecc !important;
+  border-radius: 8px !important;
+  box-shadow: none !important;
+  inline-size: 100%;
+  min-inline-size: 0;
+}
+
+/* The open group's body: a small inset under the header. */
+.pb__tab-display > .details-wrapper > [class*="pb__display-"] > .details-wrapper {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 16px;
+  margin: 0 !important;
+  padding: 0.25rem 0.875rem 0.875rem !important;
+}
+
+.pb__tab-display .pb__display-regions > .details-wrapper {
+  display: block;
+  inline-size: 100%;
+  min-inline-size: 0;
+}
+
+/* Opacity range and other full-width utility fields. */
+.pb__tab-display .pb__display-colors > .details-wrapper > .field--name-pb-display-bg-opacity,
+.pb__tab-display .pb__display-colors > .details-wrapper > .field--name-pb-display-content-bg-opacity,
+.pb__tab-display .pb__display-colors > .details-wrapper > .field--widget-range-number-widget,
+.pb__tab-display .pb__display-size > .details-wrapper > .field--name-pb-display-image-min-height,
+.pb__tab-display .pb__display-extra > .details-wrapper > .field--widget-range-number-widget,
+.pb__tab-display .pb__display-extra > .details-wrapper > .field--widget-image-image,
+.pb__tab-display .pb__display-extra > .details-wrapper > .field--widget-media-library-widget {
+  flex: 0 0 100%;
+  inline-size: 100%;
+  min-inline-size: 0;
+  box-sizing: border-box;
+}
+
+.pb__tab-display .pb__display-size > .details-wrapper > .field--name-pb-display-image-min-height > div {
+  inline-size: 100%;
+}
+
+.pb__tab-display .field--name-pb-display-bg-opacity .form-item {
+  margin: 0;
+}
+
+.pb__tab-display .field--name-pb-display-bg-opacity .form-item__description {
+  margin: 0 !important;
+}
+
+/* Color fields - fixed 220px; flex-start keeps pairs side by side. */
+.pb__tab-display .pb__display-colors > .details-wrapper > .field--widget-color-text-widget {
+  flex: 0 0 220px;
+  inline-size: 220px;
+  max-inline-size: 100%;
+  min-inline-size: 0;
+  box-sizing: border-box;
+}
+
+.pb__tab-display .pb__display-colors > .details-wrapper > .field--widget-color-text-widget [data-drupal-selector="pb-color-picker"] {
+  inline-size: 100%;
+  max-inline-size: none;
+}
+
+/* Bundle color accents in Additional (active tab/slide, etc.). */
+.pb__tab-display .pb__display-extra > .details-wrapper > .field--widget-color-text-widget {
+  flex: 0 0 220px;
+  inline-size: 220px;
+  max-inline-size: 100%;
+  min-inline-size: 0;
+  box-sizing: border-box;
+}
+
+.pb__tab-display .pb__display-extra > .details-wrapper > .field--widget-color-text-widget [data-drupal-selector="pb-color-picker"] {
+  inline-size: 100%;
+  max-inline-size: none;
+}
+
+/* Half-width widgets - two per row (select, number, checkbox, datetime, text). */
+.pb__tab-display .pb__display-border > .details-wrapper > .field--widget-options-select,
+.pb__tab-display .pb__display-spacing > .details-wrapper > .field--widget-options-select,
+.pb__tab-display .pb__display-size > .details-wrapper > .field--widget-options-select,
+.pb__tab-display .pb__display-extra > .details-wrapper > .field--widget-options-select,
+.pb__tab-display .pb__display-extra > .details-wrapper > .field--widget-options-buttons,
+.pb__tab-display .pb__display-extra > .details-wrapper > .field--widget-number,
+.pb__tab-display .pb__display-extra > .details-wrapper > .field--widget-boolean-checkbox,
+.pb__tab-display .pb__display-extra > .details-wrapper > .field--widget-datetime-default,
+.pb__tab-display .pb__display-extra > .details-wrapper > .field--widget-string-textfield {
+  flex: 0 0 calc(50% - 8px);
+  inline-size: calc(50% - 8px);
+  min-inline-size: 0;
+  box-sizing: border-box;
+}
+
+.pb__tab-display [class*="pb__display-"] > .details-wrapper > .field--widget-options-select .form-select,
+.pb__tab-display .pb__display-extra > .details-wrapper > .field--widget-number input,
+.pb__tab-display .pb__display-extra > .details-wrapper > .field--widget-string-textfield input {
+  inline-size: 100%;
+  box-sizing: border-box;
+}
+
+/* Narrow: color fields 2 per row; half-width widgets stack. */
+@media (max-width: 767px) {
+  .pb__tab-display .pb__display-colors > .details-wrapper > .field--widget-color-text-widget,
+  .pb__tab-display .pb__display-extra > .details-wrapper > .field--widget-color-text-widget {
+    flex: 0 0 calc(50% - 8px);
+    inline-size: calc(50% - 8px);
+  }
+
+  .pb__tab-display [class*="pb__display-"] > .details-wrapper > .field--widget-options-select,
+  .pb__tab-display .pb__display-extra > .details-wrapper > .field--widget-options-buttons,
+  .pb__tab-display .pb__display-extra > .details-wrapper > .field--widget-number,
+  .pb__tab-display .pb__display-extra > .details-wrapper > .field--widget-boolean-checkbox,
+  .pb__tab-display .pb__display-extra > .details-wrapper > .field--widget-datetime-default,
+  .pb__tab-display .pb__display-extra > .details-wrapper > .field--widget-string-textfield {
+    flex: 0 0 100%;
+    inline-size: 100%;
+  }
+}
+
+/* Extra narrow: everything stacks. */
+@media (max-width: 479px) {
+  .pb__tab-display .pb__display-colors > .details-wrapper > .field--widget-color-text-widget,
+  .pb__tab-display .pb__display-extra > .details-wrapper > .field--widget-color-text-widget {
+    flex: 0 0 100%;
+    inline-size: 100%;
+  }
+}
+
+@media (max-width: 47.99875rem) {
+  .pb__tabs-wrapper .horizontal-tabs .pb__tab-display {
+    width: 100%;
+  }
+}
+
+.field--name-pb-display-alert-end-date .paragraph-bundle-alert-clear-date,
+.field--name-pb-display-alert-start-date .paragraph-bundle-alert-clear-date {
+  /* stylelint-disable-next-line property-disallowed-list -- float needed for legacy image/content text-wrap; value is logical/RTL-safe. */
+  float: inline-end;
+}
+
+/* Content tab: Title + tag + alignment selects on one row (paragraph bundles with pb_content_title). */
+details.pb__tab-content .field--name-pb-content-title,
+details.pb__tab-content .field--name-pb-content-title-tag,
+details.pb__tab-content .field--name-pb-content-title-alignment {
+  display: inline-block;
+  box-sizing: border-box;
+  vertical-align: bottom;
+}
+
+details.pb__tab-content .field--name-pb-content-title {
+  inline-size: calc(100% - 270px);
+  margin-inline-end: 0;
+}
+
+details.pb__tab-content .field--name-pb-content-title-tag,
+details.pb__tab-content .field--name-pb-content-title-alignment {
+  inline-size: 125px;
+  margin-inline-end: 0;
+  vertical-align: top;
+}
+
+details.pb__tab-content .field--name-pb-content-title-tag .form-select,
+details.pb__tab-content .field--name-pb-content-title-alignment .form-select {
+  inline-size: 100%;
+  max-inline-size: 125px;
+  box-sizing: border-box;
+}
+
+/* Title tag select: amber highlight for H1 - reserve for true page title; misuse hurts SEO and a11y. */
+.field--name-pb-content-title-tag select.form-select option[value="h1"] {
+  color: #b45309;
+  font-weight: 600;
+}
+
+.field--name-pb-content-title-tag select.form-select:has(option:checked[value="h1"]) {
+  color: #b45309;
+  border-color: #d97706;
+  font-weight: 600;
+}
+
+/* Tab section bundle: Tab Name Section + Use icon on one row (tab_section_bundle). */
+.field--name-pb-content-tab-name,
+.field--name-pb-content-tab-name-icon {
+  display: inline-block;
+  box-sizing: border-box;
+  vertical-align: top;
+}
+
+.field--name-pb-content-tab-name {
+  inline-size: calc(100% - 170px);
+  margin-inline-end: 0;
+}
+
+.field--name-pb-content-tab-name input,
+.field--name-pb-content-tab-name .form-item__description {
+  width: 100%;
+  max-width: 100%;
+}
+
+.field--name-pb-content-tab-name-icon {
+  inline-size: 150px;
+  margin-inline-end: 0;
+}
+
+.field--name-pb-content-tab-name-icon .form-type--checkbox {
+  display: flex !important;
+  gap: 12px;
+  flex-direction: column-reverse;
+  align-self: end;
+  justify-content: end;
+  width: 100px;
+  margin-inline-start: 24px !important;
+}
+
+.field--name-pb-content-tab-name-icon .form-item {
+  margin-block: 0;
+}
+
+/* ==========================================================================
+   Display tab - Advanced group (CSS Classes).
+   The field takes a whole row of its own: a class list is free text that can
+   run long, and the half-width treatment the Additional group gives a
+   string_textfield truncates it to about thirty visible characters.
+   ========================================================================== */
+
+.pb__tab-display .pb__display-advanced > .details-wrapper > .field--name-pb-display-css-classes {
+  flex: 0 0 100%;
+  inline-size: 100%;
+  min-inline-size: 0;
+  box-sizing: border-box;
+}
+
+.pb__tab-display .pb__display-advanced > .details-wrapper > .field--name-pb-display-css-classes input {
+  inline-size: 100%;
+  box-sizing: border-box;
+  font-family: var(--pb-font-mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace);
+}
+
+/* Description sits under a full-width input, so let it use the width. Claro
+   emits `.form-item__description`, not `.description` - measured on a test site,
+   where the first version of this rule matched nothing. Both are listed so a
+   non-Claro admin theme is covered too. */
+.pb__tab-display .pb__display-advanced > .details-wrapper > .field--name-pb-display-css-classes .form-item__description,
+.pb__tab-display .pb__display-advanced > .details-wrapper > .field--name-pb-display-css-classes .description {
+  max-inline-size: 100%;
+}
+
+/* ==========================================================================
+   Display tab groups as compact cards with an icon, the same look as the
+   W3CSS Paragraphs Display tab (owner, 2026-11-02). Claro and Gin.
+   Icons: Google Material Symbols, Apache-2.0, in icons/admin/.
+   ========================================================================== */
+
+:is(.gin--dark-mode, .dark-mode) .pb__tab-display > .details-wrapper > [class*="pb__display-"] {
+  border-inline-start-color: #8fb3ff !important;
+}
+
+.pb__tab-display > .details-wrapper > [class*="pb__display-"] > summary {
+  padding-inline-end: 3rem !important;
+  letter-spacing: 0.01em;
+  background-repeat: no-repeat !important;
+  background-position: right 1rem center !important;
+  background-size: 1.25rem 1.25rem !important;
+  font-weight: 600 !important;
+  padding-block: 0.625rem !important;
+}
+
+[dir="rtl"] .pb__tab-display > .details-wrapper > [class*="pb__display-"] > summary {
+  background-position: left 1rem center !important;
+}
+
+.pb__tab-display > .details-wrapper > .pb__display-colors > summary {
+  background-image: url(../icons/admin/palette.svg) !important;
+}
+
+.pb__tab-display > .details-wrapper > .pb__display-border > summary {
+  background-image: url(../icons/admin/border_style.svg) !important;
+}
+
+.pb__tab-display > .details-wrapper > .pb__display-spacing > summary {
+  background-image: url(../icons/admin/padding.svg) !important;
+}
+
+.pb__tab-display > .details-wrapper > .pb__display-size > summary {
+  background-image: url(../icons/admin/aspect_ratio.svg) !important;
+}
+
+.pb__tab-display > .details-wrapper > .pb__display-advanced > summary {
+  background-image: url(../icons/admin/code.svg) !important;
+}
+
+.pb__tab-display > .details-wrapper > .pb__display-extra > summary {
+  background-image: url(../icons/admin/tune.svg) !important;
+}
+
+/* The PB logo before each bundle name. Paragraphs forces type icons to a
+   16px square; only the icons PB ships (files named <id>_bundle-default-icon)
+   get 24px height at their own width, so other icons are left as they are. */
+.js img.paragraph-type-icon[src*="/paragraphs_type_icon/"][src*="_bundle-default-icon"] {
+  flex-shrink: 0;
+  width: auto;
+  max-width: none;
+  height: 24px;
+  object-fit: contain;
+}

@@ -1,0 +1,23 @@
+uuid: 904e2622-09a4-4876-9509-a952e0742713
+langcode: es
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.pb_display_text
+    - paragraphs.paragraphs_type.grid_bundle
+  module:
+    - paragraphs_bundles
+_core:
+  default_config_hash: OpXDvkEPCehtdimw3Jg62MlJLcPY6gwC0IvcHml6RK0
+id: paragraph.grid_bundle.pb_display_text
+field_name: pb_display_text
+entity_type: paragraph
+bundle: grid_bundle
+label: 'Color de texto'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: paragraphs_bundles_rgb

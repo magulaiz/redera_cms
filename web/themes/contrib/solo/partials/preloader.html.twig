@@ -1,0 +1,38 @@
+{#
+  Preloader overlay. Layout and visuals are in CSS; solo_utilities attaches the critical CSS and custom properties to the head.
+  Markup in Twig (not JS) to avoid FOUC.
+  Variables: preloader_config.
+#}
+<div id="solo-preloader"
+  class="solo-preloader solo-preloader--{{ preloader_config.style|default('spinner') }}{{ preloader_config.transition is defined and preloader_config.transition != 'fade' ? ' solo-preloader--transition-' ~ preloader_config.transition : '' }}{{ preloader_config.text_font ? ' ' ~ preloader_config.text_font : '' }}{{ preloader_config.text_animate_effect ? ' ' ~ preloader_config.text_animate_effect : '' }}"
+  role="status"
+  aria-live="polite"
+  data-solo-preloader-force-show="{{ preloader_config.force_show ? 'true' : 'false' }}"
+  data-solo-preloader-hide-on="{{ preloader_config.hide_on|default('dom_ready') }}"
+  data-solo-preloader-max-display="{{ preloader_config.max_display_seconds|default(8) }}">
+  <span class="visually-hidden">{{ 'Loading…'|t }}</span>
+  <div class="solo-preloader__inner">
+    {% if preloader_config.style == 'progress_bar' %}
+      <div class="solo-preloader__bar-track">
+        <div class="solo-preloader__bar-fill"></div>
+      </div>
+      <span class="solo-preloader__bar-percent" aria-hidden="true">0%</span>
+    {% elseif preloader_config.style == 'logo' and preloader_config.logo_url %}
+      <img class="solo-preloader__logo" src="{{ preloader_config.logo_url }}" alt="" width="{{ preloader_config.logo_width|default(160) }}" height="{{ preloader_config.logo_height|default(80) }}" loading="eager" decoding="sync">
+    {% elseif preloader_config.style == 'logo_text' and preloader_config.logo_url and preloader_config.text is not empty %}
+      <div class="solo-preloader__hero">
+        <img class="solo-preloader__hero-logo" src="{{ preloader_config.logo_url }}" alt="" width="{{ preloader_config.logo_width|default(160) }}" height="{{ preloader_config.logo_height|default(80) }}" loading="eager" decoding="sync">
+        <span class="solo-preloader__hero-text">{{ preloader_config.text }}</span>
+      </div>
+    {% elseif preloader_config.style == 'text' and preloader_config.text is not empty %}
+      <span class="solo-preloader__text">{{ preloader_config.text }}</span>
+    {% else %}
+      <div class="solo-preloader__spinner-wrapper">
+        <div class="solo-preloader__spinner"></div>
+        {% if preloader_config.spinner_show_percent %}
+          <span class="solo-preloader__percent" id="solo-preloader-percent" aria-hidden="true">0%</span>
+        {% endif %}
+      </div>
+    {% endif %}
+  </div>
+</div>

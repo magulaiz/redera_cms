@@ -1,0 +1,23 @@
+uuid: 1db9740e-3c1e-4269-9e76-30043aa258fd
+langcode: es
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.pb_display_border_color
+    - paragraphs.paragraphs_type.card_two_columns_bundle
+  module:
+    - paragraphs_bundles
+_core:
+  default_config_hash: NfwSonvMu1Mz1Lu_DKK9hcuSkjtVi0KYqOL5jDpazCw
+id: paragraph.card_two_columns_bundle.pb_display_border_color
+field_name: pb_display_border_color
+entity_type: paragraph
+bundle: card_two_columns_bundle
+label: 'Border Color'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: paragraphs_bundles_rgb

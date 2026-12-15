@@ -1,0 +1,25 @@
+uuid: d64b69a6-9223-4d70-9fb6-5cbfb08e2428
+langcode: es
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.pb_content_image_link_new_tab
+    - paragraphs.paragraphs_type.card_image_section_bundle
+_core:
+  default_config_hash: FVqwGfJ8KIVIlFdvGK1O4lkGdqHINqpeMo8V-EPKCx0
+id: paragraph.card_image_section_bundle.pb_content_image_link_new_tab
+field_name: pb_content_image_link_new_tab
+entity_type: paragraph
+bundle: card_image_section_bundle
+label: 'Open image link in new tab'
+description: 'When checked, the image link opens in a new browser tab.'
+required: false
+translatable: false
+default_value:
+  -
+    value: 0
+default_value_callback: ''
+settings:
+  on_label: Activado
+  off_label: Desactivado
+field_type: boolean

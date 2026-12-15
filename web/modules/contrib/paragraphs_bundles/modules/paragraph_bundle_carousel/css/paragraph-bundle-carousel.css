@@ -1,0 +1,485 @@
+/**
+ * @file
+ * Paragraph Bundle Carousel.
+ *
+ * Scoping contract (all bundles): L0 + L3 private on paragraph root.
+ * `.paragraphs-bundles.pb-carousel` - never `.paragraph--type--*` in CSS.
+ * See docs/PB-V2-CLASS-NAMING-SPEC.md section 4.
+ *
+ * Filename:     paragraph-bundle-carousel.css
+ * Website:      https://www.flashwebcenter.com
+ * Developer:    Alaa Haddad https://www.alaahaddad.com
+ */
+
+/* ==========================================================================
+   Base Carousel Styles
+   ========================================================================== */
+
+.paragraphs-bundles.pb-carousel .pb-carousel__viewport {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+}
+
+.paragraphs-bundles.pb-carousel.pb-no-arrows .pb-carousel__viewport {
+  padding: 0;
+}
+
+.paragraphs-bundles.pb-carousel .pb-carousel__wrapper {
+  position: relative;
+  visibility: hidden;
+  overflow: hidden;
+  max-width: 100%;
+  height: auto;
+  margin: 0 auto;
+  transition: all 0.3s ease;
+  opacity: 0;
+}
+
+.paragraphs-bundles.pb-carousel.pb-u-horizontal-carousel .pb-carousel__wrapper {
+  width: 100%;
+}
+
+.paragraphs-bundles.pb-carousel .pb-carousel__wrapper.pb-is-visible {
+  visibility: visible;
+  opacity: 1;
+}
+
+.paragraphs-bundles.pb-carousel .pb-carousel__slides {
+  display: flex;
+  will-change: transform;
+  transition: transform 0.5s ease-in-out;
+  transform: translateX(0);
+}
+
+.paragraphs-bundles.pb-carousel .pb-carousel__slide {
+  flex: 0 0 auto;
+  box-sizing: border-box;
+  transition:
+    transform 0.5s ease,
+    opacity 0.5s ease;
+  scroll-snap-align: start;
+}
+
+.paragraphs-bundles.pb-carousel .pb-carousel__slide.pb-is-active {
+  pointer-events: auto;
+  opacity: 1;
+}
+
+.paragraphs-bundles.pb-carousel .pb-carousel__slide.pb-is-inactive {
+  pointer-events: none;
+  opacity: 0.15;
+}
+
+/* ==========================================================================
+   Horizontal Layout
+   ========================================================================== */
+
+.paragraphs-bundles.pb-carousel.pb-u-horizontal-carousel .pb-carousel__slides {
+  flex-direction: row;
+}
+
+.paragraphs-bundles.pb-carousel.pb-u-horizontal-carousel.pb-has-arrows .pb-carousel__viewport {
+  padding-inline: var(--pb-px48);
+}
+
+.paragraphs-bundles.pb-carousel.pb-u-horizontal-carousel .pb-carousel__options-bar {
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0;
+  padding: 0;
+  transform: translateY(-50%);
+  pointer-events: none;
+  inset-inline-start: 0;
+  inset-inline-end: 0;
+}
+
+.paragraphs-bundles.pb-carousel.pb-u-horizontal-carousel .pb-carousel__options-bar .pb-ui-btn {
+  pointer-events: all;
+}
+
+/* ==========================================================================
+   Vertical Layout
+   ========================================================================== */
+
+.paragraphs-bundles.pb-carousel.pb-u-vertical-carousel .pb-carousel__slides {
+  flex-direction: column;
+  transform: translateY(0);
+}
+
+.paragraphs-bundles.pb-carousel.pb-u-vertical-carousel.pb-has-arrows .pb-carousel__viewport {
+  padding-block: var(--pb-px48);
+}
+
+.paragraphs-bundles.pb-carousel.pb-u-vertical-carousel .pb-carousel__slide {
+  width: 100%;
+}
+
+.paragraphs-bundles.pb-carousel.pb-u-vertical-carousel .pb-carousel__options-bar {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0;
+  padding: 0;
+  transform: translateX(-50%);
+  pointer-events: none;
+  inset-inline-start: 50%;
+}
+
+.paragraphs-bundles.pb-carousel.pb-u-vertical-carousel .pb-carousel__options-bar .pb-ui-btn {
+  pointer-events: all;
+}
+
+/* The arrows point left and right; a quarter turn clockwise points the
+   previous arrow (at the top) up and the next arrow (at the bottom) down. */
+.paragraphs-bundles.pb-carousel.pb-u-vertical-carousel button:not(.pb-carousel__play-pause) svg {
+  transform: rotate(90deg);
+}
+
+/* ==========================================================================
+   Hybrid Layout
+   ========================================================================== */
+
+.paragraphs-bundles.pb-carousel.pb-u-hybrid-carousel .pb-carousel__slides {
+  flex-direction: row;
+}
+
+.paragraphs-bundles.pb-carousel.pb-u-hybrid-carousel.pb-has-arrows .pb-carousel__viewport {
+  padding-inline: var(--pb-px48);
+}
+
+.paragraphs-bundles.pb-carousel.pb-u-hybrid-carousel .pb-carousel__options-bar {
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0;
+  padding: 0;
+  transform: translateY(-50%);
+  pointer-events: none;
+  inset-inline-start: 0;
+  inset-inline-end: 0;
+}
+
+.paragraphs-bundles.pb-carousel.pb-u-hybrid-carousel .pb-carousel__options-bar .pb-ui-btn {
+  pointer-events: all;
+}
+
+/* ==========================================================================
+   Carousel Button Styles
+   ========================================================================== */
+
+.paragraphs-bundles.pb-carousel .pb-carousel__options-bar .pb-ui-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--pb-px48);
+  height: var(--pb-px48);
+  margin: 0;
+  padding: 0;
+  cursor: pointer;
+  transition:
+    transform 0.25s cubic-bezier(0.4, 0, 0.2, 1),
+    opacity 0.3s ease;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+}
+
+.paragraphs-bundles.pb-carousel .pb-carousel__options-bar .pb-ui-btn:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+/* At the end of a carousel that does not loop, the arrow stays in place, dimmed and inactive (aria-disabled). */
+.paragraphs-bundles.pb-carousel .pb-carousel__options-bar .pb-ui-btn.pb-is-disabled {
+  cursor: not-allowed;
+  opacity: 0.4;
+}
+
+.paragraphs-bundles.pb-carousel .pb-carousel__options-bar .pb-ui-btn.pb-is-disabled:hover,
+.paragraphs-bundles.pb-carousel .pb-carousel__options-bar .pb-ui-btn.pb-is-disabled:active {
+  transform: none;
+}
+
+.paragraphs-bundles.pb-carousel .pb-carousel__options-bar .pb-ui-btn.pb-is-disabled:hover svg {
+  opacity: 0.7;
+}
+
+.paragraphs-bundles.pb-carousel .pb-carousel__options-bar button svg {
+  width: var(--pb-px32);
+  height: var(--pb-px32);
+  transition: opacity 0.3s ease;
+  opacity: 0.7;
+}
+
+.paragraphs-bundles.pb-carousel .pb-carousel__options-bar button:hover svg {
+  opacity: 1;
+}
+
+/* Horizontal layout - arrows move left/right */
+.paragraphs-bundles.pb-carousel.pb-u-horizontal-carousel .pb-carousel__options-bar .pb-nav__next:not(.pb-is-disabled):hover {
+  transform: translateX(4px);
+}
+
+.paragraphs-bundles.pb-carousel.pb-u-horizontal-carousel .pb-carousel__options-bar .pb-nav__prev:not(.pb-is-disabled):hover {
+  transform: translateX(-4px);
+}
+
+/* Vertical layout - arrows move up/down (the SVG is rotated above) */
+.paragraphs-bundles.pb-carousel.pb-u-vertical-carousel .pb-carousel__options-bar .pb-nav__next:not(.pb-is-disabled):hover {
+  transform: translateY(4px);
+}
+
+.paragraphs-bundles.pb-carousel.pb-u-vertical-carousel .pb-carousel__options-bar .pb-nav__prev:not(.pb-is-disabled):hover {
+  transform: translateY(-4px);
+}
+
+/* Hybrid layout - horizontal by default, switches to vertical at breakpoints */
+.paragraphs-bundles.pb-carousel.pb-u-hybrid-carousel .pb-carousel__options-bar .pb-nav__next:not(.pb-is-disabled):hover {
+  transform: translateX(4px);
+}
+
+.paragraphs-bundles.pb-carousel.pb-u-hybrid-carousel .pb-carousel__options-bar .pb-nav__prev:not(.pb-is-disabled):hover {
+  transform: translateX(-4px);
+}
+
+/* ==========================================================================
+   Arrows Over The Slides (pb_display_carousel_arrows_over)
+   ========================================================================== */
+
+/* No arrow lane: the slides take the full width (or height) and the arrows
+   sit over their edges. The breakpoint files repeat this for the hybrid
+   carousel's vertical state. */
+.paragraphs-bundles.pb-carousel.pb-has-arrows.pb-has-arrows-over .pb-carousel__viewport {
+  padding: 0;
+}
+
+/* Over a picture the arrow needs its own solid ground (WCAG 1.4.11). Canvas
+   and CanvasText always contrast with each other, in light and dark schemes
+   and in forced colours. */
+.paragraphs-bundles.pb-carousel.pb-has-arrows-over .pb-carousel__options-bar .pb-ui-btn {
+  margin: var(--pb-px8);
+  color: CanvasText;
+  background-color: Canvas;
+  box-shadow: 0 0 0 1px color-mix(in sRGB, CanvasText 25%, transparent);
+}
+
+.paragraphs-bundles.pb-carousel.pb-has-arrows-over .pb-carousel__options-bar button svg {
+  opacity: 1;
+}
+
+/* The focus ring is drawn on a Canvas halo, so it stays visible on any
+   picture under it. */
+.paragraphs-bundles.pb-carousel.pb-has-arrows-over .pb-carousel__options-bar .pb-ui-btn:focus-visible {
+  box-shadow: 0 0 0 2px Canvas;
+}
+
+/* ==========================================================================
+   Dot Navigation - Scrollable Single Row (Best Practice)
+   ========================================================================== */
+
+/* Bottom bar: play/pause (autoplay only) beside centered, wrapping dots.
+   Grid keeps the dots perfectly centered in the viewport while the control
+   sits to their inline-start; a lone control (dots hidden by config) centers. */
+.paragraphs-bundles.pb-carousel .pb-carousel__bottom-bar {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: center;
+  margin-block-start: var(--pb-px16);
+  line-height: 1;
+}
+
+.paragraphs-bundles.pb-carousel .pb-carousel__play-pause {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--pb-px32);
+  min-height: var(--pb-px32);
+  margin: 0;
+  padding: 0;
+  cursor: pointer;
+  transition:
+    transform 0.25s cubic-bezier(0.4, 0, 0.2, 1),
+    opacity 0.3s ease;
+  border: none;
+  border-radius: 50%;
+  background: transparent !important;
+}
+
+.paragraphs-bundles.pb-carousel .pb-carousel__play-pause:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+.paragraphs-bundles.pb-carousel .pb-carousel__dots {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  max-width: 100%;
+  gap: var(--pb-px12);
+  padding-block: var(--pb-px8);
+  padding-inline: var(--pb-px16);
+}
+
+.paragraphs-bundles.pb-carousel .pb-carousel__dot {
+  flex: 0 0 auto;
+  width: var(--pb-px10);
+  min-width: var(--pb-px10);
+  height: var(--pb-px10);
+  margin: 0;
+  padding: 0;
+  cursor: pointer;
+  transition:
+    background-color 0.3s ease,
+    transform 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+    width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  border: none;
+  border-radius: 50%;
+  background-color: color-mix(in sRGB, CanvasText 20%, transparent);
+}
+
+.paragraphs-bundles.pb-carousel .pb-carousel__play-pause svg {
+  width: var(--pb-px32);
+  height: var(--pb-px32);
+  transition:
+    opacity 0.3s ease,
+    transform 0.3s ease;
+  opacity: 0.7;
+}
+
+.paragraphs-bundles.pb-carousel .pb-carousel__play-pause:hover svg,
+.paragraphs-bundles.pb-carousel .pb-carousel__play-pause:focus-visible svg {
+  transform: scale(0.96);
+  opacity: 0.9;
+}
+
+.paragraphs-bundles.pb-carousel .pb-carousel__dot:hover {
+  transform: scale(1.3);
+  background-color: color-mix(in sRGB, CanvasText 50%, transparent);
+}
+
+.paragraphs-bundles.pb-carousel .pb-carousel__dot.pb-is-active {
+  width: var(--pb-px20);
+  min-width: var(--pb-px20);
+  transform: scale(1.2);
+  border-radius: var(--pb-px5);
+  background-color: var(--pb-bt-a, CanvasText);
+}
+
+.paragraphs-bundles.pb-carousel .pb-carousel__dot:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+/* ==========================================================================
+   Scrollbar and Utility
+   ========================================================================== */
+
+.paragraphs-bundles.pb-carousel .pb-carousel__wrapper::-webkit-scrollbar {
+  display: none;
+}
+
+/* ==========================================================================
+   Small Screen Centering Fix for Horizontal Layout
+   ========================================================================== */
+
+/* When showing single item on small screens, ensure proper centering */
+.paragraphs-bundles.pb-carousel.pb-u-horizontal-carousel .pb-carousel__wrapper.pb-u-small-screen .pb-carousel__slides {
+  justify-content: flex-start;
+}
+
+.paragraphs-bundles.pb-carousel.pb-u-horizontal-carousel .pb-carousel__wrapper.pb-u-small-screen .pb-carousel__slide {
+  flex-shrink: 0;
+  max-width: 100%;
+}
+
+/* ==========================================================================
+   Reduced Motion
+   ========================================================================== */
+
+.paragraphs-bundles.pb-carousel .pb-u-reduced-motion .pb-carousel__slide {
+  transition: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .paragraphs-bundles.pb-carousel .pb-carousel__wrapper,
+  .paragraphs-bundles.pb-carousel .pb-carousel__slides,
+  .paragraphs-bundles.pb-carousel .pb-carousel__slide,
+  .paragraphs-bundles.pb-carousel .pb-carousel__options-bar .pb-ui-btn,
+  .paragraphs-bundles.pb-carousel .pb-carousel__options-bar button svg,
+  .paragraphs-bundles.pb-carousel .pb-carousel__play-pause,
+  .paragraphs-bundles.pb-carousel .pb-carousel__play-pause svg,
+  .paragraphs-bundles.pb-carousel .pb-carousel__dot,
+  .paragraphs-bundles.pb-carousel .pb-carousel__dots {
+    transition: none;
+    scroll-behavior: auto;
+  }
+
+  .paragraphs-bundles.pb-carousel.pb-u-horizontal-carousel .pb-carousel__options-bar .pb-nav__next:not(.pb-is-disabled):hover,
+  .paragraphs-bundles.pb-carousel.pb-u-horizontal-carousel .pb-carousel__options-bar .pb-nav__prev:not(.pb-is-disabled):hover,
+  .paragraphs-bundles.pb-carousel.pb-u-vertical-carousel .pb-carousel__options-bar .pb-nav__next:not(.pb-is-disabled):hover,
+  .paragraphs-bundles.pb-carousel.pb-u-vertical-carousel .pb-carousel__options-bar .pb-nav__prev:not(.pb-is-disabled):hover,
+  .paragraphs-bundles.pb-carousel.pb-u-hybrid-carousel .pb-carousel__options-bar .pb-nav__next:not(.pb-is-disabled):hover,
+  .paragraphs-bundles.pb-carousel.pb-u-hybrid-carousel .pb-carousel__options-bar .pb-nav__prev:not(.pb-is-disabled):hover,
+  .paragraphs-bundles.pb-carousel .pb-carousel__dot:hover,
+  .paragraphs-bundles.pb-carousel .pb-carousel__dot.pb-is-active {
+    transform: none;
+  }
+}
+
+@media (prefers-contrast: more) {
+  .paragraphs-bundles.pb-carousel .pb-carousel__options-bar .pb-ui-btn:focus-visible,
+  .paragraphs-bundles.pb-carousel .pb-carousel__play-pause:focus-visible,
+  .paragraphs-bundles.pb-carousel .pb-carousel__dot:focus-visible {
+    outline-width: 3px;
+  }
+}
+
+@media (forced-colors: active) {
+  .paragraphs-bundles.pb-carousel .pb-carousel__options-bar .pb-ui-btn:focus-visible,
+  .paragraphs-bundles.pb-carousel .pb-carousel__play-pause:focus-visible,
+  .paragraphs-bundles.pb-carousel .pb-carousel__dot:focus-visible {
+    outline: 3px solid CanvasText;
+  }
+}
+
+@media print {
+  .paragraphs-bundles.pb-carousel .pb-carousel__options-bar,
+  .paragraphs-bundles.pb-carousel .pb-carousel__bottom-bar {
+    display: none;
+  }
+
+  .paragraphs-bundles.pb-carousel .pb-carousel__slide.pb-is-inactive {
+    pointer-events: auto;
+    opacity: 1;
+  }
+}
+
+/* Section kicker and lede (optional; printed only when filled). Spacing only:
+   the look is the theme's or a pattern's. */
+.paragraphs-bundles.pb-carousel .pb-content__kicker {
+  margin-block-end: var(--pb-px8);
+}
+
+.paragraphs-bundles.pb-carousel .pb-content__lede {
+  margin-block-end: var(--pb-px16);
+}

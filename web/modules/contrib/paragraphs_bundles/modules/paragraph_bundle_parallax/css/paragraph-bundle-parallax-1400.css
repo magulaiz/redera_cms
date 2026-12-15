@@ -1,0 +1,276 @@
+/**
+ * @file
+ * Paragraph Bundle Parallax 1400 - Production Ready.
+ *
+ * Filename:     paragraph-bundle-parallax-1400.css
+ * Website:      https://www.flashwebcenter.com
+ * Developer:    Alaa Haddad https://www.alaahaddad.com.
+ */
+@media (min-width: 87.5rem) {
+  /* ==========================================================================
+     Text Animation Effects - JS Mode
+     ========================================================================== */
+
+  /* Fade Effect */
+  .paragraphs-bundles.pb-parallax-section.parallax-js.pb-parallax--br-1400 .pb-parallax--fade .pb-parallax__text {
+    transition:
+      opacity 0.7s cubic-bezier(0.25, 0.8, 0.5, 1),
+      transform 0.7s cubic-bezier(0.25, 0.8, 0.5, 1),
+      filter 0.7s cubic-bezier(0.25, 0.8, 0.5, 1);
+    transform: translateY(50px);
+    opacity: 0;
+    filter: blur(5px);
+  }
+
+  .paragraphs-bundles.pb-parallax-section.parallax-js.pb-parallax--br-1400 .pb-parallax--fade.pb-is-visible .pb-parallax__text {
+    transform: translateY(0);
+    opacity: 1;
+    filter: blur(0);
+  }
+
+  /* Scale Effect */
+  .paragraphs-bundles.pb-parallax-section.parallax-js.pb-parallax--br-1400 .pb-parallax--scale .pb-parallax__text {
+    transition:
+      opacity 0.5s cubic-bezier(0.68, -0.55, 0.27, 1.55),
+      transform 0.5s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+    transform: scale(0.8);
+    opacity: 0;
+  }
+
+  .paragraphs-bundles.pb-parallax-section.parallax-js.pb-parallax--br-1400 .pb-parallax--scale.pb-is-visible .pb-parallax__text {
+    transform: scale(1);
+    opacity: 1;
+  }
+
+  /* Rotate Effect */
+  .paragraphs-bundles.pb-parallax-section.parallax-js.pb-parallax--br-1400 .pb-parallax--rotate .pb-parallax__text {
+    transition:
+      opacity 0.7s ease-out,
+      transform 0.7s ease-out;
+    transform: rotate(10deg) scale(0.9);
+    opacity: 0;
+  }
+
+  .paragraphs-bundles.pb-parallax-section.parallax-js.pb-parallax--br-1400 .pb-parallax--rotate.pb-is-visible .pb-parallax__text {
+    transform: rotate(0) scale(1);
+    opacity: 1;
+  }
+
+  /* Translate Effect */
+  .paragraphs-bundles.pb-parallax-section.parallax-js.pb-parallax--br-1400 .pb-parallax--translate .pb-parallax__text {
+    transition:
+      opacity 0.7s cubic-bezier(0.25, 0.8, 0.5, 1),
+      transform 0.7s cubic-bezier(0.25, 0.8, 0.5, 1);
+    transform: translateY(50px);
+    opacity: 0;
+  }
+
+  .paragraphs-bundles.pb-parallax-section.parallax-js.pb-parallax--br-1400 .pb-parallax--translate.pb-is-visible .pb-parallax__text {
+    transform: translateY(0);
+    opacity: 1;
+  }
+
+  /* Smooth Effect */
+  .paragraphs-bundles.pb-parallax-section.parallax-js.pb-parallax--br-1400 .pb-parallax--smooth .pb-parallax__text {
+    transition:
+      opacity 0.7s cubic-bezier(0.25, 0.8, 0.5, 1),
+      transform 0.7s cubic-bezier(0.25, 0.8, 0.5, 1);
+    transform: translateY(50px);
+    opacity: 0;
+  }
+
+  .paragraphs-bundles.pb-parallax-section.parallax-js.pb-parallax--br-1400 .pb-parallax--smooth.pb-is-visible .pb-parallax__text {
+    transform: translateY(0);
+    opacity: 1;
+  }
+
+  /* 3D Effect */
+  .paragraphs-bundles.pb-parallax-section.parallax-js.pb-parallax--br-1400 .pb-parallax--three-d .pb-parallax__text {
+    transition:
+      opacity 0.5s ease,
+      transform 0.5s ease;
+    transform: perspective(600px) rotateX(15deg) translateY(50px);
+    opacity: 0;
+  }
+
+  .paragraphs-bundles.pb-parallax-section.parallax-js.pb-parallax--br-1400 .pb-parallax--three-d.pb-is-visible .pb-parallax__text {
+    transform: perspective(600px) rotateX(0deg) translateY(0);
+    opacity: 1;
+  }
+
+  /* Shadow Effect */
+  .paragraphs-bundles.pb-parallax-section.parallax-js.pb-parallax--br-1400 .pb-parallax--shadow .pb-parallax__text {
+    transition:
+      opacity 0.5s ease,
+      transform 0.5s ease,
+      box-shadow 0.5s ease;
+    transform: translateY(50px);
+    opacity: 0;
+    box-shadow: 0 10px 20px rgb(0, 0, 0, 0.3);
+  }
+
+  .paragraphs-bundles.pb-parallax-section.parallax-js.pb-parallax--br-1400 .pb-parallax--shadow.pb-is-visible .pb-parallax__text {
+    transform: translateY(0);
+    opacity: 1;
+    box-shadow: 0 4px 10px rgb(0, 0, 0, 0.1);
+  }
+
+  /* Glow Effect */
+  .paragraphs-bundles.pb-parallax-section.parallax-js.pb-parallax--br-1400 .pb-parallax--glow .pb-parallax__text {
+    transition:
+      opacity 0.5s ease,
+      transform 0.5s ease,
+      box-shadow 0.5s ease;
+    transform: translateY(50px);
+    opacity: 0;
+    box-shadow: 0 0 10px rgb(255, 255, 255, 0.5);
+  }
+
+  .paragraphs-bundles.pb-parallax-section.parallax-js.pb-parallax--br-1400 .pb-parallax--glow.pb-is-visible .pb-parallax__text {
+    transform: translateY(0);
+    opacity: 1;
+    box-shadow: 0 0 20px rgb(255, 255, 255, 0.8);
+  }
+
+  /* Hover Effect */
+  .paragraphs-bundles.pb-parallax-section.parallax-js.pb-parallax--br-1400 .pb-parallax--hover .pb-parallax__text {
+    transition:
+      opacity 0.5s ease,
+      transform 0.5s ease;
+    transform: translateY(50px);
+    opacity: 0;
+  }
+
+  .paragraphs-bundles.pb-parallax-section.parallax-js.pb-parallax--br-1400 .pb-parallax--hover.pb-is-visible .pb-parallax__text {
+    transform: translateY(0);
+    opacity: 1;
+  }
+
+  .paragraphs-bundles.pb-parallax-section.parallax-js.pb-parallax--br-1400 .pb-parallax--hover.pb-is-visible .pb-parallax__text:hover {
+    transition: transform 0.3s ease;
+    transform: translateY(-10px) scale(1.05);
+  }
+
+  /* Combined Effect */
+  .paragraphs-bundles.pb-parallax-section.parallax-js.pb-parallax--br-1400 .pb-parallax--combined .pb-parallax__text {
+    transition:
+      opacity 0.5s ease,
+      transform 0.5s ease,
+      box-shadow 0.5s ease;
+    transform: translateY(50px) rotate(-10deg);
+    opacity: 0;
+    box-shadow: 0 8px 15px rgb(0, 0, 0, 0.2);
+  }
+
+  .paragraphs-bundles.pb-parallax-section.parallax-js.pb-parallax--br-1400 .pb-parallax--combined.pb-is-visible .pb-parallax__text {
+    transform: translateY(0) rotate(0deg);
+    opacity: 1;
+    box-shadow: 0 4px 10px rgb(0, 0, 0, 0.1);
+  }
+
+  /* Blur Effect */
+  .paragraphs-bundles.pb-parallax-section.parallax-js.pb-parallax--br-1400 .pb-parallax--blur .pb-parallax__text {
+    transition:
+      opacity 0.7s ease,
+      filter 0.7s ease,
+      transform 0.7s ease;
+    transform: translateY(30px);
+    opacity: 0;
+    filter: blur(10px);
+  }
+
+  .paragraphs-bundles.pb-parallax-section.parallax-js.pb-parallax--br-1400 .pb-parallax--blur.pb-is-visible .pb-parallax__text {
+    transform: translateY(0);
+    opacity: 1;
+    filter: blur(0);
+  }
+
+  /* Opacity Effect */
+  .paragraphs-bundles.pb-parallax-section.parallax-js.pb-parallax--br-1400 .pb-parallax--opacity .pb-parallax__text {
+    transition: opacity 0.7s ease;
+    opacity: 0;
+  }
+
+  .paragraphs-bundles.pb-parallax-section.parallax-js.pb-parallax--br-1400 .pb-parallax--opacity.pb-is-visible .pb-parallax__text {
+    opacity: 1;
+  }
+
+  /* Fade + Scale Effect */
+  .paragraphs-bundles.pb-parallax-section.parallax-js.pb-parallax--br-1400 .pb-parallax--fade-scale .pb-parallax__text {
+    transition:
+      opacity 0.6s ease,
+      transform 0.6s ease,
+      filter 0.6s ease;
+    transform: translateY(40px) scale(0.9);
+    opacity: 0;
+    filter: blur(4px);
+  }
+
+  .paragraphs-bundles.pb-parallax-section.parallax-js.pb-parallax--br-1400 .pb-parallax--fade-scale.pb-is-visible .pb-parallax__text {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+    filter: blur(0);
+  }
+}
+
+/* ==========================================================================
+ Mobile Fallback - Below Breakpoint
+ ========================================================================== */
+@media (max-width: 87.49875rem) {
+  .paragraphs-bundles.pb-parallax-section.parallax-js.pb-parallax--br-1400 .pb-ui-inner,
+  .paragraphs-bundles.pb-parallax-section.parallax-css.pb-parallax--br-1400 .pb-ui-inner {
+    position: relative;
+    display: grid;
+    grid-template-rows: auto 1fr;
+    grid-template-columns: 1fr;
+    height: auto !important;
+    min-height: initial !important;
+  }
+
+  .paragraphs-bundles.pb-parallax-section.parallax-js.pb-parallax--br-1400 .pb-ui-inner > *,
+  .paragraphs-bundles.pb-parallax-section.parallax-css.pb-parallax--br-1400 .pb-ui-inner > * {
+    min-width: 0;
+  }
+
+  .paragraphs-bundles.pb-parallax-section.parallax-js.pb-parallax--br-1400 .pb-parallax__bg,
+  .paragraphs-bundles.pb-parallax-section.parallax-css.pb-parallax--br-1400 .pb-parallax__bg {
+    display: none;
+  }
+
+  /* Ensure text is always visible on mobile */
+  .paragraphs-bundles.pb-parallax-section.parallax-js.pb-parallax--br-1400 .pb-parallax__text,
+  .paragraphs-bundles.pb-parallax-section.parallax-css.pb-parallax--br-1400 .pb-parallax__text {
+    transform: none !important;
+    opacity: 1 !important;
+    filter: none !important;
+  }
+}
+
+/* ==========================================================================
+   Reduced Motion - Disable All Text Animations
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .paragraphs-bundles.pb-parallax-section.parallax-js.pb-parallax--br-1400 .pb-parallax--fade .pb-parallax__text,
+  .paragraphs-bundles.pb-parallax-section.parallax-js.pb-parallax--br-1400 .pb-parallax--scale .pb-parallax__text,
+  .paragraphs-bundles.pb-parallax-section.parallax-js.pb-parallax--br-1400 .pb-parallax--rotate .pb-parallax__text,
+  .paragraphs-bundles.pb-parallax-section.parallax-js.pb-parallax--br-1400 .pb-parallax--translate .pb-parallax__text,
+  .paragraphs-bundles.pb-parallax-section.parallax-js.pb-parallax--br-1400 .pb-parallax--smooth .pb-parallax__text,
+  .paragraphs-bundles.pb-parallax-section.parallax-js.pb-parallax--br-1400 .pb-parallax--three-d .pb-parallax__text,
+  .paragraphs-bundles.pb-parallax-section.parallax-js.pb-parallax--br-1400 .pb-parallax--shadow .pb-parallax__text,
+  .paragraphs-bundles.pb-parallax-section.parallax-js.pb-parallax--br-1400 .pb-parallax--glow .pb-parallax__text,
+  .paragraphs-bundles.pb-parallax-section.parallax-js.pb-parallax--br-1400 .pb-parallax--hover .pb-parallax__text,
+  .paragraphs-bundles.pb-parallax-section.parallax-js.pb-parallax--br-1400 .pb-parallax--combined .pb-parallax__text,
+  .paragraphs-bundles.pb-parallax-section.parallax-js.pb-parallax--br-1400 .pb-parallax--blur .pb-parallax__text,
+  .paragraphs-bundles.pb-parallax-section.parallax-js.pb-parallax--br-1400 .pb-parallax--opacity .pb-parallax__text,
+  .paragraphs-bundles.pb-parallax-section.parallax-js.pb-parallax--br-1400 .pb-parallax--fade-scale .pb-parallax__text {
+    transition: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+    filter: none !important;
+  }
+
+  .paragraphs-bundles.pb-parallax-section.parallax-js.pb-parallax--br-1400 .pb-parallax--hover.pb-is-visible .pb-parallax__text:hover {
+    transform: none !important;
+  }
+}

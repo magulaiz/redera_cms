@@ -1,0 +1,31 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/modules/sdc/src/metadata.schema.json
+name: Blockquote
+status: stable
+group: Base
+description: 'A a long-form quotation.'
+props:
+  type: object
+  properties:
+    mt_quote_text:
+      type: string
+      title: Quote Body
+      contentMediaType: text/html
+      x-formatting-context: block
+      examples: ['Phosfluorescently e-enable adaptive synergy for strategic quality vectors. Continually transform fully tested']
+    mt_citation_name:
+      type: string
+      title: Citation Name
+      examples:
+        - "Isiah Julio"
+    mt_citation_text:
+      type: string
+      title: Citation text
+      examples:
+        - "Engineer, Technical Services"
+    mt_citation_link:
+      type: string
+      title: Citation Link
+    mt_extra_classes:
+      type: string
+      title: Custom CSS Classes
+      description: Add one or more Bootstrap utility classes or custom CSS classes separated by spaces (for example, 'mb-4 text-center'). Do not include the leading dot ( . ).

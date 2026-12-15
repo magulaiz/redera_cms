@@ -1,0 +1,25 @@
+uuid: 146680b8-ea8d-4df8-8baf-e9d4e9716069
+langcode: es
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.pb_content_title_position
+    - paragraphs.paragraphs_type.image_bundle
+  module:
+    - options
+_core:
+  default_config_hash: zTe_u2WY1PqWGZGG1X0htwj7KT9p_MxH4jTJXo3O68U
+id: paragraph.image_bundle.pb_content_title_position
+field_name: pb_content_title_position
+entity_type: paragraph
+bundle: image_bundle
+label: 'Title Position'
+description: 'Print the title above or below the picture. Screen readers read it in the same order.'
+required: false
+translatable: false
+default_value:
+  -
+    value: above
+default_value_callback: ''
+settings: {  }
+field_type: list_string

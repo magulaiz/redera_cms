@@ -1,0 +1,132 @@
+{#
+/**
+ * @file
+ * `two_columns_bundle` paragraph template (v2).
+ *
+ * Dynamic CSS selector: `#pb-two-columns-{id} > .pb-ui-inner`
+ * Column anim/sticky vars remain inline on `.pb-two-columns` grid.
+ *
+ * @see template_preprocess_paragraph()
+ * @see \Drupal\paragraphs_bundles\Hook\PbPreprocessHook
+ *
+ * @ingroup themeable
+ */
+#}
+
+{{ attach_library('paragraphs_bundles/paragraphs-bundles') }}
+{{ attach_library('paragraph_bundle_layout/paragraph-bundle-layout') }}
+{% if pb_dynamic_library %}{{ attach_library(pb_dynamic_library) }}{% endif %}
+
+{% set pb_display_layout = paragraph|pb_field_value('pb_display_two_columns') %}
+{% set pb_layout_class = pb_display_layout ? 'pb-two-columns--' ~ pb_display_layout|replace({_: '-'}) : '' %}
+{% set pb_layout_bp_key = paragraph|pb_field_value('pb_display_layout_breakpoints') %}
+{% if pb_display_layout and pb_layout_bp_key %}
+  {{ attach_library('paragraph_bundle_layout/paragraph-bundle-layout-' ~ pb_layout_bp_key) }}
+{% endif %}
+
+{% set paragraph_id = pb_paragraph_id %}
+{% set classes_inner = ['pb-ui-inner', 'pb-two-columns__inner']|merge(pb_display_classes)|join(' ') %}
+
+{% set pb_2c_l_stk = paragraph.hasField('pb_display_2c_l_stk') and not paragraph.pb_display_2c_l_stk.isEmpty and paragraph|pb_field_value('pb_display_2c_l_stk') %}
+{% set pb_2c_r_stk = paragraph.hasField('pb_display_2c_r_stk') and not paragraph.pb_display_2c_r_stk.isEmpty and paragraph|pb_field_value('pb_display_2c_r_stk') %}
+{% set pb_2c_l_tgl = paragraph.hasField('pb_display_2c_l_tgl') and not paragraph.pb_display_2c_l_tgl.isEmpty and paragraph|pb_field_value('pb_display_2c_l_tgl') %}
+{% set pb_2c_r_tgl = paragraph.hasField('pb_display_2c_r_tgl') and not paragraph.pb_display_2c_r_tgl.isEmpty and paragraph|pb_field_value('pb_display_2c_r_tgl') %}
+
+{% set pb_2c_icn_pos = paragraph.hasField('pb_display_2c_icn_pos') and not paragraph.pb_display_2c_icn_pos.isEmpty ? paragraph|pb_field_value('pb_display_2c_icn_pos') : 'edge' %}
+
+{% set classes = [
+  'paragraph',
+  'paragraphs-bundles',
+  'pb-layout',
+  'pb-two-columns',
+  'paragraph--type--' ~ paragraph.bundle|clean_class,
+  view_mode ? 'paragraph--view-mode--' ~ view_mode|clean_class,
+  not paragraph.isPublished() ? 'paragraph--unpublished',
+  'paragraph--id--' ~ paragraph.id.value,
+  paragraph_id,
+  pb_layout_bp_key ? pb_layout_bp_key,
+  (pb_2c_l_stk or pb_2c_r_stk) ? 'pb-has-sticky-col',
+  (pb_2c_l_tgl or pb_2c_r_tgl) ? 'pb-layout-col__icon-pos--' ~ pb_2c_icn_pos|replace({_: '-'}),
+] %}
+
+{% set pb_title = content.pb_content_title|render|striptags|trim %}
+{% set pb_2c_l_def = paragraph.hasField('pb_display_2c_l_def') and not paragraph.pb_display_2c_l_def.isEmpty ? paragraph|pb_field_value('pb_display_2c_l_def') : 'open' %}
+{% set pb_2c_r_def = paragraph.hasField('pb_display_2c_r_def') and not paragraph.pb_display_2c_r_def.isEmpty ? paragraph|pb_field_value('pb_display_2c_r_def') : 'open' %}
+{% set pb_2c_stk_top = paragraph.hasField('pb_display_2c_stk_top') and not paragraph.pb_display_2c_stk_top.isEmpty ? paragraph|pb_field_value('pb_display_2c_stk_top') : '0' %}
+{% set pb_2c_icn = paragraph.hasField('pb_display_2c_icn') and not paragraph.pb_display_2c_icn.isEmpty ? paragraph|pb_field_value('pb_display_2c_icn') : 'chevron' %}
+{% set pb_2c_anim = paragraph.hasField('pb_display_2c_anim') and not paragraph.pb_display_2c_anim.isEmpty ? paragraph|pb_field_value('pb_display_2c_anim') : 'slide' %}
+{% set pb_2c_anim_ms = paragraph.hasField('pb_display_2c_anim_ms') and not paragraph.pb_display_2c_anim_ms.isEmpty ? paragraph|pb_field_value('pb_display_2c_anim_ms') : '300' %}
+{% set pb_2c_expand = paragraph.hasField('pb_display_2c_expand') and not paragraph.pb_display_2c_expand.isEmpty and paragraph|pb_field_value('pb_display_2c_expand') %}
+{% set pb_layout_min_map = {
+  pb__576: '36rem',
+  pb__768: '48rem',
+  pb__992: '62rem',
+  pb__1200: '75rem',
+  pb__1400: '87.5rem',
+} %}
+{% set pb_layout_min = pb_layout_min_map[pb_layout_bp_key]|default('62rem') %}
+
+<div {{ attributes.addClass(classes).setAttribute('id', paragraph_id) }}>
+  <div class="{{ classes_inner }}">
+
+    <div class="pb-content__full">
+      {% if pb_title %}
+        {{ include('@paragraphs_bundles/pb-content-title.html.twig', {paragraph: paragraph, content: content}, false) }}
+      {% endif %}
+
+      {% if pb_2c_l_tgl or pb_2c_r_tgl %}
+      <div class="pb-layout-col__toolbar pb-two-columns {{ pb_layout_class }}">
+        {% if pb_2c_l_tgl %}
+          <button type="button"
+                  class="pb-layout-col__toggle control-btn"
+                  data-col-toggle="left"
+                  aria-controls="{{ paragraph_id }}-col-left"
+                  aria-expanded="{{ pb_2c_l_def == 'closed' ? 'false' : 'true' }}"
+                  title="{{ 'Left column'|t }}">
+            {{ include('@paragraph_bundle_layout/templates/pb-col-toggle-icons.html.twig', {icon_style: pb_2c_icn, col_side: 'left'}, false) }}
+            <span class="visually-hidden">{{ 'Left column'|t }}</span>
+          </button>
+        {% endif %}
+        {% if pb_2c_r_tgl %}
+          <button type="button"
+                  class="pb-layout-col__toggle control-btn"
+                  data-col-toggle="right"
+                  aria-controls="{{ paragraph_id }}-col-right"
+                  aria-expanded="{{ pb_2c_r_def == 'closed' ? 'false' : 'true' }}"
+                  title="{{ 'Right column'|t }}">
+            {{ include('@paragraph_bundle_layout/templates/pb-col-toggle-icons.html.twig', {icon_style: pb_2c_icn, col_side: 'right'}, false) }}
+            <span class="visually-hidden">{{ 'Right column'|t }}</span>
+          </button>
+        {% endif %}
+      </div>
+      {% endif %}
+
+      <div class="pb-two-columns {{ pb_layout_class }}"
+           data-col-icon-style="{{ pb_2c_icn }}"
+           data-col-icon-position="{{ pb_2c_icn_pos }}"
+           data-col-anim="{{ pb_2c_anim }}"
+           data-col-anim-ms="{{ pb_2c_anim_ms }}"
+           data-col-expand="{{ pb_2c_expand ? '1' : '0' }}"
+           data-col-layout-min="{{ pb_layout_min }}"
+           data-col-sticky-top="{{ pb_2c_stk_top|default('0') }}">
+        <div class="pb-col-left{{ pb_2c_l_stk ? ' pb-is-sticky' : '' }}{{ pb_2c_l_tgl and pb_2c_l_def == 'closed' ? ' pb-is-collapsed' : '' }}"
+             data-col="left"
+             data-col-toggle-enabled="{{ pb_2c_l_tgl ? '1' : '0' }}"
+             {% if pb_2c_l_tgl %}data-col-default="{{ pb_2c_l_def }}"{% endif %}>
+          <div id="{{ paragraph_id }}-col-left" class="pb-layout-col__content"{% if pb_2c_l_tgl and pb_2c_l_def == 'closed' %} aria-hidden="true" inert{% endif %}>
+          {{ content.pb_content_left_column }}
+          </div>
+        </div>
+        <div class="pb-col-right{{ pb_2c_r_stk ? ' pb-is-sticky' : '' }}{{ pb_2c_r_tgl and pb_2c_r_def == 'closed' ? ' pb-is-collapsed' : '' }}"
+             data-col="right"
+             data-col-toggle-enabled="{{ pb_2c_r_tgl ? '1' : '0' }}"
+             {% if pb_2c_r_tgl %}data-col-default="{{ pb_2c_r_def }}"{% endif %}>
+          <div id="{{ paragraph_id }}-col-right" class="pb-layout-col__content"{% if pb_2c_r_tgl and pb_2c_r_def == 'closed' %} aria-hidden="true" inert{% endif %}>
+          {{ content.pb_content_right_column }}
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>

@@ -1,0 +1,13 @@
+uuid: 2f2d98b5-0fab-4d48-9e28-af9426594b13
+langcode: es
+status: true
+dependencies:
+  module:
+    - media
+_core:
+  default_config_hash: 1--Vdu-lYyEN7TjseutK1cAW2fpC0vs2-ivRNwMjvL8
+id: media.pb_media_responsive_wide
+label: 'PB Media Responsive Wide'
+description: null
+targetEntityType: media
+cache: true

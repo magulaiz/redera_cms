@@ -1,0 +1,93 @@
+<?php
+
+/**
+ * @file
+ * Install hooks for Paragraphs Bundles APEX.
+ *
+ * 🚨 WHY THE BACKFILL EXISTS: `config/optional` IS NOT GUARANTEED.
+ * Drupal imports config/optional only when THIS module is installed and the
+ * dependencies of each FILE are satisfied at that moment. These files depend
+ * on field configs owned by `paragraph_bundle_image`, so a partial import
+ * leaves the view modes absent with no error at all. hook_install() therefore
+ * calls an idempotent backfill rather than trusting the import.
+ *
+ * ⚠ THERE IS NO UPDATE HOOK, AND THAT IS DELIBERATE. This file used to ship
+ * `paragraphs_bundles_apex_update_10001()` for "a site that enabled APEX
+ * later", and the README told people to run `drush updatedb` for it.
+ * MEASURED 2026-09-23 on a test site: recorded schema version 10001, only
+ * available update 10001 -- so it could never run, for anybody. Core sets a
+ * NEW module's schema version to the HIGHEST available update number at
+ * install time (ModuleInstaller.php:407-421), so a hook_update_N shipped in a
+ * module's first release is marked applied before anyone could run it.
+ *
+ * ⚠ AND THE SCENARIO IT DESCRIBED CANNOT OCCUR. `apex:apex_responsive_image`
+ * is a hard dependency in the .info.yml, so Drupal will not install this
+ * module before APEX. A future release may add update_10002 and it will run
+ * normally; the dead first-release hook is what was removed.
+ */
+
+declare(strict_types=1);
+
+use Drupal\Core\Config\FileStorage;
+
+/**
+ * Implements hook_install().
+ */
+function paragraphs_bundles_apex_install(bool $is_syncing): void {
+  // During a config sync the incoming configuration is authoritative; creating
+  // entities here would fight it.
+  if ($is_syncing) {
+    return;
+  }
+  paragraphs_bundles_apex_ensure_displays();
+}
+
+/**
+ * Creates any of this module's optional config that is not present yet.
+ *
+ * Safe to call repeatedly: anything that already exists is left exactly as it
+ * is, so a site that has customised one of these view modes never has its
+ * choice overwritten.
+ *
+ * @return list<string>
+ *   Config names genuinely created by this call, empty when nothing was
+ *   missing. The caller reports this to the site operator, so it must never
+ *   include a name that was already present.
+ */
+function paragraphs_bundles_apex_ensure_displays(): array {
+  $path = \Drupal::service('extension.list.module')
+    ->getPath('paragraphs_bundles_apex') . '/config/optional';
+  $source = new FileStorage($path);
+
+  // What is missing BEFORE, so the caller can report what it actually did.
+  // installOptionalConfig() returns nothing and skips silently, so asking it
+  // afterwards is the only honest way to know.
+  $missing = [];
+  foreach ($source->listAll() as $name) {
+    if (\Drupal::config($name)->isNew()) {
+      $missing[] = $name;
+    }
+  }
+  if ($missing === []) {
+    return [];
+  }
+
+  // ⚠ NO DEPENDENCY FILTER. The second argument of installOptionalConfig() is
+  // a filter meaning "install optional config that DEPENDS ON this", not "this
+  // config". An earlier version of this function passed ['config' => $name]
+  // per file, which asks for anything depending on that file -- nothing -- so
+  // the backfill would have created exactly zero and reported success. That is
+  // the same silent-nothing this hook exists to prevent.
+  /** @var \Drupal\Core\Config\ConfigInstallerInterface $installer */
+  $installer = \Drupal::service('config.installer');
+  $installer->installOptionalConfig($source);
+
+  // Report only what genuinely arrived.
+  $created = [];
+  foreach ($missing as $name) {
+    if (!\Drupal::config($name)->isNew()) {
+      $created[] = $name;
+    }
+  }
+  return $created;
+}

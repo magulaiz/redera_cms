@@ -1,0 +1,180 @@
+/*
+ * Deprecated in 2.0, still supported: the old names below stay as
+ * second selectors so sub-themes and content that print them keep working.
+ *   solo-sidebar-menu__close -> solo-primary-sidebar-menu__close
+ */
+
+@layer solo.theme {
+  /* For Primary Sidenav menu and any sidenav menu. */
+  .solo-primary-sidebar-menu {
+    z-index: 5001;
+    display: flex;
+    overflow: auto;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .solo-primary-sidebar-menu {
+    inset-block-start: 0;
+    inset-inline-start: 100%;
+    visibility: hidden;
+    overflow: auto;
+    height: 100%;
+    transition:
+      transform var(--solo-sidebar-speed, 250ms) ease-out,
+      visibility var(--solo-sidebar-speed, 250ms) ease-out;
+  }
+
+  .solo-primary-sidebar-menu__inner {
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    height: 100vh;
+  }
+
+  :where(.solo-primary-sidebar-menu__inner) > * {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .solo-primary-sidebar-menu.solo-is-open {
+    visibility: visible;
+    transform: translateX(-100%);
+  }
+
+  :where([dir="rtl"]) .solo-primary-sidebar-menu.solo-icons-left {
+    right: 0;
+    visibility: hidden;
+    transform: translateX(100%);
+  }
+
+  :where([dir="rtl"]) .solo-primary-sidebar-menu.solo-icons-left.solo-is-open {
+    visibility: visible;
+    transform: translateX(0);
+  }
+
+  [dir="rtl"] .solo-primary-sidebar-menu.solo-is-open:not([dir="rtl"] .solo-primary-sidebar-menu.solo-icons-left.solo-is-open) {
+    transform: translateX(100%);
+  }
+
+  .solo-inner div.solo-menu--sidebar {
+    flex: 1;
+    flex-direction: column;
+  }
+
+  :where(.solo-inner .solo-menu--sidebar) .solo-menu-tree--sidebar,
+  .solo-inner .solo-menu--sidebar .solo-menu-tree--sidebar ul.solo-menu-tree__submenu {
+    display: flex;
+    flex-wrap: wrap;
+    flex-basis: 100%;
+    flex-grow: 1;
+    align-items: stretch;
+    justify-content: start;
+  }
+
+  :where(.solo-inner) .solo-menu--sidebar .solo-menu-tree--sidebar li.solo-menu-tree__item--has-submenu ul.solo-menu-tree__submenu {
+    overflow: hidden;
+  }
+
+  .solo-inner .solo-menu--sidebar .solo-menu-tree--sidebar li.solo-menu-tree__item--has-submenu {
+    flex-wrap: wrap;
+    justify-content: space-between;
+  }
+
+  :where(.solo-inner .solo-menu--sidebar-hover) .solo-menu-tree__toggler {
+    cursor: default;
+    pointer-events: none;
+  }
+
+  .solo-is-sliding-out {
+    animation-name: slide-out;
+    animation-duration: var(--solo-sidebar-speed, 250ms);
+  }
+
+  /* Add borders to primary side menu. */
+  :where(.solo-primary-sidebar-menu.solo-container--has-border) :where(h2).block__title {
+    border-block-end: 1px solid var(--r-border);
+  }
+
+  :where(.solo-page .solo-container--has-border) .solo-primary-sidebar-menu {
+    border-block-start: 1px solid var(--r-border);
+    border-block-end: 1px solid var(--r-border);
+  }
+
+  /* Menu branding. */
+  :where(.solo-primary-sidebar-menu) .solo-primary-sidebar-menu__close.solo-menu--has-branding,
+  :where(.solo-primary-sidebar-menu) .solo-sidebar-menu__close.solo-menu--has-branding {
+    display: flex;
+    flex-direction: row-reverse;
+    flex-wrap: nowrap;
+  }
+
+  :where(.solo-primary-sidebar-menu .solo-primary-sidebar-menu__close.solo-menu--has-branding) .solo-menu-branding,
+  :where(.solo-primary-sidebar-menu .solo-sidebar-menu__close.solo-menu--has-branding) .solo-menu-branding {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0;
+    padding-block: var(--solo-px4);
+    padding-inline: var(--solo-px12);
+  }
+
+  @keyframes slide-out {
+    0% {
+      transform: translateX(0%);
+      opacity: 1;
+    }
+
+    100% {
+      transform: translateX(-100%);
+      opacity: 0;
+    }
+  }
+
+  /* stylelint-disable-next-line order/order -- this nested rule stays after the @media block; moving it changes which rule wins */
+  .solo-is-sliding-in {
+    animation-name: slide-in;
+    animation-duration: 250ms;
+  }
+
+  @keyframes slide-in {
+    0% {
+      transform: translateX(-100%);
+      opacity: 0;
+    }
+
+    100% {
+      transform: translateX(0%);
+      opacity: 1;
+    }
+  }
+} /* end @layer solo.theme */
+
+/* unlayered: the !important declarations of @layer solo.theme above, moved unchanged. A layered !important
+   beats every unlayered one, so they stay unlayered and the site owner's typed !important keeps winning. */
+/* For Primary Sidenav menu and any sidenav menu. */
+.solo-primary-sidebar-menu {
+  position: fixed !important;
+}
+
+:where(.solo-page .solo-container--has-border .solo-primary-sidebar-menu__inner) :where(ul).solo-is-open {
+  border-block-start: 1px solid var(--r-border) !important;
+}
+
+:where(.solo-page .solo-container--has-border .solo-primary-sidebar-menu__inner) .solo-primary-sidebar-menu__close,
+:where(.solo-page .solo-container--has-border .solo-primary-sidebar-menu__inner) .solo-sidebar-menu__close,
+:where(.solo-page .solo-container--has-border .solo-primary-sidebar-menu__inner .solo-menu-tree__menubar) li {
+  border-block-end: 1px solid var(--r-border) !important;
+}
+
+@layer solo.locked {
+  /* Reduced motion: end states are kept, movement is not (WCAG 2.3.3). */
+  @media (prefers-reduced-motion: reduce) {
+    :where(.solo-primary-sidebar-menu),
+    :where(.solo-is-sliding-out),
+    :where(.solo-is-sliding-in) {
+      transition-duration: 0.01ms !important;
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+    }
+  }
+} /* end @layer solo.locked */

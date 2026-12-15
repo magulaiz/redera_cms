@@ -1,0 +1,20 @@
+uuid: 0da525a9-e59a-42fc-a1a2-5af0b88df181
+langcode: es
+status: true
+dependencies:
+  theme:
+    - solo
+_core:
+  default_config_hash: jprAVAggmwD_7Z0y1rt23wsqRGv53UBC2JJxkEcDM4U
+id: solo_local_actions
+theme: solo
+region: content
+weight: 1
+provider: null
+plugin: local_actions_block
+settings:
+  id: local_actions_block
+  label: 'Acciones principales de administración'
+  label_display: '0'
+  provider: core
+visibility: {  }

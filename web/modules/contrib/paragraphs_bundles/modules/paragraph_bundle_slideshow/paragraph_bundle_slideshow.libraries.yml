@@ -1,0 +1,9 @@
+paragraph-bundle-slideshow:
+  css:
+    theme:
+      css/paragraph-bundle-slideshow.css: { }
+  js:
+    js/paragraph-bundle-slideshow.js: { }
+  dependencies:
+    - core/drupal
+    - core/once

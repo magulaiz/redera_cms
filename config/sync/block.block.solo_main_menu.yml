@@ -1,0 +1,27 @@
+uuid: 236a60c8-3f69-44b9-b041-57a6b686d70f
+langcode: es
+status: true
+dependencies:
+  config:
+    - system.menu.main
+  module:
+    - system
+  theme:
+    - solo
+_core:
+  default_config_hash: f86Vh2pAgpE6Ta7hTxB6PmJVGofFAlFBR7j8Qcs48WA
+id: solo_main_menu
+theme: solo
+region: primary_menu
+weight: 10
+provider: null
+plugin: 'system_menu_block:main'
+settings:
+  id: 'system_menu_block:main'
+  label: 'Navegación principal'
+  label_display: '0'
+  provider: system
+  level: 1
+  depth: 0
+  expand_all_items: true
+visibility: {  }

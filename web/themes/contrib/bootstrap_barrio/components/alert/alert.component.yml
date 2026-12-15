@@ -1,0 +1,58 @@
+# This is so your IDE knows about the syntax for fixes and autocomplete.
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+
+# The human readable name.
+name: Alert
+
+# Description for Canvas library panel.
+description: A Bootstrap alert component for displaying messages.
+
+# Status can be: "experimental", "stable", "deprecated", "obsolete".
+status: stable
+
+# Group for organization in Canvas sidebar.
+group: Feedback
+
+# Schema for the props. We support www.json-schema.org. Learn more about the
+# syntax there.
+props:
+  type: object
+  properties:
+    message_list:
+      type: object
+      title: Messages
+      description: Messages grouped by type (status, warning, error, info); each value is a list of message strings.
+      additionalProperties:
+        type: array
+        items:
+          type: string
+      examples:
+        - status: ['This is an alert message.']
+    status_headings:
+      type: object
+      title: Status Headings
+      description: Heading text for the alert.
+      properties:
+        type:
+          type: string
+          title: Heading
+          examples: ['Status Message']
+    display:
+      type: string
+      title: Display Type
+      description: The type of alert to display.
+      enum:
+        - status
+        - warning
+        - error
+      meta:enum:
+        status: Status (Success)
+        warning: Warning
+        error: Error
+      examples: ['status']
+
+# Slots for arbitrary markup.
+slots:
+  content:
+    title: Content
+    description: Additional content for the alert.

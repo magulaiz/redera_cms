@@ -1,0 +1,18 @@
+name: 'Paragraph Bundle Image Background'
+type: module
+description: 'Provides a paragraph type with a background image, an optional overlay and nested content.'
+core_version_requirement: ^11.3 || ^12
+package: 'Paragraphs Bundles'
+dependencies:
+  - drupal:file
+  - drupal:image
+  - drupal:options
+  - entity_reference_revisions:entity_reference_revisions
+  - field_group:field_group
+  - paragraphs:paragraphs
+  - paragraphs_bundles:paragraphs_bundles
+
+# Information added by Drupal.org packaging script on 2026-11-28
+version: '2.2.0'
+project: 'paragraphs_bundles'
+datestamp: 1795835404

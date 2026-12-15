@@ -1,0 +1,59 @@
+# Scheme record: id, name, category, mode, description, brand colors. The palette and page values are copied
+# verbatim from css/predefined/solo-midnight-whispers.css, which lists every region once with its full color set.
+id: solo-midnight-whispers
+name: "Midnight Whispers"
+category: midnight_and_twilight
+mode: mixed
+description: "Cool slate and spruce grays: a light header and content, a deep near-black footer and title band."
+brand:
+  primary: "#2c3e4c"
+  secondary: "#4c5866"
+  accent: "#850b00"
+  ink_light: "#fafbfc"
+  ink_dark: "#383c49"
+categories:
+  - midnight_and_twilight
+css: css/predefined/solo-midnight-whispers.css
+dependencies:
+  - solo/theme-scheme-shared
+  - solo/theme-scheme-multi-span
+  - solo/theme-scheme-region-paint-1
+thumbnail: images/schemes/solo-midnight-whispers.webp
+palette:
+  --sc-head-tx: "#60677f"
+  --sc-link-tx: "#850b00"
+  --sc-link-hover-tx: "#c91000"
+  --sc-menu-bg: "#19242c"
+  --sc-menu-tx: "#fafbfc"
+  --sc-menu-hover-tx: "#ffffff"
+  --sc-menu-hover-bg: "#394558"
+  --sc-tab-hover-tx: "#ffffff"
+  --sc-menu-open-tx: "#ffffff"
+  --sc-menu-open-bg: "#394558"
+  --sc-button-bg: "#252d39"
+  --sc-button-tx: "#fafbfc"
+  --sc-button-hover-tx: "#47556c"
+  --sc-button-hover-bg: "#f1f2f5"
+  --sc-main-container-bg: "#eff3f6"
+  --sc-top-container-bg: "linear-gradient(0deg, #fafafb, #d1d7e1)"
+  --sc-fixed-search-block-bg: "linear-gradient(0deg, #f5f5f6, #e6e9ee)"
+  --sc-popup-login-block-inner-bg: "linear-gradient(45deg, #fafafb, #e6e9ee)"
+  --sc-bottom-container-bg: "linear-gradient(45deg, #181d24, #070708)"
+  --sc-footer-container-bg: "linear-gradient(45deg, #181d24, #070708)"
+  --sc-footer-menu-bg: "linear-gradient(45deg, #181d24, #070708)"
+  --sc-copyright-bg: "#040405"
+  --sc-social-fill: "#93a2b9"
+  --sc-control-br: "#dadee2"
+  --sc-fixed-search-block-shadow: "17, 21, 26"
+  --sc-social-box-shadow: "230, 234, 238"
+page:
+  --r-border: "#a5aab9"
+  --r-background: "#fbfbfc"
+  --r-text: "#383c49"
+  --solo-accent-background: "linear-gradient(0deg, #f5f5f6, #e6e9ee)"
+  --solo-accent-background-image: "linear-gradient(0deg, #f5f5f6, #e6e9ee)"
+  --solo-accent-text: "#62687f"
+  --r-menu-background-hover: "#394558"
+  --r-menu-text-hover: "#ffffff"
+  --solo-tone-border-dark: "#313845"
+  --solo-tone-border-light: "#e0e0e1"

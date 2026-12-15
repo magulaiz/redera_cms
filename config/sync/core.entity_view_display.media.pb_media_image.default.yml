@@ -1,0 +1,43 @@
+uuid: 68afecba-1ca1-49eb-9299-d617093a2e95
+langcode: es
+status: true
+dependencies:
+  config:
+    - field.field.media.pb_media_image.pb_image_caption
+    - field.field.media.pb_media_image.pb_image_field
+    - image.style.pb_original_size
+    - media.type.pb_media_image
+  module:
+    - image
+_core:
+  default_config_hash: GE-sKLsHQGQKZ3CsWL9qoKCDOv_h2nsvHKSpIdv_o_E
+id: media.pb_media_image.default
+targetEntityType: media
+bundle: pb_media_image
+mode: default
+content:
+  pb_image_caption:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 1
+    region: content
+  pb_image_field:
+    type: image
+    label: visually_hidden
+    settings:
+      image_link: ''
+      image_style: pb_original_size
+      image_loading:
+        attribute: lazy
+    third_party_settings: {  }
+    weight: 0
+    region: content
+hidden:
+  created: true
+  langcode: true
+  name: true
+  thumbnail: true
+  uid: true

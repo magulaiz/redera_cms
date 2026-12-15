@@ -1,0 +1,80 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/modules/sdc/src/metadata.schema.json
+name: Bootstrap Grid Column
+status: stable
+group: Layout
+description: A component to create a Bootstrap 5 CSS Grid column.
+props:
+  type: object
+  properties:
+    mt_layout_xl:
+      type: string
+      title: Column Layout XL
+      enum: ['g-col-xl-12', 'g-col-xl-9', 'g-col-xl-8', 'g-col-xl-6', 'g-col-xl-4', 'g-col-xl-3', 'g-col-xl-1' ]
+      meta:enum:
+        "g-col-xl-12": "100"
+        "g-col-xl-9": "75"
+        "g-col-xl-8": "67"
+        "g-col-xl-6": "50"
+        "g-col-xl-4": "33"
+        "g-col-xl-3": "25"
+        "g-col-xl-1": "Fit Content (Auto)"
+      examples: ['g-col-xl-4']
+      description: Screen >= 1200px.
+    mt_layout_lg:
+      type: string
+      title: Column Layout LG
+      enum: ['g-col-lg-12', 'g-col-lg-9', 'g-col-lg-8', 'g-col-lg-6', 'g-col-lg-4', 'g-col-lg-3', 'g-col-lg-1' ]
+      meta:enum:
+        "g-col-lg-12": "100"
+        "g-col-lg-9": "75"
+        "g-col-lg-8": "67"
+        "g-col-lg-6": "50"
+        "g-col-lg-4": "33"
+        "g-col-lg-3": "25"
+        "g-col-lg-1": "Fit Content (Auto)"
+      examples: ['g-col-lg-4']
+      description: Screen >= 992px.
+    mt_layout_md:
+      type: string
+      title: Column Layout MD
+      enum: ['g-col-md-12', 'g-col-md-9', 'g-col-md-8', 'g-col-md-6', 'g-col-md-4', 'g-col-md-3', 'g-col-md-1' ]
+      meta:enum:
+        "g-col-md-12": "100"
+        "g-col-md-9": "75"
+        "g-col-md-8": "67"
+        "g-col-md-6": "50"
+        "g-col-md-4": "33"
+        "g-col-md-3": "25"
+        "g-col-md-1": "Fit Content (Auto)"
+      examples: ['g-col-md-12']
+      description: Screen >= 768px.
+    mt_justify_self:
+      type: string
+      title: Horizontal alignment
+      description: Aligns the grid item horizontally within its grid cell.
+      enum: ['stretch', 'start', 'end', 'center']
+      meta:enum:
+        stretch: Default
+        start: Start
+        end: End
+        center: Center
+      examples: ['stretch']
+    mt_align_self:
+      type: string
+      title: Vertical alignment
+      description: Aligns the grid item vertically within its grid cell.
+      enum: ['stretch', 'start', 'end', 'center']
+      meta:enum:
+        stretch: Default
+        start: Start
+        end: End
+        center: Center
+      examples: ['stretch']
+    mt_extra_classes:
+      type: string
+      title: Custom CSS Classes
+      description: Add one or more Bootstrap utility classes or custom CSS classes separated by spaces (for example, 'mb-4 text-center'). Do not include the leading dot ( . ).
+
+slots:
+  mt_column_content:
+    title: Add component

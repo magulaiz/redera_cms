@@ -1,0 +1,10 @@
+uuid: 2dc487b7-4b85-41ea-a162-7fd2abcf55d6
+langcode: es
+status: true
+dependencies: {  }
+_core:
+  default_config_hash: vcRz6evIUAmb_2Jnk3GXu9EWQ4q5Ycs8OIC1um8dYuw
+id: pb_block
+label: 'PB Block'
+revision: true
+description: 'This block has a paragraph field to create paragraphs in blocks.'

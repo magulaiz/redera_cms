@@ -1,0 +1,24 @@
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.pb_display_custom_slide_width
+    - paragraphs.paragraphs_type.carousel_bundle
+id: paragraph.carousel_bundle.pb_display_custom_slide_width
+field_name: pb_display_custom_slide_width
+entity_type: paragraph
+bundle: carousel_bundle
+label: 'Max Slide Width'
+description: 'Add max-width for each slide for design precision (e.g., 220px), leave it zero and the item will have auto width.'
+required: false
+translatable: false
+default_value:
+  -
+    value: 0
+default_value_callback: ''
+settings:
+  min: 0
+  max: null
+  prefix: ''
+  suffix: px
+field_type: integer

@@ -1,0 +1,8 @@
+services:
+  Drupal\paragraph_bundle_node_reference\Hook\PbnrThemeHook: {}
+
+  Drupal\paragraph_bundle_node_reference\Hook\PbnrFieldWidgetHook: {}
+
+  Drupal\paragraph_bundle_node_reference\Hook\PbnrHelpHook:
+    arguments:
+      - '@paragraphs_bundles.readme_help_renderer'

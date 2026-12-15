@@ -1,0 +1,60 @@
+# Scheme record in the shape of the apex scheme sidecar (id, name, category, mode). Palette values are copied verbatim from css/predefined/solo-nocturnal-velvet.css.
+id: solo-nocturnal-velvet
+name: "Nocturnal Velvet"
+category: bold_and_dramatic_colors
+mode: dark
+description: "Dark content on near-black, a deep violet menu bar and a near-black footer."
+brand:
+  primary: "#12001c"
+  secondary: "#1f201f"
+  accent: "#7c817c"
+  ink_light: "#f0d7ff"
+  ink_dark: "#fdf9ff"
+categories:
+  - bold_and_dramatic_colors
+css: css/predefined/solo-nocturnal-velvet.css
+dependencies:
+  - solo/theme-scheme-shared
+  - solo/theme-scheme-region-rule
+  - solo/theme-scheme-region-paint-1
+  - solo/theme-scheme-region-paint-2
+  - solo/theme-scheme-region-paint-3
+thumbnail: images/schemes/solo-nocturnal-velvet.webp
+palette:
+  --sc-head-tx: "#eac6ff"
+  --sc-link-tx: "#7c817c"
+  --sc-link-hover-tx: "#c9cac9"
+  --sc-menu-bg: "#12001c"
+  --sc-menu-tx: "#f0d7ff"
+  --sc-menu-hover-tx: "#e4b5ff"
+  --sc-menu-hover-bg: "#3d0060"
+  --sc-tab-hover-tx: "#e4b5ff"
+  --sc-menu-open-tx: "#e4b5ff"
+  --sc-menu-open-bg: "#3d0060"
+  --sc-button-bg: "#1f201f"
+  --sc-button-tx: "#d1d3d1"
+  --sc-button-hover-tx: "#060606"
+  --sc-button-hover-bg: "#afb1af"
+  --sc-main-container-bg: "linear-gradient(45deg, #000000, #07000b)"
+  --sc-top-container-bg: "linear-gradient(45deg, #000000, #07000b)"
+  --sc-fixed-search-block-bg: "linear-gradient(45deg, #000000, #07000b)"
+  --sc-popup-login-block-inner-bg: "linear-gradient(45deg, #000000, #07000b)"
+  --sc-bottom-container-bg: "linear-gradient(45deg, #000000, #07000b)"
+  --sc-footer-container-bg: "linear-gradient(45deg, #000000, #07000b)"
+  --sc-footer-menu-bg: "linear-gradient(45deg, #000000, #07000b)"
+  --sc-copyright-bg: "linear-gradient(180deg, #1d002d, #171717)"
+  --sc-social-fill: "#3d0060"
+  --sc-control-br: "#494b49"
+  --sc-fixed-search-block-shadow: "216, 147, 255"
+  --sc-social-box-shadow: "185, 62, 255"
+  --sc-tab-hover-bg: "#3d0060"
+  --sc-region-rule-br: "var(--solo-black)"
+page:
+  --r-border: "#25003a"
+  --r-background: "#07000b"
+  --r-text: "#fdf9ff"
+  --solo-accent-background: "linear-gradient(0deg, #000000, #12001c)"
+  --solo-accent-background-image: "linear-gradient(0deg, #000000, #12001c)"
+  --solo-accent-text: "#eac6ff"
+  --r-menu-text-hover: "#e4b5ff"
+  --r-menu-background-hover: "#3d0060"

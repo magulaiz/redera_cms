@@ -1,0 +1,23 @@
+uuid: bba9926b-979c-47b1-8ac3-86a5b122a11b
+langcode: es
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.pb_display_bg_hover
+    - paragraphs.paragraphs_type.simple_bundle
+  module:
+    - paragraphs_bundles
+_core:
+  default_config_hash: DpUQ266XfcQrZ7qPjXtRGJYFpQTUXngiGBIxHr7NBOE
+id: paragraph.simple_bundle.pb_display_bg_hover
+field_name: pb_display_bg_hover
+entity_type: paragraph
+bundle: simple_bundle
+label: 'Background Color Hover'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: paragraphs_bundles_rgb

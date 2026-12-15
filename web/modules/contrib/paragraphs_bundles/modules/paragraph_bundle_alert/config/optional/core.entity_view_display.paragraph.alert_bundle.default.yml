@@ -1,0 +1,90 @@
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.alert_bundle.pb_content_alert_body
+    - field.field.paragraph.alert_bundle.pb_content_title
+    - field.field.paragraph.alert_bundle.pb_content_title_alignment
+    - field.field.paragraph.alert_bundle.pb_content_title_tag
+    - field.field.paragraph.alert_bundle.pb_display_alert_close_persist
+    - field.field.paragraph.alert_bundle.pb_display_alert_countdown_sec
+    - field.field.paragraph.alert_bundle.pb_display_alert_dismissal_type
+    - field.field.paragraph.alert_bundle.pb_display_alert_end_date
+    - field.field.paragraph.alert_bundle.pb_display_alert_show_cdown_lbl
+    - field.field.paragraph.alert_bundle.pb_display_alert_show_state_lbl
+    - field.field.paragraph.alert_bundle.pb_display_alert_start_date
+    - field.field.paragraph.alert_bundle.pb_display_alert_state
+    - field.field.paragraph.alert_bundle.pb_display_bg
+    - field.field.paragraph.alert_bundle.pb_display_bg_hover
+    - field.field.paragraph.alert_bundle.pb_display_bg_opacity
+    - field.field.paragraph.alert_bundle.pb_display_border
+    - field.field.paragraph.alert_bundle.pb_display_border_color
+    - field.field.paragraph.alert_bundle.pb_display_border_hover
+    - field.field.paragraph.alert_bundle.pb_display_border_radius
+    - field.field.paragraph.alert_bundle.pb_display_css_classes
+    - field.field.paragraph.alert_bundle.pb_display_link
+    - field.field.paragraph.alert_bundle.pb_display_link_hover
+    - field.field.paragraph.alert_bundle.pb_display_margin
+    - field.field.paragraph.alert_bundle.pb_display_padding
+    - field.field.paragraph.alert_bundle.pb_display_shadow
+    - field.field.paragraph.alert_bundle.pb_display_show_close_button
+    - field.field.paragraph.alert_bundle.pb_display_text
+    - field.field.paragraph.alert_bundle.pb_display_text_hover
+    - field.field.paragraph.alert_bundle.pb_display_width
+    - paragraphs.paragraphs_type.alert_bundle
+  module:
+    - datetime
+    - entity_reference_revisions
+    - file
+    - options
+    - paragraphs_bundles
+id: paragraph.alert_bundle.default
+targetEntityType: paragraph
+bundle: alert_bundle
+mode: default
+content:
+  pb_content_alert_body:
+    type: entity_reference_revisions_entity_view
+    label: hidden
+    settings:
+      view_mode: default
+      link: ''
+    third_party_settings: {  }
+    weight: 15
+    region: content
+  pb_content_title:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 14
+    region: content
+hidden:
+  pb_content_title_alignment: true
+  pb_content_title_tag: true
+  pb_display_alert_close_persist: true
+  pb_display_alert_countdown_sec: true
+  pb_display_alert_dismissal_type: true
+  pb_display_alert_end_date: true
+  pb_display_alert_show_cdown_lbl: true
+  pb_display_alert_show_state_lbl: true
+  pb_display_alert_start_date: true
+  pb_display_alert_state: true
+  pb_display_bg: true
+  pb_display_bg_hover: true
+  pb_display_bg_opacity: true
+  pb_display_border: true
+  pb_display_border_color: true
+  pb_display_border_hover: true
+  pb_display_border_radius: true
+  pb_display_css_classes: true
+  pb_display_link: true
+  pb_display_link_hover: true
+  pb_display_margin: true
+  pb_display_padding: true
+  pb_display_shadow: true
+  pb_display_show_close_button: true
+  pb_display_text: true
+  pb_display_text_hover: true
+  pb_display_width: true

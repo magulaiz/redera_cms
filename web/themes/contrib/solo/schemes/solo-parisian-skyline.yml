@@ -1,0 +1,60 @@
+# Scheme record in the shape of the apex scheme sidecar (id, name, category, mode). Palette values are copied verbatim from css/predefined/solo-parisian-skyline.css.
+id: solo-parisian-skyline
+name: "Parisian Skyline"
+category: urban_and_modern_hues
+mode: dark
+description: "Dark content on near-black, a deep sky blue menu bar and a near-black footer."
+brand:
+  primary: "#030d16"
+  secondary: "#48486c"
+  accent: "#7979a5"
+  ink_light: "#d8eafb"
+  ink_dark: "#c9e1f9"
+categories:
+  - urban_and_modern_hues
+css: css/predefined/solo-parisian-skyline.css
+dependencies:
+  - solo/theme-scheme-shared
+  - solo/theme-scheme-region-rule
+  - solo/theme-scheme-region-paint-1
+  - solo/theme-scheme-region-paint-2
+  - solo/theme-scheme-region-paint-3
+thumbnail: images/schemes/solo-parisian-skyline.webp
+palette:
+  --sc-head-tx: "#1a7ee0"
+  --sc-link-tx: "#7979a5"
+  --sc-link-hover-tx: "#7979a5"
+  --sc-menu-bg: "#030d16"
+  --sc-menu-tx: "#d8eafb"
+  --sc-menu-hover-tx: "#f7fbfe"
+  --sc-menu-hover-bg: "#13599f"
+  --sc-tab-hover-tx: "#f7fbfe"
+  --sc-menu-open-tx: "#f7fbfe"
+  --sc-menu-open-bg: "#13599f"
+  --sc-button-bg: "#48486c"
+  --sc-button-tx: "#e6e6ef"
+  --sc-button-hover-tx: "#48486c"
+  --sc-button-hover-bg: "#e6e6ef"
+  --sc-main-container-bg: "linear-gradient(45deg, #000000, #030d16)"
+  --sc-top-container-bg: "linear-gradient(45deg, #000000, #030d16)"
+  --sc-fixed-search-block-bg: "linear-gradient(45deg, #000000, #030d16)"
+  --sc-popup-login-block-inner-bg: "linear-gradient(45deg, #000000, #030d16)"
+  --sc-bottom-container-bg: "linear-gradient(45deg, #000000, #030d16)"
+  --sc-footer-container-bg: "linear-gradient(45deg, #000000, #030d16)"
+  --sc-footer-menu-bg: "linear-gradient(45deg, #000000, #030d16)"
+  --sc-copyright-bg: "linear-gradient(180deg, #030d16, #12121a)"
+  --sc-social-fill: "#0b3763"
+  --sc-control-br: "#414162"
+  --sc-fixed-search-block-shadow: "216, 234, 251"
+  --sc-social-box-shadow: "26, 123, 220"
+  --sc-tab-hover-bg: "#13599f"
+  --sc-region-rule-br: "var(--solo-black)"
+page:
+  --r-border: "#0a2f53"
+  --r-background: "#010407"
+  --r-text: "#c9e1f9"
+  --solo-accent-background: "linear-gradient(0deg, #000000, #030d16)"
+  --solo-accent-background-image: "linear-gradient(0deg, #000000, #030d16)"
+  --solo-accent-text: "#197ada"
+  --r-menu-text-hover: "#f7fbfe"
+  --r-menu-background-hover: "#13599f"

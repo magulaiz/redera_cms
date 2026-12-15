@@ -1,0 +1,38 @@
+uuid: fffc318f-02af-4230-8de5-76562bbae335
+langcode: es
+status: true
+dependencies:
+  module:
+    - options
+    - paragraphs
+_core:
+  default_config_hash: '-4cCIfiZVLkjbXUh58OuKxM-rPx984J8qFOm2NhRpgk'
+id: paragraph.pb_display_card_breakpoints
+field_name: pb_display_card_breakpoints
+entity_type: paragraph
+type: list_string
+settings:
+  allowed_values:
+    -
+      value: pb__576
+      label: '576px / 36rem'
+    -
+      value: pb__768
+      label: '768px / 48rem'
+    -
+      value: pb__992
+      label: '992px / 62rem'
+    -
+      value: pb__1200
+      label: '1200px / 75rem'
+    -
+      value: pb__1400
+      label: '1400px / 87.5rem'
+  allowed_values_function: ''
+module: options
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

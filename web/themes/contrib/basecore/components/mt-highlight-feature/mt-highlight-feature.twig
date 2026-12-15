@@ -1,0 +1,70 @@
+{#
+/**
+ * @file
+ * Template for the mt-highlight-feature component.
+ */
+#}
+{% set component_id = id is not empty ? id : 'mt-highlight-feature-' ~ random(1000, 9999) %}
+{% set layout_direction = mt_image_position == 'right' ? 'flex-md-row-reverse' : '' %}
+{% set button_button_align = mt_image_position != 'right' ? 'text-end' : '' %}
+
+{% set attributes = attributes ?: create_attribute() %}
+{% set classes = [
+  mt_extra_classes,
+]%}
+{% set attributes = attributes.addClass(classes).setAttribute('id', component_id) %}
+{% if mt_custom_styles %}
+  {% set attributes = attributes.setAttribute('style', mt_custom_styles) %}
+{% endif %}
+
+
+<div {{ attributes.addClass('mt-highlight-feature') }}>
+  <div class="row align-items-center {{ layout_direction }}">
+    
+    <div class="col-12 col-md-6 mt-highlight-image-wrapper">
+        {% if mt_link_url %}
+            <div class="overlay-container">
+                <span class="overlay overlay--colored">
+                    <a href="{{ mt_link_url }}" class="overlay-target-link d-block text-decoration-none"></a>
+                </span>
+            
+        {% endif %}
+        {% if mt_image_media.src %}
+            {{ _self.render_canvas_image(mt_image_media) }}
+        {% endif %}
+        {% if mt_link_url %}   
+            </div>         
+        {% endif %}
+    </div>
+
+    <div class="col-12 col-md-6 mt-highlight-text-wrapper">
+        {% if mt_link_url %}
+            <h4>
+                <a href="{{ mt_link_url }}" target="{{ mt_url_action_target ?: '_blank' }}">
+                    {{ mt_title }}
+                </a>
+            </h4>
+        {% else %}
+            <h4>{{ mt_title }}</h4>
+        {% endif %}
+        <div class="text-content">{{ mt_body }}</div>
+        {% if mt_link_url and mt_link_text %}
+            <div class="{{ button_button_align }}">
+                <a href="{{ mt_link_url }}" class="btn btn-primary">
+                {{ mt_link_text }}
+                </a>
+            </div>
+        {% endif %}
+    </div>
+
+  </div>
+</div>
+
+{% macro render_canvas_image(mt_image_media) %}
+  {% include 'canvas:image' with mt_image_media|merge({
+    loading: 'lazy',
+    width: 1350,
+    height: 730,
+    alt: mt_image_media.alt|default('')
+  }) %}
+{% endmacro %}

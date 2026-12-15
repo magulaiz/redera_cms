@@ -1,0 +1,13 @@
+.grid.mt_grid {
+  --bs-columns: var(--md-cols);
+}
+@media (min-width: 992px) {
+  .grid.mt_grid {
+    --bs-columns: var(--lg-cols);
+  }
+}
+@media (min-width: 1200px) {
+  .grid.mt_grid {
+    --bs-columns: var(--xl-cols);
+  }
+}

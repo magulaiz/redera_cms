@@ -1,0 +1,38 @@
+name: 'Paragraph Bundle Node Reference'
+type: module
+description: 'Provides a paragraph type that displays referenced PB Node Reference content in a chosen view mode.'
+core_version_requirement: ^11.3 || ^12
+package: 'Paragraphs Bundles'
+dependencies:
+  - drupal:file
+  - drupal:image
+  # node.type.pb_node_reference.yml declares menu_ui; unmet optional-config
+  # dependencies are skipped silently, so without this the node type never
+  # installs and `drush en` still reports success.
+  - drupal:menu_ui
+  - drupal:node
+  - drupal:options
+  # core.entity_form_display.node.pb_node_reference.default.yml uses the 'path'
+  # widget.
+  - drupal:path
+  # Both pb_node_reference view displays format images with the responsive_image
+  # formatter. Unlike paragraph_bundle_card, this module has no dependency that
+  # pulls responsive_image in transitively.
+  - drupal:responsive_image
+  - drupal:text
+  - drupal:user
+  - entity_reference_revisions:entity_reference_revisions
+  - field_group:field_group
+  - paragraphs:paragraphs
+  # Owns responsive_image.styles.pb_responsive_image_wide, which the .default
+  # and .pb_slideshow view displays below reference. Verified on a fresh
+  # install: without this, BOTH are skipped silently and pb_node_reference has
+  # no default view display at all. paragraph_bundle_card already declares this
+  # dependency for the same reason.
+  - paragraphs_bundles:paragraph_bundle_image
+  - paragraphs_bundles:paragraphs_bundles
+
+# Information added by Drupal.org packaging script on 2026-11-28
+version: '2.2.0'
+project: 'paragraphs_bundles'
+datestamp: 1795835404

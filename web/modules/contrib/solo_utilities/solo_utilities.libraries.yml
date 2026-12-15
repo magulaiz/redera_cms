@@ -1,0 +1,29 @@
+settings-form-extras:
+  css:
+    theme:
+      css/admin/solo-settings-extras.css: { }
+  js:
+    js/solo-settings-search.js: {}
+  dependencies:
+    - core/drupal
+    - core/once
+    - solo/admin-form-theme-settings
+
+pre-defined:
+  js:
+    js/pre-defined.js: {}
+  dependencies:
+    - core/drupal
+    - core/drupal.ajax
+    - core/drupalSettings
+    - core/once
+
+overview-page:
+  css:
+    theme:
+      css/admin/solo-utilities-overview.css: {}
+
+upgrade-page:
+  css:
+    theme:
+      css/admin/solo-upgrade.css: {}

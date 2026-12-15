@@ -1,0 +1,53 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/11.x/core/modules/sdc/src/metadata.schema.json
+name: Pill Badge
+status: stable
+group: Base
+description: 'Creat labels in a visually distinct format.'
+props:
+  type: object
+  required:
+    - mt_text
+    - mt_variant
+  properties:
+    id:
+      type: string
+      title: 'Component ID'
+      description: 'Optional: Enter a custom ID. If left blank, a random one will be generated.'
+    mt_text:
+      type: string
+      title: Badge Text
+      examples: ['Badge Text']
+    mt_variant:
+      type: string
+      title: Color Variant
+      enum: [primary, secondary, success, danger, warning, info, light, dark]
+      examples: ["primary"]
+    mt_is_pill:
+      type: boolean
+      title: Rounded Pill
+      description: "Choose between Badge or Rounded Pill."
+      default: true
+    mt_padding_x:
+      type: string
+      title: Horizontal Padding
+      examples: ["0.65em"]
+      description: "Example: 0.65em"
+    mt_padding_y:
+      type: string
+      title: Vertical Padding
+      examples: ["0.35em"]
+      description: "Example: 0.35em"
+    mt_font_size:
+      type: string
+      title: Font Size
+      examples: ["0.75em"]
+      description: "Example: 0.75em"
+    mt_font_weight:
+      type: string
+      title: Font Weight
+      enum: ["400", "500", "600", "700", "bold", "normal"]
+      examples: ["700"]
+    mt_extra_classes:
+      type: string
+      title: Custom CSS Classes
+      description: Add one or more Bootstrap utility classes or custom CSS classes separated by spaces (for example, 'mb-4 text-center'). Do not include the leading dot ( . ).

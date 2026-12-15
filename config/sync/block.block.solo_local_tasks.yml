@@ -1,0 +1,22 @@
+uuid: e3533e7d-ea35-42be-ba12-61ae7286f504
+langcode: es
+status: true
+dependencies:
+  theme:
+    - solo
+_core:
+  default_config_hash: 7Wjb9MBb1i56mlePS6_1ZgU-5iuMNys3CfWTsaqqpfo
+id: solo_local_tasks
+theme: solo
+region: content
+weight: 0
+provider: null
+plugin: local_tasks_block
+settings:
+  id: local_tasks_block
+  label: Pestañas
+  label_display: '0'
+  provider: core
+  primary: true
+  secondary: true
+visibility: {  }

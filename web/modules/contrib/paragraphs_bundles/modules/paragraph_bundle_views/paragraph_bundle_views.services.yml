@@ -1,0 +1,8 @@
+services:
+  Drupal\paragraph_bundle_views\Hook\PbvThemeHook:
+    arguments:
+      - '@extension.list.module'
+
+  Drupal\paragraph_bundle_views\Hook\PbvHelpHook:
+    arguments:
+      - '@paragraphs_bundles.readme_help_renderer'

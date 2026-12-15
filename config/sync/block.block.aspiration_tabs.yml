@@ -1,0 +1,22 @@
+uuid: 85f372ec-5c45-4f2a-968e-9b097a661726
+langcode: es
+status: true
+dependencies:
+  theme:
+    - aspiration
+_core:
+  default_config_hash: pfdjJi1vYwep74ig5x38SkbmhB3I6j8jszYqSBEpYRU
+id: aspiration_tabs
+theme: aspiration
+region: content_top
+weight: -2
+provider: null
+plugin: local_tasks_block
+settings:
+  id: local_tasks_block
+  label: Pestañas
+  label_display: '0'
+  provider: core
+  primary: true
+  secondary: true
+visibility: {  }

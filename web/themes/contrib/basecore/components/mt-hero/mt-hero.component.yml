@@ -1,0 +1,82 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/modules/sdc/src/metadata.schema.json
+name: Hero
+status: stable
+group: Components
+description: The MtT Hero Block.
+props:
+  type: object
+  properties:
+    mt_title:
+      type: string
+      title: Title
+      examples: ['Business solutions for success']
+    mt_description:
+      type: string
+      title: 'Description'
+      contentMediaType: text/html
+      x-formatting-context: block
+      examples: ['<p>Faster collaborative thinking</p>']
+    mt_note:
+      type: string
+      title: Note
+      examples: ['No credit card required. Free for the first month, then $9.99/mo']
+    mt_image:
+      type: object
+      title: Hero Image
+      $ref: json-schema-definitions://canvas.module/image
+      description: "Select or upload an image from the Media Library."
+      examples:
+        - src: "assets/devices.png"
+          alt: "Photo devices"
+          width: 723
+          height: 677
+    mt_layout:
+      type: string
+      title: Layout
+      enum: ['two-col-8-4', 'two-col-7-5', 'two-col-6-6', 'two-col-5-7', 'two-col-4-8', 'one-col-6 mt-image-first', 'one-col-8 mt-image-first','one-col-10 mt-image-first', 'one-col-12 mt-image-first', 'one-col-6 mt-text-first', 'one-col-8 mt-text-first', 'one-col-10 mt-text-first', 'one-col-12 mt-text-first']
+      meta:enum:
+        two-col-8-4: Two Cols - 8:4
+        two-col-7-5: Two Cols - 7:5
+        two-col-6-6: Two Cols - 6:6
+        two-col-5-7: Two Cols - 5:7
+        two-col-4-8: Two Cols - 4:8
+        one-col-6 mt-image-first: One Col 6/12 - Image First
+        one-col-8 mt-image-first: One Col 8/12 - Image First
+        one-col-10 mt-image-first: One Col 10/12 - Image First
+        one-col-12 mt-image-first: One Col 12/12 - Image First
+        one-col-6 mt-text-first: One Col 6/12 - Text First
+        one-col-8 mt-text-first: One Col 8/12 - Text First
+        one-col-10 mt-text-first: One Col 10/12 - Text First
+        one-col-12 mt-text-first: One Col 12/12 - Text First
+      examples: ['two-col-6-6']
+    mt_hor_alignment:
+      type: string
+      title: Horizontal Alignment
+      enum:
+        - image-right
+        - image-left
+      examples: ['image-right']
+    mt_vertical_alignment:
+      type: string
+      title: Vertical Alignment
+      enum:
+        - align-items-start
+        - align-items-center
+        - align-items-end
+      examples: ['align-items-center']
+    mt_action_url:
+      type: string
+      title: Action URL
+    mt_action_title:
+      type: string
+      title: Action Link Text
+    mt_action_target:
+      type: string
+      title: Link Target
+      enum:
+        - _self
+        - _blank
+    mt_extra_classes:
+      type: string
+      title: Custom CSS Classes
+      description: Add one or more Bootstrap utility classes or custom CSS classes separated by spaces (for example, 'mb-4 text-center'). Do not include the leading dot ( . ).

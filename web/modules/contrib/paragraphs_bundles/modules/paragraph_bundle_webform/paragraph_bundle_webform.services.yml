@@ -1,0 +1,8 @@
+services:
+  Drupal\paragraph_bundle_webform\Hook\PbwThemeHook:
+    arguments:
+      - '@extension.list.module'
+
+  Drupal\paragraph_bundle_webform\Hook\PbwHelpHook:
+    arguments:
+      - '@paragraphs_bundles.readme_help_renderer'

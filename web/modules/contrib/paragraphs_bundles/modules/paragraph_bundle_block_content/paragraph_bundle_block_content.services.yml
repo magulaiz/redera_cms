@@ -1,0 +1,8 @@
+services:
+  Drupal\paragraph_bundle_block_content\Hook\PbbcThemeHook:
+    arguments:
+      - '@extension.list.module'
+
+  Drupal\paragraph_bundle_block_content\Hook\PbbcHelpHook:
+    arguments:
+      - '@paragraphs_bundles.readme_help_renderer'

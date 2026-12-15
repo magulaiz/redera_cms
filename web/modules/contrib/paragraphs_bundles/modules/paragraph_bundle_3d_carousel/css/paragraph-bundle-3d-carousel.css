@@ -1,0 +1,639 @@
+/**
+ * @file
+ * Paragraphs Bundle 3D Carousel.
+ *
+ * Filename:     paragraph-bundle-3d-carousel.css
+ * Website:      https://www.flashwebcenter.com
+ * Developer:    Alaa Haddad https://www.alaahaddad.com.
+ */
+
+/* ==========================================================================
+   Base 3D Carousel Structure
+   ========================================================================== */
+
+.paragraphs-bundles.pb-3d-carousel {
+  display: flex;
+  overflow: hidden;
+  justify-content: center;
+  animation: pb-fade-in 1s ease-in 0.4s forwards;
+  opacity: 0;
+  margin-block: 0;
+  margin-inline: auto;
+}
+
+/* Section title, kicker and lede (optional): the root is a flex row, so text
+   would sit beside the stage and squeeze it. A carousel with any of them
+   becomes a column: each text line gets its own line and the stage is centred
+   below. (A wrapping row did not hold: a flex item with a max-width, such as a
+   title capped to the pb_content node width, does not reserve a full line, so
+   the narrow stage moved up beside it.) Untitled carousels never get these
+   classes and keep the row. */
+.paragraphs-bundles.pb-3d-carousel:is(.pb-3d-carousel--has-title, .pb-3d-carousel--has-intro) {
+  flex-direction: column;
+}
+
+.paragraphs-bundles.pb-3d-carousel:is(.pb-3d-carousel--has-title, .pb-3d-carousel--has-intro) > :is(.pb-content__title, .pb-content__kicker, .pb-content__lede) {
+  flex: none;
+}
+
+.paragraphs-bundles.pb-3d-carousel:is(.pb-3d-carousel--has-title, .pb-3d-carousel--has-intro) > .pb-3d-carousel__inner {
+  align-self: center;
+}
+
+.paragraphs-bundles.pb-3d-carousel > .pb-content__kicker {
+  margin-block-end: var(--pb-px8);
+}
+
+.paragraphs-bundles.pb-3d-carousel > .pb-content__lede {
+  margin-block-end: var(--pb-px16);
+}
+
+/* Controls gap (optional; class only when set). The stage is a flex column
+   of a fixed height holding the ring and the controls, so a top margin on
+   the controls alone only shrinks the ring and the controls never move. The
+   controls therefore take the gap above them and give it back below them
+   (negative end margin): the ring keeps exactly the height it has with no
+   gap, and the controls move down by the gap into the stage's bottom
+   padding. That padding is the gap plus 8px, so below 992, where the stage
+   is `overflow: hidden`, the controls and their focus ring (3px outline +
+   3px offset) stay inside it. The card keeps its height and the
+   perspective origin is held at the old centre so the 3D view does not
+   shift. */
+.paragraphs-bundles.pb-3d-carousel[class*="pb-3d-carousel--cg"] > .pb-3d-carousel__inner {
+  --pb-3d-controls-room: calc(var(--pb-3d-controls-gap) + var(--pb-px8));
+
+  box-sizing: content-box !important;
+  padding-block-end: var(--pb-3d-controls-room);
+  perspective-origin: 50% calc(50% - var(--pb-3d-controls-room) / 2);
+}
+
+.paragraphs-bundles.pb-3d-carousel[class*="pb-3d-carousel--cg"] > .pb-3d-carousel__inner > .pb-3d-carousel__options {
+  margin-block: var(--pb-3d-controls-gap) calc(-1 * var(--pb-3d-controls-gap));
+}
+
+.paragraphs-bundles.pb-3d-carousel.pb-3d-carousel--cg16 {
+  --pb-3d-controls-gap: var(--pb-px16);
+}
+
+.paragraphs-bundles.pb-3d-carousel.pb-3d-carousel--cg24 {
+  --pb-3d-controls-gap: var(--pb-px24);
+}
+
+.paragraphs-bundles.pb-3d-carousel.pb-3d-carousel--cg32 {
+  --pb-3d-controls-gap: var(--pb-px32);
+}
+
+.paragraphs-bundles.pb-3d-carousel.pb-3d-carousel--cg48 {
+  --pb-3d-controls-gap: var(--pb-px48);
+}
+
+/* Namespaced: an unprefixed `fadeIn` collides with the same name in a theme. */
+@keyframes pb-fade-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+.paragraphs-bundles.pb-3d-carousel > .pb-3d-carousel__inner {
+  position: relative;
+  z-index: 0;
+  box-sizing: border-box !important;
+  width: 100%;
+  max-height: 38.125rem;
+  /* THE DEPTH IS A RATIO OF THE RING'S REAL WIDTH, for both styles. The
+     script measures the ring and sets --pb-3d-ring-width on this element (on
+     attach and after every resize), so the view is the same at every width
+     and screen size. The ring uses 5x (a third of each side card shows with
+     six cards); the coverflow sets 2x in its own file. The old fixed table
+     (22rem at 300px up to 40rem at full width) fell under 1x the width from
+     600px up and hid a ring's side cards. A Perspective field value still
+     wins: its generated rule targets the paragraph id. A theme may set
+     --pb-3d-perspective-ratio to change the depth. */
+  perspective: calc(var(--pb-3d-ring-width, 25rem) * var(--pb-3d-perspective-ratio, 5));
+}
+
+/* `transition: transform 1s` used to sit here and is now in …-ring.css: the
+   ring is the only geometry that transforms this element. Everything left is
+   true of both. */
+.paragraphs-bundles.pb-3d-carousel .pb-3d-carousel__ring {
+  width: 100%;
+  height: 100%;
+  margin-block: 0;
+  margin-inline: auto;
+  transform-style: preserve-3d;
+}
+
+.paragraphs-bundles.pb-3d-carousel .pb-3d-carousel__ring > .pb-3d-carousel__slide {
+  position: absolute;
+  width: calc(100% - var(--pb-px24));
+  max-width: 71.875rem;
+  max-height: 34.375rem;
+  transition:
+    transform 1s,
+    opacity 1s;
+  transform-style: preserve-3d;
+  inset-block-start: 0;
+  inset-inline-start: var(--pb-px12);
+  inset-inline-end: var(--pb-px12);
+}
+
+/* ==========================================================================
+   Carousel Item Content Styles
+   ========================================================================== */
+
+.paragraphs-bundles.pb-3d-carousel .pb-3d-carousel__slide .pb-image__wrapper div,
+.paragraphs-bundles.pb-3d-carousel .pb-3d-carousel__slide .pb-image__wrapper img,
+.paragraphs-bundles.pb-3d-carousel .pb-3d-carousel__slide .field--name-pb-image-field img,
+.paragraphs-bundles.pb-3d-carousel .pb-3d-carousel__slide .field--name-pb-media-image img,
+.paragraphs-bundles.pb-3d-carousel .pb-3d-carousel__slide .field--name-pb-node-reference img {
+  height: 100%;
+}
+
+.paragraphs-bundles.pb-3d-carousel .pb-3d-carousel__slide article,
+.paragraphs-bundles.pb-3d-carousel .pb-3d-carousel__slide article .field,
+.paragraphs-bundles.pb-3d-carousel .pb-3d-carousel__slide .pb-content__full,
+.paragraphs-bundles.pb-3d-carousel .pb-3d-carousel__slide .field--name-pb-image-field img {
+  width: 100%;
+  height: 100%;
+}
+
+/* ==========================================================================
+   Height Variants
+   ========================================================================== */
+
+.paragraphs-bundles.pb-3d-carousel.pb-3d-carousel--h100 > .pb-3d-carousel__inner,
+.paragraphs-bundles.pb-3d-carousel.pb-3d-carousel--h100 > .pb-3d-carousel__inner > .pb-3d-carousel__ring {
+  height: 10rem; /* 160px / 16px */
+}
+
+.paragraphs-bundles.pb-3d-carousel.pb-3d-carousel--h100 > .pb-3d-carousel__inner > .pb-3d-carousel__ring > .pb-3d-carousel__slide {
+  height: 6.25rem; /* 100px / 16px */
+}
+
+.paragraphs-bundles.pb-3d-carousel.pb-3d-carousel--h150 > .pb-3d-carousel__inner,
+.paragraphs-bundles.pb-3d-carousel.pb-3d-carousel--h150 > .pb-3d-carousel__inner > .pb-3d-carousel__ring {
+  height: 13.125rem; /* 210px / 16px */
+}
+
+.paragraphs-bundles.pb-3d-carousel.pb-3d-carousel--h150 > .pb-3d-carousel__inner > .pb-3d-carousel__ring > .pb-3d-carousel__slide {
+  height: 9.375rem; /* 150px / 16px */
+}
+
+.paragraphs-bundles.pb-3d-carousel.pb-3d-carousel--h200 > .pb-3d-carousel__inner,
+.paragraphs-bundles.pb-3d-carousel.pb-3d-carousel--h200 > .pb-3d-carousel__inner > .pb-3d-carousel__ring {
+  height: 16.25rem; /* 260px / 16px */
+}
+
+.paragraphs-bundles.pb-3d-carousel.pb-3d-carousel--h200 > .pb-3d-carousel__inner > .pb-3d-carousel__ring > .pb-3d-carousel__slide {
+  height: 12.5rem; /* 200px / 16px */
+}
+
+.paragraphs-bundles.pb-3d-carousel.pb-3d-carousel--h250 > .pb-3d-carousel__inner,
+.paragraphs-bundles.pb-3d-carousel.pb-3d-carousel--h250 > .pb-3d-carousel__inner > .pb-3d-carousel__ring {
+  height: 19.375rem; /* 310px / 16px */
+}
+
+.paragraphs-bundles.pb-3d-carousel.pb-3d-carousel--h250 > .pb-3d-carousel__inner > .pb-3d-carousel__ring > .pb-3d-carousel__slide {
+  height: 15.625rem; /* 250px / 16px */
+}
+
+.paragraphs-bundles.pb-3d-carousel.pb-3d-carousel--h300 > .pb-3d-carousel__inner,
+.paragraphs-bundles.pb-3d-carousel.pb-3d-carousel--h300 > .pb-3d-carousel__inner > .pb-3d-carousel__ring {
+  height: 22.5rem; /* 360px / 16px */
+}
+
+.paragraphs-bundles.pb-3d-carousel.pb-3d-carousel--h300 > .pb-3d-carousel__inner > .pb-3d-carousel__ring > .pb-3d-carousel__slide {
+  height: 18.75rem; /* 300px / 16px */
+}
+
+.paragraphs-bundles.pb-3d-carousel.pb-3d-carousel--h350 > .pb-3d-carousel__inner,
+.paragraphs-bundles.pb-3d-carousel.pb-3d-carousel--h350 > .pb-3d-carousel__inner > .pb-3d-carousel__ring {
+  height: 25.625rem; /* 410px / 16px */
+}
+
+.paragraphs-bundles.pb-3d-carousel.pb-3d-carousel--h350 > .pb-3d-carousel__inner > .pb-3d-carousel__ring > .pb-3d-carousel__slide {
+  height: 21.875rem; /* 350px / 16px */
+}
+
+.paragraphs-bundles.pb-3d-carousel.pb-3d-carousel--h400 > .pb-3d-carousel__inner,
+.paragraphs-bundles.pb-3d-carousel.pb-3d-carousel--h400 > .pb-3d-carousel__inner > .pb-3d-carousel__ring {
+  height: 28.75rem; /* 460px / 16px */
+}
+
+.paragraphs-bundles.pb-3d-carousel.pb-3d-carousel--h400 > .pb-3d-carousel__inner > .pb-3d-carousel__ring > .pb-3d-carousel__slide {
+  height: 25rem; /* 400px / 16px */
+}
+
+.paragraphs-bundles.pb-3d-carousel.pb-3d-carousel--h450 > .pb-3d-carousel__inner,
+.paragraphs-bundles.pb-3d-carousel.pb-3d-carousel--h450 > .pb-3d-carousel__inner > .pb-3d-carousel__ring {
+  height: 31.875rem; /* 510px / 16px */
+}
+
+.paragraphs-bundles.pb-3d-carousel.pb-3d-carousel--h450 > .pb-3d-carousel__inner > .pb-3d-carousel__ring > .pb-3d-carousel__slide {
+  height: 28.125rem; /* 450px / 16px */
+}
+
+.paragraphs-bundles.pb-3d-carousel.pb-3d-carousel--h500 > .pb-3d-carousel__inner,
+.paragraphs-bundles.pb-3d-carousel.pb-3d-carousel--h500 > .pb-3d-carousel__inner > .pb-3d-carousel__ring {
+  height: 35rem; /* 560px / 16px */
+}
+
+.paragraphs-bundles.pb-3d-carousel.pb-3d-carousel--h500 > .pb-3d-carousel__inner > .pb-3d-carousel__ring > .pb-3d-carousel__slide {
+  height: 31.25rem; /* 500px / 16px */
+}
+
+.paragraphs-bundles.pb-3d-carousel.pb-3d-carousel--h550 > .pb-3d-carousel__inner,
+.paragraphs-bundles.pb-3d-carousel.pb-3d-carousel--h550 > .pb-3d-carousel__inner > .pb-3d-carousel__ring {
+  height: 38.125rem; /* 610px / 16px */
+}
+
+.paragraphs-bundles.pb-3d-carousel.pb-3d-carousel--h550 > .pb-3d-carousel__inner > .pb-3d-carousel__ring > .pb-3d-carousel__slide {
+  height: 34.375rem; /* 550px / 16px */
+}
+
+/* ==========================================================================
+   Media/Image Styles
+   ========================================================================== */
+
+.paragraphs-bundles.pb-3d-carousel .field--name-pb-media-image .field__item {
+  display: flex;
+  justify-content: center;
+}
+
+.paragraphs-bundles.pb-3d-carousel .field--name-pb-media-image .field__item img {
+  display: block;
+  width: auto !important;
+}
+
+.paragraphs-bundles.pb-3d-carousel .pb-image__wrapper div {
+  width: 100%;
+}
+
+/* ==========================================================================
+   Carousel Options/Controls
+   ========================================================================== */
+
+.paragraphs-bundles.pb-3d-carousel .pb-3d-carousel__options .pb-ui-btn {
+  all: unset;
+  display: flex;
+  visibility: visible;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.3s ease-in-out;
+  opacity: 1;
+  border: none;
+  font-weight: normal;
+  padding-block: var(--pb-px3);
+  padding-inline: var(--pb-px12);
+}
+
+.paragraphs-bundles.pb-3d-carousel .pb-3d-carousel__options {
+  z-index: 1;
+  width: 100%;
+}
+
+.paragraphs-bundles.pb-3d-carousel .pb-3d-carousel__options .pb-u-hide-0 {
+  display: none;
+}
+
+.paragraphs-bundles.pb-3d-carousel .pb-3d-carousel__options div {
+  width: 100%;
+  text-align: center;
+}
+
+.paragraphs-bundles.pb-3d-carousel .pb-3d-carousel__options > .pb-3d-carousel__options-inner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+}
+
+.paragraphs-bundles.pb-3d-carousel .pb-3d-carousel__options > .pb-3d-carousel__options-inner > * {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--pb-px24);
+  line-height: 1;
+}
+
+.paragraphs-bundles.pb-3d-carousel .pb-3d-carousel__options .pb-ui-btn > span:not(.visually-hidden, [hidden]) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: auto;
+  height: auto;
+}
+
+.paragraphs-bundles.pb-3d-carousel .pb-3d-carousel__options .pb-nav__play-icon[hidden],
+.paragraphs-bundles.pb-3d-carousel .pb-3d-carousel__options .pb-nav__pause-icon[hidden] {
+  display: none;
+}
+
+.paragraphs-bundles.pb-3d-carousel .pb-3d-carousel__options .pb-nav__play-icon:not([hidden]),
+.paragraphs-bundles.pb-3d-carousel .pb-3d-carousel__options .pb-nav__pause-icon:not([hidden]) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.paragraphs-bundles.pb-3d-carousel .pb-3d-carousel__options button span svg {
+  min-width: var(--pb-px24);
+}
+
+.paragraphs-bundles.pb-3d-carousel .pb-3d-carousel__options > .pb-u-prev-next-arrow-off,
+.paragraphs-bundles.pb-3d-carousel .pb-3d-carousel__options > .pb-slideshow__progress-value {
+  width: 0;
+  height: 0;
+  margin: 0;
+  padding: 0;
+  opacity: 0;
+  font-size: var(--pb-px8);
+  line-height: 0;
+}
+
+.paragraphs-bundles.pb-3d-carousel .pb-3d-carousel__options button.pp {
+  display: none;
+  text-align: center;
+  font-weight: normal;
+}
+
+/* Button focus state for accessibility */
+.paragraphs-bundles.pb-3d-carousel .pb-3d-carousel__options .pb-ui-btn:focus-visible {
+  border-radius: var(--pb-px4);
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+/* Play/Pause button hover effects */
+.paragraphs-bundles.pb-3d-carousel .pb-3d-carousel__options .pb-nav__play,
+.paragraphs-bundles.pb-3d-carousel .pb-3d-carousel__options .pb-nav__pause {
+  position: relative;
+  min-width: var(--pb-px24);
+  min-height: var(--pb-px24);
+  transition:
+    transform 0.2s cubic-bezier(0.4, 0, 0.2, 1),
+    background-color 0.2s ease-out;
+}
+
+.paragraphs-bundles.pb-3d-carousel .pb-3d-carousel__options .pb-nav__play:hover,
+.paragraphs-bundles.pb-3d-carousel .pb-3d-carousel__options .pb-nav__pause:hover {
+  transform: scale(1.1);
+}
+
+.paragraphs-bundles.pb-3d-carousel .pb-3d-carousel__options .pb-nav__play:active,
+.paragraphs-bundles.pb-3d-carousel .pb-3d-carousel__options .pb-nav__pause:active {
+  transform: scale(0.95);
+}
+
+.paragraphs-bundles.pb-3d-carousel .pb-3d-carousel__options .pb-nav__next,
+.paragraphs-bundles.pb-3d-carousel .pb-3d-carousel__options .pb-nav__prev {
+  visibility: visible;
+  transition:
+    opacity 0.3s ease,
+    transform 0.25s cubic-bezier(0.4, 0, 0.2, 1),
+    visibility 0s linear 0.3s;
+  transform: translateX(0);
+  opacity: 1;
+}
+
+/* Arrow hover - move in arrow direction */
+.paragraphs-bundles.pb-3d-carousel .pb-3d-carousel__options .pb-nav__next:not(.pb-is-disabled):hover {
+  transform: translateX(4px);
+}
+
+.paragraphs-bundles.pb-3d-carousel .pb-3d-carousel__options .pb-nav__prev:not(.pb-is-disabled):hover {
+  transform: translateX(-4px);
+}
+
+/* The disabled-arrow rules live in `…-3d-carousel-ring.css`: only the ring
+   has ends; a coverflow wraps. */
+
+.paragraphs-bundles.pb-3d-carousel .pb-3d-carousel__options .pb-slideshow__number {
+  padding-block: var(--pb-px3);
+  padding-inline: var(--pb-px6);
+  font-size: var(--pb-px14);
+}
+
+/* ==========================================================================
+   Carousel Item Inner Content
+   ========================================================================== */
+
+.paragraphs-bundles.pb-3d-carousel .pb-3d-carousel__slide > .paragraphs-bundles,
+.paragraphs-bundles.pb-3d-carousel .pb-3d-carousel__slide .pb-content__full,
+.paragraphs-bundles.pb-3d-carousel .pb-3d-carousel__slide .pb-hero__text-inner,
+.paragraphs-bundles.pb-3d-carousel .pb-3d-carousel__slide .pb-hero__text-inner div,
+.paragraphs-bundles.pb-3d-carousel .pb-3d-carousel__slide .pb-image__wrapper,
+.paragraphs-bundles.pb-3d-carousel .pb-3d-carousel__slide .pb-image__wrapper div {
+  overflow: hidden;
+  height: 100%;
+}
+
+.paragraphs-bundles.pb-3d-carousel .pb-3d-carousel__slide .paragraphs-bundles .pb-content__full {
+  overflow: hidden;
+  height: 100%;
+}
+
+.paragraphs-bundles.pb-3d-carousel .pb-3d-carousel__slide .pb-content__full {
+  overflow-y: auto;
+}
+
+.paragraphs-bundles.pb-3d-carousel .pb-3d-carousel__slide .pb-hero__text-wrapper div {
+  width: auto !important;
+  height: auto !important;
+}
+
+.paragraphs-bundles.pb-3d-carousel .pb-3d-carousel__slide > .paragraphs-bundles {
+  overflow: hidden;
+}
+
+/* ==========================================================================
+   Card Variants
+   ========================================================================== */
+
+.paragraphs-bundles.pb-3d-carousel .pb-3d-carousel__slide > .paragraphs-bundles.pb-u-shadow--2,
+.paragraphs-bundles.pb-3d-carousel .pb-3d-carousel__slide > .paragraphs-bundles > .pb-u-shadow--2,
+.paragraphs-bundles.pb-3d-carousel .pb-3d-carousel__slide > .paragraphs-bundles.pb-u-shadow--4,
+.paragraphs-bundles.pb-3d-carousel .pb-3d-carousel__slide > .paragraphs-bundles > .pb-u-shadow--4 {
+  margin-block: 0;
+  margin-inline: auto;
+  width: 100%;
+  height: 100%;
+}
+
+@media (max-width: 35.99875rem) {
+  .paragraphs-bundles.pb-3d-carousel .pb-3d-carousel__slide > .paragraphs-bundles.pb-u-shadow--2,
+  .paragraphs-bundles.pb-3d-carousel .pb-3d-carousel__slide > .paragraphs-bundles > .pb-u-shadow--2,
+  .paragraphs-bundles.pb-3d-carousel .pb-3d-carousel__slide > .paragraphs-bundles.pb-u-shadow--4,
+  .paragraphs-bundles.pb-3d-carousel .pb-3d-carousel__slide > .paragraphs-bundles > .pb-u-shadow--4 {
+    box-shadow: none;
+  }
+}
+
+@media (min-width: 36rem) {
+  .paragraphs-bundles.pb-3d-carousel .pb-3d-carousel__slide > .paragraphs-bundles.pb-u-shadow--2,
+  .paragraphs-bundles.pb-3d-carousel .pb-3d-carousel__slide > .paragraphs-bundles > .pb-u-shadow--2 {
+    margin-block: var(--pb-px10);
+    margin-inline: auto;
+    width: calc(100% - var(--pb-px24));
+    height: calc(100% - var(--pb-px24));
+  }
+
+  .paragraphs-bundles.pb-3d-carousel .pb-3d-carousel__slide > .paragraphs-bundles.pb-u-shadow--4,
+  .paragraphs-bundles.pb-3d-carousel .pb-3d-carousel__slide > .paragraphs-bundles > .pb-u-shadow--4 {
+    width: calc(100% - var(--pb-px48));
+    height: calc(100% - var(--pb-px48));
+    margin-block: var(--pb-px20);
+    margin-inline: auto;
+  }
+}
+
+/* ==========================================================================
+   Image Overlay Effects on Hover
+   ========================================================================== */
+
+.paragraphs-bundles.pb-3d-carousel .pb-3d-carousel__inner:hover .pb-is-active .pb-image-overlay--fade .pb-overlay__container {
+  opacity: 1;
+}
+
+.paragraphs-bundles.pb-3d-carousel .pb-3d-carousel__inner:hover .pb-is-active .pb-image-overlay--zoom .pb-overlay__container {
+  transform: scale(1);
+}
+
+.paragraphs-bundles.pb-3d-carousel .pb-3d-carousel__inner:hover .pb-is-active .pb-image-overlay--title .pb-overlay__title {
+  opacity: 1;
+}
+
+.paragraphs-bundles.pb-3d-carousel .pb-3d-carousel__inner:hover .pb-is-active .pb-image-overlay--slide-top .pb-overlay__container {
+  inset-block-end: 0;
+  height: 100%;
+}
+
+.paragraphs-bundles.pb-3d-carousel .pb-3d-carousel__inner:hover .pb-is-active .pb-image-overlay--slide-bottom .pb-overlay__container {
+  height: 100%;
+}
+
+.paragraphs-bundles.pb-3d-carousel .pb-3d-carousel__inner:hover .pb-is-active .pb-image-overlay--slide-left .pb-overlay__container {
+  width: 100%;
+}
+
+.paragraphs-bundles.pb-3d-carousel .pb-3d-carousel__inner:hover .pb-is-active .pb-image-overlay--slide-right .pb-overlay__container {
+  width: 100%;
+  inset-inline-start: 0;
+}
+
+/* ==========================================================================
+   Width Variants (the depth follows the measured width, see the inner rule)
+   ========================================================================== */
+
+.paragraphs-bundles.pb-3d-carousel > .pb-3d-carousel__inner.pb-u-mw--300 {
+  max-width: 18.75rem;
+}
+
+.paragraphs-bundles.pb-3d-carousel > .pb-3d-carousel__inner.pb-u-mw--400 {
+  max-width: 25rem;
+}
+
+.paragraphs-bundles.pb-3d-carousel > .pb-3d-carousel__inner.pb-u-mw--500 {
+  max-width: 31.25rem;
+}
+
+.paragraphs-bundles.pb-3d-carousel > .pb-3d-carousel__inner.pb-u-mw--600 {
+  max-width: 37.5rem;
+}
+
+.paragraphs-bundles.pb-3d-carousel > .pb-3d-carousel__inner.pb-u-mw--700 {
+  max-width: 43.75rem;
+}
+
+.paragraphs-bundles.pb-3d-carousel > .pb-3d-carousel__inner.pb-u-mw--800 {
+  max-width: 50rem;
+}
+
+.paragraphs-bundles.pb-3d-carousel > .pb-3d-carousel__inner.pb-u-mw--900 {
+  max-width: 56.25rem;
+}
+
+.paragraphs-bundles.pb-3d-carousel > .pb-3d-carousel__inner.pb-u-mw--100 {
+  max-width: 100% !important;
+}
+
+/* ==========================================================================
+   Interaction states — MOVED OUT, not deleted
+   ==========================================================================
+
+   The pointer-events pair now lives in …-ring.css. It says "only the slide
+   facing the viewer accepts a pointer", which is true of a drum and false of
+   a fan, so it must not load for a coverflow. It used to sit here and be
+   undone by a later coverflow rule; two rules fighting is how the resulting
+   bug — visible cards that silently could not be clicked — was missed.
+
+   THE RULE THIS ESTABLISHES: the base layer describes the WIDGET and never a
+   geometry. Anything about how cards are ARRANGED belongs in a style file;
+   anything about how the widget is SIZED or how its controls behave stays
+   here. */
+
+/* ==========================================================================
+   Coverflow — MOVED OUT to …-coverflow.css
+   ==========================================================================
+
+   Three of the rules that used to sit here were DELETED rather than moved,
+   because they existed only to undo ring assumptions this file no longer
+   makes: the `pointer-events` restore (the ring's version is now in
+   …-ring.css and a coverflow never loads it), `transform-style: preserve-3d`
+   on the ring (already declared above for both), and a reduced-motion rule
+   for the slides (already covered by the block at the end of this file). */
+
+/* ==========================================================================
+   Button SVG Styles
+   ========================================================================== */
+
+.paragraphs-bundles.pb-3d-carousel .pb-3d-carousel__options button svg {
+  transition:
+    opacity 0.3s ease,
+    transform 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  opacity: 0.7;
+  fill: var(--pb-tx, inherit);
+}
+
+.paragraphs-bundles.pb-3d-carousel .pb-3d-carousel__options button:hover svg {
+  transform: scale(1.1);
+  opacity: 1;
+}
+
+/* ==========================================================================
+   Reduced Motion
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .paragraphs-bundles.pb-3d-carousel {
+    animation: none;
+    opacity: 1;
+  }
+
+  .paragraphs-bundles.pb-3d-carousel .pb-3d-carousel__ring,
+  .paragraphs-bundles.pb-3d-carousel .pb-3d-carousel__ring > .pb-3d-carousel__slide,
+  .paragraphs-bundles.pb-3d-carousel .pb-3d-carousel__options button,
+  .paragraphs-bundles.pb-3d-carousel .pb-3d-carousel__options .pb-ui-btn,
+  .paragraphs-bundles.pb-3d-carousel .pb-3d-carousel__options .pb-nav__next,
+  .paragraphs-bundles.pb-3d-carousel .pb-3d-carousel__options .pb-nav__prev,
+  .paragraphs-bundles.pb-3d-carousel .pb-3d-carousel__options .pb-nav__play,
+  .paragraphs-bundles.pb-3d-carousel .pb-3d-carousel__options .pb-nav__pause,
+  .paragraphs-bundles.pb-3d-carousel .pb-3d-carousel__options button svg {
+    transition: none;
+  }
+
+  .paragraphs-bundles.pb-3d-carousel .pb-3d-carousel__options .pb-nav__next:hover,
+  .paragraphs-bundles.pb-3d-carousel .pb-3d-carousel__options .pb-nav__prev:hover,
+  .paragraphs-bundles.pb-3d-carousel .pb-3d-carousel__options .pb-nav__play:hover,
+  .paragraphs-bundles.pb-3d-carousel .pb-3d-carousel__options .pb-nav__pause:hover,
+  .paragraphs-bundles.pb-3d-carousel .pb-3d-carousel__options .pb-nav__play:active,
+  .paragraphs-bundles.pb-3d-carousel .pb-3d-carousel__options .pb-nav__pause:active,
+  .paragraphs-bundles.pb-3d-carousel .pb-3d-carousel__options button:hover svg {
+    transform: none;
+  }
+}

@@ -1,0 +1,901 @@
+/*
+ * Deprecated in 2.0, still supported: the old names below stay as
+ * second selectors so sub-themes and content that print them keep working.
+ *   solo-main-nav -> solo-menu-main
+ *   solo-mobile-nav -> solo-menu-main--mobile
+ */
+
+@layer solo.theme {
+
+@media (max-width: 74.99875rem) {
+  :where(.solo-page) .solo-menu-main,
+  :where(.solo-page) .solo-main-nav {
+    z-index: var(--z-primary-menu);
+  }
+
+  :where(.solo-inner) .solo-menu-tree--responsive,
+  :where(.solo-inner) .solo-menu-tree--responsive ul.solo-menu-tree__submenu {
+    flex-direction: column;
+    flex-wrap: wrap;
+    flex-basis: 100%;
+    flex-grow: 1;
+    align-items: stretch;
+    justify-content: start;
+  }
+
+  :where(.solo-inner .solo-menu-tree--responsive) :where(li).solo-menu-tree__item {
+    flex-basis: 100%;
+    flex-grow: 1;
+  }
+
+  .solo-inner .solo-menu-tree--responsive li.solo-menu-tree__item--has-submenu ul.solo-menu-tree__submenu {
+    overflow: hidden;
+  }
+
+  .solo-inner .solo-menu-tree--responsive li.solo-menu-tree__item--has-submenu {
+    flex-wrap: wrap;
+    justify-content: end;
+  }
+
+  :where(.solo-page .solo-container--has-border .solo-primary-menu__inner) .solo-menu-tree--primary.solo-is-open {
+    border-block-start: 1px solid var(--r-border);
+  }
+
+  .solo-primary-menu.solo-sticky {
+    overflow-y: auto;
+    height: 100%;
+    max-height: 100vh;
+  }
+
+  :where(.solo-inner .solo-menu-tree--megamenu) :where(ul).solo-menu-tree__submenu {
+    grid-auto-columns: 1fr;
+  }
+
+  :where(.solo-inner .solo-menu-tree--megamenu) li.solo-menu-tree__item > button.solo-menu-tree__toggler--link-disabled > span.solo-menu-tree__title--disabled {
+    flex-grow: 1;
+  }
+
+  :where(.solo-inner) .solo-menu-tree--megamenu :where(li).solo-menu-tree__item--link-only {
+    flex-direction: column;
+    flex-wrap: wrap;
+  }
+
+  .solo-inner .solo-menu-tree--megamenu li.solo-menu-tree__item--link-and-button > button {
+    flex-basis: 50px;
+    align-items: center;
+    justify-content: center;
+  }
+
+  :where(.solo-inner) .solo-menu-tree--megamenu li.solo-menu-tree__item--button-only > button > span.solo-menu-tree__title--disabled {
+    flex-grow: 1;
+  }
+
+  .solo-inner .solo-menu-tree--megamenu li.solo-menu-tree__item--button-only > button > span.solo-menu-tree__toggler-icon,
+  .solo-inner .solo-menu-tree--megamenu li.solo-menu-tree__item--link-and-button > button > span.solo-menu-tree__toggler-icon {
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* For the menu branding */
+  :where(.solo-primary-menu) .solo-menu--has-branding.solo-menu--primary-responsive {
+    display: flex;
+    flex-wrap: wrap;
+  }
+
+  :where(.solo-primary-menu .solo-menu--has-branding.solo-menu--primary-responsive) > .solo-menu-main--mobile,
+  :where(.solo-primary-menu .solo-menu--has-branding.solo-menu--primary-responsive) > .solo-mobile-nav {
+    flex: 1 1 auto;
+    width: auto;
+  }
+
+  #solo-primary-menu .solo-menu--has-branding.solo-menu--primary-responsive > ul {
+    width: 100%;
+  }
+
+  .solo-menu-branding {
+    margin-inline-start: var(--solo-px12);
+  }
+}
+
+@media (min-width: 75rem) {
+  :where(.solo-primary-menu) .solo-primary-menu__inner {
+    padding-inline: var(--solo-gap);
+  }
+
+  /* Smooth dropdown for regular menu - all levels */
+  .solo-inner .solo-menu-tree--responsive:not(.solo-menu-tree--megamenu) ul.solo-menu-tree__submenu {
+    overflow: visible;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* Allow regular dropdown menu items to shrink smoothly - all levels */
+  :where(.solo-inner .solo-menu-tree--responsive:not(.solo-menu-tree--megamenu)) ul.solo-menu-tree__submenu li {
+    min-width: 0;
+    min-height: 0;
+  }
+
+  /* Base mega menu safety for desktop grid layout */
+  .solo-inner ul.solo-menu-tree--megamenu > li > ul.solo-menu-tree__submenu {
+    overflow-x: auto;
+    box-sizing: border-box;
+    max-width: 100vw;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* All mega menu grid children - ensure they can shrink smoothly */
+  :where(.solo-inner ul.solo-menu-tree--megamenu > li > ul.solo-menu-tree__submenu) > * {
+    min-width: 0;
+    min-height: 0;
+  }
+
+  /* Allow text wrapping in mega menu at all nesting levels */
+  .solo-inner .solo-menu-tree--megamenu li li a,
+  .solo-inner .solo-menu-tree--megamenu li li span,
+  .solo-inner .solo-menu-tree--megamenu li li button {
+    flex-shrink: 1;
+  }
+
+  /* Single column */
+  :where(.solo-menu-tree--megamenu.m-1 > li) > :where(ul).solo-menu-tree__submenu {
+    grid-template-rows: 1fr;
+    grid-auto-flow: row;
+  }
+
+  /* Two column layouts */
+  :where(.solo-menu-tree--megamenu.m-1-1 > li) > :where(ul).solo-menu-tree__submenu {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  :where(.solo-menu-tree--megamenu.m-2-1 > li) > :where(ul).solo-menu-tree__submenu {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  }
+
+  :where(.solo-menu-tree--megamenu.m-3-1 > li) > :where(ul).solo-menu-tree__submenu {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 1fr);
+  }
+
+  :where(.solo-menu-tree--megamenu.m-4-1 > li) > :where(ul).solo-menu-tree__submenu {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 1fr);
+  }
+
+  :where(.solo-menu-tree--megamenu.m-1-2 > li) > :where(ul).solo-menu-tree__submenu {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  }
+
+  :where(.solo-menu-tree--megamenu.m-1-3 > li) > :where(ul).solo-menu-tree__submenu {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
+  }
+
+  :where(.solo-menu-tree--megamenu.m-1-4 > li) > :where(ul).solo-menu-tree__submenu {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 4fr);
+  }
+
+  /* Three column layouts */
+  :where(.solo-menu-tree--megamenu.m-1-1-1 > li) > :where(ul).solo-menu-tree__submenu {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  :where(.solo-menu-tree--megamenu.m-1-2-1 > li) > :where(ul).solo-menu-tree__submenu {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) minmax(0, 1fr);
+  }
+
+  :where(.solo-menu-tree--megamenu.m-1-3-1 > li) > :where(ul).solo-menu-tree__submenu {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 3fr) minmax(0, 1fr);
+  }
+
+  /* Four column layouts */
+  :where(.solo-menu-tree--megamenu.m-1-1-1-1 > li) > :where(ul).solo-menu-tree__submenu {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  :where(.solo-menu-tree--megamenu.m-1-2-2-1 > li) > :where(ul).solo-menu-tree__submenu {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) minmax(0, 2fr) minmax(0, 1fr);
+  }
+
+  :where(.solo-menu-tree--megamenu.m-2-1-1-2 > li) > :where(ul).solo-menu-tree__submenu {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr) minmax(0, 2fr);
+  }
+
+  :where(.solo-menu-tree--megamenu.m-1-2-1-2 > li) > :where(ul).solo-menu-tree__submenu {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) minmax(0, 1fr) minmax(0, 2fr);
+  }
+
+  :where(.solo-inner .solo-menu-tree--responsive > li) > ul {
+    box-shadow:
+      0 2.8px 2.2px rgb(var(--s-b), 0.034),
+      0 6.7px 5.3px rgb(var(--s-b), 0.048),
+      0 12.5px 10px rgb(var(--s-b), 0.06),
+      0 22.3px 17.9px rgb(var(--s-b), 0.072),
+      0 41.8px 33.4px rgb(var(--s-b), 0.086),
+      0 100px 80px rgb(var(--s-b), 0.12);
+  }
+
+  /* Right and bottom */
+  .solo-inner .solo-menu-tree--responsive:not(.solo-menu-tree--megamenu) > li > ul > li > ul,
+  :where([dir="rtl"]) .solo-inner .solo-menu--expand-left .solo-menu-tree--responsive:not(.solo-menu-tree--megamenu) > li > ul > li > ul {
+    box-shadow:
+      1.5px 1.2px 1.2px rgb(var(--s-b), 0.034),
+      4px 3px 3px rgb(var(--s-b), 0.048),
+      8px 6px 6px rgb(var(--s-b), 0.06),
+      14px 11px 11px rgb(var(--s-b), 0.072),
+      26px 20px 20px rgb(var(--s-b), 0.086),
+      60px 48px 48px rgb(var(--s-b), 0.12);
+  }
+
+  /* Left and bottom */
+  :where([dir="rtl"]) .solo-inner .solo-menu-tree--responsive:not(.solo-menu-tree--megamenu) > li > ul > li > ul,
+  :where(.solo-inner) .solo-menu--expand-left .solo-menu-tree--responsive:not(.solo-menu-tree--megamenu) > li > ul > li > ul {
+    box-shadow:
+      -1.5px 1.2px 1.2px rgb(var(--s-b), 0.034),
+      -4px 3px 3px rgb(var(--s-b), 0.048),
+      -8px 6px 6px rgb(var(--s-b), 0.06),
+      -14px 11px 11px rgb(var(--s-b), 0.072),
+      -26px 20px 20px rgb(var(--s-b), 0.086),
+      -60px 48px 48px rgb(var(--s-b), 0.12);
+  }
+
+  :where(.solo-inner) .solo-menu-tree--responsive {
+    flex-wrap: wrap;
+  }
+
+  /* No :where() on the two alignment rules: the auto margins must beat the menu bar's margin: 0 in
+     solo-menu.css (.solo-inner ul.solo-menu-tree__menubar, 0-2-1), or the menu stays at the left. */
+  .solo-menu--primary-responsive.solo-menu--align-right .solo-menu-tree--primary {
+    float: right;
+    margin-inline-start: auto;
+  }
+
+  .solo-menu--primary-responsive.solo-menu--align-center .solo-menu-tree--responsive {
+    justify-content: center;
+    margin-inline: auto;
+    margin-block: 0;
+  }
+
+  .solo-inner .solo-menu-tree--responsive:not(.solo-menu-tree--megamenu) > li.solo-menu-tree__item ul.solo-menu-tree__submenu {
+    min-width: 200px;
+  }
+
+  /* For the second tier */
+  :where(.solo-inner .solo-menu-tree--responsive > li) > :where(ul).solo-menu-tree__submenu {
+    position: absolute;
+    inset-inline-start: 0;
+    inset-block-start: 100%;
+  }
+
+  /* For the third tier */
+  .solo-inner .solo-menu-tree--responsive:not(.solo-menu-tree--megamenu) > li > ul > li > ul.solo-menu-tree__submenu {
+    position: absolute;
+    inset-inline-start: 100%;
+    inset-block-start: 0;
+  }
+
+  /* For the fourth tier */
+  .solo-inner .solo-menu-tree--responsive:not(.solo-menu-tree--megamenu) > li > ul > li > ul > li > ul.solo-menu-tree__submenu {
+    position: absolute;
+    inset-inline-start: 100%;
+    inset-block-start: 0;
+  }
+
+  :where(.solo-inner .solo-menu--responsive-hover) .solo-menu-tree__toggler {
+    cursor: default;
+    pointer-events: none;
+  }
+
+  /* Justify menu items */
+  :where(.solo-page .solo-menu--primary-responsive.solo-menu--align-justify) .solo-menu-tree--primary {
+    flex-grow: 1;
+    justify-content: space-between;
+  }
+
+  :where(.solo-page .solo-menu--primary-responsive.solo-menu--align-justify .solo-menu-tree--primary) > li {
+    flex-grow: 1;
+  }
+
+  :where(.solo-page) .solo-menu--primary-responsive.solo-menu--align-justify .solo-menu-tree--primary > li > a,
+  :where(.solo-page) .solo-menu--primary-responsive.solo-menu--align-justify .solo-menu-tree--primary > li > span,
+  :where(.solo-page) .solo-menu--primary-responsive.solo-menu--align-justify .solo-menu-tree--primary > li > * > span,
+  :where(.solo-page) .solo-menu--primary-responsive.solo-menu--align-justify .solo-menu-tree--primary > li > button,
+  :where(.solo-page .solo-menu--primary-responsive.solo-menu--align-justify) .solo-menu-tree--primary > li > button.solo-menu-tree__toggler--link-disabled > span {
+    justify-content: center;
+  }
+
+  :where(.solo-inner .solo-menu--sidebar-hover .solo-menu-tree--sidebar li.solo-menu-tree__item--has-submenu:hover > *) > .solo-menu-tree__arrow {
+    transform: rotate(180deg);
+  }
+
+  /* Primary Menu expand left */
+  :where(.solo-primary-menu) .solo-menu--expand-left ul.solo-menu-tree--primary:not(.solo-menu-tree--megamenu) > li ul > li > button.solo-menu-tree__toggler--link-enabled,
+  #solo-primary-menu .solo-menu--expand-left ul.solo-menu-tree--primary:not(.solo-menu-tree--megamenu) > li ul > li > button > span.solo-menu-tree__toggler-icon {
+    order: -1;
+  }
+
+  :where(html) .solo-primary-menu .solo-menu--expand-left ul.solo-menu-tree--primary:not(.solo-menu-tree--megamenu) > li > ul.solo-menu-tree__submenu {
+    inset-inline-end: 0;
+    inset-inline-start: initial;
+  }
+
+  :where(html) .solo-primary-menu .solo-menu--expand-left ul.solo-menu-tree--primary:not(.solo-menu-tree--megamenu) > li ul > li > ul.solo-menu-tree__submenu {
+    inset-inline-end: 100%;
+    inset-inline-start: initial;
+  }
+
+  /* The beginning of solo-megamenu.css */
+  :where(.solo-inner) .solo-menu-tree--megamenu {
+    position: relative;
+  }
+
+  .solo-inner .solo-menu-tree--megamenu > li > ul li,
+  :where(.solo-inner) .solo-menu-tree--megamenu > li > ul ul {
+    flex-direction: column;
+  }
+
+  :where(.solo-page .solo-inner .solo-menu-tree--megamenu ul li.solo-menu-tree__item) > a,
+  :where(.solo-page .solo-inner .solo-menu-tree--megamenu ul li.solo-menu-tree__item) > span,
+  :where(.solo-page .solo-inner .solo-menu-tree--megamenu ul li.solo-menu-tree__item) > button {
+    --r-menu-background: transparent;
+    --r-menu-background-hover: transparent;
+  }
+
+  .solo-inner .solo-menu-tree--megamenu > li > ul.solo-menu-tree__submenu {
+    overflow: unset;
+    width: 100%;
+    gap: var(--solo-px16);
+  }
+
+  :where(.solo-inner .solo-menu-tree--megamenu > li > ul.solo-menu-tree__submenu) > * {
+    width: 100%;
+    height: 100%;
+  }
+
+  .solo-inner .solo-menu-tree--megamenu > li li a,
+  .solo-inner .solo-menu-tree--megamenu > li li span,
+  .solo-inner .solo-menu-tree--megamenu > li li button {
+    max-width: 100%;
+  }
+
+  :where(.solo-inner .solo-menu-tree--megamenu > li > ul.solo-menu-tree__submenu) .solo-menu-tree__toggler--link-disabled {
+    cursor: not-allowed;
+    pointer-events: none;
+  }
+
+  /* For the menu branding */
+  :where(.solo-primary-menu) .solo-menu--has-branding.solo-menu--primary-responsive {
+    flex-wrap: nowrap;
+  }
+
+  /* Hover arrow rotations */
+  :where(.solo-inner .solo-menu--responsive-hover .solo-menu-tree--responsive > li.solo-menu-tree__item--has-submenu.solo-menu-tree__menubar-item:hover > *) > .solo-menu-tree__arrow {
+    transform: rotate(180deg);
+  }
+
+  :where(.solo-inner .solo-menu--responsive-hover .solo-menu-tree--responsive:not(.solo-menu-tree--megamenu) > li ul > li.solo-menu-tree__item--has-submenu:hover) .solo-menu-tree__arrow {
+    transform: rotate(-90deg);
+  }
+
+  :where([dir="rtl"] .solo-inner .solo-menu--responsive-hover .solo-menu-tree--responsive:not(.solo-menu-tree--megamenu) > li ul) > li.solo-menu-tree__item--has-submenu:hover .solo-menu-tree__arrow {
+    transform: rotate(90deg);
+  }
+
+  :where(.solo-inner .solo-menu--expand-left.solo-menu--responsive-hover .solo-menu-tree--responsive:not(.solo-menu-tree--megamenu) > li ul) > li.solo-menu-tree__item--has-submenu:hover .solo-menu-tree__arrow {
+    transform: rotate(90deg);
+  }
+
+  :where([dir="rtl"] .solo-inner .solo-menu--expand-left.solo-menu--responsive-hover) .solo-menu-tree--responsive:not(.solo-menu-tree--megamenu) > li ul > li.solo-menu-tree__item--has-submenu:hover .solo-menu-tree__arrow {
+    transform: rotate(-90deg);
+  }
+
+  :where([dir="rtl"] .solo-inner .solo-menu--expand-left.solo-menu--responsive-hover) .solo-menu-tree--responsive:not(.solo-menu-tree--megamenu) > li ul > li.solo-menu-tree__item--has-submenu:hover .solo-menu-tree__arrow {
+    transform: rotate(-90deg);
+  }
+
+  /* Fourth hover */
+  :where(.solo-inner .solo-menu--responsive-hover .solo-menu-tree--responsive:not(.solo-menu-tree--megamenu) > li > ul > li.solo-menu-tree__item--has-submenu:hover ul li) .solo-menu-tree__arrow,
+  :where([dir="rtl"] .solo-inner .solo-menu--responsive-hover .solo-menu-tree--responsive:not(.solo-menu-tree--megamenu) > li > ul) > li.solo-menu-tree__item--has-submenu:hover ul li .solo-menu-tree__arrow,
+  :where(.solo-inner .solo-menu--expand-left.solo-menu--responsive-hover .solo-menu-tree--responsive:not(.solo-menu-tree--megamenu) > li > ul) > li.solo-menu-tree__item--has-submenu:hover ul li .solo-menu-tree__arrow,
+  :where([dir="rtl"] .solo-inner .solo-menu--expand-left.solo-menu--responsive-hover) .solo-menu-tree--responsive:not(.solo-menu-tree--megamenu) > li > ul > li.solo-menu-tree__item--has-submenu:hover ul li .solo-menu-tree__arrow {
+    transform: rotate(0deg);
+  }
+
+  :where(.solo-inner .solo-menu--expand-left.solo-menu--responsive-hover) .solo-menu-tree--responsive:not(.solo-menu-tree--megamenu) > li > ul > li.solo-menu-tree__item--has-submenu:hover ul li.solo-menu-tree__item--has-submenu:hover .solo-menu-tree__arrow,
+  :where([dir="rtl"] .solo-inner .solo-menu--responsive-hover) .solo-menu-tree--responsive:not(.solo-menu-tree--megamenu) > li > ul > li.solo-menu-tree__item--has-submenu:hover ul li.solo-menu-tree__item--has-submenu:hover .solo-menu-tree__arrow {
+    transform: rotate(90deg);
+  }
+
+  :where(.solo-inner .solo-menu--responsive-hover .solo-menu-tree--responsive:not(.solo-menu-tree--megamenu)) > li > ul > li.solo-menu-tree__item--has-submenu:hover ul li.solo-menu-tree__item--has-submenu:hover .solo-menu-tree__arrow,
+  :where([dir="rtl"] .solo-inner .solo-menu--expand-left.solo-menu--responsive-hover) .solo-menu-tree--responsive:not(.solo-menu-tree--megamenu) > li > ul > li.solo-menu-tree__item--has-submenu:hover ul li.solo-menu-tree__item--has-submenu:hover .solo-menu-tree__arrow {
+    transform: rotate(-90deg);
+  }
+
+  #solo-primary-menu .solo-menu--responsive-click.solo-menu--expand-left li.solo-menu-tree__submenu--flipped-right > button[aria-expanded="true"] + ul > li > button[aria-expanded="true"] > .solo-menu-tree__arrow,
+  #solo-primary-menu .solo-menu--responsive-click.solo-menu--expand-left li.solo-menu-tree__submenu--flipped-right > button[aria-expanded="true"] > .solo-menu-tree__arrow,
+  #solo-primary-menu .solo-menu--responsive-click li.solo-menu-tree__submenu--flipped-left > button[aria-expanded="true"] + ul > li > button[aria-expanded="true"] > .solo-menu-tree__arrow,
+  #solo-primary-menu .solo-menu--responsive-click li.solo-menu-tree__submenu--flipped-left > button[aria-expanded="true"] > .solo-menu-tree__arrow {
+    transform: rotate(180deg);
+  }
+
+  #solo-primary-menu .solo-menu--responsive-click li.solo-menu-tree__submenu--flipped-right > button[aria-expanded="true"] + ul > li > button[aria-expanded="true"] > .solo-menu-tree__arrow,
+  #solo-primary-menu .solo-menu--responsive-click li.solo-menu-tree__submenu--flipped-right > button[aria-expanded="true"] > .solo-menu-tree__arrow,
+  #solo-primary-menu .solo-menu--responsive-click.solo-menu--expand-left li.solo-menu-tree__submenu--flipped-left > button[aria-expanded="true"] + ul > li > button[aria-expanded="true"] > .solo-menu-tree__arrow,
+  #solo-primary-menu .solo-menu--responsive-click.solo-menu--expand-left li.solo-menu-tree__submenu--flipped-left > button[aria-expanded="true"] > .solo-menu-tree__arrow {
+    transform: rotate(0deg);
+  }
+
+  [dir="rtl"] #solo-primary-menu .solo-menu--responsive-click.solo-menu--expand-left li.solo-menu-tree__submenu--flipped-right > button[aria-expanded="true"] + ul > li > button[aria-expanded="true"] > .solo-menu-tree__arrow,
+  [dir="rtl"] #solo-primary-menu .solo-menu--responsive-click.solo-menu--expand-left li.solo-menu-tree__submenu--flipped-right > button[aria-expanded="true"] > .solo-menu-tree__arrow,
+  [dir="rtl"] #solo-primary-menu .solo-menu--responsive-click li.solo-menu-tree__submenu--flipped-left > button[aria-expanded="true"] + ul > li > button[aria-expanded="true"] > .solo-menu-tree__arrow,
+  [dir="rtl"] #solo-primary-menu .solo-menu--responsive-click li.solo-menu-tree__submenu--flipped-left > button[aria-expanded="true"] > .solo-menu-tree__arrow {
+    transform: rotate(0deg);
+  }
+
+  [dir="rtl"] #solo-primary-menu .solo-menu--responsive-click li.solo-menu-tree__submenu--flipped-right > button[aria-expanded="true"] + ul > li > button[aria-expanded="true"] > .solo-menu-tree__arrow,
+  [dir="rtl"] #solo-primary-menu .solo-menu--responsive-click li.solo-menu-tree__submenu--flipped-right > button[aria-expanded="true"] > .solo-menu-tree__arrow,
+  [dir="rtl"] #solo-primary-menu .solo-menu--responsive-click.solo-menu--expand-left li.solo-menu-tree__submenu--flipped-left > button[aria-expanded="true"] + ul > li > button[aria-expanded="true"] > .solo-menu-tree__arrow,
+  [dir="rtl"] #solo-primary-menu .solo-menu--responsive-click.solo-menu--expand-left li.solo-menu-tree__submenu--flipped-left > button[aria-expanded="true"] > .solo-menu-tree__arrow {
+    transform: rotate(180deg);
+  }
+
+  #solo-primary-menu .solo-menu--responsive-click li.solo-menu-tree__submenu--flipped-left > button[aria-expanded="false"] + ul > li > button[aria-expanded="false"] > .solo-menu-tree__arrow,
+  #solo-primary-menu .solo-menu--responsive-click li.solo-menu-tree__submenu--flipped-left > button[aria-expanded="false"] > .solo-menu-tree__arrow {
+    transform: unset;
+  }
+
+  #solo-primary-menu .solo-menu--responsive-click li.solo-menu-tree__submenu--flipped-right > button[aria-expanded="false"] + ul > li > button[aria-expanded="false"] > .solo-menu-tree__arrow,
+  #solo-primary-menu .solo-menu--responsive-click li.solo-menu-tree__submenu--flipped-right > button[aria-expanded="false"] > .solo-menu-tree__arrow {
+    transform: unset;
+  }
+
+  #solo-primary-menu .solo-menu--responsive-hover .solo-menu-tree--primary ul li.solo-menu-tree__submenu--flipped-left:hover .solo-menu-tree__arrow,
+  #solo-primary-menu .solo-menu--responsive-hover.solo-menu--expand-left .solo-menu-tree--primary ul li.solo-menu-tree__submenu--flipped-left:hover .solo-menu-tree__arrow {
+    transform: rotate(90deg);
+  }
+
+  #solo-primary-menu .solo-menu--responsive-hover.solo-menu--expand-left .solo-menu-tree--primary ul li.solo-menu-tree__submenu--flipped-left:hover ul li .solo-menu-tree__arrow,
+  #solo-primary-menu .solo-menu--responsive-hover .solo-menu-tree--primary ul li.solo-menu-tree__submenu--flipped-left:hover ul li .solo-menu-tree__arrow {
+    transform: rotate(0deg);
+  }
+
+  #solo-primary-menu .solo-menu--responsive-hover .solo-menu-tree--primary ul li.solo-menu-tree__submenu--flipped-left:hover ul li:hover .solo-menu-tree__arrow,
+  #solo-primary-menu .solo-menu--responsive-hover.solo-menu--expand-left .solo-menu-tree--primary ul li.solo-menu-tree__submenu--flipped-left:hover ul li:hover .solo-menu-tree__arrow {
+    transform: rotate(90deg);
+  }
+
+  #solo-primary-menu .solo-menu--responsive-hover.solo-menu--expand-left .solo-menu-tree--primary ul li.solo-menu-tree__submenu--flipped-right:hover .solo-menu-tree__arrow,
+  #solo-primary-menu .solo-menu--responsive-hover .solo-menu-tree--primary ul li.solo-menu-tree__submenu--flipped-right:hover .solo-menu-tree__arrow {
+    transform: rotate(-90deg);
+  }
+
+  #solo-primary-menu .solo-menu--responsive-hover .solo-menu-tree--primary ul li.solo-menu-tree__submenu--flipped-right:hover ul li .solo-menu-tree__arrow,
+  #solo-primary-menu .solo-menu--responsive-hover.solo-menu--expand-left .solo-menu-tree--primary ul li.solo-menu-tree__submenu--flipped-right:hover ul li .solo-menu-tree__arrow {
+    transform: rotate(0deg);
+  }
+
+  #solo-primary-menu .solo-menu--responsive-hover .solo-menu-tree--primary ul li.solo-menu-tree__submenu--flipped-right:hover ul li:hover .solo-menu-tree__arrow,
+  #solo-primary-menu .solo-menu--responsive-hover.solo-menu--expand-left .solo-menu-tree--primary ul li.solo-menu-tree__submenu--flipped-right:hover ul li:hover .solo-menu-tree__arrow {
+    transform: rotate(-90deg);
+  }
+
+  [dir="rtl"] #solo-primary-menu .solo-menu--responsive-hover .solo-menu-tree--primary ul li.solo-menu-tree__submenu--flipped-left:hover .solo-menu-tree__arrow,
+  [dir="rtl"] #solo-primary-menu .solo-menu--responsive-hover.solo-menu--expand-left .solo-menu-tree--primary ul li.solo-menu-tree__submenu--flipped-left:hover .solo-menu-tree__arrow {
+    transform: rotate(90deg);
+  }
+
+  [dir="rtl"] #solo-primary-menu .solo-menu--responsive-hover.solo-menu--expand-left .solo-menu-tree--primary ul li.solo-menu-tree__submenu--flipped-left:hover ul li .solo-menu-tree__arrow,
+  [dir="rtl"] #solo-primary-menu .solo-menu--responsive-hover .solo-menu-tree--primary ul li.solo-menu-tree__submenu--flipped-left:hover ul li .solo-menu-tree__arrow {
+    transform: rotate(0deg);
+  }
+
+  [dir="rtl"] #solo-primary-menu .solo-menu--responsive-hover .solo-menu-tree--primary ul li.solo-menu-tree__submenu--flipped-left:hover ul li:hover .solo-menu-tree__arrow,
+  [dir="rtl"] #solo-primary-menu .solo-menu--responsive-hover.solo-menu--expand-left .solo-menu-tree--primary ul li.solo-menu-tree__submenu--flipped-left:hover ul li:hover .solo-menu-tree__arrow {
+    transform: rotate(90deg);
+  }
+
+  [dir="rtl"] #solo-primary-menu .solo-menu--responsive-hover.solo-menu--expand-left .solo-menu-tree--primary ul li.solo-menu-tree__submenu--flipped-right:hover .solo-menu-tree__arrow,
+  [dir="rtl"] #solo-primary-menu .solo-menu--responsive-hover .solo-menu-tree--primary ul li.solo-menu-tree__submenu--flipped-right:hover .solo-menu-tree__arrow {
+    transform: rotate(-90deg);
+  }
+
+  [dir="rtl"] #solo-primary-menu .solo-menu--responsive-hover .solo-menu-tree--primary ul li.solo-menu-tree__submenu--flipped-right:hover ul li .solo-menu-tree__arrow,
+  [dir="rtl"] #solo-primary-menu .solo-menu--responsive-hover.solo-menu--expand-left .solo-menu-tree--primary ul li.solo-menu-tree__submenu--flipped-right:hover ul li .solo-menu-tree__arrow {
+    transform: rotate(0deg);
+  }
+
+  [dir="rtl"] #solo-primary-menu .solo-menu--responsive-hover .solo-menu-tree--primary ul li.solo-menu-tree__submenu--flipped-right:hover ul li:hover .solo-menu-tree__arrow,
+  [dir="rtl"] #solo-primary-menu .solo-menu--responsive-hover.solo-menu--expand-left .solo-menu-tree--primary ul li.solo-menu-tree__submenu--flipped-right:hover ul li:hover .solo-menu-tree__arrow {
+    transform: rotate(-90deg);
+  }
+}
+
+} /* end @layer solo.theme */
+
+/* unlayered: the !important declarations of @layer solo.theme above, moved unchanged. A layered !important
+   beats every unlayered one, so they stay unlayered and the site owner's typed !important keeps winning. */
+@media (max-width: 74.99875rem) {
+  .solo-menu-main--mobile > button,
+  .solo-mobile-nav > button {
+    padding-inline: var(--solo-px16) !important;
+    padding-block: 0 !important;
+  }
+
+  :where(.solo-page .solo-container--has-border .solo-primary-menu__inner) :where(ul).solo-is-open {
+    border-block-start: 1px solid var(--r-border) !important;
+  }
+
+  :where(.solo-page .solo-container--has-border .solo-primary-menu__inner .solo-menu-tree--primary) li {
+    border-block-end: 1px solid var(--r-border) !important;
+  }
+
+  :where(.solo-inner .solo-menu-tree--megamenu li.solo-menu-tree__item) .solo-menu-tree__toggler {
+    cursor: context-menu !important;
+  }
+}
+
+@media (min-width: 75rem) {
+  /* The beginning of solo-menu-main.css */
+  .solo-menu-main--mobile,
+  .solo-mobile-nav {
+    display: none !important;
+  }
+
+  :where(.solo-inner) .solo-menu-tree--responsive {
+    display: flex !important;
+  }
+
+  /* Hover only. Keyboard users open a dropdown with its button (Enter or
+     Space) and close it with Escape; opening on focus could not be dismissed
+     without moving focus (WCAG 1.4.13) and left aria-expanded false. */
+  :where(.solo-inner .solo-menu--responsive-hover) .solo-menu-tree--responsive:not(.solo-menu-tree--megamenu) li:hover > ul.solo-menu-tree__submenu {
+    display: flex !important;
+    visibility: visible !important;
+  }
+
+  :where(.solo-page) .solo-menu--responsive-hover .solo-menu-tree--responsive li.solo-menu-tree__item--has-submenu > a:hover,
+  .solo-page .solo-menu--responsive-hover .solo-menu-tree--responsive li.solo-menu-tree__item--has-submenu > button:hover {
+    color: inherit !important;
+    background-color: inherit !important;
+  }
+
+  :where(.solo-page) .solo-menu--responsive-hover .solo-menu-tree--responsive li.solo-menu-tree__item--has-submenu:hover > a,
+  .solo-page .solo-menu--responsive-hover .solo-menu-tree--responsive li.solo-menu-tree__item--has-submenu:hover > button {
+    color: var(--r-menu-text-hover, var(--r-text)) !important;
+    background-color: var(--r-menu-background-hover, var(--r-background)) !important;
+  }
+
+  :where(.solo-page .solo-container--has-border .solo-primary-menu__inner .solo-menu-tree--primary > li) > ul,
+  :where(.solo-page .solo-container--has-border .solo-primary-menu__inner .solo-menu-tree--primary:not(.solo-menu-tree--megamenu) > li > ul) ul {
+    border: 1px solid var(--r-border) !important;
+  }
+
+  :where(.solo-page .solo-container--has-border .solo-primary-menu__inner .solo-menu-tree--primary) > li {
+    border-inline-end: 1px solid var(--r-border) !important;
+  }
+
+  :where(.solo-page .solo-container--has-border .solo-primary-menu__inner .solo-menu-tree--primary:not(.solo-menu-tree--megamenu) > li) li {
+    border-block-end: 1px solid var(--r-border) !important;
+  }
+
+  /* Sidebar Menu Hover */
+  :where(.solo-inner .solo-menu--sidebar-hover .solo-menu-tree--sidebar) li:hover > ul.solo-menu-tree__submenu {
+    display: block !important;
+  }
+
+  :where(.solo-inner) .solo-menu--sidebar-hover .solo-menu-tree--sidebar li.solo-menu-tree__item--has-submenu > a:hover,
+  .solo-inner .solo-menu--sidebar-hover .solo-menu-tree--sidebar li.solo-menu-tree__item--has-submenu > button:hover {
+    color: inherit !important;
+    background-color: inherit !important;
+  }
+
+  :where(.solo-page) .solo-menu--sidebar-hover .solo-menu-tree--sidebar li.solo-menu-tree__item--has-submenu:hover > a,
+  .solo-page .solo-menu--sidebar-hover .solo-menu-tree--sidebar li.solo-menu-tree__item--has-submenu:hover > button {
+    color: var(--r-menu-text-hover, var(--r-text)) !important;
+    background-color: var(--r-menu-background-hover, var(--r-background)) !important;
+  }
+
+  :where([dir="rtl"] .solo-primary-menu ul.solo-menu-tree--primary:not(.solo-menu-tree--megamenu) li.solo-menu-tree__item--button-only > button) > :where(span).solo-menu-tree__toggler-icon {
+    margin-inline-start: var(--solo-px12) !important;
+    margin-inline-end: var(--solo-px0) !important;
+  }
+
+  :where(.solo-primary-menu .solo-menu--expand-left ul.solo-menu-tree--primary:not(.solo-menu-tree--megamenu) > li.solo-menu-tree__item--button-only > button) > :where(span).solo-menu-tree__toggler-icon {
+    margin-inline-start: var(--solo-px12) !important;
+    margin-inline-end: var(--solo-px0) !important;
+  }
+
+  :where(.solo-primary-menu .solo-menu--expand-left ul.solo-menu-tree--primary:not(.solo-menu-tree--megamenu) li li.solo-menu-tree__item--button-only > button) > :where(span).solo-menu-tree__toggler-icon {
+    margin-inline-start: var(--solo-px0) !important;
+    margin-inline-end: var(--solo-px12) !important;
+  }
+
+  :where(.solo-primary-menu .solo-menu--expand-left ul.solo-menu-tree--primary:not(.solo-menu-tree--megamenu) > li ul > li > ul > li) a {
+    justify-content: end !important;
+  }
+
+  .solo-inner .solo-menu-tree--megamenu > li > ul li,
+  :where(.solo-inner) .solo-menu-tree--megamenu > li > ul ul {
+    display: flex !important;
+    height: initial !important;
+    margin: initial !important;
+    padding: initial !important;
+  }
+
+  .solo-inner .solo-menu-tree--megamenu > li > ul > li {
+    margin-block-start: var(--solo-px16) !important;
+    margin-block-end: var(--solo-px16) !important;
+  }
+
+  :where(.solo-inner .solo-menu-tree--megamenu ul) .solo-menu-tree__toggler-icon,
+  .solo-inner .solo-menu-tree--megamenu > li > ul > li.solo-menu-tree__item--link-and-button button {
+    width: 0 !important;
+    height: 0 !important;
+  }
+
+  .solo-inner .solo-menu-tree--megamenu > li li a,
+  .solo-inner .solo-menu-tree--megamenu > li li span,
+  .solo-inner .solo-menu-tree--megamenu > li li button {
+    display: inline-flex !important;
+  }
+
+  :where(.solo-page .solo-inner .solo-menu-tree--megamenu > li) :where(li):hover,
+  :where(.solo-page) .solo-inner .solo-menu-tree--megamenu > li li a:hover,
+  :where(.solo-page .solo-inner) .solo-menu-tree--megamenu > li li span:hover,
+  .solo-page .solo-inner .solo-menu-tree--megamenu > li li button:hover,
+  :where(.solo-page) .solo-menu--responsive-hover .solo-menu-tree--megamenu li li.solo-menu-tree__item--has-submenu:hover > a,
+  :where(.solo-page .solo-menu--responsive-hover .solo-menu-tree--megamenu li) li.solo-menu-tree__item--has-submenu:hover > span,
+  .solo-page .solo-menu--responsive-hover .solo-menu-tree--megamenu li li.solo-menu-tree__item--has-submenu:hover > button {
+    background-color: unset !important;
+  }
+
+  :where(.solo-inner .solo-menu-tree--megamenu > li > ul.solo-menu-tree__submenu) .solo-menu-tree__toggler--link-disabled:hover {
+    color: var(--r-text) !important;
+  }
+
+  :where(.solo-inner .solo-menu--responsive-hover .solo-menu-tree--megamenu) > li:hover > ul.solo-menu-tree__submenu {
+    display: grid !important;
+    height: initial !important;
+  }
+
+  /* Remove the dropdown arrow when hover navigation is enabled */
+  #solo-primary-menu .solo-menu--responsive-hover.remove-arrow .solo-menu-tree__menubar > li > a + button,
+  #solo-primary-menu .solo-menu--responsive-hover.remove-arrow .solo-menu-tree__menubar > li > button > span.solo-menu-tree__arrow {
+    display: none !important;
+  }
+}
+
+/* ==== unlayered: answers unlayered core, contrib, Paragraphs Bundles and VVJ rules; in a layer these would lose (css-layers.json) ==== */
+
+@media (max-width: 74.99875rem) {
+  :where(.solo-inner) .solo-menu-tree--responsive > li.solo-menu-tree__item > ul.solo-menu-tree__submenu > li.solo-menu-tree__item > a:first-child,
+    :where(.solo-inner) .solo-menu-tree--responsive > li.solo-menu-tree__item > ul.solo-menu-tree__submenu > li.solo-menu-tree__item > span:first-child,
+    :where(.solo-inner .solo-menu-tree--responsive > li.solo-menu-tree__item) > ul.solo-menu-tree__submenu > li.solo-menu-tree__item > button:first-child {
+    padding-inline-start: 24px;
+  }
+}
+
+@media (max-width: 74.99875rem) {
+  :where(.solo-inner .solo-menu-tree--responsive > li.solo-menu-tree__item) > ul.solo-menu-tree__submenu > li.solo-menu-tree__item > ul.solo-menu-tree__submenu > li.solo-menu-tree__item > a:first-child,
+    :where(.solo-inner .solo-menu-tree--responsive > li.solo-menu-tree__item) > ul.solo-menu-tree__submenu > li.solo-menu-tree__item > ul.solo-menu-tree__submenu > li.solo-menu-tree__item > span:first-child,
+    :where(.solo-inner .solo-menu-tree--responsive > li.solo-menu-tree__item > ul.solo-menu-tree__submenu) > li.solo-menu-tree__item > ul.solo-menu-tree__submenu > li.solo-menu-tree__item > button:first-child {
+    padding-inline-start: 32px;
+  }
+}
+
+@media (max-width: 74.99875rem) {
+  :where(.solo-inner .solo-menu-tree--responsive > li.solo-menu-tree__item > ul.solo-menu-tree__submenu) > li.solo-menu-tree__item > ul.solo-menu-tree__submenu > li.solo-menu-tree__item > ul.solo-menu-tree__submenu > li.solo-menu-tree__item > a:first-child,
+    :where(.solo-inner .solo-menu-tree--responsive > li.solo-menu-tree__item > ul.solo-menu-tree__submenu > li.solo-menu-tree__item) > ul.solo-menu-tree__submenu > li.solo-menu-tree__item > ul.solo-menu-tree__submenu > li.solo-menu-tree__item > span:first-child,
+    :where(.solo-inner .solo-menu-tree--responsive > li.solo-menu-tree__item > ul.solo-menu-tree__submenu > li.solo-menu-tree__item > ul.solo-menu-tree__submenu) > li.solo-menu-tree__item > ul.solo-menu-tree__submenu > li.solo-menu-tree__item > button:first-child {
+    padding-inline-start: 40px;
+  }
+}
+
+@media (max-width: 74.99875rem) {
+  :where(.solo-inner) .solo-menu-tree--responsive,
+    :where(.solo-inner) .solo-menu-tree--responsive ul.solo-menu-tree__submenu {
+    display: none;
+  }
+}
+
+@media (max-width: 74.99875rem) {
+  .solo-inner .solo-menu-tree--responsive li.solo-menu-tree__item--link-and-button > button {
+    margin-inline-start: auto;
+  }
+}
+
+@media (max-width: 74.99875rem) {
+  :where(.solo-inner .solo-menu-tree--megamenu) li.solo-menu-tree__item > button.solo-menu-tree__toggler--link-disabled > span.solo-menu-tree__title--disabled {
+    margin-inline-end: var(--solo-px12);
+  }
+}
+
+@media (max-width: 74.99875rem) {
+  .solo-inner .solo-menu-tree--megamenu li.solo-menu-tree__item > a,
+    .solo-inner .solo-menu-tree--megamenu li.solo-menu-tree__item > button {
+    padding: var(--solo-px12);
+  }
+}
+
+@media (max-width: 74.99875rem) {
+  .solo-inner .solo-menu-tree--megamenu li.solo-menu-tree__item,
+    .solo-inner .solo-menu-tree--megamenu li.solo-menu-tree__item > a,
+    .solo-inner .solo-menu-tree--megamenu li.solo-menu-tree__item > span,
+    .solo-inner .solo-menu-tree--megamenu li.solo-menu-tree__item > button {
+    display: flex;
+  }
+}
+
+@media (max-width: 74.99875rem) {
+  .solo-inner .solo-menu-tree--megamenu li.solo-menu-tree__item--link-and-button > button {
+    position: relative;
+    width: 50px;
+  }
+}
+
+@media (max-width: 74.99875rem) {
+  .solo-inner .solo-menu-tree--megamenu li.solo-menu-tree__item--link-and-button > a {
+    position: relative;
+    flex-basis: calc(100% - 50px);
+    flex-grow: 1;
+    width: calc(100% - 50px);
+  }
+}
+
+@media (max-width: 74.99875rem) {
+  :where(.solo-inner) .solo-menu-tree--megamenu li.solo-menu-tree__item--button-only > button > span.solo-menu-tree__title--disabled {
+    position: relative;
+    flex-basis: calc(100% - 24px);
+  }
+}
+
+@media (max-width: 74.99875rem) {
+  :where(.solo-inner) .solo-menu-tree--megamenu li.solo-menu-tree__item--button-only > button > span.solo-menu-tree__toggler-icon {
+    flex-basis: 24px;
+    margin-inline-start: var(--solo-px12);
+  }
+}
+
+@media (max-width: 74.99875rem) {
+  .solo-inner .solo-menu-tree--megamenu li.solo-menu-tree__item--button-only > button > span.solo-menu-tree__toggler-icon,
+    .solo-inner .solo-menu-tree--megamenu li.solo-menu-tree__item--link-and-button > button > span.solo-menu-tree__toggler-icon {
+    display: flex;
+  }
+}
+
+@media (max-width: 74.99875rem) {
+  :where(.solo-inner .solo-menu-tree--megamenu) li,
+    .solo-inner .solo-menu-tree--megamenu li.solo-menu-tree__item--link-only > a,
+    :where(.solo-inner) .solo-menu-tree--megamenu li.solo-menu-tree__item--no-link > span,
+    .solo-inner .solo-menu-tree--megamenu li.solo-menu-tree__item--button-only > button {
+    flex-basis: 100%;
+    flex-grow: 1;
+  }
+}
+
+@media (max-width: 74.99875rem) {
+  #solo-primary-menu .solo-menu--has-branding.solo-menu--primary-responsive > ul {
+    flex: 1 0 100%;
+  }
+}
+
+/* Responsive images in mega menu */
+@media (min-width: 75rem) {
+  .solo-inner ul.solo-menu-tree--megamenu img {
+    max-width: 100%;
+    height: auto;
+  }
+}
+
+@media (min-width: 75rem) {
+  .solo-inner .solo-menu-tree--megamenu li li a,
+    .solo-inner .solo-menu-tree--megamenu li li span,
+    .solo-inner .solo-menu-tree--megamenu li li button {
+    min-width: 0;
+    white-space: normal;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+  }
+}
+
+@media (min-width: 75rem) {
+  .solo-inner .solo-menu-tree--responsive:not(.solo-menu-tree--megamenu) > li.solo-menu-tree__item ul.solo-menu-tree__submenu {
+    display: none;
+  }
+}
+
+@media (min-width: 75rem) {
+  :where(.solo-page) .solo-container--has-border .solo-primary-menu__inner .solo-menu-tree--primary > li:first-child {
+    border-inline-start: 1px solid var(--r-border);
+  }
+}
+
+@media (min-width: 75rem) {
+  :where(.solo-page) .solo-menu--primary-responsive.solo-menu--align-justify .solo-menu-tree--primary > li > a,
+    :where(.solo-page) .solo-menu--primary-responsive.solo-menu--align-justify .solo-menu-tree--primary > li > span,
+    :where(.solo-page) .solo-menu--primary-responsive.solo-menu--align-justify .solo-menu-tree--primary > li > * > span,
+    :where(.solo-page) .solo-menu--primary-responsive.solo-menu--align-justify .solo-menu-tree--primary > li > button,
+    :where(.solo-page .solo-menu--primary-responsive.solo-menu--align-justify) .solo-menu-tree--primary > li > button.solo-menu-tree__toggler--link-disabled > span {
+    text-align: center;
+  }
+}
+
+@media (min-width: 75rem) {
+  :where(.solo-primary-menu) .solo-menu--expand-left ul.solo-menu-tree--primary:not(.solo-menu-tree--megamenu) > li ul > li > button.solo-menu-tree__toggler--link-enabled,
+    #solo-primary-menu .solo-menu--expand-left ul.solo-menu-tree--primary:not(.solo-menu-tree--megamenu) > li ul > li > button > span.solo-menu-tree__toggler-icon {
+    text-align: var(--solo-text-align-end);
+  }
+}
+
+@media (min-width: 75rem) {
+  #solo-primary-menu .solo-menu--expand-left ul.solo-menu-tree--primary:not(.solo-menu-tree--megamenu) > li ul > li > a.solo-menu-tree__link--has-url,
+    #solo-primary-menu .solo-menu--expand-left ul.solo-menu-tree--primary:not(.solo-menu-tree--megamenu) > li ul > li > button > span.solo-menu-tree__title--disabled {
+    justify-content: end;
+    order: 1;
+    text-align: var(--solo-text-align-end);
+  }
+}
+
+@media (min-width: 75rem) {
+  #solo-primary-menu .solo-menu--expand-left ul.solo-menu-tree--primary:not(.solo-menu-tree--megamenu) > li ul > li > button > span.solo-menu-tree__title--disabled {
+    margin-inline-start: var(--solo-px12);
+    margin-inline-end: var(--solo-px0);
+    text-align: var(--solo-text-align-end);
+  }
+}
+
+@media (min-width: 75rem) {
+  [dir="rtl"] #solo-primary-menu .solo-menu--expand-left ul.solo-menu-tree--primary:not(.solo-menu-tree--megamenu) > li ul > li > a.solo-menu-tree__link--has-url,
+    [dir="rtl"] #solo-primary-menu .solo-menu--expand-left ul.solo-menu-tree--primary:not(.solo-menu-tree--megamenu) > li ul > li > button > span.solo-menu-tree__title--disabled,
+    [dir="rtl"] #solo-primary-menu .solo-menu--expand-left ul.solo-menu-tree--primary:not(.solo-menu-tree--megamenu) > li ul > li > button > span.solo-menu-tree__title--disabled {
+    text-align: var(--solo-text-align-start);
+  }
+}
+
+@media (min-width: 75rem) {
+  .solo-inner .solo-menu-tree--megamenu > li > ul.solo-menu-tree__submenu--header > li > a,
+    .solo-inner .solo-menu-tree--megamenu > li > ul.solo-menu-tree__submenu--header > li > span,
+    .solo-inner .solo-menu-tree--megamenu > li > ul.solo-menu-tree__submenu--header > li > button {
+    font-size: 110%;
+    font-weight: bold;
+  }
+}
+
+@media (min-width: 75rem) {
+  .solo-inner .solo-menu-tree--megamenu > li > ul.solo-menu-tree__submenu {
+    display: none;
+    margin-inline-start: auto;
+    margin-inline-end: auto;
+    padding-inline-start: var(--solo-px16);
+    padding-inline-end: var(--solo-px16);
+  }
+}
+
+@media (min-width: 75rem) {
+  :where(.solo-inner .solo-menu-tree--megamenu ul) .solo-menu-tree__toggler-icon,
+    .solo-inner .solo-menu-tree--megamenu > li > ul > li.solo-menu-tree__item--link-and-button button {
+    display: none;
+  }
+}
+
+@media (min-width: 75rem) {
+  .solo-inner .solo-menu-tree--megamenu > li li a,
+    .solo-inner .solo-menu-tree--megamenu > li li span,
+    .solo-inner .solo-menu-tree--megamenu > li li button {
+    width: auto;
+  }
+}
+
+/* For the Mega menu */
+@media (min-width: 75rem) {
+  .solo-inner .solo-menu-tree--megamenu > li.solo-menu-tree__item--link-only > a,
+    :where(.solo-inner) .solo-menu-tree--megamenu > li.solo-menu-tree__item--no-link > span,
+    .solo-inner .solo-menu-tree--megamenu > li.solo-menu-tree__item--button-only > button {
+    flex-basis: 100%;
+    flex-grow: 1;
+  }
+}
+
+@media (min-width: 75rem) {
+  #solo-primary-menu .solo-menu--responsive-hover.remove-arrow .solo-menu-tree__menubar > li > a + button,
+    #solo-primary-menu .solo-menu--responsive-hover.remove-arrow .solo-menu-tree__menubar > li > button > span.solo-menu-tree__arrow {
+    margin: 0;
+    padding: 0;
+    border: none;
+  }
+}

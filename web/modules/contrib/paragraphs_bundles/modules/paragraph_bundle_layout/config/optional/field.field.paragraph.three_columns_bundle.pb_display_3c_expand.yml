@@ -1,0 +1,22 @@
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.pb_display_3c_expand
+    - paragraphs.paragraphs_type.three_columns_bundle
+id: paragraph.three_columns_bundle.pb_display_3c_expand
+field_name: pb_display_3c_expand
+entity_type: paragraph
+bundle: three_columns_bundle
+label: 'Expand visible columns'
+description: 'When a column is hidden, expand visible columns to fill available width.'
+required: false
+translatable: false
+default_value:
+  -
+    value: 1
+default_value_callback: ''
+settings:
+  on_label: 'Yes'
+  off_label: 'No'
+field_type: boolean

@@ -1,0 +1,40 @@
+{#
+/**
+ * @file
+ * Template for the mt-logo-link component.
+ */
+#}
+{% set sizes_mapping = {
+  'large': { 'width': 200, 'height': 200 },
+  'default': { 'width': 240, 'height': 240 },
+  'small': { 'width': 100, 'height': 100 },
+  'extra-small': { 'width': 55, 'height': 55 }
+} %}
+{% set chosen_key = mt_size %}
+{% set selected_size = sizes_mapping[chosen_key] %}
+{% set extra_classes = mt_extra_classes ? mt_extra_classes|split(' ') : [] %}
+
+<div {{ attributes.addClass(['col-6', 'col-lg-auto', 'position-relative', mt_size]|merge(extra_classes)) }}>
+  <div class="logo-container">
+    {# Link wrapper if URL exists #}
+    {% if mt_link_url %}
+      <a href="{{ mt_link_url }}" class="d-block text-decoration-none">
+    {% endif %}
+      {% if mt_image_media.src %}
+        {{ _self.render_canvas_image(mt_image_media, selected_size) }}
+      {% endif %}
+    {% if mt_link_url %}
+      </a>
+    {% endif %}
+  </div>
+</div>
+
+{% macro render_canvas_image(mt_image_media, selected_size) %}
+  {% include 'canvas:image' with mt_image_media|merge({
+    loading: 'lazy',
+    class: 'object-fit-cover',
+    width: selected_size.width,
+    height: selected_size.height,
+    alt: mt_image_media.alt|default('')
+  }) %}
+{% endmacro %}

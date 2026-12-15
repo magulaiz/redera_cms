@@ -1,0 +1,22 @@
+uuid: 9817933e-377b-4a32-a424-8d5569a0d8e8
+langcode: es
+status: true
+dependencies:
+  module:
+    - entity_reference_revisions
+    - paragraphs
+_core:
+  default_config_hash: IB0gWHpN31vmtszUATTAo4PdmKRy518hK811mKUF1w4
+id: paragraph.pb_content_grid_body
+field_name: pb_content_grid_body
+entity_type: paragraph
+type: entity_reference_revisions
+settings:
+  target_type: paragraph
+module: entity_reference_revisions
+locked: false
+cardinality: -1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

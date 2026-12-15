@@ -1,0 +1,125 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/modules/sdc/src/metadata.schema.json
+name: Bootstrap Grid
+status: stable
+group: Layout
+description: A component to create a Bootstrap 5 CSS Grid row.
+props:
+  type: object
+  required:
+    - mt_gap
+  properties:
+    mt_gap:
+      type: string
+      title: Gap Size
+      enum: ['0', '1', '2', '3', '4', '5']
+      examples: ['1']
+    mt_vertical_height:
+      type: boolean
+      title: 'Height 100%'
+      examples: [false]
+    mt_justify_items:
+      type: string
+      title: Horizontal alignment
+      description: Aligns the content of all grid items horizontally within their grid cells.
+      enum: ['stretch', 'start', 'end', 'center']
+      meta:enum:
+        stretch: Default
+        start: Start
+        end: End
+        center: Center
+      examples: ['stretch']
+    mt_align_items:
+      type: string
+      title: Vertical alignment
+      description: Aligns the content of all grid items vertically within their grid cells.
+      enum: ['stretch', 'start', 'end', 'center']
+      meta:enum:
+        stretch: Default
+        start: Start
+        end: End
+        center: Center
+      examples: ['stretch']
+    mt_margin_top:
+      type: string
+      title: Margin Top
+      enum: ['mt-0', 'mt-1', 'mt-2', 'mt-3', 'mt-4', 'mt-5']
+      examples: ["mt-1"]
+    mt_margin_bottom:
+      type: string
+      title: Margin Bottom
+      enum: ['mb-0', 'mb-1', 'mb-2', 'mb-3', 'mb-4', 'mb-5']
+      examples: ["mb-3"]
+    mt_margin_left:
+      type: string
+      title: Margin Left
+      enum: ['ms-0', 'ms-1', 'ms-2', 'ms-3', 'ms-4', 'ms-5']
+      examples: ["ms-0"]
+    mt_margin_right:
+      type: string
+      title: Margin Right
+      enum: ['me-0', 'me-1', 'me-2', 'me-3', 'me-4', 'me-5']
+      examples: ["me-0"]
+    mt_padding_top:
+      type: string
+      title: Padding Top
+      enum: ['pt-0', 'pt-1', 'pt-2', 'pt-3', 'pt-4', 'pt-5']
+      examples: ["pt-0"]
+    mt_padding_bottom:
+      type: string
+      title: Padding Bottom
+      enum: ['pb-0', 'pb-1', 'pb-2', 'pb-3', 'pb-4', 'pb-5']
+      examples: ["pb-0"]
+    mt_padding_left:
+      type: string
+      title: Padding Left
+      enum: ['ps-0', 'ps-1', 'ps-2', 'ps-3', 'ps-4', 'ps-5']
+      examples: ["ps-0"]
+    mt_padding_right:
+      type: string
+      title: Padding Right
+      enum: ['pe-0', 'pe-1', 'pe-2', 'pe-3', 'pe-4', 'pe-5']
+      examples: ["pe-0"]
+    mt_border_color:
+      type: string
+      title: Border Color
+      enum: ['border-primary', 'border-secondary', 'border-success', 'border-danger', 'border-warning', 'border-info', 'border-light', 'border-dark', 'border-white']
+      meta:enum:
+        border-primary: Primary
+        border-secondary: Secondary
+        border-success: Success
+        border-danger: Danger
+        border-warning: Warning
+        border-info: Info
+        border-light: Light
+        border-dark: Dark
+        border-white: White
+    mt_border_radius:
+      type: string
+      title: Border Radius
+      enum: ['rounded-1', 'rounded-2', 'rounded-3', 'rounded-circle', 'rounded-pill']
+    mt_bg_color:
+      type: string
+      title: Background Color
+      enum: ['bg-transparent', 'bg-light', 'bg-dark', 'region--default-background', 'region--dark-colored-background', 'region--colored-background', 'region--accent-background', 'region--tint-background', 'region--shade-background', 'region--bright-background', 'region--pattern', 'region--dark-background']
+      meta:enum:
+        bg-transparent: Bootstrap Transparent
+        bg-light: Bootstrap Light
+        bg-dark: Bootstrap Dark
+        region--default-background: Default 
+        region--dark-colored-background: Dark Colored 
+        region--colored-background: Colored
+        region--accent-background: Accent
+        region--tint-background: Tint 
+        region--shade-background: Shade  
+        region--bright-background: Bright
+        region--pattern: Pattern 
+        region--dark-background: Dark 
+      examples: ['region--default-background']
+    mt_extra_classes:
+      type: string
+      title: Custom CSS Classes
+      description: Add one or more Bootstrap utility classes or custom CSS classes separated by spaces (for example, 'mb-4 text-center'). Do not include the leading dot ( . ).
+
+slots:
+  mt_grid_columns:
+    title: Add Column

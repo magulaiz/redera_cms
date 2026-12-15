@@ -1,0 +1,51 @@
+uuid: dcf287a7-e229-4bd9-83b7-bcab24c54258
+langcode: es
+status: true
+dependencies:
+  config:
+    - block_content.type.pb_block
+    - field.field.block_content.pb_block.pb_content_paragraph_in_block
+  module:
+    - paragraphs
+_core:
+  default_config_hash: VZi9mMNHNN_KTxxSMbvSgkFZz-3714ZSMur9nan4z20
+id: block_content.pb_block.default
+targetEntityType: block_content
+bundle: pb_block
+mode: default
+content:
+  info:
+    type: string_textfield
+    weight: -5
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  langcode:
+    type: language_select
+    weight: 2
+    region: content
+    settings:
+      include_locked: true
+    third_party_settings: {  }
+  pb_content_paragraph_in_block:
+    type: paragraphs
+    weight: 27
+    region: content
+    settings:
+      title: Párrafo
+      title_plural: Paragraphs
+      edit_mode: closed
+      closed_mode: summary
+      autocollapse: all
+      closed_mode_threshold: 0
+      add_mode: modal
+      form_display_mode: default
+      default_paragraph_type: _none
+      features:
+        add_above: add_above
+        collapse_edit_all: collapse_edit_all
+        duplicate: duplicate
+    third_party_settings: {  }
+hidden: {  }

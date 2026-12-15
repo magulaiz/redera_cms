@@ -1,0 +1,15 @@
+uuid: 2f1e9b3a-6ca8-494a-be3a-957944c9527f
+langcode: es
+status: true
+dependencies: {  }
+_core:
+  default_config_hash: VEiCMgWFfrh9Z-PNiE3XBBBzt2jOhdqucBbJrnhVYCA
+name: pb_original_size
+label: 'PB Original Size'
+effects:
+  7b260685-a33b-4e87-b345-028613e9f2a5:
+    uuid: 7b260685-a33b-4e87-b345-028613e9f2a5
+    id: image_convert
+    weight: 1
+    data:
+      extension: webp

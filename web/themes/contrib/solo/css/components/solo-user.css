@@ -1,0 +1,14 @@
+@layer solo.theme {
+  :where(.solo-body--user-profile .solo-region-box--content) .field--name-user-picture {
+    float: inline-start;
+    margin-inline-end: var(--solo-px16);
+  }
+
+  :where(.solo-body--user-profile .solo-region-box--content) .field--name-field-first-name,
+  :where(.solo-body--user-profile .solo-region-box--content) .field--name-field-last-name {
+    float: inline-start;
+    margin-block-end: 0;
+    margin-inline-end: var(--solo-px8);
+    font-weight: bold;
+  }
+} /* end @layer solo.theme */

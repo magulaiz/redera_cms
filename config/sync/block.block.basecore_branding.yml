@@ -1,0 +1,29 @@
+uuid: 0e8793a7-1858-4243-ade2-6e5a1e163347
+langcode: es
+status: true
+dependencies:
+  module:
+    - system
+  theme:
+    - basecore
+_core:
+  default_config_hash: HHU6woBKOhHIUFhSa6V7xwOxKtSMr4hnktZ4SdJlstw
+id: basecore_branding
+theme: basecore
+region: header_first
+weight: -6
+provider: null
+plugin: system_branding_block
+settings:
+  id: system_branding_block
+  label: 'Marca del sitio'
+  label_display: '0'
+  provider: system
+  use_site_logo: true
+  use_site_name: true
+  use_site_slogan: true
+visibility:
+  request_path:
+    id: request_path
+    negate: true
+    pages: /home-pages

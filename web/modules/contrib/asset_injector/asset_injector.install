@@ -1,0 +1,30 @@
+<?php
+
+/**
+ * @file
+ * Contains install and uninstall hooks.
+ */
+
+use Drupal\asset_injector\AssetFileStorage;
+
+/**
+ * Implements hook_uninstall().
+ */
+function asset_injector_uninstall() {
+  $stream_wrapper_manager = \Drupal::service('stream_wrapper_manager');
+  $file_system = \Drupal::service('file_system');
+  // Remove the current asset directory and the public:// one used before
+  // Drupal 10.1.
+  foreach ([AssetFileStorage::getDirectoryUri(), 'public://asset_injector'] as $uri) {
+    $file_system->deleteRecursive($stream_wrapper_manager->normalizeUri($uri));
+  }
+}
+
+/**
+ * Implements hook_update_last_removed().
+ */
+function asset_injector_update_last_removed() {
+  // Updates 8200 to 8202 converted 8.x-1.x configuration. Sites still on
+  // 8.x-1.x must update to 8.x-2.23 first.
+  return 8202;
+}

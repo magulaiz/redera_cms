@@ -1,0 +1,229 @@
+/*
+ * Deprecated in 2.0, still supported: the old names below stay as
+ * second selectors so sub-themes and content that print them keep working.
+ *   solo-search-button-open -> solo-fixed-search-block__open
+ *   solo-sidebar-button-close -> solo-menu-primary-sidebar__close
+ *   solo-sidebar-button-open -> solo-menu-primary-sidebar__open
+ *   solo-sidebar-menu__open -> solo-primary-sidebar-menu__open
+ */
+
+@layer solo.theme {
+  :where(.solo-header__inner .contextual-region.block-system-branding-block) .contextual {
+    inset-block-end: 0;
+  }
+
+  .solo-header__inner {
+    display: flex;
+    flex-direction: row-reverse;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: end;
+  }
+
+  :where(.solo-header__inner) > *,
+  :where(.solo-header__inner) .solo-block {
+    display: flex;
+    width: initial;
+  }
+
+  :where(.solo-header__inner) .solo-branding {
+    display: flex;
+    width: 100%;
+  }
+
+  :where(.solo-header__inner .solo-branding) .solo-branding__first,
+  :where(.solo-header__inner .solo-branding) .solo-branding__second {
+    justify-content: start;
+  }
+
+  :where(.solo-header__inner .solo-branding .solo-branding__second) .site-name {
+    text-align: var(--solo-text-align-start);
+  }
+
+  /* Site name, slogan and logo */
+  :where(.solo-header__inner) .block-system-branding-block {
+    margin-inline-end: auto;
+  }
+
+  :where(.solo-header__inner.solo-icons-left) .block-system-branding-block {
+    margin-inline-start: auto;
+    margin-inline-end: initial;
+  }
+
+  :where(.solo-branding) .site-name,
+  :where(.solo-branding) .site-slogan {
+    display: flex;
+    flex-grow: 1;
+    align-items: stretch;
+    justify-content: stretch;
+    max-height: 100%;
+  }
+
+  .solo-branding .site-name a {
+    flex-grow: 1;
+    align-items: center;
+    width: 100%;
+  }
+
+  .solo-branding {
+    display: flex;
+    align-items: center;
+    width: 100%;
+  }
+
+  .solo-branding__second {
+    display: grid;
+  }
+
+  :where(.solo-branding__second) > * {
+    min-width: 0;
+  }
+
+  .solo-branding .solo-branding__first a {
+    align-items: center;
+    justify-content: center;
+  }
+
+  :where(.solo-branding) .solo-branding__first {
+    display: flex;
+    margin-inline-end: var(--solo-px12);
+  }
+
+  :where(.solo-branding__second.solo-branding__second--has-name.solo-branding__second--has-slogan) .site-name {
+    margin-block-end: 0;
+  }
+
+  :where(.solo-branding__second.solo-branding__second--has-name.solo-branding__second--has-slogan) .site-slogan {
+    margin-block-start: 0;
+  }
+
+  /* header buttons (Menu, Search) */
+  .solo-primary-sidebar-menu__open,
+  .solo-sidebar-menu__open {
+    z-index: 1;
+    text-align: center;
+  }
+
+  #solo-menu-primary-sidebar__close button,
+  #solo-sidebar-button-close button,
+  #solo-menu-primary-sidebar__open button,
+  #solo-sidebar-button-open button,
+  #solo-fixed-search-block__open button,
+  #solo-search-button-open button {
+    justify-content: center;
+  }
+
+  #solo-menu-primary-sidebar__close button span,
+  #solo-sidebar-button-close button span,
+  #solo-menu-primary-sidebar__open button span,
+  #solo-sidebar-button-open button span,
+  #solo-fixed-search-block__open button span,
+  #solo-search-button-open button span {
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* Add class to switch the header icon and site name */
+  .solo-header__inner.solo-icons-left {
+    flex-direction: revert;
+    justify-content: start;
+  }
+
+  :where([dir="rtl"]) .solo-header__inner.solo-icons-left {
+    flex-direction: initial;
+    justify-content: end;
+  }
+
+  .solo-primary-sidebar-menu.solo-icons-left:not([dir="rtl"] .solo-primary-sidebar-menu.solo-icons-left) {
+    inset-inline-start: -600px;
+    box-shadow: 3.125rem 0 3.125rem -1.875rem rgb(0, 0, 0, 0.2);
+  }
+
+  .solo-primary-sidebar-menu.solo-icons-left.solo-is-open:not([dir="rtl"] .solo-primary-sidebar-menu.solo-icons-left.solo-is-open) {
+    visibility: visible;
+    transform: translateX(600px);
+  }
+
+  :where([dir="rtl"] .solo-header__inner.solo-icons-left) .block-system-branding-block {
+    flex-basis: initial;
+  }
+
+  .user-logged-in .toolbar-bar {
+    z-index: 1300;
+  }
+
+  /* Gin's horizontal toolbar sets the whole toolbar to 502 on #toolbar-administration, so its open menus fell under
+   Solo's header and main menu (1005 and 1000). 1250 keeps them above Solo and under core's dialogs (1260). Body + id
+   beats Gin's .gin--horizontal-toolbar #toolbar-administration. */
+  body.user-logged-in #toolbar-administration {
+    z-index: 1250;
+  }
+
+  :where(.solo-header__inner.header-sitename-center) .block-system-branding-block {
+    justify-content: center;
+    width: 100%;
+    margin-inline: auto;
+    margin-block: 0;
+  }
+
+  :where(.solo-header__inner.header-sitename-center) .solo-branding {
+    display: grid;
+  }
+
+  :where(.solo-header__inner.header-sitename-center .solo-branding) > * {
+    width: 100%;
+    min-width: 0;
+  }
+
+  :where(.solo-header__inner.header-sitename-center .solo-branding) .solo-branding__first,
+  .solo-header__inner.header-sitename-center .solo-branding .solo-branding__first a,
+  :where(.solo-header__inner.header-sitename-center .solo-branding) .site-name,
+  .solo-header__inner.header-sitename-center .solo-branding .site-name a,
+  :where(.solo-header__inner.header-sitename-center .solo-branding) .site-slogan,
+  :where(.solo-header__inner.header-sitename-center .solo-branding) .solo-branding__second {
+    justify-content: center;
+  }
+
+  :where(.solo-header__inner.header-sitename-center-default) .solo-branding {
+    justify-content: center;
+  }
+
+  :where(.solo-header__inner.header-sitename-center-default) .block-system-branding-block {
+    width: 100%;
+    margin-inline: auto;
+    margin-block: 0;
+  }
+
+  .solo-header .solo-branding__first .solo-branding__logo-image {
+    width: auto;
+    max-height: clamp(3.5rem, 14vw, 12.5rem);
+  }
+} /* end @layer solo.theme */
+
+/* unlayered: the !important declarations of @layer solo.theme above, moved unchanged. A layered !important
+   beats every unlayered one, so they stay unlayered and the site owner's typed !important keeps winning. */
+:where(.solo-header__inner nav.contextual-region) .contextual {
+  inset-block-start: 3.125rem !important;
+}
+
+:where(.solo-header__inner .contextual-region.block-system-branding-block) .contextual {
+  inset-block-start: auto !important;
+}
+
+#solo-fixed-search-block__open button span,
+#solo-search-button-open button span {
+  padding-block: var(--solo-px8) !important;
+  padding-inline: var(--solo-px16) !important;
+}
+
+#solo-menu-primary-sidebar__close button span,
+#solo-sidebar-button-close button span {
+  padding-block: var(--solo-px8) !important;
+  padding-inline: 0 !important;
+}
+
+#solo-menu-primary-sidebar__open button span,
+#solo-sidebar-button-open button span {
+  padding-block: var(--solo-px4) !important;
+  padding-inline: var(--solo-px16) !important;
+}

@@ -1,0 +1,36 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/modules/sdc/src/metadata.schema.json
+name: Card
+status: stable
+group: Components
+description: 'A standard Bootstrap 5 Card component.'
+props:
+  type: object
+  properties:
+    mt_image:
+      type: object
+      title: Hero Image
+      $ref: json-schema-definitions://canvas.module/image
+      description: "Select or upload an image from the Media Library."
+      examples:
+        - src: "assets/card.jpg"
+          alt: "Placeholder Image"
+          width: 1280
+          height: 690
+    mt_title:
+      type: string
+      title: Title
+      examples: ['Lorem ipsum']
+    mt_body:
+      type: string
+      title: Body
+      examples: ['Quisque faucibus ex sapien vitae']
+    mt_link_url:
+      type: string
+      title: URL
+    mt_link_text:
+      type: string
+      title: Link Text
+    mt_extra_classes:
+      type: string
+      title: Custom CSS Classes
+      description: Add one or more Bootstrap utility classes or custom CSS classes separated by spaces (for example, 'mb-4 text-center'). Do not include the leading dot ( . ).

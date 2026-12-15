@@ -1,0 +1,6 @@
+services:
+  Drupal\paragraph_bundle_parallax\Hook\PbpThemeHook: {}
+
+  Drupal\paragraph_bundle_parallax\Hook\PbpHelpHook:
+    arguments:
+      - '@paragraphs_bundles.readme_help_renderer'

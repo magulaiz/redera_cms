@@ -1,0 +1,32 @@
+uuid: ac1f5a27-e652-45c1-afa4-f0b156dc790d
+langcode: es
+status: true
+dependencies:
+  module:
+    - options
+    - paragraphs
+_core:
+  default_config_hash: gobXIXosKzqzO3dkQDFK83CmRWTGpLFkuYnxSFPsFeY
+id: paragraph.pb_content_title_alignment
+field_name: pb_content_title_alignment
+entity_type: paragraph
+type: list_string
+settings:
+  allowed_values:
+    -
+      value: left
+      label: Izquierda
+    -
+      value: center
+      label: Centrado
+    -
+      value: right
+      label: Derecha
+  allowed_values_function: ''
+module: options
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

@@ -1,0 +1,23 @@
+uuid: 2c92ac2d-357d-466b-bd00-d9735d79e164
+langcode: es
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.pb_display_text
+    - paragraphs.paragraphs_type.card_text_section_bundle
+  module:
+    - paragraphs_bundles
+_core:
+  default_config_hash: 4ZFjzqVFcEeZeS9EQ9--3wySvAPsyuM1Yf4x9fimSlU
+id: paragraph.card_text_section_bundle.pb_display_text
+field_name: pb_display_text
+entity_type: paragraph
+bundle: card_text_section_bundle
+label: 'Color de texto'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: paragraphs_bundles_rgb

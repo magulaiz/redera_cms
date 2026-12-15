@@ -1,0 +1,46 @@
+{
+    "name": "drupal/solo_utilities",
+    "description": "Enhance the Solo theme with additional features, utilities, and customization options for advanced site building.",
+    "type": "drupal-module",
+    "license": "GPL-2.0-or-later",
+    "homepage": "https://www.drupal.org/project/solo_utilities",
+    "authors": [
+        {
+            "name": "Alaa Haddad",
+            "email": "info@alaahaddad.com",
+            "homepage": "https://alaahaddad.com",
+            "role": "Maintainer"
+        },
+        {
+            "name": "Flash Web Center LLC",
+            "homepage": "https://flashwebcenter.com",
+            "role": "Organization"
+        }
+    ],
+    "support": {
+        "issues": "https://www.drupal.org/project/issues/solo_utilities",
+        "source": "https://git.drupalcode.org/project/solo_utilities",
+        "docs": "https://docs.flashwebcenter.com/solo-utilities"
+    },
+    "require": {
+        "php": ">=8.3",
+        "drupal/core": "^11.3 || ^12"
+    },
+    "conflict": {
+        "drupal/solo": "<2.0"
+    },
+    "require-dev": {
+        "drupal/core-dev": "^11.3 || ^12",
+        "drupal/solo": "^2.0"
+    },
+    "minimum-stability": "dev",
+    "prefer-stable": true,
+    "config": {
+        "allow-plugins": {
+            "composer/installers": true,
+            "drupal/core-composer-scaffold": true,
+            "phpstan/extension-installer": true,
+            "dealerdirect/phpcodesniffer-composer-installer": true
+        }
+    }
+}

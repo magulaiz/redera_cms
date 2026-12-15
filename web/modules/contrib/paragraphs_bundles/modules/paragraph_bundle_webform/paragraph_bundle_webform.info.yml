@@ -1,0 +1,16 @@
+name: 'Paragraph Bundle Webform'
+type: module
+description: 'Embeds a webform in a paragraph.'
+core_version_requirement: ^11.3 || ^12
+package: 'Paragraphs Bundles'
+dependencies:
+  - drupal:options
+  - field_group:field_group
+  - paragraphs:paragraphs
+  - paragraphs_bundles:paragraphs_bundles
+  - webform:webform
+
+# Information added by Drupal.org packaging script on 2026-11-28
+version: '2.2.0'
+project: 'paragraphs_bundles'
+datestamp: 1795835404

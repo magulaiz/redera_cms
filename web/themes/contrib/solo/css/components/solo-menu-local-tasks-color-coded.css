@@ -1,0 +1,105 @@
+/*
+ * Deprecated in 2.0, still supported: the old names below stay as
+ * second selectors so sub-themes and content that print them keep working.
+ *   solo-local-task--core -> solo-menu-local-task--core
+ *   solo-local-task__icon -> solo-menu-local-task__icon
+ */
+
+@layer solo.theme {
+  /* Tab colors: each fill keeps white text at 4.5:1 or more (view 5.1, edit 5.8,
+   delete 5.6, revisions 8.2). The label itself keeps the region link color. */
+  :where(.solo-page ul.primary > li.solo-menu-local-task--core),
+  :where(.solo-page ul.primary > li.solo-local-task--core) {
+    --solo-tab-view: #2e7d32;
+    --solo-tab-edit: #1565c0;
+    --solo-tab-delete: #c62828;
+    --solo-tab-revisions: #7b1fa2;
+  }
+
+  /* Custom core buttons hover */
+  .solo-page ul.primary > li.solo-menu-local-task--core,
+  .solo-page ul.primary > li.solo-local-task--core {
+    position: relative;
+    align-items: center;
+    justify-content: center;
+  }
+
+  :where(.solo-page ul.primary > li.solo-menu-local-task--core) .solo-menu-local-task__icon,
+  :where(.solo-page ul.primary > li.solo-local-task--core) .solo-local-task__icon {
+    position: absolute;
+    z-index: 1;
+    display: block;
+    transition: fill 0.4s ease;
+    pointer-events: none;
+    inset-inline-start: var(--solo-px6);
+  }
+
+  .solo-page ul.primary > li.solo-menu-local-task--core > a,
+  .solo-page ul.primary > li.solo-local-task--core > a {
+    z-index: 1;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .solo-page ul.primary > li.solo-menu-local-task--core > a::before,
+  .solo-page ul.primary > li.solo-local-task--core > a::before {
+    content: "";
+    transform: translateY(100%);
+    inset-block-end: 0;
+    inset-inline-start: 0;
+  }
+
+  :where(.solo-page) ul.primary > li.solo-menu-local-task--core > a:hover::before,
+  :where(.solo-page) ul.primary > li.solo-local-task--core > a:hover::before {
+    transform: translateY(0);
+  }
+
+  :where(.solo-page ul.primary > li.solo-menu-local-task--core) .solo-menu-local-task__icon.solo-icon--view,
+  :where(.solo-page ul.primary > li.solo-local-task--core) .solo-local-task__icon.solo-icon--view {
+    fill: var(--solo-tab-view);
+  }
+
+  :where(.solo-page ul.primary > li.solo-menu-local-task--core) .solo-menu-local-task__icon.solo-icon--edit,
+  :where(.solo-page ul.primary > li.solo-local-task--core) .solo-local-task__icon.solo-icon--edit {
+    fill: var(--solo-tab-edit);
+  }
+
+  :where(.solo-page ul.primary > li.solo-menu-local-task--core) .solo-menu-local-task__icon.solo-icon--delete,
+  :where(.solo-page ul.primary > li.solo-local-task--core) .solo-local-task__icon.solo-icon--delete {
+    fill: var(--solo-tab-delete);
+  }
+
+  :where(.solo-page ul.primary > li.solo-menu-local-task--core) .solo-menu-local-task__icon.solo-icon--revisions,
+  :where(.solo-page ul.primary > li.solo-local-task--core) .solo-local-task__icon.solo-icon--revisions {
+    fill: var(--solo-tab-revisions);
+  }
+
+  #solo-page-wrapper ul.primary > li.solo-menu-local-task--core > a:hover,
+  #solo-page-wrapper ul.primary > li.solo-local-task--core > a:hover {
+    --r-background: transparent;
+  }
+
+  :where(.solo-page ul.primary > li.solo-menu-local-task--core) a:hover + .solo-menu-local-task__icon,
+  :where(.solo-page ul.primary > li.solo-local-task--core) a:hover + .solo-local-task__icon {
+    fill: var(--solo-white);
+    transition: fill 0.4s ease;
+  }
+} /* end @layer solo.theme */
+
+@layer solo.locked {
+  /* Reduced motion: end states are kept, movement is not (WCAG 2.3.3). */
+  @media (prefers-reduced-motion: reduce) {
+    :where(:where(.solo-page ul.primary > li.solo-menu-local-task--core) .solo-menu-local-task__icon),
+    :where(:where(.solo-page ul.primary > li.solo-local-task--core) .solo-local-task__icon),
+    :where(.solo-page ul.primary > li.solo-menu-local-task--core > a),
+    :where(.solo-page ul.primary > li.solo-local-task--core > a),
+    :where(.solo-page ul.primary > li.solo-menu-local-task--core > a)::before,
+    :where(.solo-page ul.primary > li.solo-local-task--core > a)::before,
+    :where(:where(.solo-page ul.primary > li.solo-menu-local-task--core) a:hover + .solo-menu-local-task__icon),
+    :where(:where(.solo-page ul.primary > li.solo-local-task--core) a:hover + .solo-local-task__icon) {
+      transition-duration: 0.01ms !important;
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+    }
+  }
+} /* end @layer solo.locked */

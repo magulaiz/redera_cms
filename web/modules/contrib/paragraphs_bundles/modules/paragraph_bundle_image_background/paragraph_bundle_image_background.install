@@ -1,0 +1,80 @@
+<?php
+
+/**
+ * @file
+ * Install and update hooks for paragraph_bundle_image_background.
+ *
+ * V2 update hook (pre-release — one hook only):
+ *  - 9001: move min height into Display → Additional.
+ */
+
+declare(strict_types=1);
+
+/**
+ * Display tab group overrides for image_background_bundle.
+ *
+ * @return array<string, array{remove?: list<string>, add?: list<string>}>
+ *   Group id => remove/add field lists.
+ */
+function paragraph_bundle_image_background_display_group_overrides(): array {
+  return [
+    'group_pb_display_size' => [
+      'remove' => ['pb_display_image_min_height'],
+    ],
+    'group_pb_display_extra' => [
+      'add' => ['pb_display_image_min_height'],
+    ],
+  ];
+}
+
+/**
+ * Applies the image background Display tab field group layout.
+ */
+function paragraph_bundle_image_background_apply_form_display_layout(): void {
+  \Drupal::moduleHandler()->loadInclude('paragraphs_bundles', 'inc', 'paragraphs_bundles.display');
+  paragraphs_bundles_pb_nest_display_field_groups(
+    'image_background_bundle',
+    paragraph_bundle_image_background_display_group_overrides(),
+  );
+}
+
+/**
+ * Moves min height into Display → Additional.
+ */
+function paragraph_bundle_image_background_update_9001(): string {
+  paragraph_bundle_image_background_apply_form_display_layout();
+  return (string) t('Image background Display tab: min height grouped under Additional.');
+}
+
+/**
+ * Adds the CSS Classes field to the bundle this module owns.
+ *
+ * The field lets a site put its own class on every instance of a bundle and
+ * style them all with one theme rule. New sites get it from config/optional;
+ * this is the path for sites that already have the bundle.
+ */
+function paragraph_bundle_image_background_update_9002(): string {
+  \Drupal::moduleHandler()->loadInclude('paragraphs_bundles', 'install');
+  $done = [];
+  foreach (['image_background_bundle'] as $bundle) {
+    if (paragraphs_bundles_pb_css_classes_wire_bundle('paragraph_bundle_image_background', $bundle)) {
+      $done[] = $bundle;
+    }
+  }
+  return $done === []
+    ? (string) t('CSS Classes field was already present; nothing to do.')
+    : (string) t('CSS Classes field added to: @list.', ['@list' => implode(', ', $done)]);
+}
+
+/**
+ * Gives the padding field the help text v2 ships.
+ *
+ * It shipped with no description in v1. A description the site wrote itself
+ * is kept.
+ */
+function paragraph_bundle_image_background_update_9003(): string {
+  \Drupal::moduleHandler()->loadInclude('paragraphs_bundles', 'install');
+  return paragraphs_bundles_pb_adopt_shipped_properties([
+    'field.field.paragraph.image_background_bundle.pb_display_padding' => '',
+  ], 'description');
+}

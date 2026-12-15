@@ -1,0 +1,23 @@
+uuid: 69834a44-f71d-4082-8347-a242b8fc870d
+langcode: es
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.pb_display_bg
+    - paragraphs.paragraphs_type.card_three_columns_bundle
+  module:
+    - paragraphs_bundles
+_core:
+  default_config_hash: Y_208cdZt5hl9XdGjxQA3X85VGjdra2VwmEI_fHHfqQ
+id: paragraph.card_three_columns_bundle.pb_display_bg
+field_name: pb_display_bg
+entity_type: paragraph
+bundle: card_three_columns_bundle
+label: 'Color de fondo'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: paragraphs_bundles_rgb

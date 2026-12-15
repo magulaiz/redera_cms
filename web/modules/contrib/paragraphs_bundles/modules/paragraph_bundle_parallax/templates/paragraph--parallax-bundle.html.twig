@@ -1,0 +1,74 @@
+{#
+/**
+ * @file
+ * `parallax_bundle` paragraph template (v2).
+ *
+ * v1 Twig audit (display field -> DOM target -> CSS source):
+ *
+ * | Field / vars              | DOM target                    | v2 mechanism |
+ * |---------------------------|-------------------------------|--------------|
+ * | pb_display_* (list)       | `.pb-ui-inner`           | entity field values |
+ * | pb_display_bg/text/border*| `.pb-ui-inner`           | dynamic CSS |
+ * | pb_content_parallax_section | nested section paragraphs   | content render |
+ *
+ * Dynamic CSS selector: `#pb-parallax-{id} > .pb-ui-inner`
+ *
+ * @see template_preprocess_paragraph()
+ * @see \Drupal\paragraphs_bundles\Hook\PbPreprocessHook
+ *
+ * @ingroup themeable
+ */
+#}
+
+{{ attach_library('paragraphs_bundles/paragraphs-bundles') }}
+{% if pb_dynamic_library %}{{ attach_library(pb_dynamic_library) }}{% endif %}
+
+{% set paragraph_id = pb_paragraph_id %}
+{% set classes_inner = ['pb-ui-inner', 'pb-parallax__inner']|merge(pb_display_classes)|join(' ') %}
+{% set pb_title = content.pb_content_title|render|striptags|trim %}
+
+{% set classes = [
+  'paragraph',
+  'paragraphs-bundles',
+  'pb-parallax',
+  'paragraph--type--' ~ paragraph.bundle|clean_class,
+  view_mode ? 'paragraph--view-mode--' ~ view_mode|clean_class,
+  not paragraph.isPublished() ? 'paragraph--unpublished',
+  'paragraph--id--' ~ paragraph.id.value,
+  paragraph_id,
+] %}
+
+<div {{ attributes.addClass(classes).setAttribute('id', paragraph_id) }}>
+  <div class="{{ classes_inner }}">
+
+    {% if pb_title %}
+      {{ include('@paragraphs_bundles/pb-content-title.html.twig', {
+        paragraph: paragraph,
+        content: content,
+        title_extra_classes: 'pb-content__full',
+      }, false) }}
+    {% endif %}
+
+    {{ content|without(
+      'pb_content_title',
+      'pb_content_title_tag',
+      'pb_content_title_alignment',
+      'pb_display_bg',
+      'pb_display_bg_opacity',
+      'pb_display_bg_hover',
+      'pb_display_border_color',
+      'pb_display_border_hover',
+      'pb_display_text',
+      'pb_display_text_hover',
+      'pb_display_link',
+      'pb_display_link_hover',
+      'pb_display_border',
+      'pb_display_border_radius',
+      'pb_display_margin',
+      'pb_display_padding',
+      'pb_display_width',
+      'pb_display_shadow',
+    ) }}
+
+  </div>
+</div>

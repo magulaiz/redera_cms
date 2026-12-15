@@ -1,0 +1,22 @@
+uuid: 9c32c460-5639-41aa-b675-009589eb4969
+langcode: es
+status: true
+dependencies:
+  module:
+    - system
+  theme:
+    - aspiration
+_core:
+  default_config_hash: W3o5AbBvgVK13GuQ3BITCeFOCRbKotzHzV6sk-v_wqE
+id: aspiration_messages
+theme: aspiration
+region: content_top
+weight: -4
+provider: null
+plugin: system_messages_block
+settings:
+  id: system_messages_block
+  label: Mensajes
+  label_display: '0'
+  provider: system
+visibility: {  }

@@ -1,0 +1,283 @@
+/**
+ * @file
+ * Paragraphs Bundles - Color Picker widget admin styles.
+ *
+ * Renders [color swatch] [hex text] [x clear] in a compact row.
+ * Follows the same pattern as apex/admin-color-picker.
+ * Targets the Drupal admin interface; uses Gin CSS variables with
+ * graceful fallbacks for non-Gin environments.
+ *
+ * Filename:  paragraphs-bundles-color-picker.css
+ * Developer: Alaa Haddad https://www.alaahaddad.com
+ */
+
+/* ==========================================================================
+   COLOR PICKER CARD
+   ========================================================================== */
+
+[data-drupal-selector="pb-color-picker"] {
+  display: block;
+  inline-size: 100%;
+  max-inline-size: 220px;
+  box-sizing: border-box;
+}
+
+.field--widget-color-text-widget .form-item__label {
+  text-overflow: ellipsis;
+  max-inline-size: 100%;
+  color: var(--gin-color-text, inherit);
+}
+
+.field--widget-color-text-widget .form-item__description {
+  margin-block-start: 4px;
+}
+
+/* Display tab: parent flex item sets width; picker fills it. */
+.pb__tab-display .pb__display-colors > .details-wrapper > .field--widget-color-text-widget [data-drupal-selector="pb-color-picker"],
+.pb__tab-display .pb__display-width-colors > .details-wrapper > .field--widget-color-text-widget [data-drupal-selector="pb-color-picker"] {
+  max-inline-size: none;
+}
+
+/* ==========================================================================
+   INNER ROW - swatch - text - clear
+   ========================================================================== */
+
+[data-drupal-selector="pb-color-picker"] .pb-color-picker__wrapper {
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  padding: 4px 8px;
+  border: 1px solid var(--gin-border-color, var(--gin-border-color-layer2, currentcolor));
+  border-radius: 8px;
+  gap: 6px;
+  inline-size: 100%;
+  max-inline-size: none;
+}
+
+/* Shared sizing for all three elements */
+[data-drupal-selector="pb-color-picker"] .pb-color-picker__wrapper input[type="text"],
+[data-drupal-selector="pb-color-picker"] .pb-color-picker__wrapper input[type="color"],
+[data-drupal-selector="pb-color-picker"] .pb-color-picker__wrapper .pb-color__clear-btn {
+  height: 30px !important;
+  min-height: 30px !important;
+  max-height: 30px !important;
+  line-height: 1 !important;
+}
+
+/* Native color swatch */
+[data-drupal-selector="pb-color-picker"] .pb-color-picker__wrapper input[type="color"] {
+  flex-shrink: 0;
+  box-sizing: border-box;
+  width: 32px !important;
+  max-width: 32px !important;
+  padding: 2px;
+  cursor: pointer;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+  border: 2px solid var(--gin-border-color, var(--gin-border-color-layer2, currentcolor));
+  border-radius: var(--gin-border-s, 6px);
+  background: transparent;
+}
+
+[data-drupal-selector="pb-color-picker"] .pb-color-picker__wrapper input[type="color"]:hover {
+  border-color: var(--gin-color-primary, var(--gin-border-color-focus, currentcolor));
+}
+
+[data-drupal-selector="pb-color-picker"] .pb-color-picker__wrapper input[type="color"]:focus {
+  border-color: var(--gin-color-primary, var(--gin-border-color-focus, currentcolor));
+  outline: 2px solid var(--gin-color-focus, var(--color-focus, currentcolor));
+  outline-offset: 2px;
+}
+
+[data-drupal-selector="pb-color-picker"] .pb-color-picker__wrapper input[type="color"]::-webkit-color-swatch-wrapper {
+  padding: 0;
+  border: none;
+}
+
+[data-drupal-selector="pb-color-picker"] .pb-color-picker__wrapper input[type="color"]::-webkit-color-swatch {
+  border: none;
+  border-radius: 3px;
+}
+
+[data-drupal-selector="pb-color-picker"] .pb-color-picker__wrapper input[type="color"]::-moz-color-swatch {
+  border: none;
+  border-radius: 3px;
+}
+
+/* Hex text input */
+[data-drupal-selector="pb-color-picker"] .pb-color-picker__wrapper input[type="text"] {
+  flex: 1;
+  box-sizing: border-box;
+  width: auto !important;
+  min-width: 80px !important;
+  margin: 0 !important;
+  padding: 4px 8px;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+  color: var(--gin-color-text, inherit);
+  border: 1px solid var(--gin-border-color, var(--gin-border-color-layer2, currentcolor));
+  border-radius: var(--gin-border-s, 6px);
+  background-color: var(--gin-bg-layer, var(--gin-bg-item, transparent));
+  font-family: var(--gin-font-mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace);
+  font-size: var(--gin-font-size-s, 13px);
+  font-weight: 400;
+}
+
+[data-drupal-selector="pb-color-picker"] .pb-color-picker__wrapper input[type="text"]:hover {
+  border-color: var(--gin-border-color-dark, currentcolor);
+}
+
+[data-drupal-selector="pb-color-picker"] .pb-color-picker__wrapper input[type="text"]:focus {
+  border-color: var(--gin-color-primary, var(--gin-border-color-focus, currentcolor));
+  outline: 2px solid var(--gin-color-focus, var(--color-focus, currentcolor));
+  outline-offset: 2px;
+}
+
+[data-drupal-selector="pb-color-picker"] .pb-color-picker__wrapper input[type="text"]::placeholder {
+  color: var(--gin-color-text-light, var(--gin-color-disabled, inherit));
+  font-style: italic;
+}
+
+/* Clear button - x */
+[data-drupal-selector="pb-color-picker"] .pb-color-picker__wrapper .pb-color__clear-btn {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 30px !important;
+  max-width: 30px !important;
+  padding: 0 0 2px !important;
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease;
+  color: var(--gin-color-text-light, var(--gin-color-disabled, inherit));
+  border: 1px solid var(--gin-border-color, var(--gin-border-color-layer2, currentcolor));
+  border-radius: var(--gin-border-s, 6px);
+  background: var(--gin-bg-layer, var(--gin-bg-item, transparent));
+  font-size: 16px;
+  line-height: 1;
+}
+
+[data-drupal-selector="pb-color-picker"] .pb-color-picker__wrapper .pb-color__clear-btn:hover {
+  color: #fff;
+  border-color: var(--gin-color-danger, #dc3545);
+  background: var(--gin-color-danger, #dc3545);
+}
+
+[data-drupal-selector="pb-color-picker"] .pb-color-picker__wrapper .pb-color__clear-btn:focus {
+  outline: 2px solid var(--gin-color-focus, var(--color-focus, currentcolor));
+  outline-offset: 2px;
+}
+
+/* ==========================================================================
+   EMPTY STATE - no color set yet
+   ========================================================================== */
+
+[data-drupal-selector="pb-color-picker"].pb-color-empty .pb-color-picker__wrapper input[type="color"] {
+  opacity: 0.4;
+  border-style: dashed;
+}
+
+[data-drupal-selector="pb-color-picker"].pb-color-empty .pb-color-picker__wrapper input[type="text"] {
+  color: var(--gin-color-text-light, var(--gin-color-disabled, inherit));
+  font-style: italic;
+}
+
+[data-drupal-selector="pb-color-picker"].pb-color-empty .pb-color-picker__wrapper .pb-color__clear-btn {
+  pointer-events: none;
+  opacity: 0.3;
+}
+
+/* ==========================================================================
+   ERROR MESSAGE
+   ========================================================================== */
+
+.field--widget-color-text-widget .form-item__error-message {
+  margin-block-start: 4px;
+  color: var(--gin-color-danger, #dc3545);
+  font-size: var(--gin-font-size-xs, 12px);
+}
+
+/* ==========================================================================
+   CATEGORY BORDER INDICATORS
+   A 5px inline-start accent on the inner wrapper groups colour pickers
+   visually by function. Colours mirror the APEX admin-color-picker
+   convention so the admin UI feels consistent across both systems.
+
+     Background colours -> blue   #2271b1
+     Text colours       -> amber  #dba617
+     Border colours     -> red    #d63638
+     Link colours       -> green  #00a32a
+
+   Classes are added by ColorTextWidget::formElement() via COLOR_CATEGORIES.
+   ========================================================================== */
+
+.pb-color-field__wrapper--background .pb-color-picker__wrapper {
+  border-inline-start: 5px solid #2271b1 !important;
+}
+
+.pb-color-field__wrapper--text .pb-color-picker__wrapper {
+  border-inline-start: 5px solid #dba617 !important;
+}
+
+.pb-color-field__wrapper--border .pb-color-picker__wrapper {
+  border-inline-start: 5px solid #d63638 !important;
+}
+
+.pb-color-field__wrapper--link .pb-color-picker__wrapper {
+  border-inline-start: 5px solid #00a32a !important;
+}
+
+/* ==========================================================================
+   ACCESSIBILITY
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  [data-drupal-selector="pb-color-picker"] .pb-color-picker__wrapper input[type="color"],
+  [data-drupal-selector="pb-color-picker"] .pb-color-picker__wrapper input[type="text"],
+  [data-drupal-selector="pb-color-picker"] .pb-color-picker__wrapper .pb-color__clear-btn {
+    transition: none;
+  }
+}
+
+@media (prefers-contrast: more) {
+  [data-drupal-selector="pb-color-picker"] .pb-color-picker__wrapper {
+    border-width: 2px;
+  }
+
+  [data-drupal-selector="pb-color-picker"] .pb-color-picker__wrapper input[type="color"] {
+    border-width: 3px;
+    border-style: solid;
+  }
+}
+
+@media (forced-colors: active) {
+  [data-drupal-selector="pb-color-picker"] .pb-color-picker__wrapper {
+    border-color: CanvasText;
+  }
+
+  [data-drupal-selector="pb-color-picker"] .pb-color-picker__wrapper .pb-color__clear-btn {
+    color: CanvasText;
+    border-color: CanvasText;
+  }
+
+  /* Category borders: collapse to system colour in forced-colours mode. */
+  .pb-color-field__wrapper--background .pb-color-picker__wrapper,
+  .pb-color-field__wrapper--text .pb-color-picker__wrapper,
+  .pb-color-field__wrapper--border .pb-color-picker__wrapper,
+  .pb-color-field__wrapper--link .pb-color-picker__wrapper {
+    border-inline-start-color: Highlight !important;
+  }
+}
+
+@media print {
+  [data-drupal-selector="pb-color-picker"] .pb-color-picker__wrapper input[type="color"],
+  [data-drupal-selector="pb-color-picker"] .pb-color-picker__wrapper input[type="text"],
+  [data-drupal-selector="pb-color-picker"] .pb-color-picker__wrapper .pb-color__clear-btn {
+    transition: none;
+  }
+}

@@ -1,0 +1,5 @@
+'use paragraphs bundles ai assistant':
+  title: 'Use the Paragraphs Bundles assistant'
+  description: 'Show the section assistant at the foot of a page you can edit. It only ever adds a section to that page, or rewords one you point at, and everything it does you could do by hand.'
+  # Not restricted. The tools check node access on every call, so this grants
+  # a surface, not an escalation. Marking it restricted would imply otherwise.

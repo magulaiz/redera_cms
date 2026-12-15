@@ -1,0 +1,52 @@
+administer color schemes rules:
+  title: 'Administer all Color Schemes Rules'
+  description: 'Allows all permissions for the module.'
+  restrict access: true
+
+view color schemes rules:
+  title: 'View Color Schemes Rules'
+  description: "Allows viewing of 'Color Schemes Rules'."
+  restrict access: false
+
+create color schemes rules:
+  title: 'Create Color Schemes Rules'
+  description: "Allows creating 'Color Schemes Rules'."
+  restrict access: true
+
+edit color schemes rules:
+  title: 'Edit Color Schemes Rules'
+  description: "Allows editing 'Color Schemes Rules'."
+  restrict access: true
+
+delete color schemes rules:
+  title: 'Delete Color Schemes Rules'
+  description: "Allows deleting 'Color Schemes Rules'."
+  restrict access: true
+
+# The names below are the 1.x names. They stay defined so roles that still hold
+# them keep access between a code deploy and drush updatedb, which moves each
+# grant to the lowercase name.
+administer Color Schemes Rules:
+  title: 'Deprecated: Administer all Color Schemes Rules'
+  description: 'Replaced by "administer color schemes rules". Running database updates moves this grant.'
+  restrict access: true
+
+view Color Schemes Rules:
+  title: 'Deprecated: View Color Schemes Rules'
+  description: 'Replaced by "view color schemes rules". Running database updates moves this grant.'
+  restrict access: false
+
+create Color Schemes Rules:
+  title: 'Deprecated: Create Color Schemes Rules'
+  description: 'Replaced by "create color schemes rules". Running database updates moves this grant.'
+  restrict access: true
+
+edit Color Schemes Rules:
+  title: 'Deprecated: Edit Color Schemes Rules'
+  description: 'Replaced by "edit color schemes rules". Running database updates moves this grant.'
+  restrict access: true
+
+delete Color Schemes Rules:
+  title: 'Deprecated: Delete Color Schemes Rules'
+  description: 'Replaced by "delete color schemes rules". Running database updates moves this grant.'
+  restrict access: true

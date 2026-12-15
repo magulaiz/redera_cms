@@ -1,0 +1,239 @@
+:where(dl) dd {
+  margin-block-end: var(--solo-px8);
+  margin-inline-start: var(--solo-px8);
+}
+
+.panel__title {
+  margin: 0;
+  padding-block-end: var(--solo-px10);
+  text-transform: uppercase;
+  font-size: 1em;
+}
+
+ul.admin-list {
+  padding: 0;
+}
+
+.admin-list li {
+  position: relative;
+  margin: 0;
+  padding: 0;
+  list-style-type: none;
+  list-style-image: none;
+  border-block-start: var(--solo-px1) solid #bfbfbf;
+}
+
+.admin-list li a {
+  display: block;
+  min-height: 0;
+  padding-block-start: 10px;
+  padding-block-end: 14px;
+  padding-inline-start: 25px;
+  padding-inline-end: 15px;
+  background: url(../../images/icons/chevron-disc-right.svg) no-repeat 1px 17px;
+}
+
+/* Admin pages */
+:where(.ui-dialog-content) .solo-content,
+:where(.solo-body--admin-context .block-system-main-block) .solo-content {
+  display: inline-block;
+  width: 100%;
+  max-width: 100%;
+}
+
+:where(.solo-body--admin-context .block-system-main-block .modules-tabs__menu) + form.system-modules {
+  width: auto;
+}
+
+.winnow-clear {
+  inset-block-start: var(--solo-px4);
+}
+
+.system-modules label,
+.system-modules-uninstall label {
+  font-size: var(--solo-px16);
+}
+
+.modules-tabs__pane table col.checkbox {
+  width: 3%;
+}
+
+.block-system-main-block .modules-tabs tr td {
+  vertical-align: baseline;
+}
+
+.dropbutton input.solo-margin-bottom,
+.dropbutton input.solo-margin-top {
+  width: 100% !important;
+  margin: 0 !important;
+  transition: 0.4s;
+  text-align: var(--solo-text-align-start);
+  border: none;
+}
+
+.paragraph-type-top.solo-row::before {
+  display: inline-block;
+  content: none;
+}
+
+.paragraph-type-top {
+  align-items: center;
+}
+
+form .field--widget-entity-reference-paragraphs td.field-multiple-drag {
+  width: auto;
+  padding-inline-start: 0;
+}
+
+:where(.solo-body--admin-context .block-system-main-block) > div,
+:where(.solo-body--admin-context .block-system-main-block) > form {
+  padding: 0 !important;
+}
+
+:where(.solo-body--admin-context) nav.action-links {
+  margin-inline-start: var(--solo-px1);
+  list-style: none;
+}
+
+.solo-body--admin-context nav.action-links li {
+  display: inline-block;
+  overflow: hidden;
+  cursor: pointer;
+  text-align: center;
+  vertical-align: middle;
+  white-space: normal;
+  text-decoration: none;
+  color: inherit;
+  background-color: inherit;
+}
+
+.solo-body--admin-context .region-title__action a,
+.solo-body--admin-context form .form-actions > a {
+  margin-block: var(--solo-px16);
+  margin-inline: var(--solo-px12);
+  padding-block: var(--solo-px8);
+  padding-inline: var(--solo-px16);
+  display: inline-block;
+}
+
+.solo-body--admin-context .region-title__action a {
+  margin: var(--solo-px6);
+}
+
+.solo-body--admin-context form .form-actions button,
+.solo-body--admin-context form .form-actions input {
+  margin-inline-start: 0;
+  margin-inline-end: var(--solo-px12);
+  margin-block: var(--solo-px16);
+}
+
+/* admin pages  */
+:where(.solo-body--admin-context .block-system-main-block) .modules-tabs {
+  margin-inline-start: var(--solo-px16);
+  margin-inline-end: var(--solo-px16);
+  border-color: #eaeaea;
+}
+
+:where(.solo-body--admin-context) .modules-tabs__pane {
+  width: auto;
+  margin-inline-start: 240px;
+  border-inline-start: 1px solid #eaeaea;
+  background: #f8f8f8;
+  margin-block: 0;
+  padding-block: var(--solo-px12);
+  padding-inline: var(--solo-px16);
+}
+
+.solo-body--admin-context .block-system-main-block .modules-tabs tr td {
+  padding: var(--solo-px6);
+}
+
+:where(.solo-body--admin-context) .system-modules td details {
+  margin-block-end: var(--solo-px6) !important;
+  margin-inline: 0 !important;
+}
+
+.solo-body--admin-context .system-modules td details summary {
+  padding: var(--solo-px6) !important;
+}
+
+:where(.solo-body--admin-context) .modules-wrapper .requirements {
+  max-width: 100%;
+}
+
+.solo-body--admin-context .modules-wrapper .requirements span {
+  display: inline-block;
+}
+
+:where(.solo-body--admin-context) .item-list--comma-list::before,
+:where(.solo-body--admin-context) .item-list--comma-list::after,
+.solo-body--admin-context .item-list--comma-list li.solo-panel::after,
+.solo-body--admin-context .item-list--comma-list li.solo-panel::before {
+  display: inline-block;
+  clear: none;
+}
+
+:where(.solo-body--admin-context) .admin-requirements {
+  text-align: var(--solo-text-align-start);
+}
+
+:where(.solo-body--admin-context) .item-list--comma-list {
+  display: inline-block;
+}
+
+.solo-body--admin-context .item-list--comma-list li {
+  padding-block: var(--solo-px8);
+  padding-inline: var(--solo-px4);
+}
+
+:where(.solo-body--admin-context) .system-status-report__status-title {
+  padding: var(--solo-px8) !important;
+}
+
+:where(.solo-body--admin-context .system-status-report__requirements-group) details,
+:where(.solo-body--admin-context .system-status-report__requirements-group) summary {
+  list-style-type: none;
+}
+
+:where(.solo-body--admin-context) .system-status-report__entry__value {
+  padding-block-start: 0;
+}
+
+:where(.solo-body--admin-context) .system-status-report__status-icon::before {
+  inset-block-start: var(--solo-px15);
+  inset-inline-start: -15px;
+}
+
+:where(.solo-body--admin-context) .system-status-report__requirements-group details {
+  margin-block-end: var(--solo-px5) !important;
+}
+
+/**
+ * Reusable colors.
+ */
+.color-success {
+  color: #325e1c;
+  background-color: #dfd !important;
+}
+
+.color-warning {
+  color: #734c00;
+  background-color: #ffc !important;
+}
+
+.color-error {
+  color: #a51b00;
+  background-color: #fdd !important;
+}
+
+/* CKE */
+
+/* Reduced motion: end states are kept, movement is not (WCAG 2.3.3). */
+@media (prefers-reduced-motion: reduce) {
+  :where(.dropbutton input.solo-margin-bottom),
+  :where(.dropbutton input.solo-margin-top) {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}

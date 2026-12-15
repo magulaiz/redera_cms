@@ -1,0 +1,71 @@
+langcode: en
+status: true
+dependencies:
+  module:
+    - node
+    - options
+id: node.pb_display_disable_region
+field_name: pb_display_disable_region
+entity_type: node
+type: list_string
+settings:
+  allowed_values:
+    -
+      value: fixed_search_block
+      label: 'Hide overlay search'
+    -
+      value: popup_login_block
+      label: 'Hide overlay login'
+    -
+      value: highlighted
+      label: 'Hide highlight'
+    -
+      value: header
+      label: 'Hide header'
+    -
+      value: primary_menu
+      label: 'Hide primary navigation'
+    -
+      value: primary_sidebar_menu
+      label: 'Hide off-canvas navigation'
+    -
+      value: welcome_text
+      label: 'Hide hero'
+    -
+      value: top_regions
+      label: 'Hide top regions'
+    -
+      value: messages
+      label: 'Hide messages'
+    -
+      value: page_title
+      label: 'Hide page title'
+    -
+      value: breadcrumb
+      label: 'Hide breadcrumb'
+    -
+      value: content_above
+      label: 'Hide content above'
+    -
+      value: content_below
+      label: 'Hide content below'
+    -
+      value: bottom_regions
+      label: 'Hide bottom regions'
+    -
+      value: footer_regions
+      label: 'Hide footer regions'
+    -
+      value: footer_menu
+      label: 'Hide footer navigation'
+    -
+      value: copyright
+      label: 'Hide copyright'
+  allowed_values_function: ''
+module: options
+locked: false
+cardinality: -1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

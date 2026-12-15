@@ -1,0 +1,23 @@
+uuid: 1f17ad65-14e1-43f5-a78e-765a9357a9d3
+langcode: es
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.pb_display_bg
+    - paragraphs.paragraphs_type.card_text_section_bundle
+  module:
+    - paragraphs_bundles
+_core:
+  default_config_hash: RA6-e_gXPWti4pRRfRMXCQQGpiLDNfa5mJ0VPQ4XFwA
+id: paragraph.card_text_section_bundle.pb_display_bg
+field_name: pb_display_bg
+entity_type: paragraph
+bundle: card_text_section_bundle
+label: 'Color de fondo'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: paragraphs_bundles_rgb

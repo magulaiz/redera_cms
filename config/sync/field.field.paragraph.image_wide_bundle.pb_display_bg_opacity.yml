@@ -1,0 +1,25 @@
+uuid: 4632cbb8-fec8-48ea-b209-9797dd4c7f95
+langcode: es
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.pb_display_bg_opacity
+    - paragraphs.paragraphs_type.image_wide_bundle
+  module:
+    - paragraphs_bundles
+_core:
+  default_config_hash: f7yRZ_qr7xeIfZ4LQ9OjvgwkNtllVoS4WP8Og7JA0tU
+id: paragraph.image_wide_bundle.pb_display_bg_opacity
+field_name: pb_display_bg_opacity
+entity_type: paragraph
+bundle: image_wide_bundle
+label: 'Background Color Opacity'
+description: 'Value 1 to 100'
+required: false
+translatable: false
+default_value:
+  -
+    value: 100
+default_value_callback: ''
+settings: {  }
+field_type: paragraphs_bundles_range

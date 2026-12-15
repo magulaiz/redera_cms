@@ -1,0 +1,24 @@
+uuid: ad9fc7f1-5b74-415b-8761-cbcc626afab8
+langcode: es
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.pb_content_body
+    - paragraphs.paragraphs_type.image_bundle
+  module:
+    - text
+_core:
+  default_config_hash: wxVVdaHjO_FmYf0gt3WmzQHKli1mBf_AHShAbmnjuHA
+id: paragraph.image_bundle.pb_content_body
+field_name: pb_content_body
+entity_type: paragraph
+bundle: image_bundle
+label: Descripción
+description: 'Short text shown under the picture. Leave empty for none.'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  allowed_formats: {  }
+field_type: text_long

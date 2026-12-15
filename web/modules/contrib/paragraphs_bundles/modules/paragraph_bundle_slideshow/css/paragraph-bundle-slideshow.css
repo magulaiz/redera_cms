@@ -1,0 +1,579 @@
+/**
+ * @file
+ * Paragraph Bundle Slideshow.
+ *
+ * Scoping contract (all bundles): L0 + L3 private on paragraph root.
+ * `.paragraphs-bundles.pb-slideshow` - never `.paragraph--type--*` in CSS.
+ * See docs/PB-V2-CLASS-NAMING-SPEC.md section 4.
+ *
+ * Filename:     paragraph-bundle-slideshow.css
+ * Website:      https://www.flashwebcenter.com
+ * Developer:    Alaa Haddad https://www.alaahaddad.com
+ */
+
+/* ==========================================================================
+   Base Slideshow Structure
+   ========================================================================== */
+
+/* Every slide shares one grid cell, so the slides container is always as tall
+ * as the tallest slide: changing slides never moves the page below (no layout
+ * shift). Inactive slides stay in the layout but are hidden with `visibility`,
+ * which also removes them from the accessibility tree and focus order; the
+ * script keeps `aria-hidden` and `inert` on them as well. The template marks
+ * the first slide `pb-is-active`, so this works before (or without) the
+ * script. */
+.paragraphs-bundles.pb-slideshow .pb-slideshow__slides {
+  display: grid;
+  overflow: hidden;
+}
+
+/* Crossfade: the incoming slide fades in on top (fast start) while the
+ * outgoing one fades out (slow start), so the two overlap and no empty frame
+ * shows between slides. Both fade, so slides with a transparent background
+ * never show two slides' content at full strength at once. `visibility`
+ * switches only after the fade, taking the slide out of the accessibility
+ * tree and focus order (the script also sets `inert` and `aria-hidden`). */
+.paragraphs-bundles.pb-slideshow .pb-slideshow__slides > .pb-slideshow__slide {
+  display: flex;
+  visibility: hidden;
+  flex-direction: column;
+  grid-area: 1 / 1;
+  min-width: 0;
+  transition:
+    opacity 0.6s ease-in,
+    visibility 0s linear 0.6s;
+  opacity: 0;
+}
+
+.paragraphs-bundles.pb-slideshow .pb-slideshow__slides > .pb-slideshow__slide.pb-is-active {
+  z-index: 1;
+  visibility: visible;
+  transition:
+    opacity 0.6s ease-out,
+    visibility 0s linear 0s;
+  opacity: 1;
+}
+
+/* Shorter slides fill the full height (backgrounds reach the edges) with their
+ * content centered vertically. */
+.paragraphs-bundles.pb-slideshow .pb-slideshow__slide > .pb-slideshow__slide-inner {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+}
+
+.paragraphs-bundles.pb-slideshow .pb-slideshow__slide-inner > :not(.pb-slideshow__title) {
+  flex: 1 1 auto;
+}
+
+.paragraphs-bundles.pb-slideshow .pb-slideshow__slide-inner > .paragraphs-bundles > .pb-ui-inner {
+  justify-content: center;
+}
+
+/* The slide animation option (`pb-u-animate--*` on the slide inner) replays
+ * each time a slide becomes active: it is switched off while the slide is
+ * inactive, and switching it back on restarts it. */
+.paragraphs-bundles.pb-slideshow .pb-slideshow__slide:not(.pb-is-active) > .pb-slideshow__slide-inner {
+  animation: none;
+}
+
+.paragraphs-bundles.pb-slideshow .pb-slideshow__stage {
+  position: relative;
+}
+
+.paragraphs-bundles.pb-slideshow .pb-slideshow__slide-inner {
+  overflow: hidden;
+  min-height: 1px;
+}
+
+/* The media field is `pb_image_field`, so Drupal emits
+ * `field--name-pb-image-field`. The double underscore here matched nothing. */
+.paragraphs-bundles.pb-slideshow .field--name-pb-image-field img {
+  width: 100%;
+}
+
+/* ==========================================================================
+   Arrow Navigation
+   ========================================================================== */
+
+.paragraphs-bundles.pb-slideshow .pb-slideshow__stage > .pb-slideshow__arrows {
+  width: 100%;
+  background-color: transparent !important;
+}
+
+/* `all: unset` MUST be the FIRST declaration in this block.
+ *
+ * It resets every property to inherit-or-initial, so anything declared above it
+ * here is wiped -- and it was declared tenth of eleven, which silently removed
+ * `position: absolute` along with min-width, min-height, cursor, transition,
+ * outline and line-height. Seven declarations, gone.
+ *
+ * The visible symptom was the arrows moving from the middle of the slide to the
+ * bottom of it: without `position: absolute` the buttons fall into normal flow,
+ * and the `inset-block-start` below (plus the `inset-inline-start/end` on
+ * .pb-nav__prev / .pb-nav__next) have no effect on a static element. Only the
+ * two `!important` declarations survived, which is why the arrows still looked
+ * transparent while sitting in the wrong place.
+ *
+ * V1 positioned the CONTAINER (`.pb__slide-arrows`, `top: calc(50% - 48px)`,
+ * flex with `margin-left: auto` on next). V2 positions each BUTTON instead --
+ * a deliberate change, and a sound one. `.pb-slideshow__stage` is
+ * `position: relative` (line 31), so the containing block is already there. */
+.paragraphs-bundles.pb-slideshow .pb-slideshow__stage > .pb-slideshow__arrows button {
+  all: unset;
+  position: absolute;
+  /* Above the slide content, below Drupal's contextual links.
+   *
+   * An IMAGE slide wraps its image in `a.pb-ui-link`, and
+   * paragraphs-bundles-base.css gives that `z-index: 1`. Its parent is
+   * `display: flex`, so the link is a FLEX ITEM -- and z-index applies to a
+   * flex item even when it is `position: static`, creating a stacking context
+   * at level 1. These buttons were `z-index: auto`, so the image painted over
+   * them and the arrows vanished.
+   *
+   * A TEXT slide has no such link, which is why the arrows were visible there
+   * and only disappeared on image slides. The symptom looked like the arrows
+   * were missing; they were drawn, in the right place, underneath.
+   *
+   * 2 clears the link. It deliberately does NOT chase the 500 used by
+   * contextual links -- admin chrome should stay on top. */
+  z-index: 2;
+  inset-block-start: calc(50% - var(--pb-px18));
+  min-width: calc(2 * var(--pb-px18));
+  min-height: calc(2 * var(--pb-px18));
+  cursor: pointer;
+  transition:
+    transform 0.25s cubic-bezier(0.4, 0, 0.2, 1),
+    opacity 0.25s ease-out;
+  text-decoration: none !important;
+  outline: none;
+  background-color: transparent !important;
+  line-height: 1;
+}
+
+.paragraphs-bundles.pb-slideshow .pb-slideshow__stage > .pb-slideshow__arrows button span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.paragraphs-bundles.pb-slideshow .pb-slideshow__stage > .pb-slideshow__arrows button svg {
+  min-width: calc(2 * var(--pb-px18));
+  min-height: calc(2 * var(--pb-px18));
+  transition: opacity 0.25s ease-out;
+  opacity: 0.5;
+  fill: var(--pb-tx, inherit);
+}
+
+.paragraphs-bundles.pb-slideshow .pb-slideshow__stage > .pb-slideshow__arrows button:hover svg {
+  opacity: 0.9;
+}
+
+.paragraphs-bundles.pb-slideshow .pb-slideshow__stage > .pb-slideshow__arrows button:focus-visible {
+  border-radius: var(--pb-px4);
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+.paragraphs-bundles.pb-slideshow .pb-slideshow__stage > .pb-slideshow__arrows .pb-nav__next {
+  inset-inline-end: var(--pb-px36);
+}
+
+.paragraphs-bundles.pb-slideshow .pb-slideshow__stage > .pb-slideshow__arrows .pb-nav__prev {
+  inset-inline-start: var(--pb-px36);
+}
+
+/* Arrow hover animation - subtle movement */
+.paragraphs-bundles.pb-slideshow .pb-slideshow__stage > .pb-slideshow__arrows .pb-nav__next:hover {
+  transform: translateX(3px);
+}
+
+.paragraphs-bundles.pb-slideshow .pb-slideshow__stage > .pb-slideshow__arrows .pb-nav__prev:hover {
+  transform: translateX(-3px);
+}
+
+/* Arrow visibility states */
+.paragraphs-bundles.pb-slideshow .pb-slideshow__stage > .pb-slideshow__arrows.pb-u-prev-next-arrow-on {
+  transition:
+    opacity 0.3s ease,
+    background-color 0.3s ease;
+  opacity: 0.1;
+}
+
+/* Full strength while the pointer is anywhere over the slideshow, and on
+   keyboard focus so a keyboard user can see the arrow they are on. Hovering
+   the arrows alone was not enough: at rest they are nearly invisible, so
+   nobody could find them to hover. */
+.paragraphs-bundles.pb-slideshow .pb-slideshow__stage:hover > .pb-slideshow__arrows.pb-u-prev-next-arrow-on,
+.paragraphs-bundles.pb-slideshow .pb-slideshow__stage > .pb-slideshow__arrows.pb-u-prev-next-arrow-on:focus-within {
+  opacity: 1;
+  outline: none;
+  background-color: transparent !important;
+}
+
+/* A touch screen has no hover to reveal them, so the arrows stay visible. */
+@media (hover: none) {
+  .paragraphs-bundles.pb-slideshow .pb-slideshow__stage > .pb-slideshow__arrows.pb-u-prev-next-arrow-on {
+    opacity: 1;
+  }
+}
+
+.paragraphs-bundles.pb-slideshow .pb-slideshow__stage > .pb-slideshow__arrows.pb-u-prev-next-arrow-off {
+  display: none;
+}
+
+/* ==========================================================================
+   Bottom Navigation Container - Scrollable Single Row (Best Practice)
+   ========================================================================== */
+
+.paragraphs-bundles.pb-slideshow .pb-slideshow__nav {
+  display: flex;
+  overflow-x: auto;
+  overflow-y: hidden;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: flex-start;
+  width: 100%;
+  max-width: 100%;
+  min-height: calc(2 * var(--pb-px20));
+  gap: var(--pb-px4);
+  padding-block: var(--pb-px8);
+  padding-inline: var(--pb-px16);
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+
+  /* Hide scrollbar but keep functionality */
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+
+  /* Snap behavior for dots */
+  scroll-snap-type: x proximity;
+}
+
+/* Hide scrollbar for WebKit browsers */
+.paragraphs-bundles.pb-slideshow .pb-slideshow__nav::-webkit-scrollbar {
+  display: none;
+}
+
+/* Center navigation items when they fit */
+.paragraphs-bundles.pb-slideshow .pb-slideshow__nav::before,
+.paragraphs-bundles.pb-slideshow .pb-slideshow__nav::after {
+  flex: 1 0 0;
+  min-width: 0;
+  content: "";
+}
+
+.paragraphs-bundles.pb-slideshow .pb-no-bottom-nav {
+  display: inline;
+  width: auto;
+}
+
+.paragraphs-bundles.pb-slideshow .pb-u-hide-0 {
+  display: none;
+}
+
+/* Generic active state for all navigation types */
+.paragraphs-bundles.pb-slideshow .pb-slideshow__stage > .pb-slideshow__nav > .pb-is-active {
+  cursor: none;
+  text-decoration: underline;
+  pointer-events: none;
+  font-weight: bold;
+}
+
+/* ==========================================================================
+   Play/Pause Button
+   ========================================================================== */
+
+.paragraphs-bundles.pb-slideshow .pb-slideshow__stage .pb-nav__play {
+  position: relative;
+  flex: 0 0 auto;
+  cursor: pointer;
+  transition:
+    transform 0.2s cubic-bezier(0.4, 0, 0.2, 1),
+    background-color 0.2s ease-out;
+}
+
+.paragraphs-bundles.pb-slideshow .pb-slideshow__stage .pb-nav__play svg {
+  transition: opacity 0.25s ease-out;
+  opacity: 0.7;
+  fill: var(--pb-tx, inherit);
+}
+
+.paragraphs-bundles.pb-slideshow .pb-slideshow__stage .pb-nav__play:hover svg {
+  opacity: 0.95;
+}
+
+.paragraphs-bundles.pb-slideshow .pb-slideshow__stage .pb-nav__play:hover {
+  transform: scale(1.05);
+}
+
+.paragraphs-bundles.pb-slideshow .pb-slideshow__stage .pb-nav__play:active {
+  transform: scale(0.95);
+}
+
+.paragraphs-bundles.pb-slideshow .pb-slideshow__nav .pb-nav__play {
+  border-radius: var(--pb-px4);
+  background-color: color-mix(in sRGB, CanvasText 6%, transparent);
+  font-weight: bold;
+  padding-block: var(--pb-px5);
+}
+
+.paragraphs-bundles.pb-slideshow .pb-slideshow__nav .pb-nav__play > span:not(.visually-hidden) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--pb-px20);
+  min-height: var(--pb-px20);
+  text-align: center;
+  border-radius: 50%;
+  background-color: color-mix(in sRGB, CanvasText 9%, transparent);
+}
+
+.paragraphs-bundles.pb-slideshow .pb-slideshow__nav .pb-nav__play > span[hidden] {
+  display: none;
+}
+
+.paragraphs-bundles.pb-slideshow .pb-slideshow__nav .pb-nav__play svg {
+  min-width: var(--pb-px20);
+  min-height: var(--pb-px20);
+}
+
+.paragraphs-bundles.pb-slideshow .pb-slideshow__nav .pb-nav__play:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+/* Visible Play/Pause word (pb_display_slide_play_label). Only the labelled
+   button gets these rules; the icon-only button is unchanged. */
+.paragraphs-bundles.pb-slideshow .pb-slideshow__nav .pb-nav__play--labelled > span:not(.visually-hidden) {
+  gap: var(--pb-px6);
+  width: auto;
+  border-radius: var(--pb-px20);
+  padding-inline: var(--pb-px6) var(--pb-px10);
+}
+
+.paragraphs-bundles.pb-slideshow .pb-nav__play-text,
+.paragraphs-bundles.pb-slideshow .pb-nav__pause-text {
+  white-space: nowrap;
+  line-height: 1;
+}
+
+/* ==========================================================================
+   Section kicker and lede (printed only when the editor fills them)
+   ========================================================================== */
+
+.paragraphs-bundles.pb-slideshow .pb-content__kicker {
+  margin-block: 0 var(--pb-px8);
+}
+
+.paragraphs-bundles.pb-slideshow .pb-content__lede {
+  margin-block-end: var(--pb-px16);
+}
+
+/* ==========================================================================
+   Navigation Type: Hidden (no nav/dot class)
+   ========================================================================== */
+
+.paragraphs-bundles.pb-slideshow .pb-slideshow__stage > .pb-slideshow__nav.pb-slideshow__number:not(.pb-slideshow__nav--dot, .pb-slideshow__nav--nav, .pb-slideshow__nav--nav-play, .pb-slideshow__nav--dot-play) > .pb-slideshow__nav-btn {
+  width: 0;
+  height: 0;
+  margin: 0;
+  padding: 0;
+  pointer-events: none;
+  opacity: 0;
+  font-size: var(--pb-px8);
+  line-height: 0;
+}
+
+/* ==========================================================================
+   Shared NAV and DOT Base Styles
+   ========================================================================== */
+
+.paragraphs-bundles.pb-slideshow .pb-slideshow__stage > .pb-slideshow__nav.pb-slideshow__number.pb-slideshow__nav--dot-play > .pb-slideshow__nav-btn,
+.paragraphs-bundles.pb-slideshow .pb-slideshow__stage > .pb-slideshow__nav.pb-slideshow__number.pb-slideshow__nav--nav-play > .pb-slideshow__nav-btn,
+.paragraphs-bundles.pb-slideshow .pb-slideshow__stage > .pb-slideshow__nav.pb-slideshow__number.pb-slideshow__nav--dot > .pb-slideshow__nav-btn,
+.paragraphs-bundles.pb-slideshow .pb-slideshow__stage > .pb-slideshow__nav.pb-slideshow__number.pb-slideshow__nav--nav > .pb-slideshow__nav-btn {
+  flex: 0 0 auto;
+  margin-inline-start: var(--pb-px4);
+  opacity: 100;
+  border-radius: var(--pb-px4);
+  scroll-snap-align: center;
+}
+
+/* ==========================================================================
+   Navigation Type: NAV (Numbered Buttons)
+   ========================================================================== */
+
+.paragraphs-bundles.pb-slideshow .pb-slideshow__nav .pb-ui-btn {
+  padding-block: var(--pb-px3);
+  padding-inline: var(--pb-px12);
+  font-size: var(--pb-px14);
+  line-height: 1.6;
+}
+
+.paragraphs-bundles.pb-slideshow .pb-slideshow__stage > .pb-slideshow__nav.pb-slideshow__number.pb-slideshow__nav--nav > .pb-slideshow__nav-btn,
+.paragraphs-bundles.pb-slideshow .pb-slideshow__stage > .pb-slideshow__nav.pb-slideshow__number.pb-slideshow__nav--nav-play > .pb-slideshow__nav-btn {
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  transition:
+    background-color 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+    color 0.3s ease-out,
+    transform 0.2s cubic-bezier(0.4, 0, 0.2, 1),
+    box-shadow 0.3s ease-out;
+  border-radius: var(--pb-px4);
+  margin-inline: var(--pb-px4);
+}
+
+/* Nav button hover state */
+.paragraphs-bundles.pb-slideshow .pb-slideshow__stage > .pb-slideshow__nav.pb-slideshow__number.pb-slideshow__nav--nav > .pb-slideshow__nav-btn:hover,
+.paragraphs-bundles.pb-slideshow .pb-slideshow__stage > .pb-slideshow__nav.pb-slideshow__number.pb-slideshow__nav--nav-play > .pb-slideshow__nav-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 var(--pb-px4) var(--pb-px12) color-mix(in sRGB, CanvasText 15%, transparent);
+}
+
+/* Nav button active/pressed state */
+.paragraphs-bundles.pb-slideshow .pb-slideshow__stage > .pb-slideshow__nav.pb-slideshow__number.pb-slideshow__nav--nav > .pb-slideshow__nav-btn:active,
+.paragraphs-bundles.pb-slideshow .pb-slideshow__stage > .pb-slideshow__nav.pb-slideshow__number.pb-slideshow__nav--nav-play > .pb-slideshow__nav-btn:active {
+  transform: translateY(0);
+  box-shadow: 0 var(--pb-px2) var(--pb-px4) color-mix(in sRGB, CanvasText 10%, transparent);
+}
+
+/* Nav button focus state */
+.paragraphs-bundles.pb-slideshow .pb-slideshow__stage > .pb-slideshow__nav.pb-slideshow__number.pb-slideshow__nav--nav > .pb-slideshow__nav-btn:focus-visible,
+.paragraphs-bundles.pb-slideshow .pb-slideshow__stage > .pb-slideshow__nav.pb-slideshow__number.pb-slideshow__nav--nav-play > .pb-slideshow__nav-btn:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+/* Nav button active slide.
+ *
+ * `--pb-bt-a` is editor-only (pb_display_slide_active_item). No fallback here,
+ * unlike the dot below: a numbered button still reads as active without a
+ * background, while a dot with no background is invisible. */
+.paragraphs-bundles.pb-slideshow .pb-slideshow__stage > .pb-slideshow__nav.pb-slideshow__number.pb-slideshow__nav--nav > .pb-slideshow__nav-btn.pb-is-active,
+.paragraphs-bundles.pb-slideshow .pb-slideshow__stage > .pb-slideshow__nav.pb-slideshow__number.pb-slideshow__nav--nav-play > .pb-slideshow__nav-btn.pb-is-active {
+  transform: none;
+  background-color: var(--pb-bt-a);
+  box-shadow: none;
+  text-underline-offset: 3px;
+}
+
+/* ==========================================================================
+   Navigation Type: DOT (Circular Indicators)
+   ========================================================================== */
+
+.paragraphs-bundles.pb-slideshow .pb-slideshow__stage > .pb-slideshow__nav.pb-slideshow__number.pb-slideshow__nav--dot > .pb-slideshow__nav-btn,
+.paragraphs-bundles.pb-slideshow .pb-slideshow__stage > .pb-slideshow__nav.pb-slideshow__number.pb-slideshow__nav--dot-play > .pb-slideshow__nav-btn {
+  position: relative;
+  width: var(--pb-px10) !important;
+  min-width: var(--pb-px10);
+  height: var(--pb-px10) !important;
+  padding: 0 !important;
+  cursor: pointer;
+  transition:
+    width 0.35s cubic-bezier(0.4, 0, 0.2, 1),
+    min-width 0.35s cubic-bezier(0.4, 0, 0.2, 1),
+    height 0.35s cubic-bezier(0.4, 0, 0.2, 1),
+    border-radius 0.35s cubic-bezier(0.4, 0, 0.2, 1),
+    background-color 0.3s ease-out,
+    transform 0.2s cubic-bezier(0.4, 0, 0.2, 1),
+    box-shadow 0.3s ease-out;
+  border-radius: 50% !important;
+  background-color: var(--pb-dot-inactive, color-mix(in srgb, CanvasText 50%, transparent));
+  font-size: 0 !important;
+  line-height: initial !important;
+  margin-block: 0;
+  margin-inline: var(--pb-px6);
+}
+
+/* Dot hover state - subtle pulse */
+.paragraphs-bundles.pb-slideshow .pb-slideshow__stage > .pb-slideshow__nav.pb-slideshow__number.pb-slideshow__nav--dot > .pb-slideshow__nav-btn:hover,
+.paragraphs-bundles.pb-slideshow .pb-slideshow__stage > .pb-slideshow__nav.pb-slideshow__number.pb-slideshow__nav--dot-play > .pb-slideshow__nav-btn:hover {
+  transform: scale(1.3);
+  background-color: var(--pb-dot-hover, color-mix(in srgb, CanvasText 80%, transparent));
+}
+
+/* Dot focus state */
+.paragraphs-bundles.pb-slideshow .pb-slideshow__stage > .pb-slideshow__nav.pb-slideshow__number.pb-slideshow__nav--dot > .pb-slideshow__nav-btn:focus-visible,
+.paragraphs-bundles.pb-slideshow .pb-slideshow__stage > .pb-slideshow__nav.pb-slideshow__number.pb-slideshow__nav--dot-play > .pb-slideshow__nav-btn:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+/* Dot active state - pill shape expansion */
+.paragraphs-bundles.pb-slideshow .pb-slideshow__stage > .pb-slideshow__nav.pb-slideshow__number.pb-slideshow__nav--dot > .pb-slideshow__nav-btn.pb-is-active,
+.paragraphs-bundles.pb-slideshow .pb-slideshow__stage > .pb-slideshow__nav.pb-slideshow__number.pb-slideshow__nav--dot-play > .pb-slideshow__nav-btn.pb-is-active {
+  width: calc(2.5 * var(--pb-px10)) !important;
+  min-width: calc(2.5 * var(--pb-px10));
+  height: var(--pb-px10) !important;
+  transform: none;
+  border-radius: calc(var(--pb-px10) / 2) !important;
+  /* `--pb-dot-active` is emitted by nothing in this project, so the middle
+   * fallback could never resolve. Same contract as the carousel dot. */
+  background-color: var(--pb-bt-a, CanvasText);
+  box-shadow: 0 var(--pb-px2) var(--pb-px8) color-mix(in sRGB, CanvasText 20%, transparent);
+}
+
+/* ==========================================================================
+   Reduced Motion
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .paragraphs-bundles.pb-slideshow .pb-slideshow__slides > .pb-slideshow__slide,
+  .paragraphs-bundles.pb-slideshow .pb-slideshow__slides,
+  .paragraphs-bundles.pb-slideshow .pb-slideshow__stage > .pb-slideshow__arrows button,
+  .paragraphs-bundles.pb-slideshow .pb-slideshow__stage > .pb-slideshow__arrows button svg,
+  .paragraphs-bundles.pb-slideshow .pb-slideshow__stage .pb-nav__play,
+  .paragraphs-bundles.pb-slideshow .pb-slideshow__stage .pb-nav__play svg,
+  .paragraphs-bundles.pb-slideshow .pb-slideshow__stage > .pb-slideshow__nav.pb-slideshow__number.pb-slideshow__nav--nav > .pb-slideshow__nav-btn,
+  .paragraphs-bundles.pb-slideshow .pb-slideshow__stage > .pb-slideshow__nav.pb-slideshow__number.pb-slideshow__nav--nav-play > .pb-slideshow__nav-btn,
+  .paragraphs-bundles.pb-slideshow .pb-slideshow__stage > .pb-slideshow__nav.pb-slideshow__number.pb-slideshow__nav--dot > .pb-slideshow__nav-btn,
+  .paragraphs-bundles.pb-slideshow .pb-slideshow__stage > .pb-slideshow__nav.pb-slideshow__number.pb-slideshow__nav--dot-play > .pb-slideshow__nav-btn,
+  .paragraphs-bundles.pb-slideshow .pb-slideshow__stage > .pb-slideshow__arrows.pb-u-prev-next-arrow-on,
+  .paragraphs-bundles.pb-slideshow .pb-slideshow__nav {
+    transition: none;
+    scroll-behavior: auto;
+  }
+
+  .paragraphs-bundles.pb-slideshow .pb-slideshow__stage > .pb-slideshow__arrows .pb-nav__next:hover,
+  .paragraphs-bundles.pb-slideshow .pb-slideshow__stage > .pb-slideshow__arrows .pb-nav__prev:hover,
+  .paragraphs-bundles.pb-slideshow .pb-slideshow__stage > .pb-slideshow__nav.pb-slideshow__number.pb-slideshow__nav--nav > .pb-slideshow__nav-btn:hover,
+  .paragraphs-bundles.pb-slideshow .pb-slideshow__stage > .pb-slideshow__nav.pb-slideshow__number.pb-slideshow__nav--nav-play > .pb-slideshow__nav-btn:hover,
+  .paragraphs-bundles.pb-slideshow .pb-slideshow__stage > .pb-slideshow__nav.pb-slideshow__number.pb-slideshow__nav--dot > .pb-slideshow__nav-btn:hover,
+  .paragraphs-bundles.pb-slideshow .pb-slideshow__stage > .pb-slideshow__nav.pb-slideshow__number.pb-slideshow__nav--dot-play > .pb-slideshow__nav-btn:hover,
+  .paragraphs-bundles.pb-slideshow .pb-slideshow__stage .pb-nav__play:hover,
+  .paragraphs-bundles.pb-slideshow .pb-slideshow__stage .pb-nav__play:active {
+    transform: none;
+  }
+}
+
+@media (prefers-contrast: more) {
+  .paragraphs-bundles.pb-slideshow .pb-slideshow__stage > .pb-slideshow__arrows button:focus-visible,
+  .paragraphs-bundles.pb-slideshow .pb-slideshow__nav .pb-nav__play:focus-visible {
+    outline-width: 3px;
+  }
+}
+
+@media (forced-colors: active) {
+  .paragraphs-bundles.pb-slideshow .pb-slideshow__stage > .pb-slideshow__arrows button:focus-visible,
+  .paragraphs-bundles.pb-slideshow .pb-slideshow__nav .pb-nav__play:focus-visible {
+    outline: 3px solid CanvasText;
+  }
+}
+
+@media print {
+  /* Print every slide, one after another. */
+  .paragraphs-bundles.pb-slideshow .pb-slideshow__slides {
+    display: block;
+  }
+
+  .paragraphs-bundles.pb-slideshow .pb-slideshow__slides > .pb-slideshow__slide {
+    visibility: visible;
+    opacity: 1;
+  }
+
+  .paragraphs-bundles.pb-slideshow .pb-slideshow__nav {
+    display: none;
+  }
+}

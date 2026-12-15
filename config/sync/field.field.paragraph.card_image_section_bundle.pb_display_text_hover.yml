@@ -1,0 +1,23 @@
+uuid: d8fa28c1-a3d9-4739-9102-6c2b9c2aacd5
+langcode: es
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.pb_display_text_hover
+    - paragraphs.paragraphs_type.card_image_section_bundle
+  module:
+    - paragraphs_bundles
+_core:
+  default_config_hash: 5uz8ZQn2Klm0LFBJK2-aYClPR2qoxwOad8JPpcIawBI
+id: paragraph.card_image_section_bundle.pb_display_text_hover
+field_name: pb_display_text_hover
+entity_type: paragraph
+bundle: card_image_section_bundle
+label: 'Text Color Hover'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: paragraphs_bundles_rgb

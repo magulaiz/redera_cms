@@ -1,0 +1,13 @@
+name: 'Solo Utilities Compatibility'
+type: module
+description: 'Keeps custom code working that reads Solo settings by their old names or calls the Solo 1 helper functions. Install it only when drush solo:preflight reports such code.'
+package: 'Solo'
+core_version_requirement: ^11.3 || ^12
+php: ^8.3
+dependencies:
+  - solo_utilities:solo_utilities
+
+# Information added by Drupal.org packaging script on 2026-12-14
+version: '2.0.0'
+project: 'solo_utilities'
+datestamp: 1797212615

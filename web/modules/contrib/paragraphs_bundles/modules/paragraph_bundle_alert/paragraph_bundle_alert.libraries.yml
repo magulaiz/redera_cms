@@ -1,0 +1,18 @@
+paragraph-bundle-alert:
+  css:
+    theme:
+      css/paragraph-bundle-alert.css: { }
+  js:
+    js/paragraph-bundle-alert.js: { }
+  dependencies:
+    - core/drupal
+    - core/drupal.announce
+    - core/once
+    - paragraphs_bundles/rolling-digits
+
+paragraph-bundle-alert-admin:
+  js:
+    js/paragraph-bundle-alert-admin.js: { }
+  dependencies:
+    - core/drupal
+    - core/once

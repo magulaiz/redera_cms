@@ -1,0 +1,233 @@
+/**
+ * @file
+ * Paragraph Bundle Hero.
+ *
+ * Scoping contract: `.paragraphs-bundles.pb-hero` - never `.paragraph--type--*`.
+ *
+ * Filename:     paragraph-bundle-hero.css
+ * Website:      https://www.flashwebcenter.com
+ * Developer:    Alaa Haddad https://www.alaahaddad.com.
+ */
+
+/* ==========================================================================
+   Base Structure
+   ========================================================================== */
+
+.paragraphs-bundles.pb-hero .hero-bundle-inner {
+  position: relative;
+  overflow: hidden;
+}
+
+.paragraphs-bundles.pb-hero .hero-bundle-inner:not(.pb-u-margin, .pb-u-margin--top, .pb-u-margin--right, .pb-u-margin--bottom, .pb-u-margin--left, .pb-u-margin--section) {
+  width: 100% !important;
+  margin-block: 0 !important;
+  margin-inline: auto !important;
+}
+
+/* ==========================================================================
+   Text inner styling (dynamic CSS sets --pb-* on this node)
+   ========================================================================== */
+
+.paragraphs-bundles.pb-hero .pb-hero__text-inner * {
+  transition: border-color 0.2s ease-out;
+  border-color: var(--pb-br);
+}
+
+.paragraphs-bundles.pb-hero .pb-hero__text-inner:hover * {
+  border-color: var(--pb-br-h, var(--pb-br));
+}
+
+/*
+ * TEXT COLOUR IS SET ONCE, ON THE BOX, and everything inside inherits it, so
+ * hovering the box recolours all of its text. Dynamic CSS sets `--pb-tx` and
+ * `--pb-tx-h` on this node; these rules are the fallback when it does not.
+ *
+ * Painting each child instead (the former h2 and p rules) severed that.
+ * Measured 2026-10-08 on a Solo site: on hover the box computed the editor's
+ * hover colour #ffd166 while every visible line stayed #ffffff.
+ */
+.paragraphs-bundles.pb-hero .pb-hero__text-inner {
+  display: grid;
+  overflow-x: hidden;
+  overflow-y: auto;
+  /* v2: long body text scrolls inside the colored overlay box. */
+  grid-template-columns: minmax(0, 1fr);
+  transition:
+    background-color 0.2s ease-out,
+    color 0.2s ease-out;
+  color: var(--pb-tx);
+  background-color: var(--pb-bg);
+  max-block-size: 100%;
+  min-block-size: 0;
+  overscroll-behavior: contain;
+}
+
+.paragraphs-bundles.pb-hero .pb-hero__text-inner:hover {
+  color: var(--pb-tx-h, var(--pb-tx));
+  background-color: var(--pb-bg-h, var(--pb-bg));
+}
+
+/*
+ * Restore inheritance on what something else paints inside the box: core's
+ * `.paragraphs-bundles .field`, theme element colours (the hero has no
+ * `.pb-ui-inner`, so the bridges' own resets never reach it), and the link
+ * that wraps the whole box. That link is the entire box, so no inline link
+ * loses its colour cue; links inside the body text are not matched and keep
+ * theirs.
+ */
+.paragraphs-bundles.pb-hero .pb-hero__text-inner :is(.pb-ui-link, .field, h1, h2, h3, h4, h5, h6, p, li, span, div) {
+  color: inherit;
+}
+
+/* ==========================================================================
+   Text wrapper layout
+   ========================================================================== */
+
+.paragraphs-bundles.pb-hero .pb-hero__text-wrapper {
+  position: absolute;
+  overflow: hidden;
+  width: 100%;
+  height: 100%;
+  inset-block-start: 0;
+  inset-block-end: 0;
+  inset-inline-start: 0;
+  inset-inline-end: 0;
+}
+
+.paragraphs-bundles.pb-hero .pb-hero__text-inner > .pb-ui-link {
+  /* stylelint-disable-next-line property-disallowed-list -- float needed for legacy image/content text-wrap; value is logical/RTL-safe. */
+  float: inline-start;
+  width: 100%;
+  height: 100%;
+  min-block-size: 0;
+}
+
+.paragraphs-bundles.pb-hero .pb-hero__text-inner > * {
+  min-width: 0;
+}
+
+.paragraphs-bundles.pb-hero .pb-hero__text-inner:not(.pb-u-shadow--4, .pb-u-shadow--2) {
+  margin-block: 0;
+  margin-inline: auto;
+}
+
+/* ==========================================================================
+   Image styling
+   ========================================================================== */
+
+.paragraphs-bundles.pb-hero .field--name-pb-content-image,
+.paragraphs-bundles.pb-hero .field--name-pb-content-image div,
+.paragraphs-bundles.pb-hero .field--name-pb-content-image div img {
+  width: 100%;
+}
+
+/* ==========================================================================
+   Link styling
+   ========================================================================== */
+
+.paragraphs-bundles.pb-hero .pb-hero__text-inner > .pb-ui-link:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -4px;
+}
+
+/* ==========================================================================
+   Responsive typography
+   ========================================================================== */
+
+@media (max-width: 61.99875rem) {
+  .paragraphs-bundles.pb-hero .pb-hero__text-wrapper h1 {
+    font-size: var(--pb-px28);
+  }
+
+  .paragraphs-bundles.pb-hero .pb-hero__text-wrapper h2 {
+    font-size: var(--pb-px24);
+  }
+
+  .paragraphs-bundles.pb-hero .pb-hero__text-wrapper h3 {
+    font-size: var(--pb-px22);
+  }
+
+  .paragraphs-bundles.pb-hero .pb-hero__text-wrapper p {
+    font-size: var(--pb-px16);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .paragraphs-bundles.pb-hero .pb-hero__text-inner,
+  .paragraphs-bundles.pb-hero .pb-hero__text-inner * {
+    transition: none;
+  }
+}
+
+@media (prefers-contrast: more) {
+  /* Hero layout only. */
+}
+
+@media (forced-colors: active) {
+  /* Hero layout only. */
+}
+
+@media print {
+  /* Hero layout only. */
+}
+
+/* ==========================================================================
+   Image height option (pb_display_hero_lheight / pb_display_hero_sheight)
+   Classes exist only when the editor picks a height; without one the hero
+   keeps the height its picture gives. The text box is absolutely positioned
+   over the picture, so it follows the new height.
+   ========================================================================== */
+
+@media (min-width: 62rem) {
+  .paragraphs-bundles.pb-hero.pb-hero--h300 .pb-u-image-full img {
+    block-size: 300px;
+    object-fit: cover;
+  }
+  .paragraphs-bundles.pb-hero.pb-hero--h400 .pb-u-image-full img {
+    block-size: 400px;
+    object-fit: cover;
+  }
+  .paragraphs-bundles.pb-hero.pb-hero--h500 .pb-u-image-full img {
+    block-size: 500px;
+    object-fit: cover;
+  }
+  .paragraphs-bundles.pb-hero.pb-hero--h600 .pb-u-image-full img {
+    block-size: 600px;
+    object-fit: cover;
+  }
+  .paragraphs-bundles.pb-hero.pb-hero--h700 .pb-u-image-full img {
+    block-size: 700px;
+    object-fit: cover;
+  }
+  .paragraphs-bundles.pb-hero.pb-hero--h800 .pb-u-image-full img {
+    block-size: 800px;
+    object-fit: cover;
+  }
+}
+
+@media (max-width: 61.99875rem) {
+  .paragraphs-bundles.pb-hero.pb-hero--sh300 .pb-u-image-full img {
+    block-size: 300px;
+    object-fit: cover;
+  }
+  .paragraphs-bundles.pb-hero.pb-hero--sh400 .pb-u-image-full img {
+    block-size: 400px;
+    object-fit: cover;
+  }
+  .paragraphs-bundles.pb-hero.pb-hero--sh500 .pb-u-image-full img {
+    block-size: 500px;
+    object-fit: cover;
+  }
+  .paragraphs-bundles.pb-hero.pb-hero--sh600 .pb-u-image-full img {
+    block-size: 600px;
+    object-fit: cover;
+  }
+  .paragraphs-bundles.pb-hero.pb-hero--sh700 .pb-u-image-full img {
+    block-size: 700px;
+    object-fit: cover;
+  }
+  .paragraphs-bundles.pb-hero.pb-hero--sh800 .pb-u-image-full img {
+    block-size: 800px;
+    object-fit: cover;
+  }
+}

@@ -1,0 +1,36 @@
+{#
+/**
+ * @file
+ * Template for the mt-card component.
+ */
+#}
+<div {{ attributes.addClass('card h-100' ~ mt_extra_classes) }}>
+  {% if mt_image.src %}
+    {{ _self.render_canvas_image(mt_image) }}
+  {% endif %}
+  
+  <div class="card-body">
+    {% if mt_title %}
+      <h5 class="card-title">{{ mt_title }}</h5>
+    {% endif %}
+    
+    {% if mt_body %}
+      <p class="card-text">{{ mt_body }}</p>
+    {% endif %}
+    
+    {% if mt_link_url and mt_link_text %}
+      <a href="{{ mt_link_url }}" class="btn btn-primary">
+        {{ mt_link_text }}
+      </a>
+    {% endif %}
+  </div>
+</div>
+
+{% macro render_canvas_image(mt_image) %}
+  {% if mt_image.src %}
+    {% include 'canvas:image' with mt_image|merge({
+        loading: 'lazy',
+        class: 'card-img-top',
+    }) only %} 
+  {% endif %}
+{% endmacro %}

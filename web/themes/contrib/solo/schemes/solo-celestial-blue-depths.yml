@@ -1,0 +1,60 @@
+# Scheme record in the shape of the apex scheme sidecar (id, name, category, mode). Palette values are copied verbatim from css/predefined/solo-celestial-blue-depths.css.
+id: solo-celestial-blue-depths
+name: "Celestial Blue Depths"
+category: galactic_and_celestial
+mode: mixed
+description: "Light content on white, a deep blue menu bar and a deep blue footer."
+brand:
+  primary: "#040d2a"
+  secondary: "#00356b"
+  accent: "#1443d5"
+  ink_light: "#bac4e6"
+  ink_dark: "#040d2a"
+categories:
+  - galactic_and_celestial
+css: css/predefined/solo-celestial-blue-depths.css
+dependencies:
+  - solo/theme-scheme-shared
+  - solo/theme-scheme-multi-span
+  - solo/theme-scheme-region-paint-1
+  - solo/theme-scheme-region-paint-2
+  - solo/theme-scheme-region-paint-3
+thumbnail: images/schemes/solo-celestial-blue-depths.webp
+palette:
+  --sc-head-tx: "#7b6a58"
+  --sc-link-tx: "#1443d5"
+  --sc-link-hover-tx: "#2151ea"
+  --sc-menu-bg: "#040d2a"
+  --sc-menu-tx: "#bac4e6"
+  --sc-menu-hover-tx: "#fafbff"
+  --sc-menu-hover-bg: "#1034a6"
+  --sc-tab-hover-tx: "#fafbff"
+  --sc-menu-open-tx: "#fafbff"
+  --sc-menu-open-bg: "#1034a6"
+  --sc-button-bg: "#00356b"
+  --sc-button-tx: "#c0dfff"
+  --sc-button-hover-tx: "#f5f9ff"
+  --sc-button-hover-bg: "#0070e2"
+  --sc-main-container-bg: "linear-gradient(135deg, #ebeffd, #dfe4f4)"
+  --sc-top-container-bg: "linear-gradient(135deg, #ebeffd, #dfe4f4)"
+  --sc-fixed-search-block-bg: "linear-gradient(135deg, #ebeffd, #dfe4f4)"
+  --sc-popup-login-block-inner-bg: "linear-gradient(135deg, #ebeffd, #dfe4f4)"
+  --sc-bottom-container-bg: "linear-gradient(180deg, #020306, #040d2a)"
+  --sc-footer-container-bg: "linear-gradient(180deg, #020306, #040d2a)"
+  --sc-footer-menu-bg: "linear-gradient(180deg, #020306, #040d2a)"
+  --sc-copyright-bg: "linear-gradient(0deg, #020306, #040d2a)"
+  --sc-social-fill: "#a1afdd"
+  --sc-control-br: "#0a2168"
+  --sc-fixed-search-block-shadow: "4, 13, 42"
+  --sc-social-box-shadow: "22, 71, 228"
+page:
+  --r-border: "#bccbf9"
+  --r-background: "#fafbff"
+  --r-text: "#040d2a"
+  --solo-accent-background: "linear-gradient(180deg, #1034a6, #0a2168)"
+  --solo-accent-background-image: "linear-gradient(180deg, #1034a6, #0a2168)"
+  --solo-accent-text: "#b8ab9c"
+  --r-menu-text-hover: "#fafbff"
+  --r-menu-background-hover: "#1034a6"
+  --solo-tone-border-dark: "#0a2580"
+  --solo-tone-border-light: "#c4cade"

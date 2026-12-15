@@ -1,0 +1,60 @@
+# Scheme record in the shape of the apex scheme sidecar (id, name, category, mode). Palette values are copied verbatim from css/predefined/solo-rustic-redwood-charm.css.
+id: solo-rustic-redwood-charm
+name: "Rustic Redwood Charm"
+category: bold_and_dramatic_colors
+mode: dark
+description: "Dark content on near-black, a deep red menu bar and a near-black footer."
+brand:
+  primary: "#060101"
+  secondary: "#432616"
+  accent: "#daaa8f"
+  ink_light: "#fce8e7"
+  ink_dark: "#fef7f6"
+categories:
+  - bold_and_dramatic_colors
+css: css/predefined/solo-rustic-redwood-charm.css
+dependencies:
+  - solo/theme-scheme-shared
+  - solo/theme-scheme-region-rule
+  - solo/theme-scheme-region-paint-1
+  - solo/theme-scheme-region-paint-2
+  - solo/theme-scheme-region-paint-3
+thumbnail: images/schemes/solo-rustic-redwood-charm.webp
+palette:
+  --sc-head-tx: "#e43c33"
+  --sc-link-tx: "#daaa8f"
+  --sc-link-hover-tx: "#b6673c"
+  --sc-menu-bg: "#060101"
+  --sc-menu-tx: "#fce8e7"
+  --sc-menu-hover-tx: "#ffffff"
+  --sc-menu-hover-bg: "#ab1f17"
+  --sc-tab-hover-tx: "#ffffff"
+  --sc-menu-open-tx: "#ffffff"
+  --sc-menu-open-bg: "#ab1f17"
+  --sc-button-bg: "#432616"
+  --sc-button-tx: "#fcf8f5"
+  --sc-button-hover-tx: "#030201"
+  --sc-button-hover-bg: "#c16f42"
+  --sc-main-container-bg: "linear-gradient(45deg, #000000, #060101)"
+  --sc-top-container-bg: "linear-gradient(45deg, #000000, #060101)"
+  --sc-fixed-search-block-bg: "linear-gradient(45deg, #000000, #060101)"
+  --sc-popup-login-block-inner-bg: "linear-gradient(45deg, #000000, #060101)"
+  --sc-bottom-container-bg: "linear-gradient(45deg, #000000, #060101)"
+  --sc-footer-container-bg: "linear-gradient(45deg, #000000, #060101)"
+  --sc-footer-menu-bg: "linear-gradient(45deg, #000000, #060101)"
+  --sc-copyright-bg: "linear-gradient(180deg, #150403, #100905)"
+  --sc-social-fill: "#8d1a13"
+  --sc-control-br: "#693c23"
+  --sc-fixed-search-block-shadow: "197, 121, 79"
+  --sc-social-box-shadow: "243, 228, 220"
+  --sc-tab-hover-bg: "#ab1f17"
+  --sc-region-rule-br: "var(--solo-black)"
+page:
+  --r-border: "#60110d"
+  --r-background: "#060101"
+  --r-text: "#fef7f6"
+  --solo-accent-background: "linear-gradient(0deg, #000000, #240705)"
+  --solo-accent-background-image: "linear-gradient(0deg, #000000, #240705)"
+  --solo-accent-text: "#e43c33"
+  --r-menu-text-hover: "#ffffff"
+  --r-menu-background-hover: "#ab1f17"

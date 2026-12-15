@@ -1,0 +1,40 @@
+paragraph-bundle-content-admin:
+  css:
+    theme:
+      css/paragraph-bundle-content-admin.css: { }
+
+paragraph-bundle-content-base:
+  css:
+    theme:
+      css/paragraph-bundle-content-width.css: { }
+
+paragraph-bundle-content-solo:
+  css:
+    theme:
+      css/paragraph-bundle-content-solo.css: { }
+  dependencies:
+    - paragraph_bundle_content/paragraph-bundle-content-base
+
+paragraph-bundle-content-apex:
+  css:
+    theme:
+      css/paragraph-bundle-content-apex.css: { }
+  dependencies:
+    - paragraph_bundle_content/paragraph-bundle-content-base
+
+paragraph-bundle-content-neutral:
+  css:
+    theme:
+      css/paragraph-bundle-content-neutral.css: { }
+  dependencies:
+    - paragraph_bundle_content/paragraph-bundle-content-base
+
+hide-footer-menu:
+  css:
+    theme:
+      css/hide-footer-menu.css: { }
+
+hide-copyright:
+  css:
+    theme:
+      css/hide-copyright.css: { }

@@ -1,0 +1,361 @@
+{# page--canvas.html.twig #}
+
+{# page-container #}
+<div class="page-container">
+
+  {# block page_container #}
+  {% block page_container %}
+
+    {% block page_top %}
+      {% if page.header_top_first or page.header_top_second or page.header_first or page.header or page.header_third or page.header_top_highlighted_first or page.header_top_highlighted_second or post_progress or page.banner or page.hero_top or page.hero_first or page.hero_second or page.hero_third %}
+      <div class="page-top-container">
+        {% if page.header_top_first or page.header_top_second or page.header_first or page.header or page.header_third or page.header_top_highlighted_first or page.header_top_highlighted_second or post_progress %}
+          {# header-container #}
+          <div class="header-container">
+
+            {% if page.header_top_highlighted_first or page.header_top_highlighted_second %}
+              {# header_top_highlighted #}
+              <div class="clearfix header-top-highlighted {{ header_top_highlighted_background_color }}{{ (header_top_highlighted_blocks_paddings) ? ' region--no-block-paddings' : '' }}{{ (header_top_highlighted_region_paddings) ? ' region--no-paddings' : '' }}">
+                <div class="{{ header_top_highlighted_layout_container }} {{ header_horizontal_paddings }}">
+                  {# header_top_highlighted__container #}
+                  <div class="clearfix header-top-highlighted__container{{ (header_top_highlighted_animations == "enabled") ? ' mt-no-opacity' : '' }}"
+                    {% if header_top_highlighted_animations == "enabled" %}
+                      data-animate-effect="{{ header_top_highlighted_animation_effect }}"
+                    {% endif %}>
+                    <div class="row d-flex align-items-center">
+                      {% if page.header_top_highlighted_first %}
+                        <div class="{{ header_top_highlighted_first_grid_class }}">
+                          {# header-top-highlighted-first #}
+                          <div class="clearfix header-top-highlighted__section header-top-highlighted-first">
+                            {{ page.header_top_highlighted_first }}
+                          </div>
+                          {# EOF:header-top-highlighted-first #}
+                        </div>
+                      {% endif %}
+                      {% if page.header_top_highlighted_second %}
+                        <div class="{{ header_top_highlighted_second_grid_class }}">
+                          {# header-top-highlighted-second #}
+                          <div class="clearfix header-top-highlighted__section header-top-highlighted-second">
+                            {{ page.header_top_highlighted_second }}
+                          </div>
+                          {# EOF:header-top-highlighted-second #}
+                        </div>
+                      {% endif %}
+                    </div>
+                  </div>
+                  {# EOF:header-top-highlighted__container #}
+                </div>
+              </div>
+              {# EOF: header-top-highlighted #}
+            {% endif %}
+
+            {% if page.header_top_first or page.header_top_second %}
+              {# header-top #}
+              <div class="clearfix header-top {{ header_top_background_color }}{{ (header_top_blocks_paddings) ? ' region--no-block-paddings' : '' }}{{ (header_top_region_paddings) ? ' region--no-paddings' : '' }}">
+                <div class="{{ header_top_layout_container }} {{ header_horizontal_paddings }}">
+                  {# header-top__container #}
+                  <div class="clearfix header-top__container{{ (header_top_animations == "enabled") ? ' mt-no-opacity' : '' }}"
+                    {% if header_top_animations == "enabled" %}
+                      data-animate-effect="{{ header_top_animation_effect }}"
+                    {% endif %}>
+                    <div class="row">
+                      {% if page.header_top_first %}
+                        <div class="{{ header_top_first_grid_class }}">
+                          {# header-top-first #}
+                          <div class="clearfix header-top__section header-top-first">
+                            {{ page.header_top_first }}
+                          </div>
+                          {# EOF:header-top-first #}
+                        </div>
+                      {% endif %}
+                      {% if page.header_top_second %}
+                        <div class="{{ header_top_second_grid_class }}">
+                          {# header-top-second #}
+                          <div class="clearfix header-top__section header-top-second">
+                            {{ page.header_top_second }}
+                          </div>
+                          {# EOF:header-top-second #}
+                        </div>
+                      {% endif %}
+                    </div>
+                  </div>
+                  {# EOF: header-top__container #}
+                </div>
+              </div>
+              {# EOF: header-top #}
+            {% endif %}
+
+            {% if page.header_first or page.header or page.header_third %}
+              {# header #}
+              {% block reading_progress_indicator %}
+              {% endblock %}
+              <header role="banner" class="clearfix header {{ header_background_color }} {{ header_layout_container_class }} {{ header_layout_columns_class }}{{ (header_blocks_paddings) ? ' region--no-block-paddings' : '' }}{{ (header_region_paddings) ? ' region--no-paddings' : '' }}">
+                <div class="{{ header_layout_container }} {{ header_horizontal_paddings }}">
+                  {# header__container #}
+                  <div class="clearfix header__container">
+                    <div class="row align-items-center">
+                      {% if page.header_first %}
+                        <div class="{{ header_first_grid_class }}">
+                          {# header-first #}
+                          <div class="clearfix header__section header-first">
+                            {{ page.header_first }}
+                          </div>
+                          {# EOF:header-first #}
+                        </div>
+                      {% endif %}
+                      {% if page.header %}
+                        <div class="{{ header_second_grid_class }}">
+                          {# header-second #}
+                          <div class="clearfix header__section header-second{{ (slideout_mobile_menu_display) ? ' d-none d-md-block' : '' }}">
+                            {{ page.header }}
+                          </div>
+                          {# EOF:header-second #}
+                        </div>
+                      {% endif %}
+                      {% if page.header_third %}
+                        <div class="{{ header_third_grid_class }}">
+                          {# header-third #}
+                          <div class="clearfix header__section header-third">
+                            {{ page.header_third }}
+                          </div>
+                          {# EOF:header-third #}
+                        </div>
+                      {% endif %}
+                    </div>
+                  </div>
+                  {# EOF: header__container #}
+                </div>
+              </header>
+              {# EOF: header #}
+            {% endif %}
+
+          </div>
+          {# EOF: header-container #}
+        {% endif %}
+
+        {% block internal_sticky_header %}
+        {% endblock %}
+
+
+      </div>
+      {% endif %}
+    {% endblock %}
+
+    {% if page.system_messages %}
+      <div class="system-messages clearfix">
+        <div class="container">
+          <div class="row">
+            <div class="col-12">
+              {{ page.system_messages }}
+            </div>
+          </div>
+        </div>
+      </div>
+    {% endif %}
+
+	{% block main_content %}
+		<main role="main">
+			{# print the 'content' region. #}
+			<div class="canvas-content">
+				{{ page.content }}
+			</div>
+		</main>
+	{% endblock %}
+
+  {% if page.footer_first or page.footer_second or page.footer_third or page.footer_fourth or page.footer_fifth or page.footer_bottom_first or page.footer_bottom_second or page.footer_bottom_third or page.footer_bottom_fourth or page.sub_footer_top_first or page.sub_footer_top_second or page.sub_footer_top_third or page.sub_footer_first or page.footer %}
+    <div class="footers-container">
+
+      {% if page.footer_first or page.footer_second or page.footer_third or page.footer_fourth or page.footer_fifth %}
+        {# footer #}
+        <footer {% if footer_id %}id="{{ footer_id }}"{% endif %} class="clearfix footer {{ footer_background_color }} {{ footer_separator }} {{ (footer_blocks_paddings) ? ' region--no-block-paddings' : '' }}{{ (footer_region_paddings) ? ' region--no-paddings' : '' }}">
+          <div class="{{ footer_layout_container }}">
+            <div class="clearfix footer__container">
+              <div class="row">
+                {% if page.footer_first %}
+                  <div class="{{ footer_first_grid_class }}">
+                    {# footer-first #}
+                    <div class="clearfix footer__section footer-first{{ (footer_animations == "enabled") ? ' mt-no-opacity' : '' }}"
+                      {% if footer_animations == "enabled" %}
+                        data-animate-effect="{{ footer_animation_effect }}"
+                      {% endif %}>
+                      {{ page.footer_first }}
+                    </div>
+                    {# EOF:footer-first #}
+                  </div>
+                {% endif %}
+                {% if page.footer_second %}
+                  <div class="{{ footer_second_grid_class }}">
+                    {# footer-second #}
+                    <div class="clearfix footer__section footer-second{{ (footer_animations == "enabled") ? ' mt-no-opacity' : '' }}"
+                      {% if footer_animations == "enabled" %}
+                        data-animate-effect="{{ footer_animation_effect }}"
+                      {% endif %}>
+                      {{ page.footer_second }}
+                    </div>
+                    {# EOF:footer-second #}
+                  </div>
+                {% endif %}
+                <div class="clearfix {{ footer_4_columns_clearfix_first }}"></div>
+                {% if page.footer_third %}
+                  <div class="{{ footer_third_grid_class }}">
+                    {# footer-third #}
+                    <div class="clearfix footer__section footer-third{{ (footer_animations == "enabled") ? ' mt-no-opacity' : '' }}"
+                      {% if footer_animations == "enabled" %}
+                        data-animate-effect="{{ footer_animation_effect }}"
+                      {% endif %}>
+                      {{ page.footer_third }}
+                    </div>
+                    {# EOF:footer-third #}
+                  </div>
+                {% endif %}
+                <div class="clearfix {{ footer_4_columns_clearfix_second }} {{ footer_5_columns_clearfix }}"></div>
+                {% if page.footer_fourth %}
+                  <div class="{{ footer_fourth_grid_class }}">
+                    {# footer-fourth #}
+                    <div class="clearfix footer__section footer-fourth{{ (footer_animations == "enabled") ? ' mt-no-opacity' : '' }}"
+                      {% if footer_animations == "enabled" %}
+                        data-animate-effect="{{ footer_animation_effect }}"
+                      {% endif %}>
+                      {{ page.footer_fourth }}
+                    </div>
+                    {# EOF:footer-fourth #}
+                  </div>
+                {% endif %}
+                {% if page.footer_fifth %}
+                  <div class="{{ footer_fifth_grid_class }}">
+                    {# footer-fifth #}
+                    <div class="clearfix footer__section footer-fifth{{ (footer_animations == "enabled") ? ' mt-no-opacity' : '' }}"
+                      {% if footer_animations == "enabled" %}
+                        data-animate-effect="{{ footer_animation_effect }}"
+                      {% endif %}>
+                      {{ page.footer_fifth }}
+                    </div>
+                    {# EOF:footer-fifth #}
+                  </div>
+                {% endif %}
+              </div>
+            </div>
+          </div>
+        </footer>
+        {# EOF footer #}
+      {% endif %}
+
+      {% if page.footer_bottom_first or page.footer_bottom_second or page.footer_bottom_third or page.footer_bottom_fourth %}
+        {# footer-bottom #}
+        <div {% if footer_bottom_id %}id="{{ footer_bottom_id }}"{% endif %} class="clearfix footer-bottom {{ footer_bottom_background_color }} {{ footer_bottom_separator }} {{ (footer_bottom_blocks_paddings) ? ' region--no-block-paddings' : '' }}{{ (footer_bottom_region_paddings) ? ' region--no-paddings' : '' }}">
+          <div class="{{ footer_bottom_layout_container }}">
+            {# footer-bottom__container #}
+            <div class="clearfix footer-bottom__container">
+              <div class="row">
+                {% if page.footer_bottom_first %}
+                  <div class="{{ footer_bottom_first_grid_class }}">
+                    <div class="clearfix footer-bottom__section">
+                      {{ page.footer_bottom_first }}
+                    </div>
+                  </div>
+                {% endif %}
+                {% if page.footer_bottom_second %}
+                  <div class="{{ footer_bottom_second_grid_class }}">
+                    <div class="clearfix footer-bottom__section">
+                      {{ page.footer_bottom_second }}
+                    </div>
+                  </div>
+                {% endif %}
+                {% if page.footer_bottom_third %}
+                  <div class="{{ footer_bottom_third_grid_class }}">
+                    <div class="clearfix footer-bottom__section">
+                      {{ page.footer_bottom_third }}
+                    </div>
+                  </div>
+                {% endif %}
+                {% if page.footer_bottom_fourth %}
+                  <div class="{{ footer_bottom_fourth_grid_class }}">
+                    <div class="clearfix footer-bottom__section">
+                      {{ page.footer_bottom_fourth }}
+                    </div>
+                  </div>
+                {% endif %}
+              </div>
+            </div>
+            {# EOF:footer-bottom__container #}
+          </div>
+        </div>
+        {# EOF: footer-bottom #}
+      {% endif %}
+
+      {% if page.sub_footer_top_first or page.sub_footer_top_second or page.sub_footer_top_third %}
+        {# subfooter-top #}
+        <div {% if subfooter_top_id %}id="{{ subfooter_top_id }}"{% endif %} class="clearfix subfooter-top {{ subfooter_top_background_color }} {{ subfooter_top_separator }} {{ (subfooter_top_blocks_paddings) ? ' region--no-block-paddings' : '' }}{{ (subfooter_top_region_paddings) ? ' region--no-paddings' : '' }}">
+          <div class="{{ subfooter_top_layout_container }}">
+            {# subfooter-top__container #}
+            <div class="clearfix subfooter-top__container">
+              <div class="row align-items-center">
+                {% if page.sub_footer_top_first %}
+                  <div class="{{ subfooter_top_first_grid_class }}">
+                    <div class="clearfix subfooter-top__section">
+                      {{ page.sub_footer_top_first }}
+                    </div>
+                  </div>
+                {% endif %}
+                {% if page.sub_footer_top_second %}
+                  <div class="{{ subfooter_top_second_grid_class }}">
+                    <div class="clearfix subfooter-top__section">
+                      {{ page.sub_footer_top_second }}
+                    </div>
+                  </div>
+                {% endif %}
+                {% if page.sub_footer_top_third %}
+                  <div class="{{ subfooter_top_third_grid_class }}">
+                    <div class="clearfix subfooter-top__section">
+                      {{ page.sub_footer_top_third }}
+                    </div>
+                  </div>
+                {% endif %}
+              </div>
+            </div>
+            {# EOF:subfooter-top__container #}
+          </div>
+        </div>
+        {# EOF: subfooter-top #}
+      {% endif %}
+
+      {% if page.sub_footer_first or page.footer %}
+        {# subfooter #}
+        <div {% if subfooter_id %}id="{{ subfooter_id }}"{% endif %} class="clearfix subfooter {{ subfooter_background_color }} {{ subfooter_separator }} {{ (subfooter_blocks_paddings) ? ' region--no-block-paddings' : '' }}{{ (subfooter_region_paddings) ? ' region--no-paddings' : '' }}">
+          <div class="{{ subfooter_layout_container }}">
+            {# subfooter__container #}
+            <div class="clearfix subfooter__container">
+              <div class="row align-items-center">
+                {% if page.sub_footer_first %}
+                  <div class="{{ subfooter_first_grid_class }}">
+                    {# subfooter-first #}
+                    <div class="clearfix subfooter__section subfooter-first">
+                      {{ page.sub_footer_first }}
+                    </div>
+                    {# EOF: subfooter-first #}
+                  </div>
+                {% endif %}
+                {% if page.footer %}
+                  <div class="{{ subfooter_second_grid_class }}">
+                    {# subfooter-second #}
+                    <div class="clearfix subfooter__section subfooter-second">
+                      {{ page.footer }}
+                    </div>
+                    {# EOF: subfooter-second #}
+                  </div>
+                {% endif %}
+              </div>
+            </div>
+            {# EOF: subfooter__container #}
+          </div>
+        </div>
+        {# EOF:subfooter #}
+      {% endif %}
+
+    </div>
+  {% endif %}
+
+{% endblock %}
+
+</div>
+{# EOF: page-container #}

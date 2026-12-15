@@ -1,0 +1,53 @@
+/**
+ * @file
+ * Paragraph Bundle Grid.
+ *
+ * Scoping contract: `.paragraphs-bundles.pb-grid` - never `.paragraph--type--*`.
+ *
+ * Filename:     paragraph-bundle-grid.css
+ * Website:      https://www.flashwebcenter.com
+ * Developer:    Alaa Haddad https://www.alaahaddad.com.
+ */
+
+.paragraphs-bundles.pb-grid .pb-grid__wrapper {
+  display: grid;
+  grid-template-rows: 1fr;
+  grid-auto-columns: 100%;
+  grid-auto-flow: row;
+  align-content: start;
+  /* Cells fill their row and column, so bordered or shaded items in one row
+     end on the same line and share the column width. */
+  align-items: stretch;
+  justify-content: start;
+  justify-items: stretch;
+  gap: 1rem;
+}
+
+.paragraphs-bundles.pb-grid .pb-grid__wrapper > * {
+  min-width: 0;
+}
+
+/* Flex layout for nested layout columns inside grid cells. */
+.paragraphs-bundles.pb-grid .pb-grid__wrapper .pb-layout__multi-column .paragraphs-bundles,
+.paragraphs-bundles.pb-grid .pb-grid__wrapper .pb-layout__multi-column .pb-ui-inner {
+  display: flex;
+  flex-direction: column;
+  justify-content: start;
+  width: 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  /* Grid layout only; no motion. */
+}
+
+@media (prefers-contrast: more) {
+  /* Grid layout only. */
+}
+
+@media (forced-colors: active) {
+  /* Grid layout only. */
+}
+
+@media print {
+  /* Grid layout only. */
+}

@@ -1,0 +1,23 @@
+uuid: e9f73131-a1b2-43c3-88d7-c3593411d060
+langcode: es
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.pb_display_border_color
+    - paragraphs.paragraphs_type.image_narrow_bundle
+  module:
+    - paragraphs_bundles
+_core:
+  default_config_hash: EqvySzu_xB2VlatVz3OX1sP2GDSWLnJhVI2ErbCisok
+id: paragraph.image_narrow_bundle.pb_display_border_color
+field_name: pb_display_border_color
+entity_type: paragraph
+bundle: image_narrow_bundle
+label: 'Border Color'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: paragraphs_bundles_rgb

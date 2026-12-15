@@ -1,0 +1,25 @@
+name: 'Paragraph Bundle Image'
+type: module
+description: 'Provides wide, narrow and original-size image paragraph types that use media and responsive image styles.'
+core_version_requirement: ^11.3 || ^12
+package: 'Paragraphs Bundles'
+dependencies:
+  - drupal:file
+  - drupal:image
+  - drupal:link
+  - drupal:media
+  - drupal:media_library
+  - drupal:options
+  - drupal:text
+  # core.entity_form_display.media.pb_media_image.default.yml uses the 'path'
+  # widget.
+  - drupal:path
+  - drupal:responsive_image
+  - field_group:field_group
+  - paragraphs:paragraphs
+  - paragraphs_bundles:paragraphs_bundles
+
+# Information added by Drupal.org packaging script on 2026-11-28
+version: '2.2.0'
+project: 'paragraphs_bundles'
+datestamp: 1795835404

@@ -1,0 +1,21 @@
+uuid: 8ba81c30-ad26-4d50-ab92-5e6c2a1daa7c
+langcode: es
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.pb_display_css_classes
+    - paragraphs.paragraphs_type.simple_bundle
+_core:
+  default_config_hash: hUW7fBGXjUzGcN96ofTmkR3y3YDYgvlpn0NgSyUe5As
+id: paragraph.simple_bundle.pb_display_css_classes
+field_name: pb_display_css_classes
+entity_type: paragraph
+bundle: simple_bundle
+label: 'Clases CSS'
+description: "Extra classes for this paragraph's outer element, separated by spaces. They are added to the classes it already has, never replacing them. Put the same class on every Simple and one rule in your theme styles them all."
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

@@ -1,0 +1,27 @@
+uuid: 4d6980d4-7681-4296-a91b-87cb67c2ba21
+langcode: es
+status: true
+dependencies:
+  module:
+    - system
+  theme:
+    - basecore
+_core:
+  default_config_hash: _FALXDAuzPVe9ZIs9HITWlqHJFpgdrsJpZHuXI4VCeY
+id: basecore_content
+theme: basecore
+region: content
+weight: -15
+provider: null
+plugin: system_main_block
+settings:
+  id: system_main_block
+  label: 'Contenido principal de la página'
+  label_display: '0'
+  provider: system
+visibility:
+  request_path:
+    id: request_path
+    negate: true
+    context_mapping: {  }
+    pages: '<front>'

@@ -1,0 +1,17 @@
+name: 'Paragraph Bundle Contact Form'
+type: module
+description: 'Embeds a contact form in a paragraph.'
+core_version_requirement: ^11.3 || ^12
+package: 'Paragraphs Bundles'
+dependencies:
+  - contact_formatter:contact_formatter
+  - drupal:contact
+  - drupal:options
+  - field_group:field_group
+  - paragraphs:paragraphs
+  - paragraphs_bundles:paragraphs_bundles
+
+# Information added by Drupal.org packaging script on 2026-11-28
+version: '2.2.0'
+project: 'paragraphs_bundles'
+datestamp: 1795835404

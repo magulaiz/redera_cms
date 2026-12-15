@@ -1,0 +1,28 @@
+uuid: db36d2d1-64d6-43bc-906d-5b4810a078e3
+langcode: es
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.pb_content_svg_image_narrow
+    - paragraphs.paragraphs_type.image_narrow_bundle
+  module:
+    - options
+    - paragraphs_bundles
+third_party_settings:
+  paragraphs_bundles:
+    svg_picture_fields:
+      - pb_content_image
+_core:
+  default_config_hash: 39cbzPBc8JQZkIjU36nhWxYMqa-1nC2upU7Z2eQsk-A
+id: paragraph.image_narrow_bundle.pb_content_svg_image_narrow
+field_name: pb_content_svg_image_narrow
+entity_type: paragraph
+bundle: image_narrow_bundle
+label: 'SVG illustration'
+description: 'An SVG illustration from the theme. Shown when no image is chosen; an image always wins. A developer adds the SVG files in the theme folder <em>images/pb-svg-icons</em>.'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: list_string

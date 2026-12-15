@@ -1,0 +1,52 @@
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.tab_section_bundle.pb_content_tab_body
+    - field.field.paragraph.tab_section_bundle.pb_content_tab_name
+    - field.field.paragraph.tab_section_bundle.pb_content_tab_name_icon
+    - paragraphs.paragraphs_type.tab_section_bundle
+  module:
+    - paragraphs
+id: paragraph.tab_section_bundle.default
+targetEntityType: paragraph
+bundle: tab_section_bundle
+mode: default
+content:
+  pb_content_tab_name:
+    type: string_textfield
+    weight: 0
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  pb_content_tab_name_icon:
+    type: boolean_checkbox
+    weight: 0
+    region: content
+    settings:
+      display_label: true
+    third_party_settings: {  }
+  pb_content_tab_body:
+    type: paragraphs
+    weight: 1
+    region: content
+    settings:
+      title: 'Tab Body Section'
+      title_plural: 'Tab Body Sections'
+      edit_mode: closed
+      closed_mode: summary
+      autocollapse: all
+      closed_mode_threshold: 0
+      add_mode: modal
+      form_display_mode: default
+      default_paragraph_type: _none
+      features:
+        add_above: add_above
+        collapse_edit_all: collapse_edit_all
+        duplicate: duplicate
+    third_party_settings: {  }
+hidden:
+  created: true
+  status: true

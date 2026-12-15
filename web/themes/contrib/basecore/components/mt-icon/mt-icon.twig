@@ -1,0 +1,19 @@
+{# 
+  mt-icon template
+#}
+
+{% set icon_classes = [
+  'inline-block',
+  mt_icon_name|default(''),
+  mt_size|default(''),
+  mt_padding|default(''),
+  mt_border_width ? 'border ' ~ mt_border_width : '',
+  mt_border_color ? 'border ' ~ mt_border_color : '',
+  mt_border_radius|default(''),
+  mt_bg_color|default(''),
+  mt_extra_classes,
+]|merge(attributes.class|default([])) %}
+
+{% if mt_icon_name %}
+  <i {{ attributes.removeClass(attributes.class).addClass(icon_classes).setAttribute('aria-hidden', 'true') }}></i>
+{% endif %}

@@ -1,0 +1,23 @@
+uuid: 4c6c396c-a381-4f75-9b9d-3e76a1643db1
+langcode: es
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.pb_content_title_tag
+    - paragraphs.paragraphs_type.card_three_columns_bundle
+  module:
+    - options
+_core:
+  default_config_hash: f4J_xemARsNmN1rIiTo908p2P3vP1_ekWVAR_ReLhPs
+id: paragraph.card_three_columns_bundle.pb_content_title_tag
+field_name: pb_content_title_tag
+entity_type: paragraph
+bundle: card_three_columns_bundle
+label: 'Etiqueta del título'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: list_string

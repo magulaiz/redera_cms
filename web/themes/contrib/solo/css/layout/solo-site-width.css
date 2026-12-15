@@ -1,0 +1,55 @@
+@layer solo.layout {
+  /* Define CSS variables for different screen widths */
+  .solo-page.sw-2560 {
+    --solo-width: var(--solo-rem2560);
+  }
+  .solo-page.sw-1920 {
+    --solo-width: var(--solo-rem1920);
+  }
+  .solo-page.sw-1600 {
+    --solo-width: var(--solo-rem1600);
+  }
+  .solo-page.sw-1440 {
+    --solo-width: var(--solo-rem1440);
+  }
+  .solo-page.sw-1280 {
+    --solo-width: var(--solo-rem1280);
+  }
+  .solo-page.sw-1024 {
+    --solo-width: var(--solo-rem1024);
+  }
+  .solo-page.sw-800 {
+    --solo-width: var(--solo-rem800);
+  }
+
+  /* Override when .px class is added */
+  :where(.solo-body--px-widths) .solo-page.sw-2560 {
+    --solo-width: var(--solo-px2560);
+  }
+  :where(.solo-body--px-widths) .solo-page.sw-1920 {
+    --solo-width: var(--solo-px1920);
+  }
+  :where(.solo-body--px-widths) .solo-page.sw-1600 {
+    --solo-width: var(--solo-px1600);
+  }
+  :where(.solo-body--px-widths) .solo-page.sw-1440 {
+    --solo-width: var(--solo-px1440);
+  }
+  :where(.solo-body--px-widths) .solo-page.sw-1280 {
+    --solo-width: var(--solo-px1280);
+  }
+  :where(.solo-body--px-widths) .solo-page.sw-1024 {
+    --solo-width: var(--solo-px1024);
+  }
+  :where(.solo-body--px-widths) .solo-page.sw-800 {
+    --solo-width: var(--solo-px800);
+  }
+
+  /* Apply max-width dynamically */
+  :where(.solo-page > .solo-outer, .solo-page > .solo-footer-landmark > .solo-outer) > .solo-inner:not(.solo-primary-sidebar-menu__inner, .page-node-type-pb-content .solo-container__inner--main) {
+    max-width: var(--solo-width);
+  } /* Default rule for sw-100 */
+  :where(.solo-page.sw-100 > .solo-outer, .solo-page.sw-100 > .solo-footer-landmark > .solo-outer) > .solo-inner:not(.solo-primary-sidebar-menu__inner, .page-node-type-pb-content .solo-container__inner--main) {
+    max-width: 100%;
+  }
+} /* end @layer solo.layout */

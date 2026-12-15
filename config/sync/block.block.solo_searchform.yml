@@ -1,0 +1,23 @@
+uuid: e28ce3ba-13af-4e3c-9d36-ec570855056d
+langcode: es
+status: true
+dependencies:
+  module:
+    - search
+  theme:
+    - solo
+_core:
+  default_config_hash: HQHQcZ2a8OaRqIizdtos5DLw951jmglxOVXqd_AP4vY
+id: solo_searchform
+theme: solo
+region: fixed_search_block
+weight: -15
+provider: null
+plugin: search_form_block
+settings:
+  id: search_form_block
+  label: 'Formulario de búsqueda'
+  label_display: '0'
+  provider: search
+  page_id: null
+visibility: {  }

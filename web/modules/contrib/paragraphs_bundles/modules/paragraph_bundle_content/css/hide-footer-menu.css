@@ -1,0 +1,31 @@
+/**
+ * @file
+ * Hide footer menu chrome when pb_content disables the footer menu region.
+ *
+ * Solo uses #footer-menu; APEX uses #nav-footer.
+ */
+#footer-menu,
+#nav-footer {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  /* Hide rule only. */
+}
+
+@media (prefers-contrast: more) {
+  /* Hide rule only. */
+}
+
+@media (forced-colors: active) {
+  /* Hide rule only. */
+}
+
+@media print {
+  #footer-menu,
+  #nav-footer {
+    display: none !important;
+  }
+}

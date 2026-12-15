@@ -1,0 +1,59 @@
+# Scheme record in the shape of the apex scheme sidecar (id, name, category, mode). Palette values are copied verbatim from css/predefined/solo-soft-silk-elegance.css.
+id: solo-soft-silk-elegance
+name: "Soft Silk Elegance"
+category: elegant_whites_and_neutrals
+mode: light
+description: "Light content on white, a pale lime menu bar and a white footer."
+brand:
+  primary: "#e6eae0"
+  secondary: "#d5e0ee"
+  accent: "#463f25"
+  ink_light: "#2b3222"
+  ink_dark: "#2b3222"
+categories:
+  - elegant_whites_and_neutrals
+css: css/predefined/solo-soft-silk-elegance.css
+dependencies:
+  - solo/theme-scheme-shared
+  - solo/theme-scheme-region-rule
+  - solo/theme-scheme-region-paint-1
+  - solo/theme-scheme-region-paint-2
+  - solo/theme-scheme-region-paint-3
+thumbnail: images/schemes/solo-soft-silk-elegance.webp
+palette:
+  --sc-head-tx: "#455136"
+  --sc-link-tx: "#463f25"
+  --sc-link-hover-tx: "#796d41"
+  --sc-menu-bg: "#e6eae0"
+  --sc-menu-tx: "#2b3222"
+  --sc-menu-hover-tx: "#11140d"
+  --sc-menu-hover-bg: "#cdd6c1"
+  --sc-tab-hover-tx: "#11140d"
+  --sc-menu-open-tx: "#11140d"
+  --sc-menu-open-bg: "#cdd6c1"
+  --sc-button-bg: "#d5e0ee"
+  --sc-button-tx: "#325681"
+  --sc-button-hover-tx: "#030406"
+  --sc-button-hover-bg: "#c8d7ea"
+  --sc-main-container-bg: "linear-gradient(45deg, #eef1ea, #edf2f8)"
+  --sc-top-container-bg: "linear-gradient(45deg, #eef1ea, #edf2f8)"
+  --sc-fixed-search-block-bg: "linear-gradient(45deg, #eef1ea, #edf2f8)"
+  --sc-popup-login-block-inner-bg: "linear-gradient(45deg, #eef1ea, #edf2f8)"
+  --sc-bottom-container-bg: "linear-gradient(45deg, #eef1ea, #edf2f8)"
+  --sc-footer-container-bg: "linear-gradient(45deg, #eef1ea, #edf2f8)"
+  --sc-footer-menu-bg: "linear-gradient(45deg, #eef1ea, #edf2f8)"
+  --sc-copyright-bg: "linear-gradient(180deg, #f5f3ec, #eef1ea)"
+  --sc-social-fill: "#a8985c"
+  --sc-control-br: "#93854f"
+  --sc-fixed-search-block-shadow: "147, 133, 79"
+  --sc-social-box-shadow: "147, 166, 122"
+  --sc-region-rule-br: "var(--solo-white)"
+page:
+  --r-border: "#dde3d6"
+  --r-background: "#fffffe"
+  --r-text: "#2b3222"
+  --solo-accent-background: "linear-gradient(0deg, #edf2f8, #eef1ea)"
+  --solo-accent-background-image: "linear-gradient(0deg, #edf2f8, #eef1ea)"
+  --solo-accent-text: "#455136"
+  --r-menu-text-hover: "#11140d"
+  --r-menu-background-hover: "#cdd6c1"

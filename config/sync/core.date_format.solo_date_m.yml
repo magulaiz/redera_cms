@@ -1,0 +1,13 @@
+uuid: dd30da52-b759-43d5-b636-6681654eb183
+langcode: es
+status: true
+dependencies:
+  enforced:
+    theme:
+      - solo
+_core:
+  default_config_hash: sY7yYMtoPPaEx5wYN3_iaJQ78_b8XC0CIG79JQu8du0
+id: solo_date_m
+label: 'Solo Date Medium'
+locked: false
+pattern: 'D F d, o'

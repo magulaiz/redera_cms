@@ -1,0 +1,23 @@
+uuid: b6b8c0bf-a0ab-4c78-ba05-b923788a572a
+langcode: es
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.pb_display_border_radius
+    - paragraphs.paragraphs_type.image_bundle
+  module:
+    - options
+_core:
+  default_config_hash: PBpqR2jRJvW-Pp7-eWTi_YK_e6jJNYOkS-ka1yqbdFQ
+id: paragraph.image_bundle.pb_display_border_radius
+field_name: pb_display_border_radius
+entity_type: paragraph
+bundle: image_bundle
+label: 'Border Radius'
+description: 'Incorporate pre-set custom CSS classes.'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: list_string

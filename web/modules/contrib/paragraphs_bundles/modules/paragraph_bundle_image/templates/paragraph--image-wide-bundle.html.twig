@@ -1,0 +1,108 @@
+{#
+/**
+ * @file
+ * `image_wide_bundle` paragraph template (v2).
+ *
+ * v1 Twig audit (display field -> DOM target -> CSS source):
+ *
+ * | Field / vars              | DOM target                | v2 mechanism |
+ * |---------------------------|---------------------------|--------------|
+ * | pb_display_* (list)     | `.pb-image-wide__inner`   | entity field values |
+ * | pb_display_bg* / text*    | `.pb-image-wide__inner`   | dynamic CSS `--pb-*` |
+ * | pb_display_border_color*  | `.pb-image-wide__inner`   | dynamic CSS `--pb-br*` |
+ * | pb_display_link*          | `.pb-image-wide__inner`   | dynamic CSS `--pb-lk*` |
+ * | title + radius + padding  | `.pb-image__wrapper`      | `pb-u-dis-*` utilities |
+ *
+ * pb_content_title_position: `below` prints the title after
+ * `.pb-image__wrapper` (DOM order = visual order) and adds
+ * `pb-content__title--below` to it. Empty or `above` keeps the v2 output.
+ *
+ * Dynamic CSS selector: `#pb-image-wide-{id} > .pb-ui-inner`
+ * Scoping contract: L0 `pb-image-wide` on paragraph root.
+ *
+ * @see template_preprocess_paragraph()
+ * @see \Drupal\paragraphs_bundles\Hook\PbPreprocessHook
+ *
+ * @ingroup themeable
+ */
+#}
+
+{{ attach_library('paragraphs_bundles/paragraphs-bundles') }}
+{% if pb_dynamic_library %}{{ attach_library(pb_dynamic_library) }}{% endif %}
+
+{% set paragraph_id = pb_paragraph_id %}
+{% set classes_inner = ['pb-ui-inner', 'pb-image-wide__inner', 'pb-content__full']|merge(pb_display_classes)|join(' ') %}
+
+{% set classes = [
+  'paragraph',
+  'paragraphs-bundles',
+  'pb-image-wide',
+  'paragraph--type--' ~ paragraph.bundle|clean_class,
+  view_mode ? 'paragraph--view-mode--' ~ view_mode|clean_class,
+  not paragraph.isPublished() ? 'paragraph--unpublished',
+  'paragraph--id--' ~ paragraph.id.value,
+  paragraph_id,
+] %}
+
+{% set pb_link = content.pb_content_image_link.0['#url'] %}
+{% set pb_link_title = content.pb_content_image_link_title|render|striptags|trim %}
+{% set pb_padding = paragraph|pb_field_value('pb_display_padding')|pb_class %}
+{% set pb_radius = paragraph|pb_field_value('pb_display_border_radius')|pb_class %}
+{# An image always wins; without one, the SVG from the theme's pb-svg-icons folder (pb_svg, PbSvgHook). #}
+{% set pb_image = content.pb_content_image|render|trim ? content.pb_content_image : pb_svg %}
+{% set pb_title = content.pb_content_title|render|striptags|trim %}
+{% set pb_title_below = paragraph|pb_field_value('pb_content_title_position') == 'below' %}
+
+{% set pb_img_classes = [
+  'pb-image__wrapper',
+  pb_radius == '' ? '' : ' ' ~ pb_radius,
+  pb_title and not pb_title_below ? 'pb-u-dis-top-left-right' : '',
+  pb_padding ? 'pb-u-dis-radius' : '',
+] %}
+
+<div {{ attributes.addClass(classes).setAttribute('id', paragraph_id) }}>
+  <div class="{{ classes_inner }}">
+
+    {% if pb_title and not pb_title_below %}
+      {{ include('@paragraphs_bundles/pb-content-title.html.twig', {paragraph: paragraph, content: content}, false) }}
+    {% endif %}
+
+    {% if pb_link and pb_image %}
+      <a href="{{ pb_link }}" class="pb-ui-link"{% if pb_link_title %} title="{{ pb_link_title }}"{% endif %}>
+        <div class="{{ pb_img_classes|join(' ')|trim }}">{{ pb_image }}</div>
+      </a>
+    {% else %}
+      <div class="{{ pb_img_classes|join(' ')|trim }}">{{ pb_image }}</div>
+    {% endif %}
+
+    {% if pb_title and pb_title_below %}
+      {{ include('@paragraphs_bundles/pb-content-title.html.twig', {paragraph: paragraph, content: content, title_extra_classes: 'pb-content__title--below'}, false) }}
+    {% endif %}
+
+    {{ content|without(
+      'pb_content_title',
+      'pb_content_title_tag',
+      'pb_content_title_alignment',
+      'pb_content_title_position',
+      'pb_content_image',
+      'pb_content_image_link',
+      'pb_content_image_link_title',
+      'pb_display_bg',
+      'pb_display_bg_opacity',
+      'pb_display_bg_hover',
+      'pb_display_border_color',
+      'pb_display_border_hover',
+      'pb_display_text',
+      'pb_display_text_hover',
+      'pb_display_link',
+      'pb_display_link_hover',
+      'pb_display_border',
+      'pb_display_border_radius',
+      'pb_display_margin',
+      'pb_display_padding',
+      'pb_display_width',
+      'pb_display_shadow',
+    ) }}
+
+  </div>
+</div>

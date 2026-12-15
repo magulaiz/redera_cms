@@ -1,0 +1,23 @@
+uuid: f14deddc-55c5-4803-8b6b-22daa06aa237
+langcode: es
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.pb_display_margin
+    - paragraphs.paragraphs_type.card_text_section_bundle
+  module:
+    - options
+_core:
+  default_config_hash: bOaHc-JncR3gS4zTaPCft7Ll8f7_6DTMGdBtxFhW1ho
+id: paragraph.card_text_section_bundle.pb_display_margin
+field_name: pb_display_margin
+entity_type: paragraph
+bundle: card_text_section_bundle
+label: Margin
+description: 'Incorporate pre-set custom CSS classes.'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: list_string

@@ -1,0 +1,23 @@
+uuid: c807d15e-b063-48d8-ac79-81e34c7461fb
+langcode: es
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.pb_display_width
+    - paragraphs.paragraphs_type.card_two_columns_bundle
+  module:
+    - options
+_core:
+  default_config_hash: pTitOk4xOZJPLHi3nAMvuHmwFT-0UXaVNRyswmMtTqk
+id: paragraph.card_two_columns_bundle.pb_display_width
+field_name: pb_display_width
+entity_type: paragraph
+bundle: card_two_columns_bundle
+label: 'Max Width'
+description: 'Change the max width for the paragraph wrapper.'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: list_string

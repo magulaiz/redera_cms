@@ -1,0 +1,29 @@
+uuid: 65c0c70b-5a49-4eff-8672-c4583a3c1f7d
+langcode: es
+status: true
+dependencies:
+  module:
+    - options
+    - paragraphs
+_core:
+  default_config_hash: wjYkrotR6YcHrbE9hL_l6bW2wEks0JHRdwlCRl35FTs
+id: paragraph.pb_display_card_link_mode
+field_name: pb_display_card_link_mode
+entity_type: paragraph
+type: list_string
+settings:
+  allowed_values:
+    -
+      value: title
+      label: 'Link the title'
+    -
+      value: button
+      label: 'Button under the body'
+  allowed_values_function: ''
+module: options
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

@@ -1,0 +1,118 @@
+# Frontend base CSS — foundation tokens and always-loaded base styles.
+# Deliberately UN-LAYERED: a module can't know whether the host theme
+# uses @layer, and un-layered author CSS beats every layered rule, so
+# staying un-layered is the only way PB's editor-set values reliably win
+# under any theme. Sub-modules ship their per-bundle CSS the same way.
+# Per-paragraph dynamic CSS files are generated at runtime and exposed as
+# one-library-per-paragraph entries via hook_library_info_build
+# (PbLibraryHook).
+#
+# css_alter keeps foundation CSS at weight 100; per-paragraph dynamic
+# files use weight 1000 + CSS_AGGREGATE_THEME via PbCssAlterHook so
+# editor colours load after theme CSS.
+paragraphs-bundles:
+  css:
+    theme:
+      css/paragraphs-bundles-base.css: { weight: 100 }
+      css/paragraphs-bundles-custom.css: { weight: 100 }
+
+# Theme bridge — maps host `--r-*` region vars to paragraph `--pb-*`
+# defaults on `.paragraphs-bundles`. One library per theme family;
+# `PbLibraryInfoAlterHook` adds the matching entry as a dependency of
+# `paragraphs-bundles` at runtime.
+theme-bridge-apex:
+  css:
+    theme:
+      css/bridge/pb-theme-bridge-apex.css: { weight: 100 }
+
+theme-bridge-solo:
+  css:
+    theme:
+      css/bridge/pb-theme-bridge-solo.css: { weight: 100 }
+
+theme-bridge-w3css:
+  css:
+    theme:
+      css/bridge/pb-theme-bridge-w3css.css: { weight: 100 }
+
+theme-bridge-neutral:
+  css:
+    theme:
+      css/bridge/pb-theme-bridge-neutral.css: { weight: 100 }
+
+# Admin overlay — attached once per request by PbFieldWidgetHook when the
+# first PB color/opacity widget on a paragraph field is built.
+paragraphs-bundles-admin:
+  css:
+    theme:
+      css/paragraphs-bundles-admin.css: { }
+
+# Color-picker widget assets — attached by PbFieldWidgetHook.
+# Renders [swatch | hex text | x clear] per the APEX admin-color-picker
+# pattern. drupal.ajax / drupalSettings not needed by the new JS.
+color-picker:
+  css:
+    theme:
+      css/paragraphs-bundles-color-picker.css: { }
+  js:
+    js/paragraphs-bundles-color-picker.js: {}
+  dependencies:
+    - core/drupal
+    - core/once
+
+# Opacity-range widget assets — attached by PbFieldWidgetHook.
+opacity-range:
+  css:
+    theme:
+      css/paragraphs-bundles-opacity-range.css: { }
+  js:
+    js/paragraphs-bundles-opacity-range.js: {}
+  dependencies:
+    - core/drupal
+    - core/once
+
+# Paragraphs List — layout CSS (no colour, so the admin theme decides how it
+# looks), the Delete Selected confirm and the Columns control. Attached by
+# ParagraphsListForm. Behaviors rather than inline handlers, so it works under
+# a CSP that forbids inline scripts.
+paragraphs-list:
+  css:
+    layout:
+      css/paragraphs-bundles-paragraphs-list.css: {}
+  js:
+    js/paragraphs-bundles-paragraphs-list.js: {}
+  dependencies:
+    - core/drupal
+    - core/drupal.announce
+    - core/once
+
+# Rolling digits — any bundle whose number changes (the alert countdown, the 3D
+# carousel's slide index) marks it `data-pb-digits` and depends on this.
+rolling-digits:
+  css:
+    theme:
+      css/pb-rolling-digits.css: { }
+  js:
+    js/pb-rolling-digits.js: {}
+  dependencies:
+    - core/drupal
+    - core/once
+
+# SVG artwork printed by the pb_*_svg_* fields (PbSvgLibrary::build()).
+svg:
+  css:
+    component:
+      css/pb-svg.css: {}
+
+# The SVG picker widget (PbSvgPickerWidget): dropdown, search, theme rows.
+svg-picker:
+  css:
+    theme:
+      css/pb-svg-picker.css: {}
+  js:
+    js/pb-svg-picker.js: {}
+  dependencies:
+    - core/drupal
+    - core/drupalSettings
+    - core/once
+

@@ -1,0 +1,22 @@
+name: 'Paragraphs Bundles'
+type: module
+description: 'Provides ready-made paragraph types for building pages, with style settings that editors choose and that work under any theme.'
+core_version_requirement: ^11.3 || ^12
+lifecycle: stable
+package: 'Paragraphs Bundles'
+dependencies:
+  - drupal:field
+  - drupal:file
+  - drupal:filter
+  - drupal:link
+  - drupal:media
+  - drupal:options
+  - drupal:text
+  - entity_reference_revisions:entity_reference_revisions
+  - field_group:field_group
+  - paragraphs:paragraphs
+
+# Information added by Drupal.org packaging script on 2026-11-28
+version: '2.2.0'
+project: 'paragraphs_bundles'
+datestamp: 1795835404

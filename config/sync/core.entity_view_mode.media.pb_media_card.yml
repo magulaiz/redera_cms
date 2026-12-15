@@ -1,0 +1,13 @@
+uuid: a67c491d-d83e-4303-bf74-5e8e6f4dbf64
+langcode: es
+status: true
+dependencies:
+  module:
+    - media
+_core:
+  default_config_hash: 319Kxrj0QwdD8RzBA3ehCkOuHaXiCGvgVrVOz1vYaFc
+id: media.pb_media_card
+label: 'PB Media Card'
+description: null
+targetEntityType: media
+cache: true

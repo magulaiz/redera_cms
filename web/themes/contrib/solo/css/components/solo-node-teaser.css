@@ -1,0 +1,23 @@
+@layer solo.theme {
+  :where(.view .node--view-mode-teaser) .node__title {
+    margin-inline-start: 0;
+  }
+
+  :where(.view .node--view-mode-teaser .node__content) .field--name-field-image {
+    float: inline-start;
+    margin-block-start: var(--solo-px24);
+    margin-block-end: 0;
+    margin-inline-start: 0;
+    margin-inline-end: var(--solo-px16);
+  }
+
+  :where(.view) .node__header {
+    margin-block-end: 0;
+  }
+} /* end @layer solo.theme */
+
+/* unlayered: the !important declarations of @layer solo.theme above, moved unchanged. A layered !important
+   beats every unlayered one, so they stay unlayered and the site owner's typed !important keeps winning. */
+:where(.view) .node--view-mode-teaser .field--type-entity-reference .field__item:first-child a {
+  padding-inline-start: 0 !important;
+}

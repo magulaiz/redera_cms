@@ -1,0 +1,20 @@
+uuid: aa76d075-1d0c-4773-b377-6846ffb65d51
+langcode: es
+status: true
+dependencies:
+  theme:
+    - basecore
+_core:
+  default_config_hash: qyQALO7vQr_MykN8PxPKt7bKdr3xQytGuUswJqDY2jA
+id: basecore_local_actions
+theme: basecore
+region: content
+weight: -17
+provider: null
+plugin: local_actions_block
+settings:
+  id: local_actions_block
+  label: 'Acciones principales de administración'
+  label_display: '0'
+  provider: core
+visibility: {  }

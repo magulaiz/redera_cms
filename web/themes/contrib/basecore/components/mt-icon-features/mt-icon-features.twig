@@ -1,0 +1,41 @@
+{#
+/**
+ * @file
+ * Template for the mt-icon-features component.
+ */
+#}
+
+{%
+  set classes = [
+    'region--default-background mt-style-custom-all p-4 mt-canvas-icon-features',
+    mt_extra_classes,
+	mt_tile_size,
+  ]
+%}
+<div{{attributes.addClass(classes)}}>
+	<div class="feature__icon ">
+		{% if mt_icon_name %}
+			<i class="{{ mt_icon_name }}"></i>
+		{% endif %}
+	</div>
+	{% if mt_title %}
+		<h4 class="feature__title">
+			{% if mt_url %}
+				<a href="{{ mt_url }}">{{ mt_title }}</a>
+			{% else %}
+				{{ mt_title }}
+			{% endif %}
+		</h4>
+	{% endif %}
+	{% if mt_body %}
+		<p>{{ mt_body }}</p>
+	{% endif %}
+	{% if mt_url and mt_link_text %}
+    <div class="feature__link">
+      <a class="mt-link-stylable mb-0" href="{{ mt_url }}">
+        {{ mt_link_text }}
+      </a>
+    </div>
+	{% endif %}
+
+</div>

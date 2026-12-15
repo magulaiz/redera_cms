@@ -1,0 +1,22 @@
+uuid: dda4d01e-732b-4c9a-a084-c33fdf5e3797
+langcode: es
+status: true
+dependencies:
+  module:
+    - system
+  theme:
+    - bootstrap_business
+_core:
+  default_config_hash: maPcb29lif4EihjY-bGntjJCJDQE_XY12ma9g842VzE
+id: bootstrap_business_content
+theme: bootstrap_business
+region: content
+weight: -14
+provider: null
+plugin: system_main_block
+settings:
+  id: system_main_block
+  label: 'Contenido principal de la página'
+  label_display: '0'
+  provider: system
+visibility: {  }

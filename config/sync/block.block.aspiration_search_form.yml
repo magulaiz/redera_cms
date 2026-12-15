@@ -1,0 +1,23 @@
+uuid: ad91ecc2-8359-438a-958a-99d93dedfe0d
+langcode: es
+status: true
+dependencies:
+  module:
+    - search
+  theme:
+    - aspiration
+_core:
+  default_config_hash: VgpNYZJ6SnIrHtgDnYrVUnYdhXwwetpy3f-NQRlTwtY
+id: aspiration_search_form
+theme: aspiration
+region: search_box
+weight: -6
+provider: null
+plugin: search_form_block
+settings:
+  id: search_form_block
+  label: 'Formulario de búsqueda'
+  label_display: '0'
+  provider: search
+  page_id: null
+visibility: {  }

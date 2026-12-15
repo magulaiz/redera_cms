@@ -1,0 +1,21 @@
+uuid: 333d82d2-57d2-48a6-ba4c-491ffad90733
+langcode: es
+status: true
+dependencies:
+  module:
+    - paragraphs
+    - paragraphs_bundles
+_core:
+  default_config_hash: reQ9YX0u44I3rCWLNOBwKHsZRGGxU2f2ED8slCI-BVY
+id: paragraph.pb_display_bg
+field_name: pb_display_bg
+entity_type: paragraph
+type: paragraphs_bundles_rgb
+settings: {  }
+module: paragraphs_bundles
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

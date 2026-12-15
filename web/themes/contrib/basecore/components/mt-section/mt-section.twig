@@ -1,0 +1,90 @@
+{# Define the break point bp #}
+{% set bp = mt_layout_breakpoint %}
+
+{% set row_classes = [
+  'row',
+  mt_gutter_size,
+] %}
+{% set border_classes = [
+  border_color ? 'border', border_color,
+  border_radius ? 'border', border_radius,
+]%}
+
+{# Define column classes based on the chosen layout #}
+{% set layout_map = {
+  'one-col': ['col-' ~ bp ~ '-12'],
+  'two-col-6-6': ['col-' ~ bp ~ '-6', 'col-' ~ bp ~ '-6'],
+  'two-col-4-8': ['col-' ~ bp ~ '-4', 'col-' ~ bp ~ '-8'],
+  'two-col-8-4': ['col-' ~ bp ~ '-8', 'col-' ~ bp ~ '-4'],
+  'two-col-9-3': ['col-' ~ bp ~ '-9', 'col-' ~ bp ~ '-3'],
+  'two-col-3-9': ['col-' ~ bp ~ '-3', 'col-' ~ bp ~ '-9'],
+  'three-col-4-4-4': ['col-' ~ bp ~ '-4', 'col-' ~ bp ~ '-4', 'col-' ~ bp ~ '-4'],
+  'three-col-6-3-3': ['col-' ~ bp ~ '-6', 'col-' ~ bp ~ '-3', 'col-' ~ bp ~ '-3'],
+  'three-col-3-6-3': ['col-' ~ bp ~ '-3', 'col-' ~ bp ~ '-6', 'col-' ~ bp ~ '-3'],
+  'three-col-2-8-2': ['col-' ~ bp ~ '-2', 'col-' ~ bp ~ '-8', 'col-' ~ bp ~ '-2'],
+  'three-col-3-3-6': ['col-' ~ bp ~ '-3', 'col-' ~ bp ~ '-3', 'col-' ~ bp ~ '-6'],
+  'four-col-3-3-3-3': ['col-' ~ bp ~ '-3', 'col-' ~ bp ~ '-3', 'col-' ~ bp ~ '-3', 'col-' ~ bp ~ '-3']
+} %}
+
+{% set col1_mb_order = mt_col1_order ? 'order-' ~ mt_col1_order ~ ' order-' ~ bp ~ '-1' : '' %}
+{% set col2_mb_order = mt_col2_order ? 'order-' ~ mt_col2_order ~ ' order-' ~ bp ~ '-2' : '' %}
+{% set col3_mb_order = mt_col3_order ? 'order-' ~ mt_col3_order ~ ' order-' ~ bp ~ '-3' : '' %}
+{% set col4_mb_order = mt_col4_order ? 'order-' ~ mt_col4_order ~ ' order-' ~ bp ~ '-4' : '' %}
+
+{% set current_classes = layout_map[mt_layout] %}
+{% set tablet_classes = tablet_layout_map[mt_tablet_layout] %}
+
+<section {{attributes.addClass('mt-section', mt_bg_color, mt_padding_y, mt_margin_y, border_classes, mt_extra_classes)}}>
+
+	<div class="{{ mt_container_type }}">
+		<div {{ create_attribute().addClass(row_classes)}}>
+
+			{# One Column #}
+            {% if mt_layout == 'one-col' %}
+			<div class="{{ current_classes[0] }}">
+				{{ col_1 }}
+			</div>
+            {% endif %}
+
+			{# 2 Columns #}
+			{% if mt_layout starts with 'two-col' %}
+				<div class="{{ current_classes[0] }} {{ tablet_classes[0] }} {{ col1_mb_order }}">
+					{{ col_1 }}
+				</div>
+                <div class="{{ current_classes[1] }} {{ tablet_classes[1] }} {{ col2_mb_order }}">
+					{{ col_2 }}
+				</div>
+			{% endif %}
+
+			{# 3 Columns  #}
+			{% if mt_layout starts with 'three-col' %}
+				<div class="{{ current_classes[0] }} {{ col1_mb_order }}">
+					{{ col_1 }}
+				</div>
+                <div class="{{ current_classes[1] }} {{ col2_mb_order }}">
+					{{ col_2 }}
+				</div>
+                <div class="{{ current_classes[2] }} {{ col3_mb_order }}">
+					{{ col_3 }}
+				</div>
+			{% endif %}
+
+			{# 4 Columns  #}
+			{% if mt_layout == 'four-col-3-3-3-3' %}
+				<div class="{{ current_classes[0] }} {{ col1_mb_order }}">
+					{{ col_1 }}
+				</div>
+                <div class="{{ current_classes[1] }} {{ col2_mb_order }}">
+					{{ col_2 }}
+				</div>
+                <div class="{{ current_classes[2] }} {{ col3_mb_order }}">
+					{{ col_3 }}
+				</div>
+				<div class="{{ current_classes[3] }} {{ col4_mb_order }}">
+					{{ col_4 }}
+				</div>
+			{% endif %}
+
+		</div>
+	</div>
+</section>

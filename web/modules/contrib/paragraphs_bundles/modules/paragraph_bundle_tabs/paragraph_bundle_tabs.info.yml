@@ -1,0 +1,16 @@
+name: 'Paragraph Bundle Tabs'
+type: module
+description: 'Provides a tabs paragraph type with nested tab sections, a vertical or horizontal layout and icon tab labels.'
+core_version_requirement: ^11.3 || ^12
+package: 'Paragraphs Bundles'
+dependencies:
+  - drupal:options
+  - entity_reference_revisions:entity_reference_revisions
+  - field_group:field_group
+  - paragraphs:paragraphs
+  - paragraphs_bundles:paragraphs_bundles
+
+# Information added by Drupal.org packaging script on 2026-11-28
+version: '2.2.0'
+project: 'paragraphs_bundles'
+datestamp: 1795835404

@@ -1,0 +1,24 @@
+uuid: e9df6416-1c1b-481e-a9cf-fe298dd9ae89
+langcode: es
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.pb_content_body
+    - paragraphs.paragraphs_type.card_text_section_bundle
+  module:
+    - text
+_core:
+  default_config_hash: EgmovZ5A3waiFKjNNgQIvqdiaWXRC8lhon3aRzsi8cc
+id: paragraph.card_text_section_bundle.pb_content_body
+field_name: pb_content_body
+entity_type: paragraph
+bundle: card_text_section_bundle
+label: Cuerpo
+description: ''
+required: true
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  allowed_formats: {  }
+field_type: text_long

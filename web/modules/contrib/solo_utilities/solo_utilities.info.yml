@@ -1,0 +1,13 @@
+name: 'Solo Utilities'
+type: module
+description: 'Adds custom content widths, color scheme rules, block title controls, sub-theme generation and the Solo 1 to Solo 2 upgrade tools to the Solo theme. <a href="https://docs.flashwebcenter.com/solo-utilities">Documentation</a>, <a href="https://solo.flashwebcenter.com/solo/utilities">Live demo</a>'
+package: 'Solo'
+core_version_requirement: ^11.3 || ^12
+php: 8.3
+dependencies:
+  - drupal:node
+
+# Information added by Drupal.org packaging script on 2026-12-14
+version: '2.0.0'
+project: 'solo_utilities'
+datestamp: 1797212615

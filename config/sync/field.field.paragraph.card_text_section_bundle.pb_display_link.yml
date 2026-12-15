@@ -1,0 +1,23 @@
+uuid: 763c4dd7-702f-45aa-a73b-73211087a5b7
+langcode: es
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.pb_display_link
+    - paragraphs.paragraphs_type.card_text_section_bundle
+  module:
+    - paragraphs_bundles
+_core:
+  default_config_hash: xbS-3BBV5Yl40HZ9hn5aKTyX_buaftz1u7sQwbDnUrw
+id: paragraph.card_text_section_bundle.pb_display_link
+field_name: pb_display_link
+entity_type: paragraph
+bundle: card_text_section_bundle
+label: 'Link Color'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: paragraphs_bundles_rgb

@@ -1,0 +1,104 @@
+/**
+ * @file
+ * Paragraph Bundle Layout.
+ *
+ * Filename:     paragraph-bundle-layout.css
+ * Website:      https://www.flashwebcenter.com
+ * Developer:    Alaa Haddad https://www.alaahaddad.com
+ */
+.paragraphs-bundles.pb-layout .pb-two-columns,
+.paragraphs-bundles.pb-layout .pb-three-columns {
+  display: grid;
+  grid-auto-flow: row;
+  align-items: stretch;
+  gap: var(--pb-px16);
+}
+
+/* Collapsed tracks are 0fr but grid gap still applies between every track.
+ * With column-gap: 0, add a single gutter between adjacent visible columns
+ * using padding-inline-start on the second+ visible column (general sibling).
+ * Set on the grid by paragraph-bundle-layout.js: .pb-has-collapsed-col. */
+.paragraphs-bundles.pb-layout .pb-two-columns.pb-has-collapsed-col,
+.paragraphs-bundles.pb-layout .pb-three-columns.pb-has-collapsed-col {
+  column-gap: 0;
+}
+
+.paragraphs-bundles.pb-layout .pb-two-columns.pb-has-collapsed-col > [data-col]:not([data-collapsed]) ~ [data-col]:not([data-collapsed]),
+.paragraphs-bundles.pb-layout .pb-three-columns.pb-has-collapsed-col > [data-col]:not([data-collapsed]) ~ [data-col]:not([data-collapsed]) {
+  padding-inline-start: var(--pb-px16);
+}
+
+/* Grid modifiers from JS (see setGridColumns):
+ * .pb-has-collapsed-col - any column collapsed
+ * .pb-has-single-visible-col - expand mode, only one column visible
+ * .pb-has-two-visible-cols - three-column grid, exactly two columns visible */
+
+.paragraphs-bundles.pb-layout .pb-two-columns > *,
+.paragraphs-bundles.pb-layout .pb-three-columns > * {
+  min-inline-size: 0;
+}
+
+.paragraphs-bundles.pb-layout .pb-two-columns > div,
+.paragraphs-bundles.pb-layout .pb-three-columns > div,
+.paragraphs-bundles.pb-layout .pb-two-columns .paragraphs-bundles,
+.paragraphs-bundles.pb-layout .pb-three-columns .paragraphs-bundles {
+  display: flex;
+  flex-direction: column;
+  inline-size: 100%;
+  justify-content: start;
+}
+
+.paragraphs-bundles.pb-layout .pb-two-columns > div:not(.pb-has-multiple),
+.paragraphs-bundles.pb-layout .pb-three-columns > div:not(.pb-has-multiple),
+.paragraphs-bundles.pb-layout .pb-two-columns .paragraphs-bundles:not(.pb-has-multiple),
+.paragraphs-bundles.pb-layout .pb-three-columns .paragraphs-bundles:not(.pb-has-multiple),
+.paragraphs-bundles.pb-layout .pb-two-columns > div.pb-has-multiple > *:last-child,
+.paragraphs-bundles.pb-layout .pb-three-columns > div.pb-has-multiple > *:last-child,
+.paragraphs-bundles.pb-layout .pb-two-columns > div.pb-has-multiple .paragraphs-bundles:last-child,
+.paragraphs-bundles.pb-layout .pb-three-columns > div.pb-has-multiple .paragraphs-bundles:last-child {
+  flex-grow: 1;
+  block-size: 100%;
+}
+
+/* In a column holding several bundles, only the last one grows: earlier
+ * siblings keep their content height. Without this, the descendant rule above
+ * also grows them, which opens an empty band under a short first bundle. */
+.paragraphs-bundles.pb-layout .pb-two-columns > div.pb-has-multiple .pb-layout-col__content > .paragraphs-bundles:not(:last-child),
+.paragraphs-bundles.pb-layout .pb-three-columns > div.pb-has-multiple .pb-layout-col__content > .paragraphs-bundles:not(:last-child) {
+  flex-grow: 0;
+  block-size: auto;
+}
+
+/* Fill the column: content pane and last nested paragraph stretch to 100%.
+ * Earlier siblings (e.g. image + body) stay content-sized; only :last-child grows.
+ * Sticky columns keep align-self: start / block-size: auto in breakpoint CSS. */
+.paragraphs-bundles.pb-layout .pb-two-columns:not(.pb-layout-col__toolbar) > [data-col] > .pb-layout-col__content,
+.paragraphs-bundles.pb-layout .pb-three-columns:not(.pb-layout-col__toolbar) > [data-col] > .pb-layout-col__content {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+  block-size: 100%;
+  min-block-size: 0;
+}
+
+.paragraphs-bundles.pb-layout .pb-two-columns .pb-layout-col__content > .paragraphs-bundles:last-child,
+.paragraphs-bundles.pb-layout .pb-three-columns .pb-layout-col__content > .paragraphs-bundles:last-child,
+.paragraphs-bundles.pb-layout .pb-two-columns .pb-layout-col__content > .paragraphs-bundles:last-child > .pb-ui-inner,
+.paragraphs-bundles.pb-layout .pb-three-columns .pb-layout-col__content > .paragraphs-bundles:last-child > .pb-ui-inner,
+.paragraphs-bundles.pb-layout .pb-two-columns .pb-layout-col__content > .paragraphs-bundles:last-child > .pb-ui-inner > .pb-content__full,
+.paragraphs-bundles.pb-layout .pb-three-columns .pb-layout-col__content > .paragraphs-bundles:last-child > .pb-ui-inner > .pb-content__full {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+  block-size: 100%;
+  min-block-size: 0;
+}
+
+.paragraphs-bundles.pb-layout .pb-two-columns__inner,
+.paragraphs-bundles.pb-layout .pb-three-columns__inner {
+  overflow-anchor: none;
+}
+
+.paragraphs-bundles.pb-layout .pb-layout-col__toggle {
+  display: none;
+}

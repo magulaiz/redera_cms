@@ -1,0 +1,290 @@
+services:
+  # Logger channel.
+  logger.channel.paragraphs_bundles:
+    parent: logger.channel_base
+    arguments: ['paragraphs_bundles']
+
+  # ---------------------------------------------------------------------------
+  # Bundle slugger — converts paragraph type machine names into CSS-file-friendly
+  # slugs (e.g., simple_bundle → simple, 3d_carousel_bundle → 3d-carousel,
+  # card_two_columns_bundle → card-two-columns). Single-concern.
+  # ---------------------------------------------------------------------------
+  paragraphs_bundles.bundle_slugger:
+    class: Drupal\paragraphs_bundles\Service\Bundle\BundleSlugger
+
+  Drupal\paragraphs_bundles\Service\Bundle\BundleSluggerInterface:
+    alias: paragraphs_bundles.bundle_slugger
+
+  # ---------------------------------------------------------------------------
+  # CSS file manager — writes/reads/deletes per-paragraph CSS files in
+  # public://paragraphs_bundles/. Mirror of apex.css.file_manager. Single-concern.
+  # ---------------------------------------------------------------------------
+  paragraphs_bundles.css.file_manager:
+    class: Drupal\paragraphs_bundles\Service\Css\PbCssFileManager
+    arguments:
+      - '@file_system'
+      - '@file_url_generator'
+      - '@logger.channel.paragraphs_bundles'
+
+  Drupal\paragraphs_bundles\Service\Css\PbCssFileManagerInterface:
+    alias: paragraphs_bundles.css.file_manager
+
+  # ---------------------------------------------------------------------------
+  # Colour normalizer — hex/rgb triplet and rgba overlay for dynamic CSS.
+  # ---------------------------------------------------------------------------
+  paragraphs_bundles.css.color_normalizer:
+    class: Drupal\paragraphs_bundles\Service\Css\PbColorNormalizer
+
+  Drupal\paragraphs_bundles\Service\Css\PbColorNormalizerInterface:
+    alias: paragraphs_bundles.css.color_normalizer
+
+  # ---------------------------------------------------------------------------
+  # User-var builder — non-colour editor field values as --pb-* declarations.
+  # ---------------------------------------------------------------------------
+  paragraphs_bundles.css.user_var_builder:
+    class: Drupal\paragraphs_bundles\Service\Css\PbDynamicUserVarBuilder
+    arguments:
+      - '@paragraphs_bundles.css.color_normalizer'
+      - '@paragraphs_bundles.image_field_url_resolver'
+
+  Drupal\paragraphs_bundles\Service\Css\PbDynamicUserVarBuilderInterface:
+    alias: paragraphs_bundles.css.user_var_builder
+
+  # ---------------------------------------------------------------------------
+  # Image field URL resolver — entity file/media → absolute URL.
+  # ---------------------------------------------------------------------------
+  paragraphs_bundles.image_field_url_resolver:
+    class: Drupal\paragraphs_bundles\Service\Field\PbImageFieldUrlResolver
+    arguments:
+      - '@file_url_generator'
+      - '@paragraphs_bundles.picture_binder'
+      - '@entity_type.manager'
+
+  Drupal\paragraphs_bundles\Service\Field\PbImageFieldUrlResolverInterface:
+    alias: paragraphs_bundles.image_field_url_resolver
+
+  # ---------------------------------------------------------------------------
+  # Dynamic CSS builder — collects display-field values from a paragraph entity,
+  # builds the CSS string scoped to the paragraph's element ID. Pure logic, no I/O.
+  # ---------------------------------------------------------------------------
+  paragraphs_bundles.css.dynamic_builder:
+    class: Drupal\paragraphs_bundles\Service\Css\PbDynamicCssBuilder
+    arguments:
+      - '@paragraphs_bundles.bundle_slugger'
+      - '@paragraphs_bundles.css.color_normalizer'
+      - '@paragraphs_bundles.css.user_var_builder'
+
+  Drupal\paragraphs_bundles\Service\Css\PbDynamicCssBuilderInterface:
+    alias: paragraphs_bundles.css.dynamic_builder
+
+  # ---------------------------------------------------------------------------
+  # Dynamic library registrar — generates a library entry per paragraph in
+  # hook_library_info_build, keyed by `dynamic--{slug}-{id}`.
+  # ---------------------------------------------------------------------------
+  paragraphs_bundles.css.library_registrar:
+    class: Drupal\paragraphs_bundles\Service\Css\PbDynamicLibraryRegistrar
+    arguments:
+      - '@paragraphs_bundles.css.file_manager'
+
+  Drupal\paragraphs_bundles\Service\Css\PbDynamicLibraryRegistrarInterface:
+    alias: paragraphs_bundles.css.library_registrar
+
+  # ---------------------------------------------------------------------------
+  # Theme bridge — resolves solo / apex / neutral library from active theme.
+  # ---------------------------------------------------------------------------
+  paragraphs_bundles.theme_bridge:
+    class: Drupal\paragraphs_bundles\Service\Theme\PbThemeBridgeService
+    arguments:
+      - '@theme.manager'
+
+  Drupal\paragraphs_bundles\Service\Theme\PbThemeBridgeServiceInterface:
+    alias: paragraphs_bundles.theme_bridge
+
+  # ---------------------------------------------------------------------------
+  # Form display verifier — Display tab / link color placement checks.
+  # ---------------------------------------------------------------------------
+  paragraphs_bundles.form_display_verifier:
+    class: Drupal\paragraphs_bundles\Service\Form\PbFormDisplayVerifier
+
+  Drupal\paragraphs_bundles\Service\Form\PbFormDisplayVerifierInterface:
+    alias: paragraphs_bundles.form_display_verifier
+
+  paragraphs_bundles.view_display_verifier:
+    class: Drupal\paragraphs_bundles\Service\Form\PbViewDisplayVerifier
+
+  Drupal\paragraphs_bundles\Service\Form\PbViewDisplayVerifierInterface:
+    alias: paragraphs_bundles.view_display_verifier
+
+  # ---------------------------------------------------------------------------
+  # Display class resolver — the single authority on "stored display value →
+  # CSS class", and on which display fields land on a bundle's inner wrapper.
+  # Used by the `pb_class` Twig filter and by PbPreprocessHook.
+  # ---------------------------------------------------------------------------
+  paragraphs_bundles.display_class_resolver:
+    class: Drupal\paragraphs_bundles\Service\Display\PbDisplayClassResolver
+
+  Drupal\paragraphs_bundles\Service\Display\PbDisplayClassResolverInterface:
+    alias: paragraphs_bundles.display_class_resolver
+
+  # ---------------------------------------------------------------------------
+  # Theme class migrator — rewrites v1 class names and ids in a theme's CSS,
+  # Twig and JS to the v2 BEM names. Used by `drush pb:migrate-theme` only;
+  # there is deliberately no web UI.
+  # ---------------------------------------------------------------------------
+  paragraphs_bundles.theme_class_migrator:
+    class: Drupal\paragraphs_bundles\Migration\PbThemeClassMigrator
+
+  Drupal\paragraphs_bundles\Migration\PbThemeClassMigrator:
+    alias: paragraphs_bundles.theme_class_migrator
+
+  # ---------------------------------------------------------------------------
+  # README help renderer — the single hook_help() implementation shared by this
+  # module and all 26 bundle sub-modules. Their hook classes inject this and
+  # pass their own module name; nothing else may duplicate the logic.
+  # ---------------------------------------------------------------------------
+  paragraphs_bundles.readme_help_renderer:
+    class: Drupal\paragraphs_bundles\Service\Help\PbReadmeHelpRenderer
+    arguments:
+      - '@extension.list.module'
+      - '@module_handler'
+      - '@plugin.manager.filter'
+      - '@config.factory'
+
+  Drupal\paragraphs_bundles\Service\Help\PbReadmeHelpRendererInterface:
+    alias: paragraphs_bundles.readme_help_renderer
+
+  # ---------------------------------------------------------------------------
+  # OOP Hook classes — Drupal 11.1+ pattern. FQCN as service ID is required so
+  # the OOP-hooks dispatcher (ClassResolver) can resolve them.
+  # ---------------------------------------------------------------------------
+  Drupal\paragraphs_bundles\Hook\PbHelpHook:
+    arguments:
+      - '@paragraphs_bundles.readme_help_renderer'
+
+  Drupal\paragraphs_bundles\Hook\PbThemeHook:
+    autowire: true
+
+  Drupal\paragraphs_bundles\Hook\PbPreprocessHook:
+    arguments:
+      - '@paragraphs_bundles.bundle_slugger'
+      - '@paragraphs_bundles.css.file_manager'
+      - '@paragraphs_bundles.css.dynamic_builder'
+      - '@module_handler'
+      - '@logger.channel.paragraphs_bundles'
+      - '@paragraphs_bundles.display_class_resolver'
+      - '@cache.default'
+      - '@Drupal\paragraphs_bundles\Hook\PbSvgHook'
+
+  Drupal\paragraphs_bundles\Hook\PbFieldWidgetHook:
+    autowire: true
+
+  # SVG artwork from the theme's images/pb-svg-icons folder (pb_*_svg_* fields).
+  Drupal\paragraphs_bundles\Hook\PbSvgHook:
+    arguments:
+      - '@paragraphs_bundles.svg_library'
+      - '@entity_field.manager'
+
+  Drupal\paragraphs_bundles\Hook\PbLibraryHook:
+    arguments:
+      - '@paragraphs_bundles.css.library_registrar'
+
+  Drupal\paragraphs_bundles\Hook\PbLibraryInfoAlterHook:
+    arguments:
+      - '@paragraphs_bundles.theme_bridge'
+
+  Drupal\paragraphs_bundles\Hook\PbCssAlterHook:
+    autowire: true
+
+  # Paragraphs List: back to the list after saving a paragraph from it.
+  Drupal\paragraphs_bundles\Hook\PbParagraphEditHook:
+    arguments:
+      - '@current_route_match'
+
+  # SVG artwork: theme-chain scan, cached list, resolve + clean + render.
+  paragraphs_bundles.svg_cleaner:
+    class: Drupal\paragraphs_bundles\Service\Svg\PbSvgCleaner
+  paragraphs_bundles.svg_library:
+    class: Drupal\paragraphs_bundles\Service\Svg\PbSvgLibrary
+    arguments:
+      - '@theme_handler'
+      - '@config.factory'
+      - '@cache.default'
+      - '@file_url_generator'
+      - '@paragraphs_bundles.svg_cleaner'
+      - '%app.root%'
+  Drupal\paragraphs_bundles\Service\Svg\PbSvgLibrary: '@paragraphs_bundles.svg_library'
+
+  # ---------------------------------------------------------------------------
+  # Paragraphs List index — derived table (pid -> root entity, depth, label).
+  # ---------------------------------------------------------------------------
+  paragraphs_bundles.list_indexer:
+    class: Drupal\paragraphs_bundles\Service\ListIndex\ListIndexer
+    arguments:
+      - '@database'
+      - '@entity_type.manager'
+      - '@entity_field.manager'
+      - '@theme.manager'
+      - '@theme.initialization'
+      - '@config.factory'
+      - '@logger.channel.paragraphs_bundles'
+
+  Drupal\paragraphs_bundles\Service\ListIndex\ListIndexerInterface:
+    alias: paragraphs_bundles.list_indexer
+
+  paragraphs_bundles.list_index_query:
+    class: Drupal\paragraphs_bundles\Service\ListIndex\ListIndexQuery
+    arguments:
+      - '@database'
+      - '@cache.default'
+
+  Drupal\paragraphs_bundles\Hook\PbListIndexHook:
+    arguments:
+      - '@paragraphs_bundles.list_indexer'
+      - '@queue'
+      - '@state'
+      - '@logger.channel.paragraphs_bundles'
+    tags:
+      # Queues a rebuild owed by a failed index write after the save's
+      # transaction has ended (see PbListIndexHook::destruct()).
+      - { name: needs_destruction }
+
+  # Attaches the CSS-classes validator to every bundle carrying that field.
+  Drupal\paragraphs_bundles\Hook\PbCssClassesFieldHook:
+    autowire: true
+
+  # ---------------------------------------------------------------------------
+  # Picture binder: a Pattern names the media view mode of the pictures in its
+  # section. Each Pattern module tags a provider that hands its `pictures` map.
+  # ---------------------------------------------------------------------------
+  paragraphs_bundles.picture_binder:
+    class: Drupal\paragraphs_bundles\Service\Picture\PbPictureBinder
+    arguments:
+      - '@entity_type.manager'
+      - '@entity_display.repository'
+    tags:
+      - { name: service_collector, tag: paragraphs_bundles.picture_map_provider, call: addProvider }
+
+  Drupal\paragraphs_bundles\Service\Picture\PbPictureBinderInterface:
+    alias: paragraphs_bundles.picture_binder
+
+  Drupal\paragraphs_bundles\Hook\PbPictureBindingHook:
+    arguments:
+      - '@paragraphs_bundles.picture_binder'
+
+  Drupal\paragraphs_bundles\Hook\PbEntityHook:
+    arguments:
+      - '@paragraphs_bundles.css.file_manager'
+      - '@paragraphs_bundles.css.dynamic_builder'
+      - '@paragraphs_bundles.bundle_slugger'
+
+  # ---------------------------------------------------------------------------
+  # Twig extension — `decode_entities` filter (legacy v1 contract).
+  # ---------------------------------------------------------------------------
+  paragraphs_bundles.twig_extension:
+    class: Drupal\paragraphs_bundles\Twig\PbTwigExtension
+    arguments:
+      - '@paragraphs_bundles.image_field_url_resolver'
+      - '@paragraphs_bundles.css.color_normalizer'
+      - '@paragraphs_bundles.display_class_resolver'
+    tags:
+      - { name: twig.extension }

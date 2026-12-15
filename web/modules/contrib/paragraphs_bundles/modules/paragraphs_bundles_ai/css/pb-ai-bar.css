@@ -1,0 +1,897 @@
+/**
+ * @file
+ * The assistant bar, on a page being viewed.
+ *
+ * Deliberately small and unopinionated: this sits on somebody else's theme,
+ * so it claims the bottom of the viewport and nothing else. No resets beyond
+ * the toggle, no typography, no colours past what it needs to stay readable on
+ * either a light or a dark page.
+ *
+ * IT HIDES BY SLIDING DOWN, and the toggle sits ABOVE the bar rather than
+ * inside it — `bottom: 100%` on an absolutely positioned child. That single
+ * choice is why hiding needs no measurement anywhere: translating the bar down
+ * by its own height puts it entirely off screen and leaves the toggle resting
+ * on the bottom edge, still clickable. A toggle inside the bar would have
+ * needed the bar's height minus its own, in JS, recomputed on every resize.
+ */
+
+.pb-ai {
+  position: fixed;
+  z-index: 501; /* Above Drupal's toolbar tray shadow, below its dialogs. */
+  right: 0;
+  bottom: 0;
+  left: 0;
+  padding: 0.75rem clamp(0.75rem, 4vw, 2rem);
+  padding-bottom: calc(0.75rem + env(safe-area-inset-bottom, 0px));
+  transition: transform 300ms ease;
+  color: #eef2ec;
+  background: #15191a;
+  box-shadow: 0 -2px 12px rgb(0, 0, 0, 0.25);
+}
+
+/* NO `overflow` DECLARATION HERE, deliberately. The toggle is positioned above
+   this element's top edge, so any overflow value other than `visible` would
+   clip the one control that brings the bar back. */
+
+.pb-ai--hidden {
+  transform: translateY(100%);
+}
+
+/**
+ * The bar's own layout.
+ *
+ * Two rows, both defined here rather than left to whatever the theme does with
+ * loose form items: the choices go across the top, the prompt and the buttons
+ * across the bottom. Every width is set in this file, so the bar looks the same
+ * on any theme it lands on.
+ */
+.pb-ai-bar {
+  max-width: 72rem;
+  margin: 0 auto;
+}
+
+.pb-ai-bar__intro {
+  margin: 0 0 0.5rem;
+  color: #a8b3ad;
+  font-size: 0.8rem;
+  line-height: 1.4;
+}
+
+.pb-ai-bar__intro p {
+  margin: 0;
+}
+
+/* A section source's note: one quiet line under the main sentence. */
+.pb-ai-bar__intro .pb-ai-bar__note {
+  margin-block-start: 0.15rem;
+  font-size: 0.72rem;
+  font-style: italic;
+}
+
+/**
+ * Two rows, across the full width of the bar: the choices along the top, the
+ * prompt and its buttons underneath.
+ *
+ * ONE DEFINITION, and that is not a style preference. A second
+ * `.pb-ai-bar__row` block lived further down this file for about four minutes
+ * on 2026-09-17, until the duplicate-selector contract test refused it — the
+ * same defect as the two `.pb-ai-note` blocks that put the id tooltip a whole
+ * tooltip-height off, caught this time by a parser rather than by somebody
+ * looking at the screen.
+ */
+.pb-ai-bar__row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: flex-end;
+}
+
+.pb-ai-bar__row + .pb-ai-bar__row {
+  margin-top: 0.6rem;
+}
+
+/* The choices row: each control takes an equal share, none goes narrower than
+   is readable, and the count is deliberately small. */
+.pb-ai-bar__row--choices > .form-item {
+  flex: 1 1 14rem;
+  min-width: 10rem;
+}
+
+.pb-ai-bar__row--choices > .pb-ai-bar__count {
+  flex: 0 0 7rem;
+  min-width: 0;
+}
+
+/* The prompt row: the box takes everything the buttons do not. */
+.pb-ai-bar__row--prompt > .form-item {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.pb-ai-bar .form-item {
+  margin: 0;
+}
+
+.pb-ai-bar label {
+  display: block;
+  margin-bottom: 0.2rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #a8b3ad;
+  font-size: 0.78rem;
+}
+
+.pb-ai-bar select,
+.pb-ai-bar textarea,
+.pb-ai-bar input[type="number"] {
+  padding: 0.4rem 0.5rem;
+  color: inherit;
+  border: 1px solid #3b4541;
+  border-radius: 4px;
+  background: #1e2422;
+  font: inherit;
+}
+
+.pb-ai-bar select,
+.pb-ai-bar textarea {
+  width: 100%;
+}
+
+.pb-ai-bar textarea {
+  min-height: 2.6rem;
+  resize: vertical;
+}
+
+.pb-ai-bar input[type="number"] {
+  width: 100%;
+}
+
+.pb-ai-bar .form-actions {
+  display: flex;
+  flex: 0 0 auto;
+  margin: 0;
+  gap: 0.5rem;
+}
+
+.pb-ai-bar__status {
+  flex-basis: 100%;
+}
+
+.pb-ai-bar__status:empty {
+  display: none;
+}
+
+/* The bar wraps to two rows on a phone rather than scrolling sideways. */
+@media (max-width: 40rem) {
+  .pb-ai-bar textarea {
+    min-width: 100%;
+  }
+}
+
+/**
+ * The floating layer.
+ *
+ * One fixed layer for the whole page, so nothing is ever added inside a
+ * section: giving a section a positioning context would move the absolutely
+ * positioned children that image overlay, image background and the flip box
+ * place inside themselves.
+ */
+.pb-ai-layer {
+  position: fixed;
+  z-index: 500;
+  inset: 0;
+  pointer-events: none;
+}
+
+/**
+ * The id tooltip, and why every property is spelled out.
+ *
+ * `all: initial` first, then only what this needs. These elements are injected
+ * into somebody else's page, and a theme that styles `span`, sets a global
+ * `font`, or inherits a colour would otherwise reach them. Resetting first
+ * means no theme can touch this, and nothing here depends on what the page
+ * happens to set.
+ */
+.pb-ai-note {
+  all: initial;
+  position: fixed;
+  z-index: 1;
+  padding: 0.2rem 0.45rem;
+  transition:
+    opacity 120ms ease,
+    transform 120ms ease;
+  /* Starts 6px high and slides DOWN onto the section's top-left corner. The
+     script positions this element; nothing else may add a transform to it.
+     A SECOND `.pb-ai-note` BLOCK ONCE SAT LOWER IN THIS FILE carrying
+     `translateY(calc(-100% - 6px))`, and it won on the cascade: every tooltip
+     was lifted by its own full height on top of the position the script had
+     already set, which is exactly the "too far from the top" this fixes. */
+  transform: translateY(-6px);
+  white-space: nowrap;
+  letter-spacing: 0.02em;
+  opacity: 0;
+  color: #f4f7f3;
+  border-radius: 4px;
+  background: #15191a;
+  box-shadow: 0 2px 8px rgb(0, 0, 0, 0.3);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+/* No arrow: the tooltip sits ON the section's corner, so there is nothing for
+   it to point at. */
+
+.pb-ai-note:not([hidden]) {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+/**
+ * The section the person picked in the Edit dropdown.
+ *
+ * Drawn OVER the section from the floating layer, never as a border on the
+ * section itself: a border there would move the page, and inside image
+ * overlay, image background and the flip box it would move their contents too.
+ */
+.pb-ai-highlight {
+  all: initial;
+  position: fixed;
+  z-index: 0;
+  /* REQUIRED, because `all: initial` resets box-sizing to content-box. The
+     script sizes this from the section's own rectangle, so without this the
+     2px border is added on top and the outline sits 4px too big on both
+     axes — visibly off against a section edge. */
+  box-sizing: border-box;
+  pointer-events: none;
+  border: 2px dashed #2f6fed;
+  border-radius: 3px;
+  background: rgb(47, 111, 237, 0.06);
+  font-family:
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    Roboto,
+    sans-serif;
+}
+
+/* The badge sits ON the section too, same corner, same reasoning as the
+   tooltip. It carried `translateY(-100%)` while the tooltip was anchored
+   above; both are placed by the script now, so neither translates. */
+.pb-ai-mark {
+  position: fixed;
+  display: flex;
+  gap: 0.35rem;
+  align-items: center;
+}
+
+.pb-ai-undo {
+  padding: 0.12rem 0.5rem;
+  text-decoration: underline;
+  pointer-events: auto;
+  color: #eef2ec;
+  border-radius: 999px;
+  background: rgb(21, 25, 26, 0.92);
+  font-size: 0.7rem;
+}
+
+.pb-ai-badge {
+  padding: 0.12rem 0.5rem;
+  cursor: pointer;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  pointer-events: auto;
+  color: #fff;
+  border: 0;
+  border-radius: 999px;
+  background: #0e5e54;
+  font: inherit;
+  font-size: 0.7rem;
+  font-weight: 600;
+}
+
+/**
+ * THE TOGGLE, AND WHY EVERY PROPERTY IS SPELLED OUT.
+ *
+ * `all: initial` first, then only what this needs — the same treatment the id
+ * tooltip gets above, for the same reason and more of it. This is a <button>
+ * injected into somebody else's page, and nearly every theme styles `button`,
+ * so without the reset a theme owns its padding, its radius, its font and its
+ * background. Resetting first means it looks identical on every theme it lands
+ * on, which is the point.
+ *
+ * WHAT `all: initial` DOES NOT BEAT, said plainly rather than left to be
+ * discovered: a theme declaring `button { … !important }`. That still wins,
+ * because importance beats the cascade rather than losing to it. Nothing here
+ * is !important, because nothing has yet been measured competing with it — the
+ * same discipline the rest of this file keeps. If a real theme is ever found
+ * fighting this, add importance to the property it is losing, and name the
+ * theme in the comment.
+ *
+ * It sits ON the bar's top edge and travels WITH the bar, so hiding needs no
+ * second position to keep in step.
+ */
+.pb-ai-toggle {
+  all: initial;
+  position: absolute;
+  /* Centered on the bar's top border. The BAR owns the position, so the button
+     cannot drift out of step with it — there is no second place to keep
+     updated, and nothing to recompute on resize. */
+  bottom: 100%;
+  left: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* REQUIRED, because `all: initial` resets box-sizing to content-box — the
+     same trap documented on the highlight above. */
+  box-sizing: border-box;
+  /* A HALF CIRCLE. The height is exactly half the width and the top corners
+     are rounded by the full height, which resolves to a single 180° arc; the
+     bottom corners stay square so the flat edge sits flush on the border. */
+  width: 3.5rem;
+  height: 1.75rem;
+  cursor: pointer;
+  transform: translateX(-50%);
+  color: #f4f7f3;
+  border-radius: 1.75rem 1.75rem 0 0;
+  background: #0e5e54;
+  box-shadow: 0 -2px 8px rgb(0, 0, 0, 0.25);
+  font-family:
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    Roboto,
+    sans-serif;
+}
+
+.pb-ai-toggle:hover {
+  background: #12776a;
+}
+
+.pb-ai-toggle:focus-visible {
+  outline: 2px solid #f4f7f3;
+  outline-offset: 2px;
+}
+
+/**
+ * NO TEXT INSIDE, and that is what the shape costs: a half circle 28px tall
+ * holds an icon and nothing else.
+ *
+ * So the accessible name lives in `aria-label` and the state in
+ * `aria-expanded` — which means a screen reader is told more than a sighted
+ * person here, not less. Both are on the button in the template, where a
+ * translation can reach them.
+ */
+.pb-ai-toggle__icon {
+  all: initial;
+  display: flex;
+  color: inherit;
+  font-family: inherit;
+}
+
+.pb-ai-toggle__icon svg {
+  display: block;
+  width: 16px;
+  height: 16px;
+  fill: currentColor;
+}
+
+/**
+ * ROW ONE: the sentence, and the brief switch pinned to the right of it.
+ */
+.pb-ai-bar__row--intro {
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.pb-ai-bar__switch {
+  display: flex;
+  flex: 0 0 auto;
+  gap: 0.35rem;
+  align-items: center;
+  white-space: nowrap;
+}
+
+/* The label sits BESIDE the box on this one row, against the uppercase block
+   labels the select rows use. */
+.pb-ai-bar__switch label {
+  margin: 0;
+  letter-spacing: 0;
+  text-transform: none;
+  font-size: 0.75rem;
+}
+
+/**
+ * ROW FOUR: the buttons.
+ *
+ * ONE button sits left. TWO put the second on the right — `space-between` does
+ * both with no modifier class, so there is no state for the form to keep in
+ * step with the number of buttons it rendered.
+ */
+/* ROW FOUR: Add · Edit · Prompts · Best practices, in source order.
+   A PLAIN FLEX ROW AND NOTHING ELSE, which is the whole RTL story. Flexbox
+   lays a row out along the writing direction, so an RTL language reverses this
+   for free and needs no rule of its own. Measured 2026-09-20 on a test site:
+   setting dir="rtl" moved the first button from x=432 to x=1169 and every
+   element in the bar reported computed direction `rtl` — including the ones
+   carrying `all: initial`, which does NOT sever direction inheritance. No
+   `direction: inherit` is required anywhere here; adding it would be dead
+   weight on 28 rules. `justify-content: space-between` was removed with the
+   old one-left-one-right rule it served. */
+.pb-ai-bar__row--actions {
+  gap: 0.75rem;
+  align-items: center;
+}
+
+/* ONE ROW: Add · Edit · Prompts · Best practices side by side — the
+   maintainer, 2026-09-27. The theme reached in and broke it, measured on
+   a test site: Solo's `.form-type-checkbox { width: 100% }` put each switch on
+   its own full-width line, and `div.form-actions { justify-content: center }`
+   with automatic side margins pushed the two buttons 488px apart. Two classes
+   here, so these beat the theme's one-class and element-plus-class rules. */
+.pb-ai-bar .pb-ai-bar__row--actions {
+  justify-content: flex-start;
+}
+
+.pb-ai-bar__row--actions > .pb-ai-bar__switch {
+  width: auto;
+}
+
+.pb-ai-bar__row--actions > .form-submit {
+  margin: 0;
+}
+
+/* The buttons in the bar's own look, small and quiet: the theme's page buttons
+   are made for a page, not for a dark tool strip. Three classes, so a theme's
+   `.button` or `input.form-submit` rule does not win. The first (Add) is the
+   bar's green; the second (Edit) is an outline. White on #0e5e54 is 7.6:1. */
+.pb-ai-bar .pb-ai-bar__row--actions > .form-submit {
+  padding: 0.35rem 0.85rem;
+  cursor: pointer;
+  text-transform: none;
+  color: #f4f7f3;
+  border: 1px solid #0e5e54;
+  border-radius: 4px;
+  background: #0e5e54;
+  box-shadow: none;
+  font: inherit;
+  font-size: 0.85rem;
+  line-height: 1.4;
+}
+
+.pb-ai-bar .pb-ai-bar__row--actions > .form-submit:hover {
+  border-color: #12776a;
+  background: #12776a;
+}
+
+.pb-ai-bar .pb-ai-bar__row--actions > .form-submit ~ .form-submit {
+  border-color: #3b4541;
+  background: transparent;
+}
+
+.pb-ai-bar .pb-ai-bar__row--actions > .form-submit ~ .form-submit:hover {
+  border-color: #a8b3ad;
+  background: #1e2422;
+}
+
+.pb-ai-bar .pb-ai-bar__row--actions > .form-submit:focus-visible {
+  outline: 2px solid #f4f7f3;
+  outline-offset: 2px;
+}
+
+/**
+ * THE BEST-PRACTICE BRIEF.
+ *
+ * The bar arrives from the bottom; this arrives from the TOP, so with both open
+ * the page stays readable in the band between them. It is fixed to its own
+ * edge and never pushes the document.
+ *
+ * `all: initial` first, then only what this needs — the same treatment the
+ * toggle and the id tooltip get, for the same reason: this is injected into
+ * somebody else's page, and a theme that styles `div`, `h2`, `p` or `button`
+ * would otherwise reach inside it.
+ */
+.pb-ai-brief {
+  all: initial;
+  position: fixed;
+  z-index: 502;
+  top: 0;
+  right: 0;
+  left: 0;
+  display: flex;
+  justify-content: center;
+  padding: clamp(0.5rem, 2vw, 1rem);
+  padding-top: calc(clamp(0.5rem, 2vw, 1rem) + env(safe-area-inset-top, 0px));
+  transition: transform 300ms ease;
+  transform: translateY(-100%);
+  pointer-events: none;
+  font-family: inherit;
+}
+
+.pb-ai-brief--open {
+  transform: translateY(0);
+}
+
+.pb-ai-brief__card {
+  all: initial;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 72rem;
+  /* RAISED WHEN THE PRACTICES WENT INTO TWO COLUMNS. At 42vh/20rem a brief in
+     one narrow column scrolled; two columns roughly halve the height, and the
+     point of the change was that "the user will see all data and they will not
+     scroll". The BODY still scrolls as a safety net for the longest brief
+     (Carousel, 13 lines) and for a short viewport. */
+  max-height: min(62vh, 28rem);
+  padding: 0.85rem 1rem;
+  pointer-events: auto;
+  color: #14201d;
+  border: 1px solid #cfe0db;
+  border-left: 4px solid #0e5e54;
+  border-radius: 10px;
+  background: #f7fbfa;
+  box-shadow: 0 10px 30px rgb(12, 32, 28, 0.22);
+  font-family:
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    Roboto,
+    sans-serif;
+  font-size: 12px;
+  line-height: 1.55;
+}
+
+/* ROW ONE: category, name and what the section is for, on one line, with the
+   close button at the right end of that same line. There is no head bar any
+   more — the name used to live in one, and row one carries it now, so a head
+   would have shown it twice.
+
+   `align-items: flex-start` is what keeps the button in the top right when the
+   About text wraps to a second line. */
+.pb-ai-brief__meta {
+  all: initial;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 0.45rem;
+  font-family: inherit;
+  gap: 0.75rem;
+}
+
+/* SELECTED THROUGH __body, like everything else here that is a <p>:
+   `.pb-ai-brief__body p` is (0,1,1) and a bare `.pb-ai-brief__about` is
+   (0,1,0), so the bare class would lose and this would silently keep the
+   generic paragraph margin. */
+.pb-ai-brief__body .pb-ai-brief__about {
+  all: initial;
+  display: block;
+  flex: 1 1 auto;
+  margin: 0;
+  color: #14201d;
+  font-family: inherit;
+  font-size: 12px;
+  line-height: 1.55;
+}
+
+/* "Category:", "Name:", "About:" — the labels, not their values. */
+.pb-ai-brief__key {
+  all: initial;
+  color: #0e5e54;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+/* No padding: the separator carries a real space either side in the text
+   itself, so padding here would double the gap. */
+.pb-ai-brief__sep {
+  all: initial;
+  color: #8aa79e;
+  font-family: inherit;
+  font-size: 12px;
+}
+
+.pb-ai-brief__close {
+  all: initial;
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 1.5rem;
+  height: 1.5rem;
+  cursor: pointer;
+  color: #486258;
+  border-radius: 999px;
+  font-family: inherit;
+}
+
+.pb-ai-brief__close:hover {
+  color: #0e5e54;
+  background: #e2efec;
+}
+
+.pb-ai-brief__close:focus-visible {
+  outline: 2px solid #0e5e54;
+  outline-offset: 1px;
+}
+
+.pb-ai-brief__close svg {
+  display: block;
+  width: 14px;
+  height: 14px;
+  fill: currentColor;
+}
+
+.pb-ai-brief__body {
+  all: initial;
+  display: block;
+  overflow-y: auto;
+  color: #14201d;
+  font-family: inherit;
+  font-size: 12px;
+  line-height: 1.55;
+}
+
+/* One line per practice, the way the text is written. */
+.pb-ai-brief__body p {
+  all: initial;
+  display: block;
+  margin: 0 0 0.25rem;
+  color: inherit;
+  font-family: inherit;
+  font-size: 12px;
+  line-height: 1.55;
+}
+
+/* ROW TWO: the heading line. Through __body for the specificity reason above. */
+.pb-ai-brief__body .pb-ai-brief__heading {
+  all: initial;
+  display: block;
+  margin: 0 0 0.4rem;
+  color: #0e5e54;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.55;
+}
+
+/* ROW THREE: the practices, two across, so the card uses the width it already
+   has — about 60% of it sat empty while these were one narrow column. */
+.pb-ai-brief__list {
+  all: initial;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-family: inherit;
+  gap: 0 1.5rem;
+}
+
+/* `minmax(0, 1fr)` above, not `1fr`: a grid track's default minimum is
+   `auto`, so one long unbroken practice line would push its column wider than
+   half and knock the other one out of alignment. */
+.pb-ai-brief__list li {
+  all: initial;
+  display: block;
+  margin: 0 0 0.22rem;
+  padding-left: 0.85rem;
+  text-indent: -0.85rem;
+  color: #14201d;
+  font-family: inherit;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+/* The bullet is drawn, not inherited: `all: initial` strips the list marker
+   along with everything else, which is the price of not being reachable by the
+   host theme. The hanging indent keeps a wrapped line clear of it. */
+.pb-ai-brief__list li::before {
+  margin-right: 0.35rem;
+  content: "•";
+  color: #0e5e54;
+}
+
+/* ROW FOUR: the example prompts. A person gets a sentence to edit instead of an
+   empty box and a placeholder that only names fields. */
+.pb-ai-brief__prompts {
+  all: initial;
+  display: block;
+  margin-top: 0.6rem;
+  font-family: inherit;
+}
+
+/* THE VARIANT SWITCHES. Only built when a bundle has more than one example —
+   Slideshow reads differently as text, as images and as a hero, and showing
+   all three at once put 113px of the panel out of sight. Flex, so like the
+   grid below it the order follows the writing direction and RTL needs no rule
+   of its own. */
+.pb-ai-brief__variants {
+  all: initial;
+  display: flex;
+  flex-wrap: wrap;
+  margin-top: 0.5rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--pb-ai-rule, #d8e4e0);
+  font-family: inherit;
+  gap: 0.35rem;
+}
+
+.pb-ai-brief__variant {
+  all: initial;
+  box-sizing: border-box;
+  padding: 0.15rem 0.55rem;
+  cursor: pointer;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #486258;
+  border: 1px solid #cfe0db;
+  border-radius: 999px;
+  background: #eef4f2;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.6;
+}
+
+.pb-ai-brief__variant[aria-pressed="true"] {
+  color: #f2fbf8;
+  border-color: #0e5e54;
+  background: #0e5e54;
+}
+
+.pb-ai-brief__variant:focus-visible {
+  outline: 2px solid #0e5e54;
+  outline-offset: 2px;
+}
+
+.pb-ai-brief__prompt-holder {
+  all: initial;
+  display: block;
+  font-family: inherit;
+}
+
+/* The strip already draws the rule that separates the prompts from the
+   practices, so the block beneath it must not draw a second one. */
+.pb-ai-brief__variants + .pb-ai-brief__prompt-holder .pb-ai-brief__prompt {
+  margin-top: 0.35rem;
+  padding-top: 0;
+  border-top: 0;
+}
+
+/* TWO ROWS, NOT THREE. The name and the button share row one; the prompt sits
+   beneath them spanning both columns. Stacked as three blocks it left a whole
+   empty line beside the button — "the prompt layout also has lots of white
+   space". Grid rather than flex so the text can span, and like flex its
+   columns follow the writing direction, so RTL needs no rule. */
+.pb-ai-brief__prompt {
+  all: initial;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  margin-top: 0.5rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--pb-ai-rule, #d8e4e0);
+  font-family: inherit;
+  gap: 0.3rem 0.75rem;
+}
+
+/* SELECTED THROUGH __body, like every other <p> and <pre> in this card:
+   `.pb-ai-brief__body p` is (0,1,1) and a bare class is (0,1,0), so the bare
+   form loses and the styling silently never applies. */
+.pb-ai-brief__body .pb-ai-brief__prompt-name {
+  all: initial;
+  display: block;
+  grid-row: 1;
+  /* Row one, first column — the button takes the second. */
+  grid-column: 1;
+  margin: 0;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #0e5e54;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.pb-ai-brief__body .pb-ai-brief__prompt-text {
+  all: initial;
+  display: block;
+  grid-row: 2;
+  /* Row two, spanning both columns — under the name AND the button. The grid
+     gap supplies the spacing the old bottom margin used to. */
+  grid-column: 1 / -1;
+  margin: 0;
+  padding: 0.5rem 0.6rem;
+  /* The prompt is a paragraph a person will edit, not code: it wraps rather
+     than scrolling sideways inside a card that is already height-capped. */
+  white-space: pre-wrap;
+  color: #14201d;
+  border-radius: 6px;
+  background: #eef4f2;
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  font-size: 11px;
+  line-height: 1.55;
+  overflow-wrap: break-word;
+}
+
+.pb-ai-brief__use {
+  all: initial;
+  display: inline-block;
+  grid-row: 1;
+  /* Row one, second column — beside the name, not under the prompt. */
+  grid-column: 2;
+  justify-self: end;
+  padding: 0.25rem 0.6rem;
+  cursor: pointer;
+  color: #0e5e54;
+  border: 1px solid #0e5e54;
+  border-radius: 999px;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.6;
+}
+
+.pb-ai-brief__use:hover {
+  color: #f2fbf8;
+  background: #0e5e54;
+}
+
+.pb-ai-brief__use:focus-visible {
+  outline: 2px solid #0e5e54;
+  outline-offset: 2px;
+}
+
+/* SMALL SCREENS: one column, as asked. Below this width two columns leave
+   about twenty characters a line, which wraps every item into three rows and
+   is worse than the scrolling it was meant to prevent. */
+@media (max-width: 992px) {
+  .pb-ai-brief__list {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Phone. Row one keeps its shape — the close button must not drop under the
+   text, which is why __meta stays a flex ROW and never wraps — but the card
+   may use more of the screen, because one column is taller than two. */
+@media (max-width: 576px) {
+  .pb-ai-brief__card {
+    max-height: min(72vh, 30rem);
+    padding: 0.7rem 0.8rem;
+  }
+
+  .pb-ai-brief__meta {
+    gap: 0.5rem;
+  }
+}
+
+@media print {
+  .pb-ai,
+  .pb-ai-brief,
+  .pb-ai-toggle {
+    display: none;
+  }
+}
+
+/* Fade, but do not slide, for anyone who asked for less movement. The tooltip
+   now starts 6px above its resting place, so both states share one position
+   and only the opacity changes. The bar still hides — it simply arrives rather
+   than travels. */
+@media (prefers-reduced-motion: reduce) {
+  .pb-ai-note,
+  .pb-ai-note:not([hidden]) {
+    transition: opacity 120ms ease;
+    transform: translateY(0);
+  }
+
+  .pb-ai,
+  .pb-ai-brief {
+    transition: none;
+  }
+}

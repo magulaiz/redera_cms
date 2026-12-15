@@ -1,0 +1,25 @@
+uuid: f74b266b-52d6-41c3-84f3-bc035c40df50
+langcode: es
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.pb_content_link_secondary
+    - paragraphs.paragraphs_type.simple_bundle
+  module:
+    - link
+_core:
+  default_config_hash: EDGJ2Ax1ikNYfz8V5bzoe-n8wMSMfH7oD-Yo8fT2v3w
+id: paragraph.simple_bundle.pb_content_link_secondary
+field_name: pb_content_link_secondary
+entity_type: paragraph
+bundle: simple_bundle
+label: 'Second link'
+description: 'Optional second action, shown after the first link.'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  title: 1
+  link_type: 17
+field_type: link

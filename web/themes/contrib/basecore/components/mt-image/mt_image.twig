@@ -1,0 +1,62 @@
+{% set ratio_class = {
+  '2:1': 'ratio-21',
+  '16:9': 'ratio-16x9',
+  '4:3': 'ratio-4x3',
+  '1:1': 'ratio-1x1'
+}[mt_size|default('16:9')] %}
+
+{% set radius_class = {
+  'default': '',
+  'small': 'rounded-1',
+  'large': 'rounded-3',
+  'extra-large': 'rounded-4'
+}[mt_radius|default('default')] %}
+
+<figure class="mt-image-component mb-3 {{ mt_extra_classes }} ">
+
+  {# Link wrapper if URL exists #}
+  {% if mt_link_url %}
+    <a href="{{ mt_link_url }}" class="d-block text-decoration-none">
+  {% endif %}
+
+    <div class="ratio {{ ratio_class }} overflow-hidden {{ radius_class }}">
+      {% if mt_image_media.src %}
+		    {{ _self.render_canvas_image(mt_image_media) }}
+      {% endif %}
+
+    </div>
+
+  {% if mt_link_url %}
+    </a>
+  {% endif %}
+
+  {# Caption #}
+  {% if mt_caption %}
+    <figcaption class="mt-2 text-muted small">
+      {{ mt_caption }}
+    </figcaption>
+  {% endif %}
+
+</figure>
+
+{# Optional: Object-fit-cover ensures the image fills the ratio box without stretching #}
+<style>
+  .object-fit-cover {
+    object-fit: cover;
+    width: 100%;
+    height: 100%;
+  }
+  /* Custom ratio for 2:1 since Bootstrap 5 doesn't include it by default */
+  .ratio-21 {
+    --bs-aspect-ratio: 50%;
+  }
+</style>
+
+
+{% macro render_canvas_image(mt_image_media) %}
+  {% include 'canvas:image' with mt_image_media|merge({
+    loading: 'lazy',
+    class: 'object-fit-cover',
+    alt: mt_image_media.alt|default('')
+  }) %}
+{% endmacro %}

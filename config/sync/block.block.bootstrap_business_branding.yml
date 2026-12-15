@@ -1,0 +1,25 @@
+uuid: e89e9c55-9790-4569-a803-288ae368ca4e
+langcode: es
+status: true
+dependencies:
+  module:
+    - system
+  theme:
+    - bootstrap_business
+_core:
+  default_config_hash: hSjzwdNdgT4CwdHHo3fITtklldZlWLASD6EEUWf3t20
+id: bootstrap_business_branding
+theme: bootstrap_business
+region: header_top_first
+weight: -6
+provider: null
+plugin: system_branding_block
+settings:
+  id: system_branding_block
+  label: 'Marca del sitio'
+  label_display: '0'
+  provider: system
+  use_site_logo: true
+  use_site_name: true
+  use_site_slogan: true
+visibility: {  }

@@ -1,0 +1,30 @@
+@layer solo.base {
+  body {
+    font-style: normal;
+  }
+}
+
+/* roboto-regular - latin_latin-ext */
+@font-face {
+  font-family: Roboto;
+  src: url("../font-files/roboto/roboto-v51-latin_latin-ext-regular.woff2") format("woff2"); /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap; /* Check https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display for other options. */
+}
+/* roboto-italic - latin_latin-ext */
+@font-face {
+  font-family: Roboto;
+  src: url("../font-files/roboto/roboto-v51-latin_latin-ext-italic.woff2") format("woff2"); /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap; /* Check https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display for other options. */
+}
+/* roboto-700 - latin_latin-ext */
+@font-face {
+  font-family: Roboto;
+  src: url("../font-files/roboto/roboto-v51-latin_latin-ext-700.woff2") format("woff2"); /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap; /* Check https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display for other options. */
+}

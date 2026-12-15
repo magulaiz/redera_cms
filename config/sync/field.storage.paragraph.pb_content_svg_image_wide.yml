@@ -1,0 +1,23 @@
+uuid: c00b3f38-eed3-4b0c-86fe-2fa2a277264a
+langcode: es
+status: true
+dependencies:
+  module:
+    - options
+    - paragraphs
+_core:
+  default_config_hash: kDYFwx9xgwlbxu823l3w1V9GmYHVPJA56Gpd-niLI9s
+id: paragraph.pb_content_svg_image_wide
+field_name: pb_content_svg_image_wide
+entity_type: paragraph
+type: list_string
+settings:
+  allowed_values: {  }
+  allowed_values_function: 'Drupal\paragraphs_bundles\Service\Svg\PbSvgLibrary::allowedValues'
+module: options
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

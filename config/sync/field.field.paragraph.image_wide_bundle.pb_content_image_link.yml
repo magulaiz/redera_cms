@@ -1,0 +1,25 @@
+uuid: da2ef772-e7e7-4247-8828-cd327be6ae9c
+langcode: es
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.pb_content_image_link
+    - paragraphs.paragraphs_type.image_wide_bundle
+  module:
+    - link
+_core:
+  default_config_hash: OGJ7YpYFoTjFusKKBlSntOAmWHnK1DwFiQJb537YXQ0
+id: paragraph.image_wide_bundle.pb_content_image_link
+field_name: pb_content_image_link
+entity_type: paragraph
+bundle: image_wide_bundle
+label: 'Vínculo de imagen'
+description: 'Add a link to make the image clickable.'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  title: 0
+  link_type: 17
+field_type: link

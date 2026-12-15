@@ -1,0 +1,34 @@
+/**
+ * @file
+ * Material Symbols Rounded - bundled font and the class rules that use it.
+ *
+ * The .woff2 lives in ../fonts/ and ships with this module, so icons work on
+ * install with nothing to configure. 2.0.x-dev briefly removed the fonts and
+ * required each site to supply them; that silently turned every icon into its
+ * ligature name in plain text on upgrade, and was reverted before release.
+ *
+ * The font is Apache-2.0 - see ../fonts/LICENSE-Material-Symbols.txt.
+ */
+@font-face {
+  font-family: "Material Symbols Rounded";
+  src: url(../fonts/sykg-zNym6YjUruM-QrEh7-nyTnjDwKNJ_190FjzaqkNCeE.woff2) format("woff2");
+  font-weight: 100 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+body .material-symbols-rounded {
+  display: inline-block;
+  white-space: nowrap;
+  letter-spacing: normal;
+  text-transform: none;
+  word-wrap: normal;
+  direction: ltr;
+  font-family: "Material Symbols Rounded", sans-serif !important;
+  font-size: 24px;
+  font-weight: normal;
+  font-style: normal;
+  line-height: 1;
+  -webkit-font-feature-settings: "liga";
+  -webkit-font-smoothing: antialiased;
+}

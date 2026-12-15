@@ -1,0 +1,70 @@
+/**
+ * @file
+ * Paragraph Bundle Grid.
+ *
+ * Filename:     paragraph-bundle-grid.css
+ * Website:      https://www.flashwebcenter.com
+ * Developer:    Alaa Haddad https://www.alaahaddad.com.
+ */
+
+@media (min-width: 48rem) and (max-width: 61.99875rem) {
+  /* Default 3-column layout for most column classes */
+  .paragraphs-bundles.pb-grid .pb-grid__wrapper.col-12,
+  .paragraphs-bundles.pb-grid .pb-grid__wrapper.col-10,
+  .paragraphs-bundles.pb-grid .pb-grid__wrapper.col-8,
+  .paragraphs-bundles.pb-grid .pb-grid__wrapper.col-6,
+  .paragraphs-bundles.pb-grid .pb-grid__wrapper.col-4 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 62rem) {
+  .paragraphs-bundles.pb-grid .pb-grid__wrapper[class*="col-"] {
+    grid-template-columns: repeat(var(--pb-col-count), 1fr);
+  }
+
+  /* Example of how to set custom properties for each column count */
+  .paragraphs-bundles.pb-grid .pb-grid__wrapper.col-2 {
+    --pb-col-count: 2;
+  }
+
+  .paragraphs-bundles.pb-grid .pb-grid__wrapper.col-3 {
+    --pb-col-count: 3;
+  }
+
+  .paragraphs-bundles.pb-grid .pb-grid__wrapper.col-4 {
+    --pb-col-count: 4;
+  }
+
+  .paragraphs-bundles.pb-grid .pb-grid__wrapper.col-5 {
+    --pb-col-count: 5;
+  }
+
+  .paragraphs-bundles.pb-grid .pb-grid__wrapper.col-6 {
+    --pb-col-count: 6;
+  }
+
+  .paragraphs-bundles.pb-grid .pb-grid__wrapper.col-7 {
+    --pb-col-count: 7;
+  }
+
+  .paragraphs-bundles.pb-grid .pb-grid__wrapper.col-8 {
+    --pb-col-count: 8;
+  }
+
+  .paragraphs-bundles.pb-grid .pb-grid__wrapper.col-9 {
+    --pb-col-count: 9;
+  }
+
+  .paragraphs-bundles.pb-grid .pb-grid__wrapper.col-10 {
+    --pb-col-count: 10;
+  }
+
+  .paragraphs-bundles.pb-grid .pb-grid__wrapper.col-11 {
+    --pb-col-count: 11;
+  }
+
+  .paragraphs-bundles.pb-grid .pb-grid__wrapper.col-12 {
+    --pb-col-count: 12;
+  }
+}

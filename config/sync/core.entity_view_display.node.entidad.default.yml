@@ -3,27 +3,112 @@ langcode: es
 status: true
 dependencies:
   config:
+    - field.field.node.entidad.body
     - field.field.node.entidad.field_entidad_superior
+    - field.field.node.entidad.field_image
     - node.type.entidad
   module:
+    - layout_builder
+    - layout_discovery
     - user
+third_party_settings:
+  layout_builder:
+    enabled: true
+    allow_custom: false
+    sections:
+      -
+        layout_id: layout_twocol_section
+        layout_settings:
+          label: ''
+          context_mapping: {  }
+          column_widths: 50-50
+        components:
+          e37d5b48-4b89-4f26-aa3b-600ce61b53b3:
+            uuid: e37d5b48-4b89-4f26-aa3b-600ce61b53b3
+            region: first
+            configuration:
+              id: 'field_block:node:entidad:field_image'
+              label_display: '0'
+              context_mapping:
+                entity: layout_builder.entity
+              formatter:
+                type: image
+                label: hidden
+                settings:
+                  image_link: ''
+                  image_style: wide
+                  image_loading:
+                    attribute: eager
+                third_party_settings: {  }
+            weight: 0
+            additional: {  }
+          7c91ec2c-04b4-4748-b84b-11be261db738:
+            uuid: 7c91ec2c-04b4-4748-b84b-11be261db738
+            region: second
+            configuration:
+              id: 'field_block:node:entidad:body'
+              label_display: '0'
+              context_mapping:
+                entity: layout_builder.entity
+              formatter:
+                type: text_default
+                label: hidden
+                settings: {  }
+                third_party_settings: {  }
+            weight: 0
+            additional: {  }
+          6cff639d-7cfb-42ff-82d4-74507da01c1c:
+            uuid: 6cff639d-7cfb-42ff-82d4-74507da01c1c
+            region: second
+            configuration:
+              id: 'extra_field_block:node:entidad:entidades_entity_view_1'
+              label_display: '0'
+              context_mapping:
+                entity: layout_builder.entity
+            weight: 2
+            additional: {  }
+          3b6824ad-f213-47b3-b4e7-4663ef323dd3:
+            uuid: 3b6824ad-f213-47b3-b4e7-4663ef323dd3
+            region: second
+            configuration:
+              id: 'field_block:node:entidad:field_entidad_superior'
+              label_display: '0'
+              context_mapping:
+                entity: layout_builder.entity
+              formatter:
+                type: entity_reference_label
+                label: inline
+                settings:
+                  link: true
+                third_party_settings: {  }
+            weight: 1
+            additional: {  }
+        third_party_settings: {  }
+      -
+        layout_id: layout_onecol
+        layout_settings:
+          label: ''
+        components:
+          297d7571-d74d-4f7c-9c65-08f6717a6e82:
+            uuid: 297d7571-d74d-4f7c-9c65-08f6717a6e82
+            region: content
+            configuration:
+              id: 'extra_field_block:node:entidad:links'
+              label_display: '0'
+              context_mapping:
+                entity: layout_builder.entity
+            weight: 4
+            additional: {  }
+        third_party_settings: {  }
 id: node.entidad.default
 targetEntityType: node
 bundle: entidad
 mode: default
-content:
-  field_entidad_superior:
-    type: entity_reference_label
-    label: above
-    settings:
-      link: true
-    third_party_settings: {  }
-    weight: 101
-    region: content
-  links:
-    settings: {  }
-    third_party_settings: {  }
-    weight: 100
-    region: content
+content: {  }
 hidden:
+  body: true
+  entidades_entity_view_1: true
+  field_entidad_superior: true
+  field_image: true
   langcode: true
+  links: true

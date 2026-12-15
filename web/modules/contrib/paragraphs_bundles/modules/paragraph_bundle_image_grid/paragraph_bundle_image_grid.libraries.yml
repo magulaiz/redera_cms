@@ -1,0 +1,10 @@
+paragraph-bundle-image-grid:
+  css:
+    theme:
+      css/paragraph-bundle-image-grid.css: { }
+  js:
+    js/paragraph-bundle-image-grid.js: { }
+  dependencies:
+    - core/drupal
+    - core/drupal.announce
+    - core/once

@@ -1,0 +1,12 @@
+@layer solo.base {
+  #solo-header.solo-kaushan-script .solo-branding__site-name-link,
+  #solo-page-wrapper.solo-kaushan-script .solo-page-title__text,
+  html.solo-preloader-enabled #solo-preloader.solo-kaushan-script .solo-preloader__text {
+    font-family: "Kaushan Script", cursive;
+  }
+}
+
+/* Unlayered on purpose. Font classes beat unlayered element rules (PB w3-modern.css headings and buttons) as before; a layer would lose to them. */
+#solo-page-wrapper .kaushan-script {
+  font-family: "Kaushan Script", cursive;
+}

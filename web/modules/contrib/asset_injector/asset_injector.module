@@ -1,0 +1,53 @@
+<?php
+
+/**
+ * @file
+ * Helper functions for the Asset Injector module.
+ *
+ * Hook implementations live in \Drupal\asset_injector\Hook\AssetInjectorHooks.
+ */
+
+use Drupal\asset_injector\AssetInjectorManager;
+
+/**
+ * Get all available assets.
+ *
+ * @param bool|null $active
+ *   Get only active (true), inactive (false), or all (null) assets.
+ * @param array $types
+ *   Array of entity type ids to limit the return.
+ *
+ * @return \Drupal\asset_injector\AssetInjectorInterface[]
+ *   Assets from CSS & JS injectors.
+ *
+ * @deprecated in asset_injector:8.x-2.25 and is removed from
+ *   asset_injector:3.0.0. Use
+ *   \Drupal\asset_injector\AssetInjectorManager::getAssets() instead.
+ *
+ * @see https://www.drupal.org/node/3645680
+ */
+function asset_injector_get_assets($active = NULL, array $types = []) {
+  @trigger_error('asset_injector_get_assets() is deprecated in asset_injector:8.x-2.25 and is removed from asset_injector:3.0.0. Use \Drupal\asset_injector\AssetInjectorManager::getAssets() instead. See https://www.drupal.org/node/3645680', E_USER_DEPRECATED);
+  return \Drupal::service(AssetInjectorManager::class)
+    ->getAssets($active === NULL ? NULL : (bool) $active, $types);
+}
+
+/**
+ * Get asset entity types.
+ *
+ * @param array $types
+ *   Basic array of entity type ids to limit the return of..
+ *
+ * @return array
+ *   Keyed array of entities defined as asset injector types.
+ *
+ * @deprecated in asset_injector:8.x-2.25 and is removed from
+ *   asset_injector:3.0.0. Use
+ *   \Drupal\asset_injector\AssetInjectorManager::getEntityTypes() instead.
+ *
+ * @see https://www.drupal.org/node/3645680
+ */
+function asset_injector_get_entity_types(array $types = []) {
+  @trigger_error('asset_injector_get_entity_types() is deprecated in asset_injector:8.x-2.25 and is removed from asset_injector:3.0.0. Use \Drupal\asset_injector\AssetInjectorManager::getEntityTypes() instead. See https://www.drupal.org/node/3645680', E_USER_DEPRECATED);
+  return \Drupal::service(AssetInjectorManager::class)->getEntityTypes($types);
+}

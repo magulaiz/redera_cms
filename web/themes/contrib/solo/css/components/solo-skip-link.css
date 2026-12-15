@@ -1,0 +1,39 @@
+@layer solo.theme {
+  .skip-link {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    -webkit-text-decoration: none;
+    text-decoration: none;
+    color: var(--solo-white);
+    background-color: var(--solo-black);
+  }
+
+  .skip-link:hover {
+    -webkit-text-decoration: underline;
+    text-decoration: underline;
+  }
+
+  .skip-link::after {
+    content: "\0020\279C";
+  }
+
+  .skip-link.focusable:focus {
+    padding-block: var(--solo-px12);
+    padding-inline: var(--solo-px24);
+    z-index: 1000;
+  }
+
+  /* The empty anchors a skip link jumps to sit inside .solo-col grids, where an
+   in-flow anchor takes a whole row (an empty band above the main menu). Out of
+   flow, the anchor takes no space and still receives focus. */
+  .solo-skip-target {
+    position: absolute;
+  }
+} /* end @layer solo.theme */
+
+/* unlayered: the !important declarations of @layer solo.theme above, moved unchanged. A layered !important
+   beats every unlayered one, so they stay unlayered and the site owner's typed !important keeps winning. */
+.skip-link.focusable:focus {
+  position: absolute !important;
+}

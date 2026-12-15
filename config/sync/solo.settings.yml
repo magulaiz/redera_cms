@@ -1,0 +1,173 @@
+_core:
+  default_config_hash: rOeYgqMjYTxKAQaUAClcoOU5jULaJCc7zb8FZH8RrVA
+langcode: es
+favicon:
+  use_default: true
+features:
+  comment_user_picture: true
+  comment_user_verification: true
+  favicon: true
+  logo: true
+  name: true
+  node_user_picture: true
+  slogan: true
+logo:
+  use_default: true
+layout:
+  width:
+    global: sw-1600
+  breakpoints:
+    page: sb-992
+    menu: mn-992
+  regions_gap: '16'
+  flip_breadcrumb_page_title: false
+regions:
+  highlighted:
+    aria_landmark: false
+  welcome_text:
+    aria_landmark: false
+  top_first:
+    alignment: region-left
+  top_second:
+    alignment: region-left
+  top_third:
+    alignment: region-left
+  sidebar_first:
+    alignment: region-left
+  content:
+    alignment: region-left
+  sidebar_second:
+    alignment: region-left
+  bottom_first:
+    alignment: region-left
+  bottom_second:
+    alignment: region-left
+  bottom_third:
+    alignment: region-left
+  bottom_fourth:
+    alignment: region-left
+  footer_first:
+    alignment: region-left
+  footer_second:
+    alignment: region-left
+  footer_third:
+    alignment: region-left
+region_groups:
+  bottom:
+    aria_landmark: false
+  footer:
+    aria_landmark: false
+  top:
+    aria_landmark: false
+color_scheme:
+  colored_system_tabs: true
+  category: midnight_and_twilight
+  name: solo-midnight-whispers
+typography:
+  reading_mode_content_types: {  }
+  font_size: '16'
+  node_date_format: solo_date_l
+menus:
+  keyboard_navigation: {  }
+  toggle_speed: normal
+  debug:
+    verbosity: normal
+popup_login:
+  link_text: 'Iniciar sesión'
+  use_inline_styles: false
+  animation_duration: 300
+  close_on_escape: true
+  close_on_outside_click: true
+  focus_trap: true
+  announce_to_screen_readers: true
+  return_focus_on_close: true
+  custom_triggers: ''
+  z_index: 10000
+  overlay_opacity: 50
+search:
+  result_content_types: {  }
+  disabled_filters: {  }
+  teaser_mode: false
+breadcrumb:
+  scroll: true
+skip_links:
+  header: true
+  navigation: true
+  main: true
+  footer: true
+footer:
+  copyright: 'Copyright © %year% Company Name - All rights reserved'
+  credit_link:
+    url: 'https://www.alaahaddad.com/'
+    label: 'Developed and Designed by'
+    text: 'Alaa Haddad at Flash Web Center, LLC'
+  use_formatted_copyright: false
+social_icons:
+  size: sm-icons-medium
+  enabled: false
+  links:
+    telegram: ''
+    bluesky: ''
+    reddit: ''
+    whatsapp: ''
+    snapchat: ''
+    threads: ''
+    tiktok: ''
+    facebook: ''
+    twitter: ''
+    pinterest: ''
+    linkedin: ''
+    instagram: ''
+    youtube: ''
+    drupal: ''
+    mastodon: ''
+    rss: ''
+    email: ''
+preloader:
+  enabled: false
+  disable_authenticated: true
+  disable_admin_routes: true
+  path_rules: ''
+  hide_on: dom_ready
+  transition: fade
+  max_display_seconds: 8
+  style: spinner
+  spinner_show_percent: false
+  logo:
+    use_theme: true
+    url: ''
+    width: 160
+    height: 80
+    opacity: 100
+  text:
+    value: ''
+    font: ''
+    font_size: 24
+    animate_effect: ''
+  colors:
+    text: ''
+    background: ''
+  bg_opacity: 100
+  force_show: false
+back_to_top:
+  enabled: false
+  disable_admin_routes: true
+  disable_authenticated: false
+  hide_small_screens: false
+  scroll_threshold: 400
+  position: bottom-right
+  style: solid
+  icon: arrow-up
+  colors:
+    background: ''
+    text: ''
+comments:
+  heading_first: true
+  title_tag: h3
+  show_permalink: true
+  show_author: true
+  show_date: true
+  show_picture: true
+  show_new_indicator: true
+  date_format: solo_relative
+  form_position: before

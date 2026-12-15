@@ -1,0 +1,19 @@
+{#
+/**
+ * @file
+ * Template for the mt-grid-column component.
+ */
+#}
+
+{% set base_class = 'g-col-12' %}
+{#% set breakpoint_class = 'g-col-' ~ mt_layout_breakpoint ~ '-' ~ mt_layout %#}
+
+{% set self_align = 'align-self:' ~ mt_align_self ~ ';' %}
+{% set self_justify = 'justify-self:' ~ mt_justify_self ~ ';' %}
+
+<div {{ attributes.addClass(base_class, mt_layout_md, mt_layout_lg, mt_layout_xl, mt_extra_classes) }}
+  style="{{ self_align }} {{ self_justify }}">
+  {{ mt_column_content }}
+</div>
+
+

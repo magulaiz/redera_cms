@@ -1,0 +1,76 @@
+{#
+/**
+ * @file
+ * `simple_bundle` paragraph template (v2).
+ *
+ * Same v2 contract as paragraph--default.html.twig: the per-paragraph
+ * inline `style="..."` attribute that v1 used to inject CSS custom
+ * properties is replaced with `attach_library('paragraphs_bundles/dynamic--…')`
+ * which loads the on-disk CSS file written by
+ * `paragraphs_bundles.css.dynamic_builder` on save.
+ *
+ * @see template_preprocess_paragraph()
+ * @see \Drupal\paragraphs_bundles\Hook\PbPreprocessHook
+ *
+ * @ingroup themeable
+ */
+#}
+
+{{ attach_library('paragraphs_bundles/paragraphs-bundles') }}
+{% if pb_dynamic_library %}{{ attach_library(pb_dynamic_library) }}{% endif %}
+
+{% set paragraph_id = pb_paragraph_id %}
+{% set classes_inner = ['pb-ui-inner', 'pb-simple__inner']|merge(pb_display_classes)|join(' ') %}
+
+{% set classes = [
+  'paragraph',
+  'paragraphs-bundles',
+  'paragraph--type--' ~ paragraph.bundle|clean_class,
+  view_mode ? 'paragraph--view-mode--' ~ view_mode|clean_class,
+  not paragraph.isPublished() ? 'paragraph--unpublished',
+  'paragraph--id--' ~ paragraph.id.value,
+  paragraph_id,
+] %}
+
+{% set pb_title = content.pb_content_title|render|striptags|trim %}
+
+<div {{ attributes.addClass(classes).setAttribute('id', paragraph_id) }}>
+  <div class="{{ classes_inner }}">
+
+    <div class="pb-content__full">
+
+      {% if pb_title %}
+        {{ include('@paragraphs_bundles/pb-content-title.html.twig', {paragraph: paragraph, content: content}, false) }}
+      {% endif %}
+
+      {{ content.pb_content_body }}
+      {{ content.pb_content_link }}{{ content.pb_content_link_secondary }}
+
+      {{ content|without(
+        'pb_content_title',
+        'pb_content_title_tag',
+        'pb_content_title_alignment',
+        'pb_content_body',
+        'pb_content_link',
+        'pb_content_link_secondary',
+        'pb_display_bg',
+        'pb_display_bg_opacity',
+        'pb_display_bg_hover',
+        'pb_display_border_color',
+        'pb_display_border_hover',
+        'pb_display_text',
+        'pb_display_text_hover',
+        'pb_display_link',
+        'pb_display_link_hover',
+        'pb_display_border',
+        'pb_display_border_radius',
+        'pb_display_margin',
+        'pb_display_padding',
+        'pb_display_width',
+        'pb_display_shadow',
+      ) }}
+
+    </div>
+
+  </div>
+</div>

@@ -1,0 +1,273 @@
+/**
+ * @file
+ * Paragraph Bundle 3D Flip Box.
+ *
+ * Scoping contract: `.paragraphs-bundles.pb-3d-flip-box` - never
+ * `.paragraph--type--*`.
+ *
+ * Filename:     paragraph-bundle-3d-flip-box.css
+ * Website:      https://www.flashwebcenter.com
+ * Developer:    Alaa Haddad https://www.alaahaddad.com.
+ */
+
+/* ==========================================================================
+   Base Styles
+   ========================================================================== */
+
+.paragraphs-bundles.pb-3d-flip-box .pb-3d-flip-box__scene {
+  --pb-3d-flip-duration: 0.8s;
+  --pb-3d-flip-easing: cubic-bezier(0.4, 0, 0.2, 1);
+
+  overflow: hidden;
+  width: 100%;
+  background-color: transparent;
+  perspective: var(--pb-px1600);
+}
+
+.paragraphs-bundles.pb-3d-flip-box .pb-3d-flip-box__inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform var(--pb-3d-flip-duration) var(--pb-3d-flip-easing);
+  transform-style: preserve-3d;
+  transform: translateZ(0);
+}
+
+/* ==========================================================================
+   Flip Animations - Hover
+   ========================================================================== */
+
+.paragraphs-bundles.pb-3d-flip-box .pb-3d-flip-box__scene.pb-3d-flip-box--flip-x:hover .pb-3d-flip-box__inner {
+  transform: rotateX(180deg);
+}
+
+.paragraphs-bundles.pb-3d-flip-box .pb-3d-flip-box__scene.pb-3d-flip-box--flip-y:hover .pb-3d-flip-box__inner {
+  transform: rotateY(180deg);
+}
+
+/* ==========================================================================
+   Flip Animations - Focus (Keyboard Accessibility)
+
+   `:focus-within` is on the faces wrapper, not the scene. The flip toggle
+   lives in the scene but outside the wrapper, so focusing the toggle no
+   longer flips the box out from under its own button.
+
+   Only focus on the BACK face turns the box. Focus on the front used to flip
+   it too, hiding the very link that had focus. And focus on the front keeps
+   the front up against a hover, so a keyboard user with the pointer resting
+   on the box still sees what is focused. The behaviour applies the same rule
+   to `inert`.
+   ========================================================================== */
+
+.paragraphs-bundles.pb-3d-flip-box .pb-3d-flip-box__scene.pb-3d-flip-box--flip-x .pb-3d-flip-box__inner:has(.pb-3d-flip-box__back:focus-within) {
+  transform: rotateX(180deg);
+}
+
+.paragraphs-bundles.pb-3d-flip-box .pb-3d-flip-box__scene.pb-3d-flip-box--flip-y .pb-3d-flip-box__inner:has(.pb-3d-flip-box__back:focus-within) {
+  transform: rotateY(180deg);
+}
+
+.paragraphs-bundles.pb-3d-flip-box .pb-3d-flip-box__scene:not(.pb-is-flipped):hover .pb-3d-flip-box__inner:has(.pb-3d-flip-box__front:focus-within) {
+  transform: none;
+}
+
+/* ==========================================================================
+   Flip Animations - Toggle button
+
+   `pb-is-flipped` is set by the behaviour when the button is pressed. It is
+   sticky, unlike hover and focus, so an explicit flip survives the pointer
+   leaving the box.
+   ========================================================================== */
+
+.paragraphs-bundles.pb-3d-flip-box .pb-3d-flip-box__scene.pb-3d-flip-box--flip-x.pb-is-flipped .pb-3d-flip-box__inner {
+  transform: rotateX(180deg);
+}
+
+.paragraphs-bundles.pb-3d-flip-box .pb-3d-flip-box__scene.pb-3d-flip-box--flip-y.pb-is-flipped .pb-3d-flip-box__inner {
+  transform: rotateY(180deg);
+}
+
+/* Focus outline on the presented face */
+.paragraphs-bundles.pb-3d-flip-box .pb-3d-flip-box__inner:focus-within {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+
+/* ==========================================================================
+   Flip Toggle
+
+   Sits in the scene but outside the transformed faces wrapper, so it stays
+   put while the box turns. The scene carries `perspective`, which makes it
+   the containing block for this absolutely positioned child.
+
+   System colours rather than `--pb-*`: this control has to stay legible over
+   whatever the editor chose for either face, and Canvas/CanvasText also do
+   the right thing in forced-colors mode.
+   ========================================================================== */
+
+.paragraphs-bundles.pb-3d-flip-box .pb-3d-flip-box__toggle {
+  position: absolute;
+  z-index: 2;
+  top: 0.5rem;
+  right: 0.5rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: 0;
+  cursor: pointer;
+  color: CanvasText;
+  border: 1px solid CanvasText;
+  border-radius: 50%;
+  background-color: Canvas;
+}
+
+.paragraphs-bundles.pb-3d-flip-box .pb-3d-flip-box__toggle:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+.paragraphs-bundles.pb-3d-flip-box .pb-3d-flip-box__toggle-icon {
+  display: block;
+  transition: transform 0.25s ease-out;
+  pointer-events: none;
+}
+
+/* The icon no longer reads as a mirror line, so it is no longer turned to match
+   the flip AXIS -- a card-and-arrow means "turn this over" whichever way the box
+   rotates, and turning it 90deg for flip-x only made the arrow point sideways.
+
+   It now turns to show the STATE instead. `pb-is-showing-back` is set by the
+   behaviour from the same value that decides which face is presented, so it
+   follows a press, a hover AND a focus -- previously the only visual state class
+   was `pb-is-flipped`, which tracked the button press alone, so a sighted user
+   hovering the box saw the back face while the control still showed the
+   front-facing icon. */
+.paragraphs-bundles.pb-3d-flip-box .pb-3d-flip-box__scene.pb-is-showing-back .pb-3d-flip-box__toggle-icon {
+  transform: rotate(180deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .paragraphs-bundles.pb-3d-flip-box .pb-3d-flip-box__toggle-icon {
+    transition: none;
+  }
+}
+
+/* ==========================================================================
+   Front and Back Faces
+   ========================================================================== */
+
+.paragraphs-bundles.pb-3d-flip-box .pb-3d-flip-box__front,
+.paragraphs-bundles.pb-3d-flip-box .pb-3d-flip-box__back {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: start;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden !important;
+}
+
+.paragraphs-bundles.pb-3d-flip-box .pb-3d-flip-box__back.pb-3d-flip-box--flip-y {
+  transform: rotateY(180deg);
+}
+
+.paragraphs-bundles.pb-3d-flip-box .pb-3d-flip-box__back.pb-3d-flip-box--flip-x {
+  transform: rotateX(180deg);
+}
+
+/* ==========================================================================
+   Content Sizing
+   ========================================================================== */
+
+.paragraphs-bundles.pb-3d-flip-box .pb-3d-flip-box__inner article,
+.paragraphs-bundles.pb-3d-flip-box .pb-3d-flip-box__inner .paragraphs-bundles,
+.paragraphs-bundles.pb-3d-flip-box .pb-3d-flip-box__inner .field--name-field-image img {
+  width: 100%;
+  height: 100%;
+}
+
+/* ==========================================================================
+   Reduced Motion
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .paragraphs-bundles.pb-3d-flip-box .pb-3d-flip-box__inner {
+    transition: none;
+  }
+
+  /* Instead of 3D flip, show/hide with opacity for reduced motion users */
+  .paragraphs-bundles.pb-3d-flip-box .pb-3d-flip-box__scene.pb-3d-flip-box--flip-x:hover .pb-3d-flip-box__inner,
+  .paragraphs-bundles.pb-3d-flip-box .pb-3d-flip-box__scene.pb-3d-flip-box--flip-y:hover .pb-3d-flip-box__inner,
+  .paragraphs-bundles.pb-3d-flip-box .pb-3d-flip-box__scene.pb-3d-flip-box--flip-x.pb-is-flipped .pb-3d-flip-box__inner,
+  .paragraphs-bundles.pb-3d-flip-box .pb-3d-flip-box__scene.pb-3d-flip-box--flip-y.pb-is-flipped .pb-3d-flip-box__inner,
+  .paragraphs-bundles.pb-3d-flip-box .pb-3d-flip-box__scene.pb-3d-flip-box--flip-x .pb-3d-flip-box__inner:has(.pb-3d-flip-box__back:focus-within),
+  .paragraphs-bundles.pb-3d-flip-box .pb-3d-flip-box__scene.pb-3d-flip-box--flip-y .pb-3d-flip-box__inner:has(.pb-3d-flip-box__back:focus-within) {
+    transform: none;
+  }
+
+  .paragraphs-bundles.pb-3d-flip-box .pb-3d-flip-box__front,
+  .paragraphs-bundles.pb-3d-flip-box .pb-3d-flip-box__back {
+    backface-visibility: visible !important;
+  }
+
+  .paragraphs-bundles.pb-3d-flip-box .pb-3d-flip-box__back.pb-3d-flip-box--flip-y,
+  .paragraphs-bundles.pb-3d-flip-box .pb-3d-flip-box__back.pb-3d-flip-box--flip-x {
+    transform: none;
+    opacity: 0;
+  }
+
+  .paragraphs-bundles.pb-3d-flip-box .pb-3d-flip-box__scene:hover .pb-3d-flip-box__front,
+  .paragraphs-bundles.pb-3d-flip-box .pb-3d-flip-box__scene.pb-is-flipped .pb-3d-flip-box__front,
+  .paragraphs-bundles.pb-3d-flip-box .pb-3d-flip-box__inner:has(.pb-3d-flip-box__back:focus-within) .pb-3d-flip-box__front {
+    opacity: 0;
+  }
+
+  .paragraphs-bundles.pb-3d-flip-box .pb-3d-flip-box__scene:hover .pb-3d-flip-box__back,
+  .paragraphs-bundles.pb-3d-flip-box .pb-3d-flip-box__scene.pb-is-flipped .pb-3d-flip-box__back,
+  .paragraphs-bundles.pb-3d-flip-box .pb-3d-flip-box__inner:has(.pb-3d-flip-box__back:focus-within) .pb-3d-flip-box__back {
+    opacity: 1;
+  }
+
+  /* Front focus keeps the front up against a hover, as in the motion rules. */
+  .paragraphs-bundles.pb-3d-flip-box .pb-3d-flip-box__scene:not(.pb-is-flipped):hover .pb-3d-flip-box__inner:has(.pb-3d-flip-box__front:focus-within) .pb-3d-flip-box__front {
+    opacity: 1;
+  }
+
+  .paragraphs-bundles.pb-3d-flip-box .pb-3d-flip-box__scene:not(.pb-is-flipped):hover .pb-3d-flip-box__inner:has(.pb-3d-flip-box__front:focus-within) .pb-3d-flip-box__back {
+    opacity: 0;
+  }
+}
+
+@media (prefers-contrast: more) {
+  .paragraphs-bundles.pb-3d-flip-box .pb-3d-flip-box__inner:focus-within,
+  .paragraphs-bundles.pb-3d-flip-box .pb-3d-flip-box__toggle:focus-visible {
+    outline-width: 3px;
+  }
+}
+
+@media (forced-colors: active) {
+  .paragraphs-bundles.pb-3d-flip-box .pb-3d-flip-box__inner:focus-within,
+  .paragraphs-bundles.pb-3d-flip-box .pb-3d-flip-box__toggle:focus-visible {
+    outline-color: Highlight;
+  }
+}
+
+@media print {
+  .paragraphs-bundles.pb-3d-flip-box .pb-3d-flip-box__scene {
+    overflow: visible;
+  }
+
+  /* Both faces print; the control cannot be operated on paper. */
+  .paragraphs-bundles.pb-3d-flip-box .pb-3d-flip-box__toggle {
+    display: none;
+  }
+
+  .paragraphs-bundles.pb-3d-flip-box .pb-3d-flip-box__inner,
+  .paragraphs-bundles.pb-3d-flip-box .pb-3d-flip-box__front,
+  .paragraphs-bundles.pb-3d-flip-box .pb-3d-flip-box__back {
+    position: static;
+    transform: none;
+  }
+}

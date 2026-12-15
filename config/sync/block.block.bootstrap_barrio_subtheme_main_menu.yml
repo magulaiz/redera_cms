@@ -1,0 +1,27 @@
+uuid: 2a11eff9-ac19-40fb-8891-28857a6d0dff
+langcode: es
+status: true
+dependencies:
+  config:
+    - system.menu.main
+  module:
+    - system
+  theme:
+    - bootstrap_barrio_subtheme
+_core:
+  default_config_hash: f6hgqwveTeYZMcpsAlt9GMXEyZxU97jhouqEyK82zFY
+id: bootstrap_barrio_subtheme_main_menu
+theme: bootstrap_barrio_subtheme
+region: primary_menu
+weight: -6
+provider: null
+plugin: 'system_menu_block:main'
+settings:
+  id: 'system_menu_block:main'
+  label: 'Navegación principal'
+  label_display: '0'
+  provider: system
+  level: 1
+  depth: 2
+  expand_all_items: true
+visibility: {  }

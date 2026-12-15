@@ -1,0 +1,152 @@
+/**
+ * @file
+ * Paragraph Bundle Modal.
+ *
+ * Scoping contract (all bundles): L0 + L3 private on paragraph root.
+ * `.paragraphs-bundles.pb-modal` - never `.paragraph--type--*` in CSS.
+ * See docs/PB-V2-CLASS-NAMING-SPEC.md section 4.
+ *
+ * Filename:     paragraph-bundle-modal.css
+ * Website:      https://www.flashwebcenter.com
+ * Developer:    Alaa Haddad https://www.alaahaddad.com
+ */
+
+.paragraphs-bundles.pb-modal > .pb-modal__dialog {
+  position: fixed;
+  z-index: 10000 !important;
+  display: none;
+  overflow: auto;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  padding: var(--pb-px48) var(--pb-px10);
+  background-color: color-mix(in sRGB, CanvasText 70%, transparent);
+  inset: 0;
+}
+
+.paragraphs-bundles.pb-modal > .pb-modal__dialog.pb-is-open {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.paragraphs-bundles.pb-modal .pb-modal__content {
+  position: relative;
+  flex-shrink: 0;
+  max-width: 100%;
+  margin: auto;
+  padding: 0;
+  outline: 0;
+}
+
+/* Background Color is optional, so the panel needs its own ground: without
+   one it is transparent and the page shows through the dimmed backdrop.
+   Canvas and CanvasText always contrast with each other. An editor's colors
+   win, because the per-paragraph rule is scoped by id. */
+.paragraphs-bundles.pb-modal .pb-modal__content .pb-modal__inner {
+  display: grid;
+  margin-inline: auto;
+  max-width: var(--pb-width);
+  color: CanvasText;
+  background-color: Canvas;
+}
+
+.paragraphs-bundles.pb-modal .pb-modal__content .pb-modal__inner > * {
+  width: 100%;
+  min-width: 0;
+}
+
+.paragraphs-bundles.pb-modal .pb-modal__header {
+  display: flex;
+}
+
+.paragraphs-bundles.pb-modal .pb-modal__header .pb-ui-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--pb-px48);
+  height: var(--pb-px48);
+  margin-inline-start: auto;
+  font-size: var(--pb-px48);
+}
+
+.paragraphs-bundles.pb-modal .pb-modal__header .pb-modal__title {
+  flex-grow: 1;
+  align-items: center;
+  justify-content: start;
+  width: calc(100% - var(--pb-px48));
+}
+
+.paragraphs-bundles.pb-modal .pb-modal__header .pb-modal__title div {
+  display: flex;
+  align-items: center;
+  justify-content: start;
+  height: 100%;
+}
+
+.paragraphs-bundles.pb-modal .pb-modal__button button div {
+  margin-block: 0 !important;
+  margin-inline: auto !important;
+}
+
+/* THE OPENER LOOKS LIKE A BUTTON — maintainer, 2026-09-28. The base
+   `.pb-ui-btn` has no border and inherits the background, so on a plain page
+   "Delivery terms" read as a line of text nobody would think to click. The
+   border takes the section's own text colour, so every style preset keeps it. */
+.paragraphs-bundles.pb-modal .pb-modal__button > .pb-ui-btn {
+  border: var(--pb-px1) solid currentColor;
+  border-radius: var(--pb-px4);
+}
+
+html.pb-u-modal-open {
+  overflow: hidden;
+}
+
+.paragraphs-bundles.pb-modal .pb-modal__header .pb-ui-btn.pb-u-ds--top-right {
+  position: absolute;
+}
+
+.paragraphs-bundles.pb-modal.pb-u-shadow--2 {
+  margin-block: var(--pb-px10) !important;
+  margin-inline: auto !important;
+  width: auto;
+  max-width: var(--pb-px992);
+}
+
+.paragraphs-bundles.pb-modal.pb-u-shadow--4 {
+  margin-block: var(--pb-px20) !important;
+  margin-inline: auto !important;
+  width: auto;
+  max-width: var(--pb-px992);
+}
+
+@media (max-width: 35.99875rem) {
+  .paragraphs-bundles.pb-modal > .pb-modal__dialog {
+    padding: var(--pb-px32) var(--pb-px10);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .paragraphs-bundles.pb-modal > .pb-modal__dialog,
+  .paragraphs-bundles.pb-modal .pb-modal__content {
+    transition: none;
+  }
+}
+
+@media (prefers-contrast: more) {
+  .paragraphs-bundles.pb-modal .pb-modal__header .pb-ui-btn:focus-visible {
+    outline-width: 3px;
+  }
+}
+
+@media (forced-colors: active) {
+  .paragraphs-bundles.pb-modal .pb-modal__header .pb-ui-btn:focus-visible {
+    outline: 3px solid CanvasText;
+  }
+}
+
+@media print {
+  .paragraphs-bundles.pb-modal > .pb-modal__dialog {
+    display: none !important;
+  }
+}

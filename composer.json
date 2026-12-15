@@ -16,13 +16,20 @@
     ],
     "require": {
         "composer/installers": "^2.3",
+        "drupal/asset_injector": "^2.25",
+        "drupal/basecore": "^1.0",
+        "drupal/bootstrap_barrio": "^5.5",
+        "drupal/bootstrap_business": "^2.0",
         "drupal/core-composer-scaffold": "^11.3",
         "drupal/core-project-message": "^11.3",
         "drupal/core-recipe-unpack": "^11.3",
         "drupal/core-recommended": "^11.3",
         "drupal/domain": "^3.0",
+        "drupal/eva": "^3.1",
         "drupal/gin": "^5.0",
         "drupal/olivero": "^2.0",
+        "drupal/paragraphs_bundles": "^2.2",
+        "drupal/solo": "^2.0",
         "drush/drush": "^13.8"
     },
     "conflict": {

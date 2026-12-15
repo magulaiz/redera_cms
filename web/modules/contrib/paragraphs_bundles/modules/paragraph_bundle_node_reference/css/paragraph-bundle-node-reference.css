@@ -1,0 +1,149 @@
+/**
+ * @file
+ * Paragraph Bundle Node Reference.
+ *
+ * Scoping contract: `.paragraphs-bundles.pb-node-reference` - never
+ * `.paragraph--type--*`.
+ *
+ * Filename:     paragraph-bundle-node-reference.css
+ * Website:      https://www.flashwebcenter.com
+ * Developer:    Alaa Haddad https://www.alaahaddad.com.
+ */
+/* Every rule below is scoped to this bundle's own wrapper, per the contract in
+   the file header. It previously used `body` and `#page-wrapper` — the latter
+   being a DOM id belonging to the Solo/APEX themes, which a distributable
+   module cannot assume exists, and which styled node teasers site-wide rather
+   than only those rendered inside a node-reference paragraph. */
+.paragraphs-bundles.pb-node-reference .node--view-mode-pb-slideshow,
+.paragraphs-bundles.pb-node-reference .node--view-mode-pb-3d-carousel {
+  position: relative;
+}
+
+/* Not core's contextual-links wrapper: it is a direct child of a node shown
+   in these view modes, and zeroing its spacing moves the pencil button.
+   Not the header either: it is the caption bar and keeps its own padding
+   (below). At (0,4,0) this reset outranked the header rule (0,3,1), so the
+   caption text touched the edge of its colored bar. */
+.paragraphs-bundles.pb-node-reference .node--view-mode-pb-slideshow > :not(.contextual, header),
+.paragraphs-bundles.pb-node-reference .node--view-mode-pb-3d-carousel > :not(.contextual, header) {
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.paragraphs-bundles.pb-node-reference .node--view-mode-pb-slideshow > header,
+.paragraphs-bundles.pb-node-reference .node--view-mode-pb-3d-carousel > header {
+  position: absolute;
+  z-index: 1000;
+  width: 100%;
+  padding: var(--pb-px12) !important;
+  border-color: var(--pb-br);
+  background: var(--pb-bg);
+  inset-inline-start: 0;
+  inset-block-end: calc(3 * var(--pb-px12));
+}
+
+@media (max-width: 35.99875rem) {
+  .paragraphs-bundles.pb-node-reference .node--view-mode-pb-slideshow > header,
+  .paragraphs-bundles.pb-node-reference .node--view-mode-pb-3d-carousel > header {
+    inset-block-end: initial;
+    inset-block-start: 0;
+  }
+
+  .paragraphs-bundles.pb-node-reference .node--view-mode-pb-slideshow .node__content .field--type-image img,
+  .paragraphs-bundles.pb-node-reference .node--view-mode-pb-3d-carousel .node__content .field--type-image img {
+    min-height: 240px;
+  }
+}
+
+.paragraphs-bundles.pb-node-reference .node--view-mode-pb-slideshow > header a,
+.paragraphs-bundles.pb-node-reference .node--view-mode-pb-3d-carousel > header a {
+  display: block;
+  width: 100%;
+}
+
+.paragraphs-bundles.pb-node-reference .field--name-pb-content-nf-title-only,
+.paragraphs-bundles.pb-node-reference .field--name-pb-content-nf-title-only a {
+  display: flex;
+  flex-grow: 1;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  color: inherit;
+}
+
+@media (min-width: 60rem) {
+  .paragraphs-bundles.pb-node-reference .field--name-pb-content-nf-title-only,
+  .paragraphs-bundles.pb-node-reference .field--name-pb-content-nf-title-only a {
+    font-size: var(--pb-px20);
+  }
+}
+
+.paragraphs-bundles.pb-node-reference .field--name-pb-content-nf-title-only:hover,
+.paragraphs-bundles.pb-node-reference .node--view-mode-pb-slideshow header:hover,
+.paragraphs-bundles.pb-node-reference .node--view-mode-pb-3d-carousel header:hover {
+  border-color: var(--pb-br-h, var(--pb-br));
+  background-color: var(--pb-bg-h, var(--pb-bg));
+}
+
+/*
+ * TEXT COLOUR IS SET ONCE, ON THE REFERENCED NODE, and everything inside
+ * inherits it - so hovering it recolours all of its text together.
+ *
+ * The referenced node renders through the THEME's templates, and themes
+ * colour elements inside it directly (Solo paints p, h1-h3 and li; APEX
+ * paints p, span, div). The rule below therefore resets every element to
+ * `inherit` - restoring the chain from this container, never painting a
+ * value of its own. Same selectors and specificity as the rule it replaces,
+ * which painted `var(--pb-tx)` onto each element instead.
+ *
+ * Body links keep their own colour: repainting every inline link inside a
+ * teaser is WAI failure F73 when colour is the sole distinguishing cue.
+ * A link that WRAPS a title is the title, so it inherits like the title.
+ */
+.paragraphs-bundles.pb-node-reference .node--view-mode-pb-teaser-text,
+.paragraphs-bundles.pb-node-reference .node--view-mode-pb-3d-carousel,
+.paragraphs-bundles.pb-node-reference .node--view-mode-pb-slideshow {
+  color: var(--pb-tx, inherit);
+}
+
+.paragraphs-bundles.pb-node-reference .node--view-mode-pb-teaser-text:hover,
+.paragraphs-bundles.pb-node-reference .node--view-mode-pb-3d-carousel:hover,
+.paragraphs-bundles.pb-node-reference .node--view-mode-pb-slideshow:hover {
+  color: var(--pb-tx-h, var(--pb-tx));
+}
+
+.paragraphs-bundles.pb-node-reference .node--view-mode-pb-teaser-text *:not(.contextual-links a, a),
+.paragraphs-bundles.pb-node-reference .node--view-mode-pb-3d-carousel *:not(.contextual-links a, a),
+.paragraphs-bundles.pb-node-reference .node--view-mode-pb-slideshow *:not(.contextual-links a, a),
+.paragraphs-bundles.pb-node-reference .field--name-pb-content-nf-title-only *:not(.contextual-links a, a),
+.paragraphs-bundles.pb-node-reference .node--view-mode-pb-teaser-text :is(h1, h2, h3, h4, h5, h6, header) a,
+.paragraphs-bundles.pb-node-reference .node--view-mode-pb-3d-carousel :is(h1, h2, h3, h4, h5, h6, header) a,
+.paragraphs-bundles.pb-node-reference .node--view-mode-pb-slideshow :is(h1, h2, h3, h4, h5, h6, header) a {
+  color: inherit;
+}
+
+.paragraphs-bundles.pb-node-reference .pb-content__full {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  /* Node reference layout and hover colors only. */
+}
+
+@media (prefers-contrast: more) {
+  /* Node reference layout and hover colors only. */
+}
+
+@media (forced-colors: active) {
+  /* Node reference layout and hover colors only. */
+}
+
+@media print {
+  .node--view-mode-pb-slideshow > header,
+  .node--view-mode-pb-3d-carousel > header {
+    position: static;
+  }
+}

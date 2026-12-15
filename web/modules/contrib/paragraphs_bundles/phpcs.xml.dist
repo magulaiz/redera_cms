@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ruleset name="paragraphs_bundles">
+  <description>Drupal + DrupalPractice coding standards for Paragraphs Bundles.</description>
+
+  <file>.</file>
+
+  <exclude-pattern>*/vendor/*</exclude-pattern>
+  <exclude-pattern>*/node_modules/*</exclude-pattern>
+  <exclude-pattern>*.css</exclude-pattern>
+  <exclude-pattern>*.svg</exclude-pattern>
+  <exclude-pattern>*.json</exclude-pattern>
+  <exclude-pattern>*.yml</exclude-pattern>
+  <exclude-pattern>*.md</exclude-pattern>
+
+  <!-- One-off porting/migration tooling (export-ignore in .gitattributes). -->
+  <exclude-pattern>*/scripts/*</exclude-pattern>
+
+  <!-- Generated documentation artefacts (export-ignore in .gitattributes).
+       Individual *.md files need no entry — *.md above already excludes them. -->
+  <exclude-pattern>*/docs/generated/*</exclude-pattern>
+
+  <!-- Test fixtures: multi-interface stub file (not one-class-per-file), plus
+       third-party assets downloaded at CI time (e.g. axe-core). -->
+  <exclude-pattern>*/tests/stubs/*</exclude-pattern>
+  <exclude-pattern>*/tests/fixtures/*</exclude-pattern>
+
+  <arg name="extensions" value="php,module,theme,inc,install,js"/>
+  <arg name="colors"/>
+  <arg value="np"/>
+
+  <rule ref="Drupal"/>
+  <rule ref="DrupalPractice"/>
+
+  <!-- PHPCS and Prettier make contradictory demands on JavaScript switch
+       statements, and both gate the drupal.org pipeline (phpcs is a hard
+       failure; eslint runs prettier through eslint-plugin-prettier).
+
+       This sniff requires a blank line after a case `break;`. When the case
+       body is a braced block - which ESLint's no-case-declarations forces on
+       any case that declares a const - that blank line lands immediately
+       before the closing `}`, and Prettier strips blank lines at the end of a
+       block. Verified 2026-08-03 on
+       modules/paragraph_bundle_parallax/js/paragraph-bundle-parallax.js:
+       phpcbf inserts exactly 4 such lines and prettier 3.6.2 with core's
+       .prettierrc.json removes exactly those same 4. There is no source text
+       that satisfies both tools.
+
+       Drupal core never hits this because it does not sniff JavaScript at all
+       (its phpcs.xml.dist `extensions` list has no `js`); JS there is owned by
+       ESLint + Prettier. This module deliberately keeps JS under PHPCS for the
+       rest of the standard, so only the one contradictory message is turned
+       off, and only for JS. PHP files keep the sniff. -->
+  <rule ref="Squiz.ControlStructures.SwitchDeclaration.SpacingAfterBreak">
+    <exclude-pattern>*\.js$</exclude-pattern>
+  </rule>
+
+  <!-- 🚨 TWO PHP-ONLY SNIFFS, TURNED OFF FOR JAVASCRIPT ONLY, BECAUSE THEIR
+       AUTOFIX PRODUCES JAVASCRIPT THAT DOES NOT RUN.
+
+       Generic.PHP.UpperCaseConstant enforces Drupal's PHP convention that
+       `true`, `false` and `null` are written TRUE, FALSE and NULL. In PHP those
+       are case-insensitive constants and the rule is pure style. In JavaScript
+       they are lowercase KEYWORDS: `TRUE` is an undefined identifier, so the
+       "fix" turns working code into a ReferenceError the moment the file runs.
+
+       Squiz.WhiteSpace.OperatorSpacing reads `^=` and `$=` inside a CSS
+       attribute selector as operators, because to a PHP tokenizer that is what
+       they look like.
+
+       MEASURED 2026-09-19 on modules/paragraphs_bundles_ai/js/pb-ai-sections.js,
+       by running phpcbf against a THROWAWAY COPY rather than the file itself.
+       It reported "41 ERRORS WERE FIXED" and produced:
+         notice.hidden = true;                  ->  = TRUE;
+         const usable = ... || null;            ->  || NULL;
+         querySelector(`[id^="pb-"]...`)        ->  `[id^ = "pb-"]...`
+         a regex literal mangled into           ->  / ^\ / [^ / \\] /
+       A syntax check on the result failed with SyntaxError at that regex. So
+       these 41 were never defects in the JavaScript; they were PHP rules aimed
+       at a language that does not have them, and "fixing" them would have
+       shipped a file that throws on load.
+
+       Drupal core avoids this by not sniffing JavaScript at all — its
+       phpcs.xml.dist `extensions` list has no `js`. This project keeps JS under
+       PHPCS for the rest of the standard (see the note above), so only the
+       rules that are actively wrong for JS are switched off, and only for JS.
+       PHP files keep both sniffs in full. JavaScript style is owned by ESLint
+       and Prettier, which the drupal.org CI templates already run. -->
+  <rule ref="Generic.PHP.UpperCaseConstant">
+    <exclude-pattern>*\.js$</exclude-pattern>
+  </rule>
+
+  <rule ref="Squiz.WhiteSpace.OperatorSpacing">
+    <exclude-pattern>*\.js$</exclude-pattern>
+  </rule>
+</ruleset>

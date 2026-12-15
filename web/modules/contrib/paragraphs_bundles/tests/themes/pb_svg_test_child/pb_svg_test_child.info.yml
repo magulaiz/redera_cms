@@ -1,0 +1,11 @@
+name: 'PB SVG test child'
+type: theme
+base theme: pb_svg_test_parent
+core_version_requirement: ^11.3 || ^12
+hidden: true
+package: Testing
+
+# Information added by Drupal.org packaging script on 2026-11-28
+version: '2.2.0'
+project: 'paragraphs_bundles'
+datestamp: 1795835404

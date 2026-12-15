@@ -1,0 +1,13 @@
+uuid: 79ed7cc4-9da1-43fb-b7a7-385aa459c44c
+langcode: es
+status: true
+dependencies:
+  module:
+    - media
+_core:
+  default_config_hash: etR9ef9dN5uRYkBAjUsDtHQ9HwWO4txJtBMwr0m6xcg
+id: media.pb_teaser
+label: 'PB Teaser'
+description: ''
+targetEntityType: media
+cache: true

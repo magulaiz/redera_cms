@@ -1,0 +1,21 @@
+uuid: d8dc3736-aa4e-416e-82ca-05db277c0407
+langcode: es
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.pb_display_css_classes
+    - paragraphs.paragraphs_type.card_three_columns_bundle
+_core:
+  default_config_hash: knXqBC_eV_W4HFZ6k3s4_c5xjEJH_cvP0oeztxa0OAw
+id: paragraph.card_three_columns_bundle.pb_display_css_classes
+field_name: pb_display_css_classes
+entity_type: paragraph
+bundle: card_three_columns_bundle
+label: 'Clases CSS'
+description: "Extra classes for this paragraph's outer element, separated by spaces. They are added to the classes it already has, never replacing them. Put the same class on every Card Three Columns and one rule in your theme styles them all."
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

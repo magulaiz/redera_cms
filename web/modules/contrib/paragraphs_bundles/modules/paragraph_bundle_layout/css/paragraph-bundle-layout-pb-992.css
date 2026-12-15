@@ -1,0 +1,423 @@
+/**
+ * @file
+ * Paragraph Bundle Layout - 992px breakpoint.
+ *
+ * Filename:     paragraph-bundle-layout-pb-992.css
+ * Website:      https://www.flashwebcenter.com
+ * Developer:    Alaa Haddad https://www.alaahaddad.com.
+ */
+
+@media (min-width: 62rem) {
+  /* ==========================================================================
+   Grid layout - column ratios.
+   ========================================================================== */
+
+  .paragraphs-bundles.pb-layout.pb__992 .pb-two-columns.pb-two-columns--l6-l6,
+  .paragraphs-bundles.pb-layout.pb__992 .pb-two-columns.pb-two-columns--l4-l8,
+  .paragraphs-bundles.pb-layout.pb__992 .pb-two-columns.pb-two-columns--l8-l4,
+  .paragraphs-bundles.pb-layout.pb__992 .pb-two-columns.pb-two-columns--l3-l9,
+  .paragraphs-bundles.pb-layout.pb__992 .pb-two-columns.pb-two-columns--l9-l3,
+  .paragraphs-bundles.pb-layout.pb__992 .pb-three-columns.pb-three-columns--l4-l4-l4,
+  .paragraphs-bundles.pb-layout.pb__992 .pb-three-columns.pb-three-columns--l2-l8-l2,
+  .paragraphs-bundles.pb-layout.pb__992 .pb-three-columns.pb-three-columns--l2-l2-l8,
+  .paragraphs-bundles.pb-layout.pb__992 .pb-three-columns.pb-three-columns--l8-l2-l2,
+  .paragraphs-bundles.pb-layout.pb__992 .pb-three-columns.pb-three-columns--l3-l6-l3,
+  .paragraphs-bundles.pb-layout.pb__992 .pb-three-columns.pb-three-columns--l6-l3-l3,
+  .paragraphs-bundles.pb-layout.pb__992 .pb-three-columns.pb-three-columns--l3-l3-l6 {
+    grid-auto-flow: column;
+    align-items: stretch;
+  }
+
+  .paragraphs-bundles.pb-layout.pb__992 .pb-two-columns.pb-two-columns--l6-l6 {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .paragraphs-bundles.pb-layout.pb__992 .pb-two-columns.pb-two-columns--l4-l8 {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  }
+
+  .paragraphs-bundles.pb-layout.pb__992 .pb-two-columns.pb-two-columns--l8-l4 {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  }
+
+  .paragraphs-bundles.pb-layout.pb__992 .pb-two-columns.pb-two-columns--l3-l9 {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
+  }
+
+  .paragraphs-bundles.pb-layout.pb__992 .pb-two-columns.pb-two-columns--l9-l3 {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 1fr);
+  }
+
+  .paragraphs-bundles.pb-layout.pb__992 .pb-three-columns.pb-three-columns--l4-l4-l4 {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .paragraphs-bundles.pb-layout.pb__992 .pb-three-columns.pb-three-columns--l2-l8-l2 {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 4fr) minmax(0, 1fr);
+  }
+
+  .paragraphs-bundles.pb-layout.pb__992 .pb-three-columns.pb-three-columns--l2-l2-l8 {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 4fr);
+  }
+
+  .paragraphs-bundles.pb-layout.pb__992 .pb-three-columns.pb-three-columns--l8-l2-l2 {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .paragraphs-bundles.pb-layout.pb__992 .pb-three-columns.pb-three-columns--l3-l6-l3 {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) minmax(0, 1fr);
+  }
+
+  .paragraphs-bundles.pb-layout.pb__992 .pb-three-columns.pb-three-columns--l6-l3-l3 {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .paragraphs-bundles.pb-layout.pb__992 .pb-three-columns.pb-three-columns--l3-l3-l6 {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 2fr);
+  }
+
+  .paragraphs-bundles.pb-layout.pb__992 .pb-two-columns .paragraphs-bundles,
+  .paragraphs-bundles.pb-layout.pb__992 .pb-three-columns .paragraphs-bundles,
+  .paragraphs-bundles.pb-layout.pb__992 .pb-two-columns .pb-ui-inner,
+  .paragraphs-bundles.pb-layout.pb__992 .pb-three-columns .pb-ui-inner {
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* Equal-height columns — fill nested content when side-by-side.
+   * Sticky columns keep align-self: start / block-size: auto below. */
+  .paragraphs-bundles.pb-layout.pb__992 .pb-two-columns:not(.pb-layout-col__toolbar) > [data-col] > .pb-layout-col__content,
+  .paragraphs-bundles.pb-layout.pb__992 .pb-three-columns:not(.pb-layout-col__toolbar) > [data-col] > .pb-layout-col__content {
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+    block-size: 100%;
+    min-block-size: 0;
+  }
+
+  .paragraphs-bundles.pb-layout.pb__992 .pb-two-columns .pb-layout-col__content > .paragraphs-bundles:last-child,
+  .paragraphs-bundles.pb-layout.pb__992 .pb-three-columns .pb-layout-col__content > .paragraphs-bundles:last-child,
+  .paragraphs-bundles.pb-layout.pb__992 .pb-two-columns .pb-layout-col__content > .paragraphs-bundles:last-child > .pb-ui-inner,
+  .paragraphs-bundles.pb-layout.pb__992 .pb-three-columns .pb-layout-col__content > .paragraphs-bundles:last-child > .pb-ui-inner,
+  .paragraphs-bundles.pb-layout.pb__992 .pb-two-columns .pb-layout-col__content > .paragraphs-bundles:last-child > .pb-ui-inner > .pb-content__full,
+  .paragraphs-bundles.pb-layout.pb__992 .pb-three-columns .pb-layout-col__content > .paragraphs-bundles:last-child > .pb-ui-inner > .pb-content__full {
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+    block-size: 100%;
+    min-block-size: 0;
+  }
+
+  /* ==========================================================================
+   Sticky columns.
+   ========================================================================== */
+
+  .paragraphs-bundles.pb-layout.pb__992 .pb-two-columns > [data-col].pb-is-sticky,
+  .paragraphs-bundles.pb-layout.pb__992 .pb-three-columns > [data-col].pb-is-sticky {
+    position: sticky;
+    z-index: 2;
+    align-self: start;
+    inset-block-start: var(--pb-col-sticky-top, 0);
+    block-size: auto;
+  }
+
+  .paragraphs-bundles.pb-layout.pb__992.pb-has-sticky-col,
+  .paragraphs-bundles.pb-layout.pb__992.pb-has-sticky-col > .pb-ui-inner,
+  .paragraphs-bundles.pb-layout.pb__992.pb-has-sticky-col .pb-content__full,
+  .paragraphs-bundles.pb-layout.pb__992.pb-has-sticky-col .pb-two-columns,
+  .paragraphs-bundles.pb-layout.pb__992.pb-has-sticky-col .pb-three-columns {
+    overflow: visible;
+  }
+
+  /* ==========================================================================
+   Column toggle - custom properties.
+   ========================================================================== */
+
+  .paragraphs-bundles.pb-layout.pb__992 .pb-two-columns,
+  .paragraphs-bundles.pb-layout.pb__992 .pb-three-columns {
+    transition: grid-template-columns var(--pb-col-anim-ms, 300ms) cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .paragraphs-bundles.pb-layout.pb__992 .pb-two-columns > [data-col],
+  .paragraphs-bundles.pb-layout.pb__992 .pb-three-columns > [data-col] {
+    overflow-anchor: none;
+    min-inline-size: 0;
+  }
+
+  /* ==========================================================================
+   Column toggle - toolbar.
+   The toolbar is a sibling grid that uses the same layout class as the
+   content grid, so buttons automatically align with their columns.
+   ========================================================================== */
+
+  .paragraphs-bundles.pb-layout.pb__992 .pb-layout-col__toolbar {
+    position: relative;
+    z-index: 5;
+  }
+
+  /* Two-column toolbar: left button in column 1, right button in column 2. */
+  .paragraphs-bundles.pb-layout.pb__992 .pb-layout-col__toolbar.pb-two-columns [data-col-toggle="left"] {
+    grid-column: 1;
+    justify-self: start;
+  }
+
+  .paragraphs-bundles.pb-layout.pb__992 .pb-layout-col__toolbar.pb-two-columns [data-col-toggle="right"] {
+    grid-column: 2;
+    justify-self: end;
+  }
+
+  /* Three-column toolbar: buttons in columns 1, 2, 3. */
+  .paragraphs-bundles.pb-layout.pb__992 .pb-layout-col__toolbar.pb-three-columns [data-col-toggle="left"] {
+    grid-column: 1;
+    justify-self: start;
+  }
+
+  .paragraphs-bundles.pb-layout.pb__992 .pb-layout-col__toolbar.pb-three-columns [data-col-toggle="middle"] {
+    grid-column: 2;
+    justify-self: center;
+  }
+
+  .paragraphs-bundles.pb-layout.pb__992 .pb-layout-col__toolbar.pb-three-columns [data-col-toggle="right"] {
+    grid-column: 3;
+    justify-self: end;
+  }
+
+  /* ==========================================================================
+   Column toggle - toolbar position: edge_top.
+   Toolbar overlaid at the top, with inline margin so buttons sit outside the grid.
+   Middle button aligned to end of its column.
+   ========================================================================== */
+
+  .paragraphs-bundles.pb-layout.pb__992.pb-layout-col__icon-pos--edge-top .pb-content__full {
+    position: relative;
+  }
+
+  .paragraphs-bundles.pb-layout.pb__992.pb-layout-col__icon-pos--edge-top .pb-layout-col__toolbar {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline: -2rem;
+    pointer-events: none;
+  }
+
+  .paragraphs-bundles.pb-layout.pb__992.pb-layout-col__icon-pos--edge-top .pb-layout-col__toolbar .pb-layout-col__toggle {
+    pointer-events: auto;
+  }
+
+  /* Edge top: middle button right-aligned in its column. */
+  .paragraphs-bundles.pb-layout.pb__992.pb-layout-col__icon-pos--edge-top .pb-layout-col__toolbar.pb-three-columns [data-col-toggle="middle"] {
+    justify-self: end;
+  }
+
+  /* ==========================================================================
+   Column toggle - toolbar position: inside_center.
+   Toolbar overlaid at vertical center of the content grid.
+   ========================================================================== */
+
+  .paragraphs-bundles.pb-layout.pb__992.pb-layout-col__icon-pos--inside-center .pb-content__full {
+    position: relative;
+  }
+
+  .paragraphs-bundles.pb-layout.pb__992.pb-layout-col__icon-pos--inside-center .pb-layout-col__toolbar {
+    position: absolute;
+    inset-block-start: 50%;
+    inset-inline: 0;
+    transform: translateY(-50%);
+    pointer-events: none;
+  }
+
+  .paragraphs-bundles.pb-layout.pb__992.pb-layout-col__icon-pos--inside-center .pb-layout-col__toolbar .pb-layout-col__toggle {
+    pointer-events: auto;
+  }
+
+  /* ==========================================================================
+   Column toggle - toolbar position: edge.
+   Toolbar overlaid, with inline margin so buttons sit outside the grid.
+   Middle button aligned to end of its column.
+   ========================================================================== */
+
+  .paragraphs-bundles.pb-layout.pb__992.pb-layout-col__icon-pos--edge .pb-content__full {
+    position: relative;
+  }
+
+  .paragraphs-bundles.pb-layout.pb__992.pb-layout-col__icon-pos--edge .pb-layout-col__toolbar {
+    position: absolute;
+    inset-block-start: 50%;
+    inset-inline: -2rem;
+    transform: translateY(-50%);
+    pointer-events: none;
+  }
+
+  .paragraphs-bundles.pb-layout.pb__992.pb-layout-col__icon-pos--edge .pb-layout-col__toolbar .pb-layout-col__toggle {
+    pointer-events: auto;
+  }
+
+  /* Edge: middle button right-aligned in its column. */
+  .paragraphs-bundles.pb-layout.pb__992.pb-layout-col__icon-pos--edge .pb-layout-col__toolbar.pb-three-columns [data-col-toggle="middle"] {
+    justify-self: end;
+  }
+
+  /* ==========================================================================
+   Column toggle - toolbar position: toolbar.
+   The toolbar stays in normal flow above the columns (it comes first in the
+   DOM), so nothing overlays the content and the buttons keep their columns.
+   ========================================================================== */
+
+  .paragraphs-bundles.pb-layout.pb__992.pb-layout-col__icon-pos--toolbar .pb-layout-col__toolbar {
+    position: relative;
+    margin-block-end: var(--pb-px10);
+  }
+
+  /* ==========================================================================
+   Column toggle - button base.
+   ========================================================================== */
+
+  .paragraphs-bundles.pb-layout.pb__992 .pb-layout-col__toggle {
+    z-index: 3;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    cursor: pointer;
+    color: var(--pb-tx, inherit);
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    inline-size: 2rem;
+    block-size: 2rem;
+  }
+
+  .paragraphs-bundles.pb-layout.pb__992 .pb-layout-col__toggle:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+  }
+
+  /* ==========================================================================
+   Column toggle - SVG icon.
+   ========================================================================== */
+
+  .paragraphs-bundles.pb-layout.pb__992 .pb-layout-col__toggle-svg {
+    display: grid;
+    place-items: center;
+    transition: transform var(--pb-col-anim-ms, 300ms) ease;
+    pointer-events: none;
+    inline-size: 36px;
+    block-size: 36px;
+  }
+
+  .paragraphs-bundles.pb-layout.pb__992 .pb-layout-col__icon--plus-minus .pb-layout-col__toggle-svg {
+    inline-size: 28px;
+    block-size: 28px;
+  }
+
+  .paragraphs-bundles.pb-layout.pb__992 .pb-layout-col__toggle-svg svg {
+    inline-size: 100%;
+    block-size: 100%;
+    display: block;
+  }
+
+  .paragraphs-bundles.pb-layout.pb__992 .pb-layout-col__toggle svg {
+    transition: opacity 0.2s ease-out;
+    opacity: 0.85;
+  }
+
+  .paragraphs-bundles.pb-layout.pb__992 .pb-layout-col__toggle:hover svg {
+    opacity: 1;
+  }
+
+  .paragraphs-bundles.pb-layout.pb__992 .pb-layout-col__icon--caret .pb-layout-col__toggle-icon--caret,
+  .paragraphs-bundles.pb-layout.pb__992 .pb-layout-col__icon--angle .pb-layout-col__toggle-icon--angle {
+    display: flex;
+    transition: transform var(--pb-col-anim-ms, 300ms) ease;
+  }
+
+  /* ==========================================================================
+   Column toggle - collapsed state.
+   ========================================================================== */
+
+  .paragraphs-bundles.pb-layout.pb__992 .pb-two-columns > [data-col][data-collapsed],
+  .paragraphs-bundles.pb-layout.pb__992 .pb-three-columns > [data-col][data-collapsed] {
+    z-index: 4;
+  }
+
+  .paragraphs-bundles.pb-layout.pb__992 [data-col][data-collapsed] > .pb-layout-col__content {
+    overflow: hidden;
+    pointer-events: none;
+    opacity: 0;
+    max-block-size: 0;
+  }
+
+  /* Icon state swap: uses data-collapsed on the button itself (toolbar). */
+  .paragraphs-bundles.pb-layout.pb__992 .pb-layout-col__toggle:not([data-collapsed]) .pb-layout-col__toggle-state--collapsed {
+    display: none;
+  }
+
+  .paragraphs-bundles.pb-layout.pb__992 .pb-layout-col__toggle[data-collapsed] .pb-layout-col__toggle-state--expanded {
+    display: none;
+  }
+
+  .paragraphs-bundles.pb-layout.pb__992 .pb-layout-col__toggle:not([data-collapsed]) .pb-layout-col__toggle-state--expanded {
+    display: block;
+  }
+
+  .paragraphs-bundles.pb-layout.pb__992 .pb-layout-col__toggle[data-collapsed] .pb-layout-col__toggle-state--collapsed {
+    display: block;
+  }
+
+  /* Caret/angle rotation on collapse. */
+  /* ==========================================================================
+   Column toggle - expand mode.
+   ========================================================================== */
+
+  .paragraphs-bundles.pb-layout.pb__992 .pb-two-columns.pb-has-single-visible-col > [data-col][data-collapsed],
+  .paragraphs-bundles.pb-layout.pb__992 .pb-two-columns.pb-has-single-visible-col > [data-col]:not([data-collapsed]),
+  .paragraphs-bundles.pb-layout.pb__992 .pb-three-columns.pb-has-single-visible-col > [data-col][data-collapsed],
+  .paragraphs-bundles.pb-layout.pb__992 .pb-three-columns.pb-has-single-visible-col > [data-col]:not([data-collapsed]) {
+    min-inline-size: 0;
+  }
+
+  .paragraphs-bundles.pb-layout.pb__992 .pb-two-columns.pb-has-single-visible-col > [data-col][data-collapsed],
+  .paragraphs-bundles.pb-layout.pb__992 .pb-three-columns.pb-has-single-visible-col > [data-col][data-collapsed] {
+    overflow: visible;
+  }
+
+  /* ==========================================================================
+   Column toggle - all-collapsed states.
+   ========================================================================== */
+
+  .paragraphs-bundles.pb-layout.pb-two-columns.pb__992.left-right-collapsed .pb-layout-col__toolbar,
+  .paragraphs-bundles.pb-layout.pb-three-columns.pb__992.left-right-middle-collapsed .pb-layout-col__toolbar {
+    position: relative;
+    margin: 0;
+    padding: 0;
+    transform: none;
+    pointer-events: auto;
+    inset-block-start: auto;
+    inset-inline: auto;
+    inline-size: 100%;
+    min-block-size: 32px;
+  }
+
+  /* ==========================================================================
+   Column toggle - reduced motion.
+   ========================================================================== */
+
+  @media (prefers-reduced-motion: reduce) {
+    .paragraphs-bundles.pb-layout.pb__992 .pb-two-columns,
+    .paragraphs-bundles.pb-layout.pb__992 .pb-three-columns {
+      transition: none;
+    }
+
+    .paragraphs-bundles.pb-layout.pb__992 .pb-layout-col__toggle-svg {
+      transition: none;
+    }
+
+    .paragraphs-bundles.pb-layout.pb__992 .pb-layout-col__icon--caret .pb-layout-col__toggle-icon--caret,
+    .paragraphs-bundles.pb-layout.pb__992 .pb-layout-col__icon--angle .pb-layout-col__toggle-icon--angle {
+      transition: none;
+    }
+
+    .paragraphs-bundles.pb-layout.pb__992 .pb-layout-col__toggle svg {
+      transition: none;
+    }
+  }
+}

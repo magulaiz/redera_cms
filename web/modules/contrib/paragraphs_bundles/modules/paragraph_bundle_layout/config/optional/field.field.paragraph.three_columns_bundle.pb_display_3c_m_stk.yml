@@ -1,0 +1,22 @@
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.pb_display_3c_m_stk
+    - paragraphs.paragraphs_type.three_columns_bundle
+id: paragraph.three_columns_bundle.pb_display_3c_m_stk
+field_name: pb_display_3c_m_stk
+entity_type: paragraph
+bundle: three_columns_bundle
+label: 'Middle sticky'
+description: 'Make middle column sticky while scrolling.'
+required: false
+translatable: false
+default_value:
+  -
+    value: 0
+default_value_callback: ''
+settings:
+  on_label: 'Yes'
+  off_label: 'No'
+field_type: boolean

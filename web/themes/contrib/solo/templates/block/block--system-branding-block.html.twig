@@ -1,0 +1,56 @@
+{% extends 'block.html.twig' %}
+{#
+/**
+ * @file
+ * Theme override for a branding block.
+ *
+ * Each branding element variable (logo, name, slogan) is only available if
+ * enabled in the block configuration.
+ *
+ * Available variables:
+ * - site_logo: Logo for site as defined in Appearance or theme settings.
+ * - site_name: Name for site as defined in Site information settings.
+ * - site_slogan: Slogan for site as defined in Site information settings.
+ */
+#}
+{% block content %}
+{# Only the fixed fallback "Home" is translated; the site's own logo_alt is printed as is. #}
+{% set logo_label = logo_alt == 'Home' ? 'Home'|t : logo_alt %}
+
+<div class="solo-branding">
+  {% if site_logo %}
+  <div class="solo-branding__first">
+  {# With the site name printed beside it, the logo link is the redundant twin of
+     the name link: one link remains for keyboard and screen readers. #}
+  {% if site_logo and logo_default != 1 %}
+    <a class="site-logo" href="{{ path('<front>') }}" rel="home"{% if site_name %} tabindex="-1" aria-hidden="true"{% endif %}>
+      <img src="{{ site_logo }}" class="solo-branding__logo-image" alt="{{ site_name ? '' : logo_label }}" {% if logo_width and logo_height %}width="{{ logo_width }}" height="{{ logo_height }}" {% endif %}fetchpriority="high" />
+    </a>
+  {% endif %}
+
+  {% if site_logo and logo_default == 1 %}
+    <a class="site-logo" href="{{ path('<front>') }}" rel="home"{% if site_name %} tabindex="-1" aria-hidden="true"{% else %} aria-label="{{ logo_label }}"{% endif %}>
+      {{ include('@solo/partials/svg/_svg-logo.html.twig', {solo_path}, false) }}
+    </a>
+  {% endif %}
+  </div>
+  {% endif %}
+
+  {% if site_name or site_slogan %}
+  <div class="solo-branding__second{{ site_name ? ' solo-branding__second--has-name' : '' }}{{ site_slogan ? ' solo-branding__second--has-slogan' : '' }}">
+    {% if site_name %}
+      <div class="site-name">
+        <a class="solo-branding__site-name-link" href="{{ path('<front>') }}" rel="home">
+        {{ site_name }}
+      </a>
+      </div>
+    {% endif %}
+
+    {% if site_slogan %}
+      <div class="site-slogan">{{ site_slogan }}</div>
+    {% endif %}
+  </div>
+  {% endif %}
+
+</div>
+{% endblock %}

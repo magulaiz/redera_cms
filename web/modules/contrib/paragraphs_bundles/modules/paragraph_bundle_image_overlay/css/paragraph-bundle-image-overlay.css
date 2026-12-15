@@ -1,0 +1,249 @@
+/**
+ * @file
+ * Paragraph Bundle Image Overlay.
+ *
+ * Scoping contract: `.paragraphs-bundles.pb-image-overlay` - never
+ * `.paragraph--type--*`.
+ *
+ * Filename:     paragraph-bundle-image-overlay.css
+ * Website:      https://www.flashwebcenter.com
+ * Developer:    Alaa Haddad https://www.alaahaddad.com.
+ */
+.paragraphs-bundles.pb-image-overlay * {
+  border-color: var(--pb-br) !important;
+}
+
+.paragraphs-bundles.pb-image-overlay .pb-overlay__container div {
+  height: 100%;
+}
+
+.paragraphs-bundles.pb-image-overlay .pb-image-overlay__inner:hover a.pb-ui-link {
+  cursor: pointer;
+}
+
+.paragraphs-bundles.pb-image-overlay .pb-image-overlay__inner a,
+.paragraphs-bundles.pb-image-overlay .pb-image-overlay__inner img,
+.paragraphs-bundles.pb-image-overlay .pb-image-overlay__inner div,
+.paragraphs-bundles.pb-image-overlay .pb-image-overlay__inner picture {
+  display: flex;
+  width: 100%;
+}
+
+.paragraphs-bundles.pb-image-overlay .field--name-pb-media-image .field__item {
+  margin: 0;
+}
+
+.paragraphs-bundles.pb-image-overlay .pb-image-overlay__inner {
+  position: relative;
+  overflow: hidden;
+}
+
+.paragraphs-bundles.pb-image-overlay a.pb-ui-link {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+}
+
+.paragraphs-bundles.pb-image-overlay a.pb-ui-link:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -4px;
+}
+
+.paragraphs-bundles.pb-image-overlay .pb-overlay__title {
+  position: absolute;
+  width: auto;
+}
+
+.paragraphs-bundles.pb-image-overlay .pb-overlay__container {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+}
+
+.paragraphs-bundles.pb-image-overlay:not(.pb-image-overlay--title) .pb-overlay__container {
+  background-color: var(--pb-bg);
+}
+
+.paragraphs-bundles.pb-image-overlay.pb-image-overlay--fade .pb-image-overlay__inner .pb-overlay__container {
+  transition: 0.5s ease;
+  opacity: 0;
+  inset-block-start: 0;
+  inset-block-end: 0;
+  inset-inline-start: 0;
+  inset-inline-end: 0;
+}
+
+.paragraphs-bundles.pb-image-overlay.pb-image-overlay--fade .pb-image-overlay__inner .pb-overlay__title {
+  inset-block-start: 50%;
+  inset-inline-start: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+}
+
+.paragraphs-bundles.pb-image-overlay.pb-image-overlay--fade .pb-image-overlay__inner:hover .pb-overlay__container,
+.paragraphs-bundles.pb-image-overlay.pb-image-overlay--fade .pb-image-overlay__inner:focus-within .pb-overlay__container {
+  opacity: 1;
+}
+
+.paragraphs-bundles.pb-image-overlay.pb-image-overlay--fade .pb-image-overlay__inner:hover .pb-overlay__container a,
+.paragraphs-bundles.pb-image-overlay.pb-image-overlay--fade .pb-image-overlay__inner:focus-within .pb-overlay__container a {
+  cursor: pointer;
+}
+
+.paragraphs-bundles.pb-image-overlay.pb-image-overlay--zoom .pb-image-overlay__inner .pb-overlay__container {
+  transition: 0.3s ease;
+  transform: scale(0);
+  inset-block-start: 0;
+  inset-block-end: 0;
+  inset-inline-start: 0;
+  inset-inline-end: 0;
+}
+
+.paragraphs-bundles.pb-image-overlay.pb-image-overlay--zoom .pb-image-overlay__inner .pb-overlay__title {
+  inset-block-start: 50%;
+  inset-inline-start: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+}
+
+.paragraphs-bundles.pb-image-overlay.pb-image-overlay--zoom .pb-image-overlay__inner:hover .pb-overlay__container,
+.paragraphs-bundles.pb-image-overlay.pb-image-overlay--zoom .pb-image-overlay__inner:focus-within .pb-overlay__container {
+  transform: scale(1);
+}
+
+.paragraphs-bundles.pb-image-overlay.pb-image-overlay--title .pb-image-overlay__inner .pb-overlay__container {
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  background-color: transparent !important;
+}
+
+.paragraphs-bundles.pb-image-overlay.pb-image-overlay--title .pb-image-overlay__inner .pb-overlay__title {
+  justify-content: center;
+  width: 100%;
+  margin: 0 !important;
+  transition: 0.5s ease;
+  text-align: center;
+  opacity: 0;
+  background: rgb(0, 0, 0, 0.5);
+  inset-block-end: 0;
+  inset-inline-start: 0;
+  padding-block: var(--pb-px8) !important;
+  padding-inline: var(--pb-px16) !important;
+}
+
+.paragraphs-bundles.pb-image-overlay.pb-image-overlay--title .pb-image-overlay__inner:hover .pb-overlay__title,
+.paragraphs-bundles.pb-image-overlay.pb-image-overlay--title .pb-image-overlay__inner:focus-within .pb-overlay__title {
+  opacity: 1;
+  background: var(--pb-bg) !important;
+}
+
+/* slide global  */
+.paragraphs-bundles.pb-image-overlay.pb-image-overlay--slide-top .pb-image-overlay__inner .pb-overlay__container,
+.paragraphs-bundles.pb-image-overlay.pb-image-overlay--slide-bottom .pb-image-overlay__inner .pb-overlay__container,
+.paragraphs-bundles.pb-image-overlay.pb-image-overlay--slide-left .pb-image-overlay__inner .pb-overlay__container,
+.paragraphs-bundles.pb-image-overlay.pb-image-overlay--slide-right .pb-image-overlay__inner .pb-overlay__container {
+  inset-inline-start: 0;
+  inset-inline-end: 0;
+  overflow: hidden;
+  transition: 0.5s ease;
+}
+
+.paragraphs-bundles.pb-image-overlay.pb-image-overlay--slide-top .pb-image-overlay__inner .pb-overlay__title,
+.paragraphs-bundles.pb-image-overlay.pb-image-overlay--slide-bottom .pb-image-overlay__inner .pb-overlay__title,
+.paragraphs-bundles.pb-image-overlay.pb-image-overlay--slide-left .pb-image-overlay__inner .pb-overlay__title,
+.paragraphs-bundles.pb-image-overlay.pb-image-overlay--slide-right .pb-image-overlay__inner .pb-overlay__title {
+  inset-block-start: 50%;
+  inset-inline-start: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+}
+
+/* slide top */
+.paragraphs-bundles.pb-image-overlay.pb-image-overlay--slide-top .pb-image-overlay__inner .pb-overlay__container {
+  width: 100%;
+  height: 100%;
+  transition: 0.5s ease;
+  transform: translateY(-100%);
+}
+
+.paragraphs-bundles.pb-image-overlay.pb-image-overlay--slide-top .pb-image-overlay__inner:hover .pb-overlay__container,
+.paragraphs-bundles.pb-image-overlay.pb-image-overlay--slide-top .pb-image-overlay__inner:focus-within .pb-overlay__container {
+  transform: translateY(0);
+}
+
+/* slide bottom */
+.paragraphs-bundles.pb-image-overlay.pb-image-overlay--slide-bottom .pb-image-overlay__inner .pb-overlay__container {
+  width: 100%;
+  height: 100%;
+  transition: 0.5s ease;
+  transform: translateY(100%);
+}
+
+.paragraphs-bundles.pb-image-overlay.pb-image-overlay--slide-bottom .pb-image-overlay__inner:hover .pb-overlay__container,
+.paragraphs-bundles.pb-image-overlay.pb-image-overlay--slide-bottom .pb-image-overlay__inner:focus-within .pb-overlay__container {
+  transform: translateY(0);
+}
+
+/* slide left */
+.paragraphs-bundles.pb-image-overlay.pb-image-overlay--slide-left .pb-image-overlay__inner .pb-overlay__container {
+  width: 100%;
+  height: 100%;
+  transition: 0.5s ease;
+  transform: translateX(-100%);
+  inset-block-end: 0;
+}
+
+.paragraphs-bundles.pb-image-overlay.pb-image-overlay--slide-left .pb-image-overlay__inner:hover .pb-overlay__container,
+.paragraphs-bundles.pb-image-overlay.pb-image-overlay--slide-left .pb-image-overlay__inner:focus-within .pb-overlay__container {
+  transform: translateX(0);
+}
+
+/* slide right */
+.paragraphs-bundles.pb-image-overlay.pb-image-overlay--slide-right .pb-image-overlay__inner .pb-overlay__container {
+  width: 100%;
+  height: 100%;
+  transition: 0.5s ease;
+  transform: translateX(100%);
+  inset-block-end: 0;
+}
+
+.paragraphs-bundles.pb-image-overlay.pb-image-overlay--slide-right .pb-image-overlay__inner:hover .pb-overlay__container,
+.paragraphs-bundles.pb-image-overlay.pb-image-overlay--slide-right .pb-image-overlay__inner:focus-within .pb-overlay__container {
+  transform: translateX(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .paragraphs-bundles.pb-image-overlay .pb-overlay__container,
+  .paragraphs-bundles.pb-image-overlay .pb-overlay__title {
+    transition: none;
+  }
+}
+
+@media (prefers-contrast: more) {
+  /* Image overlay colors are editor controlled. */
+}
+
+/* Right-to-left: the title starts at the right edge (inset-inline-start), so it
+   moves half its width the other way to stay centered. Print keeps no
+   transform (below). */
+@media not print {
+  .paragraphs-bundles.pb-image-overlay:is(.pb-image-overlay--fade, .pb-image-overlay--zoom, .pb-image-overlay--slide-top, .pb-image-overlay--slide-bottom, .pb-image-overlay--slide-left, .pb-image-overlay--slide-right) .pb-image-overlay__inner .pb-overlay__title:dir(rtl) {
+    transform: translate(50%, -50%);
+  }
+}
+
+@media (forced-colors: active) {
+  .paragraphs-bundles.pb-image-overlay a.pb-ui-link:focus-visible {
+    outline-color: CanvasText;
+  }
+}
+
+@media print {
+  .paragraphs-bundles.pb-image-overlay .pb-overlay__container,
+  .paragraphs-bundles.pb-image-overlay .pb-overlay__title {
+    transform: none;
+    opacity: 1;
+  }
+}

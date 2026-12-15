@@ -1,0 +1,29 @@
+uuid: 432b49ea-3bff-4a54-aff6-d4a7e6bea5da
+langcode: es
+status: true
+dependencies:
+  module:
+    - options
+    - paragraphs
+_core:
+  default_config_hash: pMR13U1uaRxYIaQ39eH46JI6GaX_WzefHGYb8nky18o
+id: paragraph.pb_content_title_position
+field_name: pb_content_title_position
+entity_type: paragraph
+type: list_string
+settings:
+  allowed_values:
+    -
+      value: above
+      label: 'Above the picture'
+    -
+      value: below
+      label: 'Below the picture'
+  allowed_values_function: ''
+module: options
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

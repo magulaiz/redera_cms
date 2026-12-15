@@ -1,0 +1,10 @@
+@layer solo.utilities {
+  .solo-page .metal-mania {
+    --solo-font-s: "Metal Mania", cursive;
+  }
+}
+
+/* Unlayered on purpose. Font utility classes beat unlayered element rules (PB w3-modern.css headings) by class specificity, replacing the removed important flag; a layer would lose to them. */
+.solo-page .metal-mania {
+  font-family: var(--solo-font-s);
+}

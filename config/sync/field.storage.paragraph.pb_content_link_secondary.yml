@@ -1,0 +1,21 @@
+uuid: f344a071-09fd-4a9e-afbb-31e45e3627c5
+langcode: es
+status: true
+dependencies:
+  module:
+    - link
+    - paragraphs
+_core:
+  default_config_hash: OidAMlhwPo0TpS_jDL_1P_pLXKQlNrkRTscPMsHsQyk
+id: paragraph.pb_content_link_secondary
+field_name: pb_content_link_secondary
+entity_type: paragraph
+type: link
+settings: {  }
+module: link
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

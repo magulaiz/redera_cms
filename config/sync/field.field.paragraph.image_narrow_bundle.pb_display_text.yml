@@ -1,0 +1,23 @@
+uuid: a62e3886-a876-4333-916e-294df7471da0
+langcode: es
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.pb_display_text
+    - paragraphs.paragraphs_type.image_narrow_bundle
+  module:
+    - paragraphs_bundles
+_core:
+  default_config_hash: gg84gkXvTi4RdtICxiyWng6ebMxj7aW1eatRCjFGf0E
+id: paragraph.image_narrow_bundle.pb_display_text
+field_name: pb_display_text
+entity_type: paragraph
+bundle: image_narrow_bundle
+label: 'Color de texto'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: paragraphs_bundles_rgb

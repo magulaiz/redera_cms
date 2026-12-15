@@ -1,0 +1,14 @@
+services:
+  Drupal\paragraph_bundle_alert\Hook\PbaThemeHook: {}
+
+  Drupal\paragraph_bundle_alert\Hook\PbaHelpHook:
+    arguments:
+      - '@paragraphs_bundles.readme_help_renderer'
+
+  Drupal\paragraph_bundle_alert\Hook\PbaPageHook:
+    arguments:
+      - '@router.admin_context'
+
+  Drupal\paragraph_bundle_alert\Hook\PbaFieldWidgetHook:
+    arguments:
+      - '@config.factory'

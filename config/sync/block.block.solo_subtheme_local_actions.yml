@@ -1,0 +1,20 @@
+uuid: 004346c2-625c-478c-bcff-d4ef0277e497
+langcode: es
+status: true
+dependencies:
+  theme:
+    - solo_subtheme
+_core:
+  default_config_hash: O-oSwMAtp65xes7Nbp2cnZEx2azaMpuSPowOKbjigcc
+id: solo_subtheme_local_actions
+theme: solo_subtheme
+region: content
+weight: -7
+provider: null
+plugin: local_actions_block
+settings:
+  id: local_actions_block
+  label: 'Acciones principales de administración'
+  label_display: '0'
+  provider: core
+visibility: {  }

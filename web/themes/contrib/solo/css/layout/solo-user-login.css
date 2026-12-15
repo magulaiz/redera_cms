@@ -1,0 +1,58 @@
+@layer solo.layout {
+  .path-user-register #solo-main-container-inner,
+  .path-user-password #solo-main-container-inner,
+  .path-user-login #solo-main-container-inner {
+    grid-template-columns: auto;
+  }
+
+  :where(.path-user-register .solo-container__inner--main) .solo-region-box--content,
+  :where(.path-user-password .solo-container__inner--main) .solo-region-box--content,
+  :where(.path-user-login .solo-container__inner--main) .solo-region-box--content {
+    display: grid;
+    float: none;
+    max-width: 1100px;
+    margin-block: var(--solo-px16);
+    margin-inline: auto;
+  }
+
+  :where(.path-user-register .solo-container__inner--main .solo-region-box--content) > *,
+  :where(.path-user-password .solo-container__inner--main .solo-region-box--content) > *,
+  :where(.path-user-login .solo-container__inner--main .solo-region-box--content) > * {
+    min-width: 0;
+  }
+
+  :where(.path-user-register .solo-container__inner--main .solo-region-box--content) > div,
+  :where(.path-user-password .solo-container__inner--main .solo-region-box--content) > div,
+  :where(.path-user-login .solo-container__inner--main .solo-region-box--content) > div {
+    box-shadow:
+      0 2.8px 2.2px rgb(var(--s-b), 0.034),
+      0 6.7px 5.3px rgb(var(--s-b), 0.048),
+      0 12.5px 10px rgb(var(--s-b), 0.06),
+      0 22.3px 17.9px rgb(var(--s-b), 0.072),
+      0 41.8px 33.4px rgb(var(--s-b), 0.086),
+      0 100px 80px rgb(var(--s-b), 0.12);
+  }
+
+  .path-user-register .solo-container__inner--main nav.tabs > ul.tabs,
+  .path-user-password .solo-container__inner--main nav.tabs > ul.tabs,
+  .path-user-login .solo-container__inner--main nav.tabs > ul.tabs {
+    display: flex;
+    flex-direction: row;
+    align-items: stretch;
+    width: 100%;
+  }
+
+  .path-user-register .solo-container__inner--main nav.tabs > ul.tabs > li,
+  .path-user-password .solo-container__inner--main nav.tabs > ul.tabs > li,
+  .path-user-login .solo-container__inner--main nav.tabs > ul.tabs > li {
+    flex: 1;
+  }
+} /* end @layer solo.layout */
+
+/* unlayered: the !important declarations of @layer solo.layout above, moved unchanged. A layered !important
+   beats every unlayered one, so they stay unlayered and the site owner's typed !important keeps winning. */
+:where(.path-user-register .solo-container__inner--main) .solo-region-box--content,
+:where(.path-user-password .solo-container__inner--main) .solo-region-box--content,
+:where(.path-user-login .solo-container__inner--main) .solo-region-box--content {
+  width: 100% !important;
+}

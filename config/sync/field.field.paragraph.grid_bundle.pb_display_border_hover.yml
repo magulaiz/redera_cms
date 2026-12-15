@@ -1,0 +1,23 @@
+uuid: d2b5494a-57d2-48be-ac3d-e4acaea7da29
+langcode: es
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.pb_display_border_hover
+    - paragraphs.paragraphs_type.grid_bundle
+  module:
+    - paragraphs_bundles
+_core:
+  default_config_hash: CIHMfENbKk2VTR-H2BFBmlYegSZBSWx-GLtty3YWPFs
+id: paragraph.grid_bundle.pb_display_border_hover
+field_name: pb_display_border_hover
+entity_type: paragraph
+bundle: grid_bundle
+label: 'Border Color Hover'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: paragraphs_bundles_rgb

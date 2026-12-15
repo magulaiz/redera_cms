@@ -1,0 +1,51 @@
+{#
+/**
+ * @file
+ * Template for the mt-short-inline-text component.
+ */
+#}
+
+{% set tag = mt_heading_level|default('p') %}
+{% set component_id = id is not empty ? id : 'mt-short-inline-text-' ~ random(1000, 9999) %}
+
+{% set attributes = attributes ?: create_attribute() %}
+
+{% set mt_classes = [
+  mt_margin_top,
+  mt_margin_bottom,
+  mt_text_size_override ?: '',
+  'd-block',
+  mt_extra_classes,
+] %}
+
+{% set attributes = attributes.addClass(mt_classes).setAttribute('id', component_id) %}
+
+{% if mt_custom_styles %}
+  {% set attributes = attributes.setAttribute('style', mt_custom_styles) %}
+{% endif %}
+
+<{{ tag }} {{ attributes }}>
+
+  {# Prefix Icon #}
+  {% if mt_icon_name and mt_icon_position == 'prefix' %}
+     <span aria-hidden="true">
+       <i class="{{ mt_icon_size }} {{ mt_icon_name }}"></i>
+     </span>
+  {% endif %}
+
+  {% if mt_text_strong %}<strong>{% endif %}
+    {% if mt_text_emphasized %}<em>{% endif %}
+      {% if mt_text_underlined %}<u>{% endif %}
+        {{ mt_heading_text }}        
+      {% if mt_text_underlined %}</u>{% endif %}
+    {% if mt_text_emphasized %}</em>{% endif %}
+  {% if mt_text_strong %}</strong>{% endif %}
+
+ {# Postfix Icon #}
+ {% if mt_icon_name and mt_icon_position == 'postfix' %}
+   <span aria-hidden="true">
+     <i class="{{ mt_icon_size }} {{ mt_icon_name }}"></i>
+   </span>
+ {% endif %}
+
+</{{ tag }}>

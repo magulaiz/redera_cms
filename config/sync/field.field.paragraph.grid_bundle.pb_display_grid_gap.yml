@@ -1,0 +1,27 @@
+uuid: 145c412b-b1b7-4a32-bd1a-f398f740c66d
+langcode: es
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.pb_display_grid_gap
+    - paragraphs.paragraphs_type.grid_bundle
+_core:
+  default_config_hash: M0K4-n7hjkrdpnT1XG-Lo10Snef6Efx_y8MwSXbp75A
+id: paragraph.grid_bundle.pb_display_grid_gap
+field_name: pb_display_grid_gap
+entity_type: paragraph
+bundle: grid_bundle
+label: 'Grid Gap'
+description: 'You have the ability to adjust the spacing between the grids, which is initially set to 20px by default.'
+required: true
+translatable: false
+default_value:
+  -
+    value: 20
+default_value_callback: ''
+settings:
+  min: 0
+  max: null
+  prefix: ''
+  suffix: ' px'
+field_type: integer

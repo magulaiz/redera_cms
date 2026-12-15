@@ -1,0 +1,12 @@
+@layer solo.base {
+  #solo-header.solo-fugaz-one .solo-branding__site-name-link,
+  #solo-page-wrapper.solo-fugaz-one .solo-page-title__text,
+  html.solo-preloader-enabled #solo-preloader.solo-fugaz-one .solo-preloader__text {
+    font-family: "Fugaz One", sans-serif;
+  }
+}
+
+/* Unlayered on purpose. Font classes beat unlayered element rules (PB w3-modern.css headings and buttons) as before; a layer would lose to them. */
+#solo-page-wrapper .fugaz-one {
+  font-family: "Fugaz One", sans-serif;
+}

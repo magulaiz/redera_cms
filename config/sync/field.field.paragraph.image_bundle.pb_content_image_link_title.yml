@@ -1,0 +1,21 @@
+uuid: d33bdf24-7d5b-4fab-921a-023ecc1ad137
+langcode: es
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.pb_content_image_link_title
+    - paragraphs.paragraphs_type.image_bundle
+_core:
+  default_config_hash: BykV8JmAKQkxaeTo6tSN44xgASJcWWocSuhUgNubl_M
+id: paragraph.image_bundle.pb_content_image_link_title
+field_name: pb_content_image_link_title
+entity_type: paragraph
+bundle: image_bundle
+label: 'Image Link Title'
+description: 'The title attribute is used to provide additional information to help clarify or further describe the purpose of a link.'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

@@ -1,0 +1,113 @@
+/**
+ * @file
+ * Paragraph Bundle Content - Solo theme layout overrides.
+ *
+ * Solo 2.0 and later renamed the 1.x layout classes and ids. Each selector names both:
+ * the 1.x name and the current name (solo_utilities solo-class-map.yml rows
+ * sidebar-box-main, main-container-inner, sidebar-box-main-inner, main-box-inner).
+ * `.solo-block` and `.solo-col` are unchanged in Solo 3.
+ *
+ * Filename:     paragraph-bundle-content-solo.css
+ * Website:      https://www.flashwebcenter.com
+ * Developer:    Alaa Haddad https://www.alaahaddad.com
+ */
+:is(#sidebar-box-main, #solo-sidebar-box-main) {
+  width: 100%;
+}
+
+.page-node-type-pb-content :is(.sidebar-box-main-inner, .solo-region-box__inner--content) > .solo-block {
+  width: 100%;
+  margin-inline-start: auto;
+  margin-inline-end: auto;
+}
+
+/* Core's contextual-links wrapper (div.contextual) is a direct child of every
+   <nav> block; sized here it covers the menu and blocks its clicks. */
+.page-node-type-pb-content :is(.sidebar-box-main-inner, .solo-region-box__inner--content) > nav > :not(.contextual),
+.page-node-type-pb-content :is(.sidebar-box-main-inner, .solo-region-box__inner--content) .solo-block .pb-slideshow__title,
+.page-node-type-pb-content :is(.sidebar-box-main-inner, .solo-region-box__inner--content) .solo-block .pb-content__title,
+.page-node-type-pb-content :is(.sidebar-box-main-inner, .solo-region-box__inner--content) .solo-block .pb-content__kicker,
+.page-node-type-pb-content :is(.sidebar-box-main-inner, .solo-region-box__inner--content) .solo-block .pb-content__lede,
+.page-node-type-pb-content :is(.sidebar-box-main-inner, .solo-region-box__inner--content) > .solo-block:not(.block-system-main-block),
+.page-node-type-pb-content :is(.sidebar-box-main-inner, .solo-region-box__inner--content) .node--view-mode-full > .node__content > *:not(.paragraphs-bundles, .contextual),
+.page-node-type-pb-content .node--view-mode-full > .node__content > .paragraphs-bundles.pb-link-section,
+.page-node-type-pb-content .node--view-mode-full .pb-content__full:not(.pb-width-own) {
+  width: 100%;
+  max-width: var(--pb-content-width);
+  margin-inline-start: auto;
+  margin-inline-end: auto;
+}
+
+:is(#main-container-inner, #solo-main-container-inner) .pb-content,
+:is(#main-container-inner, #solo-main-container-inner) .pb-content > div {
+  margin-block: 0 !important;
+  margin-inline: auto !important;
+  padding: 0 !important;
+}
+
+div.pb-content section.pb-ui-block > article.node > div,
+div.pb-content section.pb-ui-block > article.node > header {
+  margin: 0;
+}
+
+.page-node-type-pb-content .node__header,
+.page-node-type-pb-content .node__content {
+  margin-block-end: 0 !important;
+}
+
+.page-node-type-pb-content .paragraphs-bundles .field--type-entity-reference > div {
+  width: 100%;
+}
+
+.page-node-type-pb-content :is(#main-container-inner, #solo-main-container-inner) :is(.main-box-inner, .solo-region-box__inner--main),
+.page-node-type-pb-content :is(#main-container-inner, #solo-main-container-inner).solo-col {
+  width: 100% !important;
+  padding: 0 !important;
+  gap: 0 !important;
+  margin-block: 0 !important;
+  margin-inline: auto !important;
+}
+
+.page-node-type-pb-content .node__content .paragraphs-bundles .pb-u-image-full {
+  margin-inline-start: calc(50% - 50vw);
+  margin-inline-end: calc(50% - 50vw);
+}
+
+.page-node-type-pb-content .node__content .paragraphs-bundles .paragraphs-bundles .pb-u-image-full,
+.page-node-type-pb-content .node__content .paragraphs-bundles .paragraphs-bundles .paragraphs-bundles .pb-u-image-full {
+  margin-block: 0;
+  margin-inline: auto;
+  width: 100%;
+  max-width: 100%;
+}
+
+.page-node-type-pb-content .node__content .paragraphs-bundles .paragraphs-bundles .pb-u-image-full,
+.page-node-type-pb-content .node__content .paragraphs-bundles .paragraphs-bundles .pb-u-image-full div,
+.page-node-type-pb-content .node__content .paragraphs-bundles .paragraphs-bundles .pb-u-image-full div img {
+  width: 100%;
+}
+
+.page-node-type-pb-content .page-wrapper .main-container .region-inner {
+  border: 0 !important;
+  border-radius: 0 !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  /* Solo pb_content layout; no motion hooks. */
+}
+
+@media (prefers-contrast: more) {
+  /* Solo pb_content layout. */
+}
+
+@media (forced-colors: active) {
+  /* Solo pb_content layout. */
+}
+
+@media print {
+  .page-node-type-pb-content .node__content .paragraphs-bundles .pb-u-image-full {
+    margin-inline: auto;
+    width: 100%;
+    max-width: 100%;
+  }
+}

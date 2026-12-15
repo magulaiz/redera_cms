@@ -1,0 +1,165 @@
+/**
+ * @file
+ * Paragraph Bundle Parallax - Production Ready.
+ *
+ * Filename:     paragraph-bundle-parallax.css
+ * Website:      https://www.flashwebcenter.com
+ * Developer:    Alaa Haddad https://www.alaahaddad.com.
+ */
+
+/* ==========================================================================
+   Base Styles
+   Scoping contract: `.paragraphs-bundles.pb-parallax` (parent),
+   `.paragraphs-bundles.pb-parallax-section` (section).
+   ========================================================================== */
+
+.paragraphs-bundles.pb-parallax {
+  overflow: hidden;
+  width: 100%;
+  min-width: 100%;
+}
+
+.paragraphs-bundles.pb-parallax .pb-parallax__text {
+  transition:
+    background-color 0.2s ease-out,
+    border-color 0.2s ease-out,
+    color 0.2s ease-out;
+  color: var(--pb-tx);
+  border-color: var(--pb-br);
+  background-color: var(--pb-bg);
+}
+
+.paragraphs-bundles.pb-parallax .pb-parallax__text:hover {
+  color: var(--pb-tx-h, var(--pb-tx));
+  border-color: var(--pb-br-h, var(--pb-br));
+  background-color: var(--pb-bg-h, var(--pb-bg));
+}
+
+/* ==========================================================================
+   Section Bundle Styles
+   ========================================================================== */
+
+.paragraphs-bundles.pb-parallax-section .pb-parallax__bg {
+  min-height: calc(6 * var(--pb-px48, 48px));
+  background-size: cover;
+}
+
+.paragraphs-bundles.pb-parallax-section .pb-parallax__text {
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  max-width: var(--pb-width);
+  height: 100%;
+  min-height: calc(3 * var(--pb-px32, 32px));
+  margin: 0 auto;
+  transition: all 0.3s ease;
+}
+
+.page-node-type-pb-content .paragraphs-bundles.pb-parallax > div > div {
+  width: 100% !important;
+  max-width: 100% !important;
+}
+
+.paragraphs-bundles.pb-parallax-section .pb-parallax__bg.image-url-empty {
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  text-align: center;
+  opacity: 1;
+  font-size: 1.5em;
+}
+
+.paragraphs-bundles.pb-parallax-section > div {
+  position: relative;
+  overflow: hidden !important;
+  min-height: var(--section-height, 400px);
+}
+
+/* ==========================================================================
+   JavaScript Mode Styles
+   ========================================================================== */
+
+.paragraphs-bundles.pb-parallax-section.parallax-js .pb-parallax__text {
+  position: relative;
+  transform: none;
+  opacity: 1;
+}
+
+.paragraphs-bundles.pb-parallax-section.parallax-js .pb-parallax__bg {
+  position: absolute;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  transition: var(--animation-speed, 0.6s) var(--animation-easing, ease);
+  background-repeat: no-repeat;
+  background-position: var(--background-position, center);
+  background-size: cover;
+  inset-inline-start: 0;
+  will-change: transform;
+}
+
+/* ==========================================================================
+   Legacy CSS Mode Styles
+   ========================================================================== */
+
+.paragraphs-bundles.pb-parallax-section.parallax-css .pb-parallax__bg {
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  background-position: center;
+  background-size: cover;
+}
+
+.paragraphs-bundles.pb-parallax-section.parallax-css .pb-parallax__text {
+  position: relative;
+  z-index: 2;
+}
+
+/* ==========================================================================
+   Accessibility: Reduced Motion
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .paragraphs-bundles.pb-parallax .pb-parallax__text {
+    transition: none;
+  }
+
+  .paragraphs-bundles.pb-parallax-section .pb-parallax__bg {
+    transition: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+    filter: none !important;
+    background-attachment: scroll !important;
+  }
+
+  .paragraphs-bundles.pb-parallax-section .pb-parallax__text {
+    transition: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+    filter: none !important;
+  }
+
+  .paragraphs-bundles.pb-parallax-section .pb-ui-inner {
+    transition: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+  }
+
+  .paragraphs-bundles.pb-parallax-section .pb-ui-inner .pb-parallax__text {
+    transform: none !important;
+    opacity: 1 !important;
+    filter: blur(0) !important;
+  }
+}
+
+/* ==========================================================================
+   iOS Fix: background-attachment: fixed fallback
+   ========================================================================== */
+
+@supports (-webkit-touch-callout: none) {
+  .paragraphs-bundles.pb-parallax-section.parallax-css .pb-parallax__bg {
+    background-attachment: scroll;
+  }
+}

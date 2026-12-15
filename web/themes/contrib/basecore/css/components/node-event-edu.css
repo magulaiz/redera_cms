@@ -1,0 +1,61 @@
+/**
+ * @file
+ * Visual styles for Base+'s event content type.
+ */
+.node--type-mt-event .node__date {
+  width: 100px;
+  background-color: var(--mt-color-base);
+  color: var(--mt-color-accent);
+  padding: 0.5rem 0;
+  margin-bottom: 1.875rem;
+  display: inline-block;
+}
+.node--type-mt-event .node__date--sameday {
+  width: 7.5rem;
+}
+.node--type-mt-event .node__date-day {
+  font-size: 30px;
+  line-height: 1.2;
+  font-weight: 700;
+}
+.node--type-mt-event .node__date-month {
+  font-size: 1.875rem;
+  line-height: 1.5;
+  margin-top: -0.25rem;
+}
+.node--type-mt-event .node__date-time {
+  font-size: 0.875rem;
+  line-height: 1.5;
+  opacity: 0.85;
+}
+.node--view-mode-full .field--name-field-mt-evnt-address {
+  text-align: right;
+}
+.field--name-field-mt-evnt-location .geolocation-map-container {
+  max-height: 15.625rem;
+}
+@media (min-width: 768px) {
+  .field--name-field-mt-evnt-location .geolocation-map-container {
+    max-height: none;
+  }
+}
+.node--type-mt-event.node--view-mode-full .field.field--name-field-mt-evnt-address {
+  margin-bottom: 1.87rem;
+}
+.field--name-field-mt-evnt-related-resources .field__label,
+.field--name-field-mt-evnt-contact-info .field__label {
+  font-size: calc(((var(--mt-text-size) * var(--mt-modular-ratio)) * var(--mt-modular-ratio)) * var(--mt-modular-ratio));
+  margin-top: var(--mt-text-size);
+  line-height: 1.20;
+  padding: 0;
+  margin: 20px 0 10px 0;
+  margin-top: 20px;
+  font-weight: 700;
+  color: var(--mt-color-high-contrast);
+}
+.field--name-field-mt-evnt-related-resources .field__items {
+  padding-left: 2.5rem;
+}
+.field--name-field-mt-evnt-related-resources .field__item {
+  display: list-item;
+}

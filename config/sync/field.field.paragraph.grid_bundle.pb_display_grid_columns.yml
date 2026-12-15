@@ -1,0 +1,27 @@
+uuid: dbfcc213-b9e2-4754-b23e-843f4b8f4d48
+langcode: es
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.pb_display_grid_columns
+    - paragraphs.paragraphs_type.grid_bundle
+_core:
+  default_config_hash: krVjT_IKb_TBqi5W-0PVaAe_d_oxXqCBW8ADRA26lg0
+id: paragraph.grid_bundle.pb_display_grid_columns
+field_name: pb_display_grid_columns
+entity_type: paragraph
+bundle: grid_bundle
+label: 'Number Of Columns'
+description: 'The width of each column will be calculated automatically based on the number of columns provided.'
+required: true
+translatable: false
+default_value:
+  -
+    value: 2
+default_value_callback: ''
+settings:
+  min: 1
+  max: 12
+  prefix: ''
+  suffix: ''
+field_type: integer

@@ -1,0 +1,307 @@
+/**
+ * @file
+ * Solo Menu Debug Mode - Visual Indicators
+ *
+ * These styles are only loaded when debug mode is active.
+ * They provide visual feedback for developers and help identify issues.
+ */
+
+/*
+ * Deprecated in 2.0, still supported: the old names below stay as
+ * second selectors so sub-themes and content that print them keep working.
+ *   solo-mobile-nav -> solo-menu-main--mobile
+ */
+
+/* ============================================
+   DEBUG MODE INDICATOR
+   ============================================ */
+
+body.solo-debug-mode::before {
+  position: fixed;
+  z-index: 999999;
+  top: 10px;
+  right: 10px;
+  padding: 8px 16px;
+  content: "🔍 Solo Debug Mode";
+  animation: solo-debug-pulse 2s ease-in-out infinite;
+  pointer-events: none;
+  color: white;
+  border-radius: 4px;
+  background: #4caf50;
+  box-shadow: 0 2px 8px rgb(0, 0, 0, 0.2);
+  font-family: monospace;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+@keyframes solo-debug-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}
+
+/* ============================================
+   KEYBOARD FOCUS INDICATOR
+   ============================================ */
+
+.solo-keyboard-focus {
+  outline: 3px solid #2196f3 !important;
+  outline-offset: 2px !important;
+  box-shadow: 0 0 0 4px rgb(33, 150, 243, 0.3) !important;
+}
+
+/* ============================================
+   STATE INDICATORS
+   ============================================ */
+
+/* Menu items with submenu */
+.solo-debug-mode li.solo-menu-tree__item--has-submenu > button.solo-menu-tree__toggler::after {
+  margin-left: 4px;
+  content: " [SM]";
+  color: #9c27b0;
+  font-size: 10px;
+  font-weight: bold;
+}
+
+/* Active menu items */
+.solo-debug-mode li.is-active > a::before {
+  content: "✓ ";
+  color: #4caf50;
+  font-weight: bold;
+}
+
+/* Toggled state */
+.solo-debug-mode .solo-is-open::after {
+  margin-left: 4px;
+  content: " [OPEN]";
+  color: #ff9800;
+  font-size: 10px;
+  font-weight: bold;
+}
+
+/* ============================================
+   ARIA ATTRIBUTE VISUALIZATION
+   ============================================ */
+
+/* Show aria-expanded state */
+.solo-debug-mode [aria-expanded="true"]::before {
+  margin-right: 4px;
+  content: "▼";
+  color: #4caf50;
+  font-size: 10px;
+}
+
+.solo-debug-mode [aria-expanded="false"]::before {
+  margin-right: 4px;
+  content: "▶";
+  color: #f44336;
+  font-size: 10px;
+}
+
+/* Show aria-hidden state */
+.solo-debug-mode [aria-hidden="true"] {
+  opacity: 0.5;
+  border: 2px dashed #f44336 !important;
+}
+
+/* Show items with tabindex */
+.solo-debug-mode [tabindex="-1"] {
+  background-color: rgb(244, 67, 54, 0.1) !important;
+}
+
+.solo-debug-mode [tabindex="0"] {
+  background-color: rgb(76, 175, 80, 0.1) !important;
+}
+
+/* ============================================
+   CONFLICT INDICATORS
+   ============================================ */
+
+/* Show elements with data-solo-conflict */
+.solo-debug-mode [data-solo-conflict] {
+  animation: solo-conflict-flash 0.5s ease-in-out 3;
+  outline: 3px solid red !important;
+}
+
+@keyframes solo-conflict-flash {
+  0%,
+  100% {
+    outline-color: red;
+  }
+  50% {
+    outline-color: transparent;
+  }
+}
+
+/* ============================================
+   SUBMENU POSITIONING DEBUG
+   ============================================ */
+
+/* Show flipped submenus */
+.solo-debug-mode .solo-menu-tree__submenu--flipped-left > .solo-menu-tree__submenu {
+  border-left: 4px solid #ff9800 !important;
+}
+
+.solo-debug-mode .solo-menu-tree__submenu--flipped-right > .solo-menu-tree__submenu {
+  border-right: 4px solid #2196f3 !important;
+}
+
+/* Show mega menus */
+.solo-debug-mode .solo-menu-tree__submenu--mega,
+.solo-debug-mode .solo-menu-tree__submenu--mega {
+  outline: 2px dashed #9c27b0 !important;
+}
+
+/* ============================================
+   MENU DEPTH VISUALIZATION
+   ============================================ */
+
+.solo-debug-mode .solo-list-depth-1 {
+  border-left: 3px solid #f44336;
+}
+.solo-debug-mode .solo-list-depth-2 {
+  border-left: 3px solid #2196f3;
+}
+.solo-debug-mode .solo-list-depth-3 {
+  border-left: 3px solid #4caf50;
+}
+.solo-debug-mode .solo-list-depth-4 {
+  border-left: 3px solid #ff9800;
+}
+
+/* ============================================
+   HOVER STATE DEBUG
+   ============================================ */
+
+.solo-debug-mode .solo-menu--responsive-hover li:hover::after {
+  content: " [HOVER]";
+  color: #2196f3;
+  font-size: 10px;
+  font-weight: bold;
+}
+
+/* ============================================
+   MOBILE NAV DEBUG
+   ============================================ */
+
+.solo-debug-mode .solo-menu-main--mobile button::before,
+.solo-debug-mode .solo-mobile-nav button::before {
+  content: "📱 ";
+}
+
+.solo-debug-mode .solo-menu-main--mobile button[aria-expanded="true"]::after,
+.solo-debug-mode .solo-mobile-nav button[aria-expanded="true"]::after {
+  content: " [MENU OPEN]";
+  color: #4caf50;
+  font-size: 10px;
+}
+
+/* ============================================
+   STATE MANAGER DEBUG
+   ============================================ */
+
+/* Show elements being managed by state manager */
+.solo-debug-mode [data-solo-managed]::after {
+  margin-left: 2px;
+  content: " [MANAGED]";
+  color: #9c27b0;
+  font-size: 9px;
+  font-weight: bold;
+}
+
+/* ============================================
+   PERFORMANCE INDICATORS
+   ============================================ */
+
+/* Show elements with active animations */
+.solo-debug-mode [style*="transition"]::after {
+  content: " ⚡";
+  color: #ff9800;
+  font-size: 12px;
+}
+
+/* ============================================
+   ACCESSIBILITY WARNINGS
+   ============================================ */
+
+/* Missing aria-labels */
+.solo-debug-mode .solo-menu-tree__menubar:not([aria-label])::before {
+  display: block;
+  padding: 4px 8px;
+  content: "⚠️ Missing aria-label";
+  color: white;
+  background: #f44336;
+  font-size: 10px;
+  font-weight: bold;
+}
+
+/* Menu roles do not belong in disclosure navigation (W3C APG) */
+.solo-debug-mode .solo-menu-tree__menubar [role="menu"],
+.solo-debug-mode .solo-menu-tree__menubar [role="menuitem"],
+.solo-debug-mode .solo-menu-tree__menubar [role="none"] {
+  outline: 3px solid red !important;
+}
+
+/* ============================================
+   CONSOLE LINK HELPER
+   ============================================ */
+
+.solo-debug-mode::after {
+  position: fixed;
+  z-index: 999998;
+  right: 10px;
+  bottom: 10px;
+  padding: 6px 12px;
+  content: "Open Console → Type: showReport()";
+  pointer-events: none;
+  opacity: 0.8;
+  color: #4caf50;
+  border-radius: 4px;
+  background: #333;
+  box-shadow: 0 2px 8px rgb(0, 0, 0, 0.2);
+  font-family: monospace;
+  font-size: 11px;
+}
+
+/* ============================================
+   PRINT STYLES
+   ============================================ */
+
+@media print {
+  body.solo-debug-mode::before,
+  body.solo-debug-mode::after {
+    display: none !important;
+  }
+}
+
+/* ============================================
+   MOBILE DEBUG ADJUSTMENTS
+   ============================================ */
+
+@media (max-width: 768px) {
+  body.solo-debug-mode::before {
+    padding: 6px 12px;
+    font-size: 10px;
+  }
+
+  body.solo-debug-mode::after {
+    top: 50px;
+    bottom: auto;
+    padding: 4px 8px;
+    font-size: 9px;
+  }
+}
+
+/* Reduced motion: end states are kept, movement is not (WCAG 2.3.3). */
+@media (prefers-reduced-motion: reduce) {
+  :where(body.solo-debug-mode)::before,
+  :where(.solo-debug-mode [data-solo-conflict]) {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}

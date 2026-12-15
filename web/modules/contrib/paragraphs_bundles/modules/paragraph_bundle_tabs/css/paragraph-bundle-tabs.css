@@ -1,0 +1,382 @@
+/**
+ * @file
+ * Paragraph Bundle Tabs.
+ *
+ * Scoping contract (all bundles): L0 + L3 private on paragraph root.
+ * `.paragraphs-bundles.pb-tabs` - never `.paragraph--type--*` in CSS.
+ * See docs/PB-V2-CLASS-NAMING-SPEC.md section 4.
+ *
+ * Filename:     paragraph-bundle-tabs.css
+ * Website:      https://www.flashwebcenter.com
+ * Developer:    Alaa Haddad https://www.alaahaddad.com
+ */
+
+/* ==========================================================================
+   Base Structure
+   ========================================================================== */
+
+.paragraphs-bundles.pb-tabs {
+  overflow: hidden;
+}
+
+.paragraphs-bundles.pb-tabs .pb-tabs__tabset {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.paragraphs-bundles.pb-tabs .pb-tabs__tabset > .pb-tabs__tablist {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+}
+
+[dir="rtl"] .paragraphs-bundles.pb-tabs .pb-tabs__tabset > .pb-tabs__tablist {
+  flex-direction: row-reverse;
+}
+
+/* The tab set (.pb-ui-row) and tab list (.pb-ui-bar) are flex containers, so
+ * the base clearfix pseudo-elements (paragraphs-bundles-base.css) would be
+ * empty flex items that take a share of any gap. Floats do not apply inside a
+ * flex container, so the clearfix has nothing to clear here. */
+.paragraphs-bundles.pb-tabs .pb-tabs__tabset::before,
+.paragraphs-bundles.pb-tabs .pb-tabs__tabset::after,
+.paragraphs-bundles.pb-tabs .pb-tabs__tabset > .pb-tabs__tablist::before,
+.paragraphs-bundles.pb-tabs .pb-tabs__tabset > .pb-tabs__tablist::after {
+  content: none;
+}
+
+/* ==========================================================================
+   Tab Panes
+   ========================================================================== */
+
+.paragraphs-bundles.pb-tabs .pb-tabs__panels .pb-tabs__panel {
+  display: none;
+  overflow: hidden;
+}
+
+.paragraphs-bundles.pb-tabs .pb-tabs__panels {
+  overflow: hidden;
+}
+
+.paragraphs-bundles.pb-tabs .pb-tabs__panels > div {
+  flex-direction: column;
+}
+
+.paragraphs-bundles.pb-tabs .pb-tabs__panels > div:first-child {
+  display: flex;
+}
+
+/* ==========================================================================
+   Tab Buttons
+   ========================================================================== */
+
+.paragraphs-bundles.pb-tabs .pb-tabs__tablist > button {
+  /* stylelint-disable-next-line property-disallowed-list -- float needed for legacy image/content text-wrap; value is logical/RTL-safe. */
+  float: inline-start;
+  transition:
+    background-color 0.2s ease-out,
+    color 0.2s ease-out;
+}
+
+/* Tab button focus state for accessibility */
+.paragraphs-bundles.pb-tabs .pb-tabs__tablist > button:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -2px;
+}
+
+/* Active tab button.
+ *
+ * `--pb-bt-a` is editor-only: PbDynamicCssBuilder emits it per paragraph from
+ * pb_display_tab_active_item, and nothing declares a default. Deliberately no
+ * fallback — unset resolves to transparent, so the tab bar's own background
+ * shows through and the active state reads from the weight and underline. A
+ * fallback of CanvasText would paint the button black behind inherited dark
+ * text. See docs/PB-V2-THEME-BRIDGE.md. */
+.paragraphs-bundles.pb-tabs .pb-tabs__tabset .pb-tabs__tablist > .pb-is-active {
+  text-decoration: underline;
+  background-color: var(--pb-bt-a);
+  font-weight: bold;
+  text-underline-offset: 3px;
+}
+
+/* Active tab doesn't need hover effect */
+.paragraphs-bundles.pb-tabs .pb-tabs__tabset .pb-tabs__tablist > .pb-is-active:hover {
+  background-color: var(--pb-bt-a);
+}
+
+/* ==========================================================================
+   Vertical Tabs - stacked below the breakpoint (opt-in)
+   ========================================================================== */
+
+/* `pb-u-vertical-stack` is set only when "Keep vertical tabs as a column on
+ * small screens" is on. Below the selected breakpoint the tab list stays a
+ * column above the panel, matching the Up/Down keys the script already uses
+ * for vertical tabs. Above it, the breakpoint rules below place the column
+ * beside the panel as before. No media query: the column applies at every
+ * width, and the breakpoint rules only add the side-by-side layout. */
+.paragraphs-bundles.pb-tabs .pb-tabs__tabset.pb-u-vertical-tabs.pb-u-vertical-stack > .pb-tabs__tablist,
+[dir="rtl"] .paragraphs-bundles.pb-tabs .pb-tabs__tabset.pb-u-vertical-tabs.pb-u-vertical-stack > .pb-tabs__tablist {
+  flex-direction: column;
+  flex-wrap: nowrap;
+}
+
+.paragraphs-bundles.pb-tabs .pb-tabs__tabset.pb-u-vertical-tabs.pb-u-vertical-stack .pb-tabs__tab {
+  clear: both;
+  width: 100%;
+  text-align: var(--pb-text-align-start);
+}
+
+/* ==========================================================================
+   Vertical Tabs - 1400px Breakpoint
+   ========================================================================== */
+
+@media (min-width: 87.5rem) {
+  .paragraphs-bundles.pb-tabs .pb-tabs__tabset.pb-u-vertical-tabs.pb__1400 {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    flex-grow: 1;
+    width: 100%;
+  }
+
+  [dir="rtl"] .paragraphs-bundles.pb-tabs .pb-tabs__tabset.pb-u-vertical-tabs.pb__1400 {
+    flex-direction: row-reverse;
+  }
+
+  .paragraphs-bundles.pb-tabs .pb-tabs__tabset.pb-u-vertical-tabs.pb__1400 > .pb-tabs__tablist {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .paragraphs-bundles.pb-tabs .pb-tabs__tabset.pb-u-vertical-tabs.pb__1400 .pb-tabs__tablist {
+    flex: 0 1 auto;
+    width: auto;
+    min-width: 10%;
+    max-width: 30%;
+  }
+
+  .paragraphs-bundles.pb-tabs .pb-tabs__tabset.pb-u-vertical-tabs.pb__1400 .pb-tabs__panels {
+    flex: 1;
+  }
+
+  .paragraphs-bundles.pb-tabs .pb-tabs__tabset.pb-u-vertical-tabs.pb__1400 .pb-tabs__tab {
+    clear: both;
+    width: 100%;
+    text-align: var(--pb-text-align-start);
+  }
+
+  .paragraphs-bundles.pb-tabs .pb-tabs__tabset.pb-u-vertical-tabs.pb__1400 .pb-tabs__panel {
+    height: 100%;
+  }
+}
+
+/* ==========================================================================
+   Vertical Tabs - 1200px Breakpoint
+   ========================================================================== */
+
+@media (min-width: 75rem) {
+  .paragraphs-bundles.pb-tabs .pb-tabs__tabset.pb-u-vertical-tabs.pb__1200 {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    flex-grow: 1;
+    width: 100%;
+  }
+
+  [dir="rtl"] .paragraphs-bundles.pb-tabs .pb-tabs__tabset.pb-u-vertical-tabs.pb__1200 {
+    flex-direction: row-reverse;
+  }
+
+  .paragraphs-bundles.pb-tabs .pb-tabs__tabset.pb-u-vertical-tabs.pb__1200 > .pb-tabs__tablist {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .paragraphs-bundles.pb-tabs .pb-tabs__tabset.pb-u-vertical-tabs.pb__1200 .pb-tabs__tablist {
+    flex: 0 1 auto;
+    width: auto;
+    min-width: 10%;
+    max-width: 30%;
+  }
+
+  .paragraphs-bundles.pb-tabs .pb-tabs__tabset.pb-u-vertical-tabs.pb__1200 .pb-tabs__panels {
+    flex: 1;
+  }
+
+  .paragraphs-bundles.pb-tabs .pb-tabs__tabset.pb-u-vertical-tabs.pb__1200 .pb-tabs__tab {
+    clear: both;
+    width: 100%;
+    text-align: var(--pb-text-align-start);
+  }
+
+  .paragraphs-bundles.pb-tabs .pb-tabs__tabset.pb-u-vertical-tabs.pb__1200 .pb-tabs__panel {
+    height: 100%;
+  }
+}
+
+/* ==========================================================================
+   Vertical Tabs - 992px Breakpoint
+   ========================================================================== */
+
+@media (min-width: 62rem) {
+  .paragraphs-bundles.pb-tabs .pb-tabs__tabset.pb-u-vertical-tabs.pb__992 {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    flex-grow: 1;
+    width: 100%;
+  }
+
+  [dir="rtl"] .paragraphs-bundles.pb-tabs .pb-tabs__tabset.pb-u-vertical-tabs.pb__992 {
+    flex-direction: row-reverse;
+  }
+
+  .paragraphs-bundles.pb-tabs .pb-tabs__tabset.pb-u-vertical-tabs.pb__992 > .pb-tabs__tablist {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+  }
+
+  .paragraphs-bundles.pb-tabs .pb-tabs__tabset.pb-u-vertical-tabs.pb__992 .pb-tabs__tablist {
+    flex: 0 1 auto;
+    width: auto;
+    min-width: 10%;
+    max-width: 30%;
+  }
+
+  .paragraphs-bundles.pb-tabs .pb-tabs__tabset.pb-u-vertical-tabs.pb__992 .pb-tabs__panels {
+    flex: 1;
+  }
+
+  .paragraphs-bundles.pb-tabs .pb-tabs__tabset.pb-u-vertical-tabs.pb__992 .pb-tabs__tab {
+    clear: both;
+    width: 100%;
+    text-align: var(--pb-text-align-start);
+  }
+
+  .paragraphs-bundles.pb-tabs .pb-tabs__tabset.pb-u-vertical-tabs.pb__992 .pb-tabs__panel {
+    height: 100%;
+  }
+}
+
+/* ==========================================================================
+   Vertical Tabs - 768px Breakpoint
+   ========================================================================== */
+
+@media (min-width: 48rem) {
+  .paragraphs-bundles.pb-tabs .pb-tabs__tabset.pb-u-vertical-tabs.pb__768 {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    flex-grow: 1;
+    width: 100%;
+  }
+
+  [dir="rtl"] .paragraphs-bundles.pb-tabs .pb-tabs__tabset.pb-u-vertical-tabs.pb__768 {
+    flex-direction: row-reverse;
+  }
+
+  .paragraphs-bundles.pb-tabs .pb-tabs__tabset.pb-u-vertical-tabs.pb__768 > .pb-tabs__tablist {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .paragraphs-bundles.pb-tabs .pb-tabs__tabset.pb-u-vertical-tabs.pb__768 .pb-tabs__tablist {
+    flex: 0 1 auto;
+    width: auto;
+    min-width: 10%;
+    max-width: 30%;
+  }
+
+  .paragraphs-bundles.pb-tabs .pb-tabs__tabset.pb-u-vertical-tabs.pb__768 .pb-tabs__panels {
+    flex: 1;
+  }
+
+  .paragraphs-bundles.pb-tabs .pb-tabs__tabset.pb-u-vertical-tabs.pb__768 .pb-tabs__tab {
+    clear: both;
+    width: 100%;
+    text-align: var(--pb-text-align-start);
+  }
+
+  .paragraphs-bundles.pb-tabs .pb-tabs__tabset.pb-u-vertical-tabs.pb__768 .pb-tabs__panel {
+    height: 100%;
+  }
+}
+
+/* ==========================================================================
+   Vertical Tabs - 576px Breakpoint
+   ========================================================================== */
+
+@media (min-width: 36rem) {
+  .paragraphs-bundles.pb-tabs .pb-tabs__tabset.pb-u-vertical-tabs.pb__576 {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    flex-grow: 1;
+    width: 100%;
+  }
+
+  [dir="rtl"] .paragraphs-bundles.pb-tabs .pb-tabs__tabset.pb-u-vertical-tabs.pb__576 {
+    flex-direction: row-reverse;
+  }
+
+  .paragraphs-bundles.pb-tabs .pb-tabs__tabset.pb-u-vertical-tabs.pb__576 > .pb-tabs__tablist {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .paragraphs-bundles.pb-tabs .pb-tabs__tabset.pb-u-vertical-tabs.pb__576 .pb-tabs__tablist {
+    flex: 0 1 auto;
+    width: auto;
+    min-width: 10%;
+    max-width: 30%;
+  }
+
+  .paragraphs-bundles.pb-tabs .pb-tabs__tabset.pb-u-vertical-tabs.pb__576 .pb-tabs__panels {
+    flex: 1;
+  }
+
+  .paragraphs-bundles.pb-tabs .pb-tabs__tabset.pb-u-vertical-tabs.pb__576 .pb-tabs__tab {
+    clear: both;
+    width: 100%;
+    text-align: var(--pb-text-align-start);
+  }
+
+  .paragraphs-bundles.pb-tabs .pb-tabs__tabset.pb-u-vertical-tabs.pb__576 .pb-tabs__panel {
+    height: 100%;
+  }
+}
+
+/* ==========================================================================
+   Reduced Motion
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .paragraphs-bundles.pb-tabs .pb-tabs__tablist > button {
+    transition: none;
+  }
+}
+
+/* ==========================================================================
+   High Contrast
+   ========================================================================== */
+
+@media (prefers-contrast: more) {
+  .paragraphs-bundles.pb-tabs .pb-tabs__tablist > button:focus-visible {
+    outline-width: 3px;
+  }
+}
+
+@media (forced-colors: active) {
+  .paragraphs-bundles.pb-tabs .pb-tabs__tablist > button:focus-visible {
+    outline: 3px solid CanvasText;
+  }
+}
+
+@media print {
+  .paragraphs-bundles.pb-tabs .pb-tabs__panels > .pb-tabs__panel {
+    display: flex;
+  }
+}

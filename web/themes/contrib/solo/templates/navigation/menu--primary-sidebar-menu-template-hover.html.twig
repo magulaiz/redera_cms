@@ -1,0 +1,226 @@
+{#
+/**
+ * @file
+ * solo's theme implementation for the sidebar main menu.
+ *
+ * Available variables:
+ * - menu_name: The machine name of the menu.
+ * - items: A nested list of menu items. Each menu item contains:
+ *   - attributes: HTML attributes for the menu item.
+ *   - below: The menu item child items.
+ *   - title: The menu link title.
+ *   - url: The menu link URL, instance of \Drupal\Core\Url
+ *   - localized_options: Menu link localized options.
+ *   - is_expanded: TRUE if the link has visible children within the current
+ *     menu tree.
+ *   - is_collapsed: TRUE if the link has children within the current menu tree
+ *     that are not currently visible.
+ *   - in_active_trail: TRUE if the link is in the active trail.
+ *
+ * @ingroup themeable
+ *
+ * @see template_preprocess_menu()
+ * @see solo_preprocess_menu()
+ */
+#}
+{% import _self as menus %}
+{% macro svg_icon(icon_value) %}
+    {{ include('@solo/partials/svg/_svg-menu-arrow.html.twig') }}
+{% endmacro %}
+<div class="solo-clear solo-menu solo-menu--sidebar solo-menu--sidebar-template solo-menu--sidebar-hover{{ keyboard_enabled ? ' solo-keyboard-enabled' }}"
+     data-menu-name="{{ menu_name }}"
+     data-interaction-type="hover">{{ menus.menu_links(items, attributes, 0, menu_name, aria_id) }}</div>
+{% macro menu_links(items, attributes, menu_level, menu_name, aria_id = null) %}
+    {% set menu_level = menu_level + 1 %}
+    {% set menu_classes = [
+            'solo-menu-tree__menubar',
+            'solo-menu-tree--sidebar',
+            'solo-menu-tree--sidebar-template',
+            'solo-menu-tree__menubar--' ~ menu_name|clean_class,
+        ] %}
+{% set submenu_classes = [
+    'solo-menu-tree__submenu solo-menu-tree__submenu--' ~ menu_name|clean_class,
+] %}
+{% set menubar_attributes = create_attribute({
+    id: menu_name ~ '__menubar'|clean_unique_id,
+    'data-menu-level': menu_level,
+}) %}
+{% set submenu_attributes = create_attribute({
+    id: menu_name ~ '__submenu'|clean_unique_id,
+    tabindex: '-1',
+    'data-menu-level': menu_level,
+}) %}
+{% if items %}
+
+  {% if menu_level == 1 %}
+  <ul{{ attributes.addClass(menu_classes).removeAttribute('region') }} {{ menubar_attributes }}>
+  {% else %}
+  <ul{{ attributes.removeClass(menu_classes).addClass(submenu_classes) }} {{ submenu_attributes }}>
+  {% endif %}
+
+  {# The same in all menus #}
+  {% for item in items %}
+
+  {# Determine the system path for the link #}
+  {% set system_path = item.url.isRouted() ? item.url.getInternalPath() : item.url.toString() %}
+  {% if system_path == '' %}
+    {% set system_path = '<front>' %}
+  {% endif %}
+
+  {# Link type detection - Following Drupal core Olivero pattern #}
+  {% if item.url.isRouted and item.url.routeName == '<nolink>' %}
+      {% set link_type = 'nolink' %}
+  {% elseif item.url.isRouted and item.url.routeName == '<button>' %}
+      {% set link_type = 'button' %}
+  {% else %}
+      {% set link_type = 'link' %}
+  {% endif %}
+
+  {# Determine if this is an external link for additional handling #}
+  {% set is_external = item.url.isExternal() %}
+  {# The saved Target wins; an external link with no saved Target opens in a new tab. #}
+  {% set url_attributes = item.url.getOption('attributes') ?: {} %}
+  {% set link_target = url_attributes.target|default(is_external ? '_blank' : '') %}
+  {% set link_rel = url_attributes.rel|default(link_target == '_blank' ? 'noopener' : '') %}
+  {% set url_string = item.url.toString() %}
+  {% set is_linkable = link_type != 'nolink' and url_string != '' %}
+
+  {% import _self as macros %}
+  {% set aria_id = (menu_name ~ '-sub__menu-' ~ loop.index)|clean_unique_id %}
+  {% set dropdown_toggler_class = (menu_level == 1) ? 'solo-menu-tree__toggler--parent' : 'solo-menu-tree__toggler--child' %}
+  {% set rendered_url = item.url|render %}
+
+  {% set item_classes = [
+  'solo-btn-animate solo-menu-tree__item solo-menu-tree__item--' ~ menu_name|clean_class,
+  (item and menu_level == 1) ? 'solo-menu-tree__menubar-item',
+  (item and menu_level > 1) ? 'solo-menu-tree__submenu-item',
+  item.is_expanded ? 'solo-menu-tree__item--has-submenu',
+  item.is_expanded and is_linkable ? 'solo-menu-tree__item--link-and-button',
+  item.is_expanded and not is_linkable ? 'solo-menu-tree__item--button-only',
+  not item.is_expanded and is_linkable ? 'solo-menu-tree__item--link-only',
+  not item.is_expanded and link_type == 'nolink' ? 'solo-menu-tree__item--no-link',
+  not item.is_expanded and link_type == 'button' ? 'solo-menu-tree__button--keyboard',
+  not item.is_expanded and is_external ? 'solo-menu-tree__link--external',
+  item.in_active_trail ? 'is-active',
+  ]
+  %}
+
+  {% set dropdown_toggler_attributes = create_attribute({
+    'data-drupal-selector': menu_name ~ '__level-' ~ (menu_level + 1),
+    'aria-controls': aria_id,
+    'aria-expanded': 'false',
+    type: 'button',
+    'data-menu-item-id': loop.index,
+  }) %}
+
+    {# Set additional attributes if they exist - with null safety #}
+    {% set additional_classes = '' %}
+    {% if item.url and item.url.getOption('attributes') and item.url.getOption('attributes').class %}
+        {% set additional_classes = item.url.getOption('attributes').class %}
+    {% endif %}
+    {% set class_list = additional_classes is iterable ? additional_classes|join(' ') : additional_classes %}
+
+    {# The parent menu and it has children #}
+    {% if item.is_expanded %}
+    <li{{ item.attributes.addClass(item_classes) }} data-menu-parent="true" data-link-type="{{ link_type }}">
+    {% if is_linkable %}
+        {# The parent link is clickable and it has children #}
+        {% set c_link_classes = ['solo-menu-tree__link solo-menu-tree__link--' ~ menu_name|clean_class, 'solo-menu-tree__link--has-url'] %}
+        {% if class_list %}
+            {% set c_link_classes = c_link_classes|merge([class_list]) %}
+        {% endif %}
+        <a href="{{ item.url }}" class="{{ c_link_classes|join(' ') }}"
+            {%- if item.url and item.url.getOption('attributes') and item.url.getOption('attributes').title %} title="{{ item.url.getOption('attributes').title }}" {% endif -%}
+            {%- if link_target %} target="{{ link_target }}"{% endif -%}
+            {%- if link_rel %} rel="{{ link_rel }}"{% endif %}
+            data-drupal-link-system-path="{{ system_path }}"
+            {%- if item.in_active_trail and item.url and item.url.toString() == path('<current>') %} aria-current="page"{% endif -%}>
+            <span class="solo-menu-tree__title--enabled">{{ item.title }}</span>
+            {% if link_target == '_blank' %}<span class="visually-hidden">{{ '(opens in new tab)'|t }}</span>{% endif %}
+        </a>
+        <button class="solo-menu-tree__toggler--link-enabled solo-menu-tree__toggler {{ dropdown_toggler_class }}" {{ dropdown_toggler_attributes }}>
+            <span class="visually-hidden">{{ '@title sub-navigation'|t({'@title': item.title}) }}</span>
+            <span class="solo-menu-tree__toggler-icon solo-menu-tree__arrow">{{ macros.svg_icon('M6 9l6 6 6-6') }}</span>
+        </button>
+    {% else %}
+        {# The parent link is NOT clickable and it has children #}
+        {% set button_classes = [
+          'solo-menu-tree__toggler--link-disabled',
+          'solo-menu-tree__toggler',
+          'solo-menu-tree__button',
+          'solo-menu-tree__button--' ~ menu_name|clean_class,
+          dropdown_toggler_class,
+        ] %}
+        {% if class_list %}
+          {% set button_classes = button_classes|merge([class_list]) %}
+        {% endif %}
+        <button class="{{ button_classes|join(' ') }}" {{ dropdown_toggler_attributes }} {%- if item.url and item.url.getOption('attributes') and item.url.getOption('attributes').title %} title="{{ item.url.getOption('attributes').title }}" {% endif -%} data-link-type="{{ link_type }}">
+            <span class="solo-menu-tree__title--disabled">{{ item.title }}</span>
+            <span class="visually-hidden">{{ '@title sub-navigation'|t({'@title': item.title}) }}</span>
+            <span class="solo-menu-tree__toggler-icon solo-menu-tree__arrow">{{ macros.svg_icon('M6 9l6 6 6-6') }}</span>
+        </button>
+    {% endif %}{# End of is_linkable check #}
+
+    {% else %} {# if item is not expanded #}
+    {% set link_title %}
+      <span class="solo-menu-tree__title">{{ item.title }}</span>
+      {% if link_target == '_blank' %}<span class="visually-hidden">{{ '(opens in new tab)'|t }}</span>{% endif %}
+    {% endset %}
+    <li{{ item.attributes.addClass(item_classes) }} data-link-type="{{ link_type }}">
+      {% if link_type == 'nolink' %}
+          {# Display as text only #}
+          <span class="solo-menu-tree__nolink solo-menu-tree__nolink--{{ menu_name|clean_class }} {{ class_list }}"
+                {%- if item.url and item.url.getOption('attributes') and item.url.getOption('attributes').title %} title="{{ item.url.getOption('attributes').title }}" {% endif -%}>
+              {{ link_title }}
+          </span>
+      {% elseif link_type == 'button' %}
+          {# Display as keyboard-accessible button #}
+          <button class="solo-menu-tree__button solo-menu-tree__button--{{ menu_name|clean_class }} {{ class_list }}"
+                  type="button"
+                  {%- if item.url and item.url.getOption('attributes') and item.url.getOption('attributes').title %} title="{{ item.url.getOption('attributes').title }}" {% endif -%}>
+              {{ link_title }}
+          </button>
+      {% else %}
+          {# All other links (internal and external) #}
+          {% set link_classes = [
+              'solo-menu-tree__link solo-menu-tree__link--' ~ menu_name|clean_class,
+          ] %}
+          {% if class_list %}
+              {% set link_classes = link_classes|merge([class_list]) %}
+          {% endif %}
+
+          {# External links: use the saved Target and Rel; announce a new tab only when one opens. #}
+          {% if is_external %}
+              <a href="{{ item.url }}" class="{{ link_classes|join(' ') }}"
+                 {%- if link_target %} target="{{ link_target }}"{% endif -%}
+                 {%- if link_rel %} rel="{{ link_rel }}"{% endif %}
+                 data-drupal-link-system-path="{{ system_path }}"
+                 {%- if item.url and item.url.getOption('attributes') and item.url.getOption('attributes').title %} title="{{ item.url.getOption('attributes').title }}" {% endif -%}>
+                  {{ link_title }}
+              </a>
+          {% else %}
+              {# Use Drupal's link function for internal links #}
+              {% if link_rel %}{% do item.attributes.setAttribute('rel', link_rel) %}{% endif %}
+              {{ link(
+              link_title,
+              item.url,
+              item.attributes.removeClass(item_classes).addClass(link_classes),
+              item.attributes.setAttribute('data-drupal-link-system-path', system_path)
+              .setAttribute(item.in_active_trail and item.url and item.url.toString() == path('<current>') ? 'aria-current' : 'data-inactive',
+              item.in_active_trail and item.url and item.url.toString() == path('<current>') ? 'page' : 'true'),
+              )
+              }}
+          {% endif %}
+      {% endif %}
+    {% endif %}{# End for the if item.is_expanded #}
+
+    {% if item.below %}
+      {% set attributes = attributes.setAttribute('id', aria_id).setAttribute('tabindex', '-1') %}
+      {{ menus.menu_links(item.below, attributes, menu_level, menu_name) }}
+    {% endif %}
+    </li>
+
+    {% endfor %}{# End of {% for item in items %} #}
+  </ul>
+{% endif %} {# End of {% if items %} #}
+{% endmacro %}

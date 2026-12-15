@@ -1,0 +1,23 @@
+uuid: 003176c2-b07b-4ca2-b63a-66d2c4efaf37
+langcode: es
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.pb_content_title_tag
+    - paragraphs.paragraphs_type.image_narrow_bundle
+  module:
+    - options
+_core:
+  default_config_hash: 46g1dwwV4IVX_JMil2DTsKp0ehSksaxv5kCLfPFHFI4
+id: paragraph.image_narrow_bundle.pb_content_title_tag
+field_name: pb_content_title_tag
+entity_type: paragraph
+bundle: image_narrow_bundle
+label: 'Etiqueta del título'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: list_string

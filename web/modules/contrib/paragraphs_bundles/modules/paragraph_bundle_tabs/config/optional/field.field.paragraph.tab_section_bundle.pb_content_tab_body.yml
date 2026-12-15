@@ -1,0 +1,25 @@
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.pb_content_tab_body
+    - paragraphs.paragraphs_type.tab_section_bundle
+  module:
+    - entity_reference_revisions
+id: paragraph.tab_section_bundle.pb_content_tab_body
+field_name: pb_content_tab_body
+entity_type: paragraph
+bundle: tab_section_bundle
+label: 'Tab Body Section'
+description: ''
+required: true
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:paragraph'
+  handler_settings:
+    target_bundles: null
+    negate: 0
+    target_bundles_drag_drop: {  }
+field_type: entity_reference_revisions

@@ -1,0 +1,39 @@
+@layer solo.theme {
+  @keyframes animateimg {
+    0% {
+      transform: scale(1);
+    }
+    50% {
+      transform: scale(1.1);
+    }
+    100% {
+      transform: scale(1);
+    }
+  }
+
+  /* stylelint-disable-next-line order/order -- this nested rule stays after the @media block; moving it changes which rule wins */
+  a.solo-image--clickable {
+    overflow: hidden;
+    min-width: 100%;
+    height: 100%;
+  }
+} /* end @layer solo.theme */
+
+/* unlayered: the !important declarations of @layer solo.theme above, moved unchanged. A layered !important
+   beats every unlayered one, so they stay unlayered and the site owner's typed !important keeps winning. */
+.image-auto a.solo-image--clickable > img.solo-image,
+.image-auto a.solo-image--clickable > picture > img.solo-image {
+  width: auto !important;
+}
+
+@layer solo.locked {
+  /* Reduced motion: end states are kept, movement is not (WCAG 2.3.3). */
+  @media (prefers-reduced-motion: reduce) {
+    :where(a.solo-image--clickable:hover > img.solo-image),
+    :where(a.solo-image--clickable:hover > picture > img.solo-image) {
+      transition-duration: 0.01ms !important;
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+    }
+  }
+} /* end @layer solo.locked */

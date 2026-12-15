@@ -1,0 +1,150 @@
+<?php
+
+/**
+ * @file
+ * Install, update and uninstall hooks for Solo Utilities.
+ */
+
+declare(strict_types=1);
+
+use Drupal\solo_utilities\Theme\SoloThemeDetection;
+
+/**
+ * @file
+ * Defines the schema for storing custom node width settings.
+ */
+
+/**
+ * Implements hook_schema().
+ *
+ * @return array<string, mixed>
+ *   The schema definition.
+ */
+function solo_utilities_schema(): array {
+  return [
+    'solo_theme_node_width' => [
+      'description' => 'Table to store custom width classes for nodes.',
+      'fields' => [
+        'id' => [
+          'type' => 'serial',
+          'unsigned' => TRUE,
+          'not null' => TRUE,
+          'description' => 'Primary key: Unique ID for each entry.',
+        ],
+        'node_id' => [
+          'type' => 'int',
+          'unsigned' => TRUE,
+          'not null' => TRUE,
+          'description' => 'The ID of the node.',
+        ],
+        'width_class' => [
+          'type' => 'varchar',
+          'length' => 255,
+          'not null' => TRUE,
+          'description' => 'The width class applied to the node.',
+        ],
+      ],
+      'primary key' => ['id'],
+      'indexes' => [
+        'node_id' => ['node_id'],
+      ],
+    ],
+  ];
+}
+
+/**
+ * Implements hook_uninstall().
+ */
+function solo_utilities_uninstall(): void {
+  $database = \Drupal::database();
+  $schema_handler = $database->schema();
+
+  /*
+   * --------------------------------------------------------------------------
+   * Schema cleanup (must be first and fully guarded).
+   * --------------------------------------------------------------------------
+   */
+  if ($schema_handler->tableExists('solo_theme_node_width')) {
+    try {
+      $schema_handler->dropTable('solo_theme_node_width');
+    }
+    catch (\Throwable $e) {
+      \Drupal::logger('solo_utilities')->warning(
+        'Failed to drop table solo_theme_node_width during uninstall: @message',
+        ['@message' => $e->getMessage()]
+      );
+    }
+  }
+
+  /*
+   * --------------------------------------------------------------------------
+   * Theme config cleanup (must NOT touch schema-dependent services).
+   * --------------------------------------------------------------------------
+   */
+  $config_factory = \Drupal::configFactory();
+
+  $detection = \Drupal::classResolver(SoloThemeDetection::class);
+
+  // The hierarchy walk has one home; see SoloThemeDetection.
+  foreach (array_keys($detection->installedThemes()) as $theme_name) {
+    $config = $config_factory->getEditable("{$theme_name}.settings");
+    $has_changes = FALSE;
+
+    // The width settings only this module acts on, by their new names.
+    foreach (['per_content_type_enabled', 'per_node_enabled', 'per_content_type'] as $key) {
+      if ($config->get("layout.width.$key") !== NULL) {
+        $config->clear("layout.width.$key");
+        $has_changes = TRUE;
+      }
+    }
+
+    if ($has_changes) {
+      $config->save();
+      $config_factory->reset("{$theme_name}.settings");
+    }
+  }
+
+}
+
+/**
+ * Migrates legacy block visibility settings.
+ */
+function solo_utilities_update_8001(): void {
+  if (\Drupal::hasService('solo_utilities.block_title_visibility_migrator')) {
+    \Drupal::service('solo_utilities.block_title_visibility_migrator')
+      ->migrateLegacySettings();
+  }
+}
+
+/**
+ * Moves block title settings from block plugin settings to third-party.
+ */
+function solo_utilities_update_8002(): string {
+  $changed = \Drupal::service('solo_utilities.block_title_visibility_migrator')
+    ->moveToThirdPartySettings();
+  return (string) t('Moved block title settings to third-party settings on @count block(s).', ['@count' => $changed]);
+}
+
+/**
+ * Installs the entity type definitions a 1.0.7 install on Drupal 10 missed.
+ */
+function solo_utilities_update_8003(): string {
+  // 1.0.7 declared color_schemes_rule and node_width with PHP attributes only.
+  // Drupal 10 reads entity-type annotations only, so a site that installed
+  // 1.0.7 on Drupal 10 never had either entity type installed. Sites on newer
+  // core, and sites that installed an earlier release, already have them, and
+  // nothing happens there.
+  $update_manager = \Drupal::entityDefinitionUpdateManager();
+  $entity_type_manager = \Drupal::entityTypeManager();
+  $installed = [];
+  foreach (['color_schemes_rule', 'node_width'] as $entity_type_id) {
+    if ($update_manager->getEntityType($entity_type_id) === NULL && $entity_type_manager->hasDefinition($entity_type_id)) {
+      $update_manager->installEntityType($entity_type_manager->getDefinition($entity_type_id));
+      $installed[] = $entity_type_id;
+    }
+  }
+  if ($installed === []) {
+    return (string) t('Both Solo Utilities entity types were already installed.');
+  }
+  return (string) t('Installed the missing entity type(s): @ids.', ['@ids' => implode(', ', $installed)]);
+}

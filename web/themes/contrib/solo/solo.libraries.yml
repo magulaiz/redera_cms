@@ -1,0 +1,114 @@
+# Only base-layers, bundle-global and bundle-menu are written here, each followed at the end of this file by
+# the deprecated alias of its previous id. Every other Solo library (fonts, schemes, breakpoints, components,
+# w3-css) and its alias is built by solo_utilities from shipped data; see libraries/README.md.
+# No stylesheet carries a weight (deprecated in Drupal 11.5): order comes from the CSS category,
+# the library dependencies and the file order inside a library.
+
+base-layers:
+  css:
+    base:
+      css/base/solo-layers.css: { }
+
+bundle-global:
+  dependencies:
+    - solo/base-layers
+    # solo/base-region-properties stays unattached on purpose. The schemes no longer
+    # put gradients in --r-background and --r-sc-* is retired, but 106 rules still read
+    # `var(--r-<role>, fallback)` (the border, text, menu, button and form fallbacks);
+    # a registered property is never unset, so each would stop falling back. Attach it
+    # once those fallbacks are replaced.
+    - solo/base-region-legacy
+    - core/drupal
+    - core/once
+    - core/drupalSettings
+    - core/drupal.ajax
+    - core/drupal.message
+    - core/drupal.debounce
+    - core/drupal.announce
+  css:
+    base:
+      css/base/solo-normalize.css: { }
+      css/base/solo-variables.css: { }
+      css/base/solo-variables-regions.css: { }
+      css/base/solo-animation.css: { }
+      css/components/solo-menu-hamburger.css: { }
+      css/base/solo-quotation.css: { }
+      css/base/solo-global.css: { }
+    layout:
+      # Layout, not base: it must load after the base-category utilities (solo/utilities-*) it overrides,
+      # without depending on them (that would load them on every page). Was weight -199 in base.
+      css/base/solo-host-overrides.css: { }
+      css/layout/solo-layout.css: { }
+      css/layout/solo-site-width.css: { }
+    component:
+      css/components/solo-breadcrumb.css: { }
+      css/components/solo-ckeditor.css: { }
+      css/components/solo-comment.css: { }
+      css/components/solo-input-file.css: { }
+      css/components/solo-media.css: { }
+      css/components/solo-node.css: { }
+      css/components/solo-views-view.css: { }
+      css/components/solo-forms.css: { }
+      css/components/solo-footer-menu.css: { }
+      css/components/solo-header.css: { }
+      css/components/solo-layout-builder.css: { }
+      css/components/solo-maintenance-page.css: { }
+      css/components/solo-node-edit-form.css: { }
+      css/components/solo-page-title.css: { }
+      css/components/solo-pager.css: { }
+      css/components/solo-text-format.css: { }
+      css/components/solo-skip-link.css: { }
+      css/admin/solo-admin-system.css: { }
+      css/components/solo-status-messages.css: { }
+      css/components/solo-menu-local-tasks.css: { }
+      css/components/solo-table.css: { }
+      css/components/solo-node-teaser.css: { }
+      css/components/solo-form-user-login.css: { }
+      css/components/solo-user.css: { }
+      css/components/solo-menu-account.css: { }
+      css/components/solo-webform.css: { }
+    theme:
+      css/theme/solo-regions-animation.css: { }
+      css/theme/solo-sitename-animation.css: { }
+      css/theme/solo-clickable-image.css: { }
+      css/theme/solo-responsive.css: { }
+      css/theme/solo-global-settings.css: { }
+  js:
+    js/components/solo-utils.js: { }
+    js/components/solo-scripts.js: { }
+    js/components/solo-messages.js: { }
+    js/components/solo-comments.js: { }
+
+bundle-menu:
+  css:
+    component:
+      css/components/solo-menu.css: { }
+    theme:
+      css/theme/solo-menu-primary-sidebar.css: { }
+  js:
+    js/components/solo-menu-state-manager.js: {}
+    js/components/solo-menu.js: { }
+    js/components/solo-menu-mobile.js: { }
+    js/components/solo-menu-primary-sidebar.js: { }
+    js/components/solo-menu-submenu-position.js: { }
+    js/components/solo-menu-main.js: { }
+  dependencies:
+    - core/drupal
+    - core/drupalSettings
+    - core/once
+    - solo/bundle-global
+
+solo-layers:
+  deprecated: "The %library_id% asset library is deprecated in solo 2.0.0. Use solo/base-layers instead."
+  dependencies:
+    - solo/base-layers
+
+solo-global:
+  deprecated: "The %library_id% asset library is deprecated in solo 2.0.0. Use solo/bundle-global instead."
+  dependencies:
+    - solo/bundle-global
+
+solo-menu:
+  deprecated: "The %library_id% asset library is deprecated in solo 2.0.0. Use solo/bundle-menu instead."
+  dependencies:
+    - solo/bundle-menu

@@ -1,0 +1,23 @@
+uuid: 75009c27-aa57-4c57-8853-1f0cf83c352a
+langcode: es
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.pb_display_border
+    - paragraphs.paragraphs_type.image_bundle
+  module:
+    - options
+_core:
+  default_config_hash: RnhetLh_XNeHcukbG3gddnbrzdNJASxnBFT6gzoF4Pg
+id: paragraph.image_bundle.pb_display_border
+field_name: pb_display_border
+entity_type: paragraph
+bundle: image_bundle
+label: Borde
+description: 'Incorporate pre-set custom CSS classes.'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: list_string

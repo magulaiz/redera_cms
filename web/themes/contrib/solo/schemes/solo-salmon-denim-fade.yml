@@ -1,0 +1,58 @@
+# Scheme record in the shape of the apex scheme sidecar (id, name, category, mode). Palette values are copied verbatim from css/predefined/solo-salmon-denim-fade.css.
+id: solo-salmon-denim-fade
+name: "Salmon Denim Fade"
+category: denim_influences
+mode: mixed
+description: "Light content on white, a soft red menu bar and a deep red footer."
+brand:
+  primary: "#ff9999"
+  secondary: "#dd0000"
+  accent: "#cc0000"
+  ink_light: "#220000"
+  ink_dark: "#191c27"
+categories:
+  - denim_influences
+css: css/predefined/solo-salmon-denim-fade.css
+dependencies:
+  - solo/theme-scheme-shared
+  - solo/theme-scheme-multi-span
+  - solo/theme-scheme-region-paint-1
+  - solo/theme-scheme-region-paint-2
+  - solo/theme-scheme-region-paint-3
+thumbnail: images/schemes/solo-salmon-denim-fade.webp
+palette:
+  --sc-head-tx: "#5b668f"
+  --sc-link-tx: "#c00"
+  --sc-link-hover-tx: "#f00"
+  --sc-menu-bg: "#ff9999"
+  --sc-menu-tx: "#200"
+  --sc-menu-hover-tx: "#400"
+  --sc-menu-hover-bg: "#fbb"
+  --sc-tab-hover-tx: "#400"
+  --sc-menu-open-tx: "#400"
+  --sc-menu-open-bg: "#fbb"
+  --sc-button-bg: "#d00"
+  --sc-button-tx: "#fee"
+  --sc-button-hover-tx: "#100"
+  --sc-button-hover-bg: "#f00"
+  --sc-main-container-bg: "linear-gradient(135deg, #fdfdfd, #f3e8e8)"
+  --sc-top-container-bg: "linear-gradient(135deg, #fdfdfd, #f3e8e8)"
+  --sc-fixed-search-block-bg: "linear-gradient(135deg, #fdfdfd, #f3e8e8)"
+  --sc-popup-login-block-inner-bg: "linear-gradient(135deg, #fdfdfd, #f3e8e8)"
+  --sc-bottom-container-bg: "linear-gradient(180deg, #100, #0c0d12)"
+  --sc-footer-container-bg: "linear-gradient(180deg, #100, #0c0d12)"
+  --sc-footer-menu-bg: "linear-gradient(180deg, #100, #0c0d12)"
+  --sc-copyright-bg: "linear-gradient(180deg, #100, #191c27)"
+  --sc-social-fill: "#600"
+  --sc-control-br: "#700"
+  --sc-fixed-search-block-shadow: "34, 0, 0"
+  --sc-social-box-shadow: "255, 0, 0"
+page:
+  --r-border: "#f99"
+  --r-background: "#fee"
+  --r-text: "#191c27"
+  --solo-accent-background: "linear-gradient(0deg, #202331, #2d3246)"
+  --solo-accent-background-image: "linear-gradient(0deg, #202331, #2d3246)"
+  --solo-accent-text: "#9199b9"
+  --r-menu-text-hover: "#400"
+  --r-menu-background-hover: "#fbb"

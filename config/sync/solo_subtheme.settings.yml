@@ -1,0 +1,487 @@
+_core:
+  default_config_hash: vxgdOS2kc6KPlPiUQRT-b-XMNKyHddPy71RpJ3d7uD8
+langcode: es
+favicon:
+  use_default: true
+features:
+  comment_user_picture: true
+  comment_user_verification: true
+  favicon: true
+  logo: true
+  name: true
+  node_user_picture: false
+  slogan: true
+logo:
+  use_default: true
+layout:
+  width:
+    per_content_type: {  }
+    use_pixels: false
+    global: sw-1280
+    per_content_type_enabled: false
+    per_node_enabled: false
+  breakpoints:
+    page: sb-992
+    menu: mn-992
+  collapse_order: false
+  regions_gap: '16'
+  centered_login_page: false
+  flip_header_menu: false
+  reveal_on_scroll: false
+  inline_field_items: false
+  mobile_order: left_main_right
+  flip_breadcrumb_page_title: false
+regions:
+  page_wrapper:
+    classes: ''
+    opacity: false
+    colors:
+      form_field_background: ''
+      background: ''
+      text: ''
+      heading: ''
+      link: ''
+      link_hover: ''
+      border: ''
+      menu_link_text: ''
+      menu_link_text_hover: ''
+      menu_link_background: ''
+      menu_link_background_hover: ''
+      button_text: ''
+      button_text_hover: ''
+      button_background: ''
+      button_background_hover: ''
+  header:
+    classes: ''
+    colors:
+      form_field_background: ''
+      background: ''
+      text: ''
+      heading: ''
+      link: ''
+      link_hover: ''
+      border: ''
+      menu_link_text: ''
+      menu_link_text_hover: ''
+      menu_link_background: ''
+      menu_link_background_hover: ''
+      button_text: ''
+      button_text_hover: ''
+      button_background: ''
+      button_background_hover: ''
+  primary_menu:
+    classes: ''
+    colors:
+      form_field_background: ''
+      background: ''
+      text: ''
+      heading: ''
+      link: ''
+      link_hover: ''
+      border: ''
+      menu_link_text: ''
+      menu_link_text_hover: ''
+      menu_link_background: ''
+      menu_link_background_hover: ''
+      button_text: ''
+      button_text_hover: ''
+      button_background: ''
+      button_background_hover: ''
+  highlighted:
+    classes: ''
+    visibility: '0'
+    aria_landmark: false
+    colors:
+      form_field_background: ''
+      background: ''
+      text: ''
+      heading: ''
+      link: ''
+      link_hover: ''
+      border: ''
+      menu_link_text: ''
+      menu_link_text_hover: ''
+      menu_link_background: ''
+      menu_link_background_hover: ''
+      button_text: ''
+      button_text_hover: ''
+      button_background: ''
+      button_background_hover: ''
+  welcome_text:
+    aria_landmark: false
+  top_first:
+    alignment: region-left
+  top_second:
+    alignment: region-left
+  top_third:
+    alignment: region-left
+  system_messages:
+    classes: ''
+    disable_dark: false
+    colors:
+      form_field_background: ''
+      background: ''
+      text: ''
+      heading: ''
+      link: ''
+      link_hover: ''
+      border: ''
+      menu_link_text: ''
+      menu_link_text_hover: ''
+      menu_link_background: ''
+      menu_link_background_hover: ''
+      button_text: ''
+      button_text_hover: ''
+      button_background: ''
+      button_background_hover: ''
+  page_title:
+    classes: ''
+    colors:
+      form_field_background: ''
+      background: ''
+      text: ''
+      heading: ''
+      link: ''
+      link_hover: ''
+      border: ''
+      menu_link_text: ''
+      menu_link_text_hover: ''
+      menu_link_background: ''
+      menu_link_background_hover: ''
+      button_text: ''
+      button_text_hover: ''
+      button_background: ''
+      button_background_hover: ''
+  breadcrumb:
+    classes: ''
+    colors:
+      form_field_background: ''
+      background: ''
+      text: ''
+      heading: ''
+      link: ''
+      link_hover: ''
+      border: ''
+      menu_link_text: ''
+      menu_link_text_hover: ''
+      menu_link_background: ''
+      menu_link_background_hover: ''
+      button_text: ''
+      button_text_hover: ''
+      button_background: ''
+      button_background_hover: ''
+  main_container:
+    classes: ''
+    colors:
+      form_field_background: ''
+      background: ''
+      text: ''
+      heading: ''
+      link: ''
+      link_hover: ''
+      border: ''
+      menu_link_text: ''
+      menu_link_text_hover: ''
+      menu_link_background: ''
+      menu_link_background_hover: ''
+      button_text: ''
+      button_text_hover: ''
+      button_background: ''
+      button_background_hover: ''
+  sidebar_first:
+    alignment: region-left
+  content:
+    classes: ''
+    alignment: region-left
+    colors:
+      form_field_background: ''
+      background: ''
+      text: ''
+      heading: ''
+      link: ''
+      link_hover: ''
+      border: ''
+      menu_link_text: ''
+      menu_link_text_hover: ''
+      menu_link_background: ''
+      menu_link_background_hover: ''
+      button_text: ''
+      button_text_hover: ''
+      button_background: ''
+      button_background_hover: ''
+  sidebar_second:
+    alignment: region-left
+  bottom_first:
+    alignment: region-left
+  bottom_second:
+    alignment: region-left
+  bottom_third:
+    alignment: region-left
+  bottom_fourth:
+    alignment: region-left
+  footer_container:
+    classes: ''
+    colors:
+      form_field_background: ''
+      background: ''
+      text: ''
+      heading: ''
+      link: ''
+      link_hover: ''
+      border: ''
+      menu_link_text: ''
+      menu_link_text_hover: ''
+      menu_link_background: ''
+      menu_link_background_hover: ''
+      button_text: ''
+      button_text_hover: ''
+      button_background: ''
+      button_background_hover: ''
+  footer_first:
+    alignment: region-left
+  footer_second:
+    alignment: region-left
+  footer_third:
+    classes: ''
+    alignment: region-left
+    colors:
+      form_field_background: ''
+      background: ''
+      text: ''
+      heading: ''
+      link: ''
+      link_hover: ''
+      border: ''
+      menu_link_text: ''
+      menu_link_text_hover: ''
+      menu_link_background: ''
+      menu_link_background_hover: ''
+      button_text: ''
+      button_text_hover: ''
+      button_background: ''
+      button_background_hover: ''
+  credit_copyright:
+    classes: ''
+    colors:
+      form_field_background: ''
+      background: ''
+      text: ''
+      heading: ''
+      link: ''
+      link_hover: ''
+      border: ''
+      menu_link_text: ''
+      menu_link_text_hover: ''
+      menu_link_background: ''
+      menu_link_background_hover: ''
+      button_text: ''
+      button_text_hover: ''
+      button_background: ''
+      button_background_hover: ''
+  fixed_search_block:
+    classes: ''
+    colors:
+      form_field_background: ''
+      background: ''
+      text: ''
+      heading: ''
+      link: ''
+      link_hover: ''
+      border: ''
+      menu_link_text: ''
+      menu_link_text_hover: ''
+      menu_link_background: ''
+      menu_link_background_hover: ''
+      button_text: ''
+      button_text_hover: ''
+      button_background: ''
+      button_background_hover: ''
+region_groups:
+  bottom:
+    per_content_type_enabled: false
+    aria_landmark: false
+  footer:
+    per_content_type:
+      columns_2: {  }
+      columns_3: {  }
+    per_content_type_enabled: false
+    columns_2: solo-col-1-1
+    columns_3: solo-col-1-1-1
+    visibility: '0'
+    rounded: ''
+    border: false
+    animate_border: false
+    animate_hover: false
+    aria_landmark: false
+  main:
+    per_content_type:
+      columns_2: {  }
+      columns_3: {  }
+    per_content_type_enabled: false
+    columns_2: solo-col-2-1
+    columns_3: solo-col-1-2-1
+    rounded: ''
+    border: false
+  top:
+    per_content_type_enabled: false
+    aria_landmark: false
+color_scheme:
+  colored_system_tabs: true
+  category: soft_and_subtle_hues
+  name: solo-magnolia-afternoon
+typography:
+  reading_mode_content_types: {  }
+  font_size: '16'
+  node_date_format: solo_date_l
+  imported_google_font: ''
+  load_w3css: false
+  fonts:
+    local: false
+    icon_library: '0'
+    global: ''
+    heading: ''
+    special: ''
+custom_code:
+  inline_css: ''
+  css_file: ''
+  js_file: ''
+header:
+  logo_alt: ''
+  site_name:
+    centered_default: false
+    centered: false
+    centered_small: false
+    font_size_small: ''
+    font_size_large: ''
+    google_font: ''
+    animation: ''
+  change_icons: false
+page_title:
+  font_size_small: ''
+  font_size_large: ''
+  google_font: ''
+  animation: animate-title-solar-flare
+  centered: false
+menus:
+  keyboard_navigation:
+    account: '0'
+    admin: '0'
+    content: '0'
+    footer: '0'
+    main: '0'
+    navigation-user-links: '0'
+    tools: '0'
+  toggle_speed: normal
+  template_assignments: {  }
+  primary:
+    alignment: none
+    open_on_hover: false
+    arrow_on_hover: false
+    border: false
+    branding: false
+    expand_left: false
+    megamenu:
+      enabled: false
+      layout: m-1-1
+      submenu_header: false
+  debug:
+    enabled: false
+    verbosity: normal
+popup_login: {  }
+search:
+  result_content_types: {  }
+  disabled_filters:
+    disable_language: '0'
+    disable_keywords: '0'
+    disable_types: '0'
+  teaser_mode: false
+breadcrumb:
+  hide_page_title: false
+  scroll: true
+skip_links:
+  header: true
+  navigation: true
+  main: true
+  footer: true
+footer:
+  copyright: 'Copyright © %year% Company Name - All rights reserved'
+  credit_link:
+    url: ''
+    label: ''
+    text: ''
+  use_formatted_copyright: false
+  copyright_formatted:
+    value: ''
+    format: basic_html
+social_icons:
+  size: sm-icons-small
+  color: ''
+  enabled: false
+  links:
+    telegram: ''
+    bluesky: ''
+    reddit: ''
+    whatsapp: ''
+    snapchat: ''
+    threads: ''
+    tiktok: ''
+    facebook: ''
+    twitter: ''
+    pinterest: ''
+    linkedin: ''
+    instagram: ''
+    youtube: ''
+    drupal: ''
+    mastodon: ''
+    rss: ''
+    email: ''
+blocks:
+  title_visibility_enabled: false
+preloader:
+  enabled: false
+  disable_authenticated: true
+  disable_admin_routes: true
+  path_rules: ''
+  hide_on: dom_ready
+  transition: fade
+  max_display_seconds: 8
+  style: spinner
+  spinner_show_percent: false
+  logo:
+    use_theme: true
+    url: ''
+    width: 160
+    height: 80
+    opacity: 100
+  text:
+    value: ''
+    font: ''
+    font_size: 24
+    animate_effect: ''
+  colors:
+    text: ''
+    background: ''
+  bg_opacity: 100
+  force_show: false
+back_to_top:
+  enabled: true
+  disable_admin_routes: true
+  disable_authenticated: false
+  hide_small_screens: false
+  scroll_threshold: 400
+  position: bottom-right
+  style: solid
+  icon: arrow-up
+  colors:
+    background: ''
+    text: ''
+comments:
+  heading_first: true
+  title_tag: h3
+  show_permalink: true
+  show_author: true
+  show_date: true
+  show_picture: true
+  show_new_indicator: true
+  date_format: solo_relative
+  form_position: before
