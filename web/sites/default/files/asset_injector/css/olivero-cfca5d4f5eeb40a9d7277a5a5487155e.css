@@ -1,0 +1,25 @@
+#block-olivero-site-branding {
+    min-height: auto;
+}
+.site-header {
+    @media (min-width: 75rem) {
+        min-height: auto;
+    }
+}
+@media (min-width: 75rem) {
+    body:not(.is-always-mobile-nav) {
+        & .site-header__fixable.is-fixed {
+            inset-block-start: auto;
+        }
+    }
+}
+#block-olivero-breadcrumbs,
+#block-olivero-page-title {
+    margin-bottom: 1em;
+}
+.main-content__container.container {
+    padding-top: 2em;
+}
+.view, .view-content {
+    display: block;
+}
